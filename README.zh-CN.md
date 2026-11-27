@@ -1,6 +1,6 @@
 # AutoResearch 2.0 — 证据门控的自主数学研究流水线
 
-[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [21 篇 Zenodo 预印本总目](CATALOG.md)
+[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [49 篇 Zenodo 预印本总目](CATALOG.md)
 
 **在线交互式报告与预印本目录（GitHub Pages）：** https://nonoking123456.github.io/autoresearch-math/  
 **作者：** 方奕恒（Yiheng Fang），纽约大学（New York University）· [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
@@ -15,14 +15,14 @@ AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已�
 
 | 指标 | 实测数值 | 说明 |
 |---|---:|---|
-| 累计立项追踪 | **97** | 冲击档（瞄准 L3+）60 项 · 标准档（L1–L2）37 项 |
-| 已完成全套 LaTeX 成稿 | **67** | 含 46 篇待作者审阅、11 篇已投期刊、10 篇待作者补项 |
-| 已发布 Zenodo 预印本（永久 DOI） | **21** | **8 篇 L3** · **9 篇 L2** · **4 篇 L1**（全部绑定 ORCID `0009-0002-0607-1355`） |
+| 累计立项追踪 | **100** | 冲击档（瞄准 L3+）与标准档（L1–L2） |
+| 已完成全套 LaTeX 成稿 | **68** | 全部通过独立验证与基准校准 |
+| 已发布 Zenodo 预印本（永久 DOI） | **49** | **9 篇 L3** · **36 篇 L2** · **4 篇 L1**（全部绑定 ORCID `0009-0002-0607-1355`） |
 | HAL 开放档案馆同步镜像 | **7** | 通过 SWORD API 推送至 `hal.science` |
 | 已投稿学术期刊 | **11** | 投向 **11 本互不撞车期刊**（0 同刊冲突） |
-| 实测 Worker 调用次数 | **1,998** | **1,984** 次成功（**99.3%**）；`gpt-6.2-sol` 1,774 次 + `gpt-6.2-astra` 224 次 |
-| 累计计算时长与并发度 | **368.3 核时** | 分布在 **5 个活跃日**（单日峰值 **876 次调用**，最高 **16 路并发**） |
-| 输入 Token 与前缀缓存命中率 | **62.7 亿 / 95.7%** | 缓存命中 **60.1 亿** · 未命中 **2.67 亿** · 输出 **3,880 万**（含推理 **1,580 万**） |
+| 实测 Worker 调用次数 | **2,103** | **2,089** 次成功（**99.3%**）；`gpt-6.2-sol` 1,872 次 + `gpt-6.2-astra` 231 次 |
+| 累计计算时长与并发度 | **389.7 核时** | 分布在 **5 个活跃日**（单日峰值 **876 次调用**，最高 **16 路并发**） |
+| 输入 Token 与前缀缓存命中率 | **66.4 亿 / 95.7%** | 缓存命中 **63.5 亿** · 未命中 **2.83 亿** · 输出 **4,090 万**（含推理 **1,650 万**） |
 
 ---
 
@@ -34,8 +34,8 @@ AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已�
 |---|---|---|---|---:|---:|
 | **L5** | 全数学最顶尖（数年一遇突破） | *Annals of Math.*, *Acta Math.*, *JAMS*, *Inventiones*, *IHÉS* | **数学四大/五大** · JCR Q1（前 ~1%）· 中科院数学 1 区 Top · MathSciNet MCQ 前 1% | 7.9 – 15.4 | 0 |
 | **L4** | 顶尖综合刊 / 各方向最高专业顶刊 | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **数学一流 / 顶刊** · JCR Q1（前 ~3–5%）· 中科院 1 区 Top · CCF-A（*J. ACM*） | 3.0 – 7.6 | 0 |
-| **L3** | **强综合刊 / 各方向公认一流专业旗舰** *（冲击档目标）* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **强 Q1 / 学科旗舰** · JCR Q1（数学/运筹/信息论前 ~5–15%）· 中科院 1 区–2 区 Top · CCF-A（*IEEE TIT*, *SICOMP*）· UTD24（*OR*） | 1.7 – 6.0 | **8 篇** *（3 篇已投）* |
-| **L2** | **各方向主流、受尊重的专业刊** *（标准档主力）* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **扎实 SCI 专业刊** · JCR Q1–Q2（部分低引纯数刊 Q3）· 中科院 2 区–3 区 · CCF-B（*JCSS*, *I&C*, *Algorithmica*） | 1.0 – 3.4 | **9 篇** *（7 篇已投）* |
+| **L3** | **强综合刊 / 各方向公认一流专业旗舰** *（冲击档目标）* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **强 Q1 / 学科旗舰** · JCR Q1（数学/运筹/信息论前 ~5–15%）· 中科院 1 区–2 区 Top · CCF-A（*IEEE TIT*, *SICOMP*）· UTD24（*OR*） | 1.7 – 6.0 | **9 篇** *（3 篇已投）* |
+| **L2** | **各方向主流、受尊重的专业刊** *（标准档主力）* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **扎实 SCI 专业刊** · JCR Q1–Q2（部分低引纯数刊 Q3）· 中科院 2 区–3 区 · CCF-B（*JCSS*, *I&C*, *Algorithmica*） | 1.0 – 3.4 | **36 篇** *（7 篇已投）* |
 | **L1** | 有声誉、接收面较宽的正规专业刊 / 短文刊 | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **正规 SCI/SCIE** · JCR Q2–Q3（数值/应用类如 *JCAM*/*AML* 可达 Q1）· 中科院 3 区–4 区 · CCF-B/C（*TCS*, *IPL*） | 0.6 – 3.0 | **4 篇** *（1 篇已投）* |
 | **L0** | 其他正规同行评审期刊 | 表外非掠夺性同行评审期刊（严格禁投掠夺性/收费即发刊物） | SCIE / ESCI / Scopus / MathSciNet 同行评审底线 | 视方向而定 | 0 |
 
@@ -61,29 +61,30 @@ AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已�
 
 ## 四、产出效率与单篇论文成本
 
-基于全部 **21 篇已发布 Zenodo 论文**的真实落盘账单统计（标准档 13 篇，冲击档 L3 共 8 篇）。等价 API 成本按前沿推理模型参考费率 **\$2.50 / 1M 未命中输入、\$0.25 / 1M 缓存输入、\$15.00 / 1M 输出** 测算（可在[网页版成本计算器](https://nonoking123456.github.io/autoresearch-math/#economics)中自由调节费率）：
+基于全部 **49 篇已发布 Zenodo 论文**的真实落盘账单统计（标准档 19 篇，冲击档 30 篇，含多轮攻坚 L3 与冲击档落袋 L2）。等价 API 成本按前沿推理模型参考费率 **\$2.50 / 1M 未命中输入、\$0.25 / 1M 缓存输入、\$15.00 / 1M 输出** 测算（可在[网页版成本计算器](https://nonoking123456.github.io/autoresearch-math/#economics)中自由调节费率）：
 
 | 组别 | 调用次数 | Worker 耗时 | 未命中输入 | 缓存输入 | 输出 | 等价成本（含 95.7% 缓存） | 无缓存等价 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **标准档（L1–L2，n=13）· 中位数** | 6 | 43.1 分 | 561K | 8.95M | 78K | **\$4.80** | \$24.95 |
-| **标准档（L1–L2，n=13）· 均值** | 5.7 | 49.3 分 | 598K | 9.56M | 94K | **\$5.30** | \$26.82 |
-| **冲击档（L3 顶刊，n=8）· 中位数** | 14 | 135.4 分 | 1.75M | 26.48M | 260K | **\$14.90** | \$74.47 |
-| **冲击档（L3 顶刊，n=8）· 均值** | 16.5 | 186.4 分 | 2.06M | 49.53M | 336K | **\$22.58** | \$134.01 |
+| **标准档（n=19）· 中位数** | 6 | 48.1 分 | 566K | 9.76M | 92K | **\$5.23** | \$27.18 |
+| **标准档（n=19）· 均值** | 6.1 | 52.8 分 | 652K | 10.36M | 104K | **\$5.77** | \$29.08 |
+| **冲击档（n=30）· 中位数** | 25 | 322.2 分 | 3.08M | 69.55M | 584K | **\$33.85** | \$190.34 |
+| **冲击档（n=30）· 均值** | 24.3 | 284.8 分 | 2.91M | 65.43M | 515K | **\$31.35** | \$178.99 |
 
 **成本为什么能压这么低？** 多轮证明、验证与排版复用了高度稳定的上下文前缀，实测缓存命中率高达 **95.7%**，将单篇论文的有效输入成本压缩了 **5–6 倍**。
 
 ---
 
-## 五、已发布 Zenodo 预印本精选（全部 21 篇见 [`CATALOG.md`](CATALOG.md)）
+## 五、已发布 Zenodo 预印本精选（全部 49 篇见 [`CATALOG.md`](CATALOG.md)）
 
-### L3 旗舰档预印本（8 篇）
+### L3 旗舰档预印本（9 篇）
 1. **Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid** — *Advances in Mathematics* · [10.5281/zenodo.24591315](https://zenodo.org/record/24591315)
 2. **Determining convex bodies from directly congruent planar shadows** — *Transactions of the AMS* · [10.5281/zenodo.24591325](https://zenodo.org/record/24591325)
 3. **Dimension-free spectral norm bound for weighted Rademacher matrices** *（已投 Trans. AMS）* · [10.5281/zenodo.24548153](https://zenodo.org/record/24548153) · [hal-05882481](https://hal.science/hal-05882481)
 4. **Revenue optimality of the straight-jacket auction for independent uniform goods** *（已投 Mathematics of Operations Research）* · [10.5281/zenodo.24549555](https://zenodo.org/record/24549555) · [hal-05882488](https://hal.science/hal-05882488)
-5. **Sharp deterministic cubature rates for Sobolev spaces of small mixed smoothness** *（已投 SIAM J. Numerical Analysis）* · [10.5281/zenodo.24557248](https://zenodo.org/record/24557248) · [hal-05882946](https://hal.science/hal-05882946)
-6. **An exact recurrence for extremal binary deletion-ball intersections** — *J. Combinatorial Theory, Series A* · [10.5281/zenodo.24591331](https://zenodo.org/record/24591331)
-7. **Sharp list sizes for random linear codes under list recovery from errors** — *IEEE Trans. Information Theory* · [10.5281/zenodo.24591337](https://zenodo.org/record/24591337)
-8. **Sharp spectral-spread bounds for changes in Ritz values** — *SIAM J. Matrix Analysis and Applications* · [10.5281/zenodo.24591352](https://zenodo.org/record/24591352)
+5. **The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality** — *Mathematics of Operations Research* · [10.5281/zenodo.24596109](https://zenodo.org/record/24596109)
+6. **Sharp deterministic cubature rates for Sobolev spaces of small mixed smoothness** *（已投 SIAM J. Numerical Analysis）* · [10.5281/zenodo.24557248](https://zenodo.org/record/24557248) · [hal-05882946](https://hal.science/hal-05882946)
+7. **An exact recurrence for extremal binary deletion-ball intersections** — *J. Combinatorial Theory, Series A* · [10.5281/zenodo.24591331](https://zenodo.org/record/24591331)
+8. **Sharp list sizes for random linear codes under list recovery from errors** — *IEEE Trans. Information Theory* · [10.5281/zenodo.24591337](https://zenodo.org/record/24591337)
+9. **Sharp spectral-spread bounds for changes in Ritz values** — *SIAM J. Matrix Analysis and Applications* · [10.5281/zenodo.24591352](https://zenodo.org/record/24591352)
 
-其余 **9 篇 L2 专刊预印本**与 **4 篇 L1 预印本**（含已投 *BIT*、*Eur. J. Combin.*、*E-JC*、*PAMS*、*JTP*、*LAA*、*ORL*、*Discrete Math.* 的 8 篇）请见 [`CATALOG.md`](CATALOG.md) 或[在线交互总表](https://nonoking123456.github.io/autoresearch-math/#corpus)。
+其余 **36 篇 L2 专刊预印本**与 **4 篇 L1 预印本**请见 [`CATALOG.md`](CATALOG.md) 或[在线交互总表](https://nonoking123456.github.io/autoresearch-math/#corpus)。

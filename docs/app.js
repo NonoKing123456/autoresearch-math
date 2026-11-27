@@ -9,6 +9,8 @@
   let searchQuery = "";
   let openPaperId = null;
 
+  const OV = DATA.overview;
+  const UE = DATA.unit_economics;
   const I18N = {
     en: {
       nav_arch: "Architecture",
@@ -20,7 +22,7 @@
       hero_title: "Evidence-Gated Autonomous Mathematical Research",
       hero_lead:
         "AutoResearch 2.0 is a deterministic five-gate orchestration system that takes open mathematical problems from literature triage to independently verified proofs, benchmark-calibrated journal manuscripts, and archived Zenodo preprints. Every gate advances strictly on machine-checkable artifacts rather than model self-reports.",
-      hero_cta_corpus: "Browse 21 Zenodo Preprints",
+      hero_cta_corpus: `Browse ${OV.zenodo_published} Zenodo Preprints`,
       hero_cta_cost: "Inspect Per-Paper Cost",
       ledger_title: "EMPIRICAL LEDGER",
       arch_title: "Five-Gate Pipeline & Dual-Track Architecture",
@@ -29,14 +31,14 @@
       funnel_title: "Portfolio Conversion Funnel",
       econ_title: "Throughput, Cache Mechanics & Per-Paper Cost",
       econ_sub:
-        "Measured directly across 1,998 logged worker invocations (368.3 worker-hours, 99.3% completion rate) running up to 16 concurrent jobs. Long-context prompt prefix caching averaged 95.7% across 6.27 billion input tokens, cutting effective input cost by an order of magnitude.",
+        `Measured directly across ${OV.total_worker_runs.toLocaleString("en-US")} logged worker invocations (${OV.total_worker_hours} worker-hours, ${OV.success_rate_pct}% completion rate) running up to ${OV.max_parallel_workers} concurrent jobs. Long-context prompt prefix caching averaged ${OV.cache_hit_pct}% across ${(OV.total_input_tokens / 1e9).toFixed(2)} billion input tokens, cutting effective input cost by an order of magnitude.`,
       daily_title: "Daily Worker Throughput",
       daily_unit: "runs / day",
       role_title: "Compute Time by Worker Role",
       role_unit: "mean min · total hrs",
       calc_title: "Per-Paper Unit Economics (Observed Tokens)",
       calc_sub:
-        "Token medians and means are computed from the 21 published Zenodo papers (13 Standard Track, 8 High Track). Adjust $/1M token rates below to evaluate equivalent API spend under any pricing schedule.",
+        `Token medians and means are computed from all ${OV.zenodo_published} published Zenodo papers (${UE.standard.count} Standard Track, ${UE.high.count} High Track). Adjust $/1M token rates below to evaluate equivalent API spend under any pricing schedule.`,
       rate_uncached: "Uncached in ($/1M)",
       rate_cached: "Cached in ($/1M)",
       rate_output: "Output ($/1M)",
@@ -48,7 +50,7 @@
         "Why raw Impact Factor misleads in mathematics: L3 flagships such as Transactions of the AMS (OpenAlex 2yr-citedness 2.49, h=296) and JCTA (2.34) have lower short-window citation counts than broader L1 applied journals such as JCAM (2.95) or Applied Mathematics Letters (2.86).",
       corpus_title: "Published Zenodo Preprint Corpus",
       corpus_sub:
-        "All 21 preprints publicly archived on Zenodo with permanent DOIs (ORCID 0009-0002-0607-1355), including 11 manuscripts submitted to 11 distinct journals with zero venue collision. Click any row to inspect the abstract, HAL deposit, and exact compute ledger.",
+        `All ${OV.zenodo_published} preprints publicly archived on Zenodo with permanent DOIs (ORCID 0009-0002-0607-1355): ${OV.l3_zenodo} L3, ${OV.l2_zenodo} L2, and ${OV.l1_zenodo} L1, including ${OV.submitted_journals} submitted to ${OV.submitted_journals} distinct journals. Click any row to inspect the abstract, HAL deposit, and exact compute ledger.`,
       inv_title: "Hard Engineering Invariants",
       inv_sub:
         "Six structural rules enforced in code by ar.py to prevent premature formatting, venue inflation, and unverified claims.",
@@ -63,7 +65,7 @@
       hero_title: "证据门控的自主数学研究流水线",
       hero_lead:
         "AutoResearch 2.0 是一套确定性的五关状态机编排系统，将公开数学问题从文献查重推进至独立代码验算、双模型冷红队审查、真实期刊基准校准、LaTeX 成稿与 Zenodo 预印本归档。每一关均凭落盘证据放行，不采信模型口头自评。",
-      hero_cta_corpus: "浏览 21 篇 Zenodo 预印本",
+      hero_cta_corpus: `浏览 ${OV.zenodo_published} 篇 Zenodo 预印本`,
       hero_cta_cost: "查看单篇成本测算",
       ledger_title: "实测总账",
       arch_title: "五关状态机与双轨（标准档 / 冲击档）构造",
@@ -72,14 +74,14 @@
       funnel_title: "全组合转化漏斗",
       econ_title: "产出效率、前缀缓存机制与单篇成本",
       econ_sub:
-        "数据直接汇总自 1,998 次真实落盘 Worker 调用（累计 368.3 核时，成功率 99.3%，最高 16 路并发）。在 62.7 亿输入 Token 中，长上下文前缀缓存命中率达 95.7%，将有效输入成本压低近一个数量级。",
+        `数据直接汇总自 ${OV.total_worker_runs.toLocaleString("en-US")} 次真实落盘 Worker 调用（累计 ${OV.total_worker_hours} 核时，成功率 ${OV.success_rate_pct}%，最高 ${OV.max_parallel_workers} 路并发）。在 ${(OV.total_input_tokens / 1e9).toFixed(2)}B 输入 Token 中，长上下文前缀缓存命中率达 ${OV.cache_hit_pct}%，将有效输入成本压低近一个数量级。`,
       daily_title: "每日 Worker 吞吐量",
       daily_unit: "次调用 / 天",
       role_title: "各角色平均耗时与总时长",
       role_unit: "均耗时(分) · 总核时",
       calc_title: "单篇论文实测 Token 与等价 API 成本",
       calc_sub:
-        "中位数与均值按全部 21 篇已发布 Zenodo 论文实测账单计算（标准档 13 篇，冲击档 8 篇）。可实时调整下方每百万 Token 单价以测算任意费率下的单篇成本。",
+        `中位数与均值按全部 ${OV.zenodo_published} 篇已发布 Zenodo 论文实测账单计算（标准档 ${UE.standard.count} 篇，冲击档 ${UE.high.count} 篇）。可实时调整下方每百万 Token 单价以测算任意费率下的单篇成本。`,
       rate_uncached: "未命中输入 ($/1M)",
       rate_cached: "缓存输入 ($/1M)",
       rate_output: "输出 ($/1M)",
@@ -91,7 +93,7 @@
         "为何数学领域不能只看影响因子（IF）：纯数学引用周期长达 10–30 年，公认 L3 旗舰如 Trans. AMS（OpenAlex 2年均引 2.49，h=296）与 JCTA（2.34）的短期均引反而低于 L1 应用数值刊如 JCAM（2.95）或 AML（2.86）。",
       corpus_title: "已发布 Zenodo 预印本全集",
       corpus_sub:
-        "全部 21 篇预印本均已在 Zenodo 正式发布并绑定 ORCID 0009-0002-0607-1355（永久 DOI），其中 11 篇已投至 11 本互不撞车期刊。点击任意一行可展开摘要、HAL 镜像及该篇实测算力账单。",
+        `全部 ${OV.zenodo_published} 篇预印本均已在 Zenodo 正式发布并绑定 ORCID 0009-0002-0607-1355（${OV.l3_zenodo} L3 · ${OV.l2_zenodo} L2 · ${OV.l1_zenodo} L1），其中 ${OV.submitted_journals} 篇已投至 ${OV.submitted_journals} 本互不撞车期刊。点击任意一行可展开摘要、HAL 镜像及该篇实测算力账单。`,
       inv_title: "六条工程硬不变量",
       inv_sub:
         "由编排器 ar.py 在代码层强制执行，彻底杜绝提前套期刊模板、虚高定级与未经独立验证的结论。",
@@ -675,7 +677,7 @@
     {
       tier: "L3",
       oa: "1.7 – 6.0",
-      count: "8 (3 sub.)",
+      count: `${DATA.overview.l3_zenodo} (3 sub.)`,
       en: {
         def: "Strong general & premier subfield flagships (High Track target)",
         journals: "Adv. Math., Trans. AMS, Math. Ann., JCTA, SINUM, SIMAX, MOR, IEEE TIT, SICOMP, DCG",
@@ -690,7 +692,7 @@
     {
       tier: "L2",
       oa: "1.0 – 3.4",
-      count: "9 (7 sub.)",
+      count: `${DATA.overview.l2_zenodo} (7 sub.)`,
       en: {
         def: "Solid mainstream respected specialist journals (Standard Track core)",
         journals: "PAMS, BIT Numer. Math., Eur. J. Combin., E-JC, JTP, LAA, ORL, SIDMA, Algorithmica, DCC",
@@ -705,7 +707,7 @@
     {
       tier: "L1",
       oa: "0.6 – 3.0",
-      count: "4 (1 sub.)",
+      count: `${DATA.overview.l1_zenodo} (1 sub.)`,
       en: {
         def: "Reputable broad-scope specialist & short-note journals",
         journals: "Discrete Math., Stat. Probab. Lett., JMAA, TCS, JCAM, Appl. Math. Lett., Arch. Math.",
