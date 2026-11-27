@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+autoresearch/registry.json
+autoresearch/registry.json.bak
+autoresearch/usage_log.jsonl
+autoresearch/history.jsonl
+autoresearch/runs/
+autoresearch/autopilot*.log
+autoresearch/autopilot*.json
+autoresearch/autopilot.lock
+.env

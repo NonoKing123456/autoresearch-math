@@ -88,3 +88,36 @@ AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已�
 9. **Sharp spectral-spread bounds for changes in Ritz values** — *SIAM J. Matrix Analysis and Applications* · [10.5281/zenodo.24591352](https://zenodo.org/record/24591352)
 
 其余 **36 篇 L2 专刊预印本**与 **4 篇 L1 预印本**请见 [`CATALOG.md`](CATALOG.md) 或[在线交互总表](https://nonoking123456.github.io/autoresearch-math/#corpus)。
+
+---
+
+## 六、开源项目代码架构（模型无关、不含具体 AI 产品调用）
+
+本仓库完整公开了去除了具体商业 AI CLI / SDK 绑定与个人密钥的五关编排框架（位于 [`autoresearch/`](autoresearch/)）：
+
+```text
+autoresearch/
+├── ar.py                    # 五关状态机核心（门控校验、prose lint、稿后复审闭环、打包）
+├── autopilot.py             # 多路并发调度器（WIP 限流、返修次数熔断、异常人工挂起）
+├── worker_runner.py         # 模型无关的统一 Worker 接口（通过 AUTORESEARCH_WORKER_CMD 接入任意模型）
+├── precedent_gate.py        # Gate 0：Crossref 与公开问题库查重
+├── venue_benchmark.py       # Gate 3：按 ISSN 拉取目标期刊近期 >=5 篇真实发表论文
+├── venue_tiers.py / .json   # 冻结的 116 本 L0–L5 期刊阶梯与查表工具
+├── check_latex.py           # 本地 pdflatex + bibtex 自动编译与 0 overfull/0 报错检查
+├── dashboard.py             # registry 校验与看板生成
+├── export_zenodo_batch.py   # 通用期刊 LaTeX -> 中性 Zenodo 预印本一键转换器
+├── upload_zenodo.py         # 官方 Zenodo REST API 发布器（仅读环境变量 ZENODO_TOKEN）
+├── schemas/                 # 11 份严格约束各角色输出格式的 JSON Schema
+├── prompts/                 # 11 份隔离的角色提示词（prover / verifier / redteam / referee / ...）
+└── templates/               # PROOF_NOTE.md 与 20 分钟作者审阅指南模板
+```
+
+无需任何 AI 密钥即可本地直接测试状态机、期刊查表与提示词组装：
+
+```bash
+pip install -r requirements.txt
+cp autoresearch/registry.example.json autoresearch/registry.json
+python autoresearch/venue_tiers.py --lookup "Advances in Mathematics"
+python autoresearch/ar.py status
+python autoresearch/worker_runner.py --project demo --role prove --prompt "Prove Theorem 1" --dry-run
+```

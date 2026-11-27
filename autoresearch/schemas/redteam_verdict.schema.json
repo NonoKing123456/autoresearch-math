@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "verdict",
+    "correctness_issues",
+    "classical_reduction_risks",
+    "novelty_and_collision_risks",
+    "scope_or_quantifier_gaps",
+    "strongest_objection",
+    "required_fixes",
+    "confidence"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "verdict": { "type": "string", "enum": ["PASS", "REVISE_PROOF", "KILL"] },
+    "correctness_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "location", "issue"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["FATAL", "MAJOR", "MINOR"] },
+          "location": { "type": "string" },
+          "issue": { "type": "string" }
+        }
+      }
+    },
+    "classical_reduction_risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "novelty_and_collision_risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "scope_or_quantifier_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strongest_objection": { "type": "string" },
+    "required_fixes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] }
+  }
+}

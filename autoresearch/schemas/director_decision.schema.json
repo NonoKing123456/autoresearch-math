@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "diagnosis", "decision", "reason", "brief", "command", "accept_level", "human_note"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "diagnosis": { "type": "string" },
+    "decision": { "type": "string", "enum": ["REWORK", "COMMAND", "BANK_LOWER", "PARK", "KILL", "WAIT_HUMAN"] },
+    "reason": { "type": "string" },
+    "brief": { "type": "string" },
+    "command": { "type": "array", "items": { "type": "string" } },
+    "accept_level": { "type": "string" },
+    "human_note": { "type": "string" }
+  }
+}

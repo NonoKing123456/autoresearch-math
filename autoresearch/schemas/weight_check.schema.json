@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "projected_level_as_is", "projected_venue_as_is", "verdict", "gaps_to_L3",
+               "next_target", "comparable_l3_papers", "confidence"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "projected_level_as_is": { "type": "string", "enum": ["L0", "L1", "L2", "L3", "L4", "L5"] },
+    "projected_venue_as_is": { "type": "string" },
+    "verdict": { "type": "string", "enum": ["L3_READY", "EXTEND", "BANK_AS_LOWER"] },
+    "gaps_to_L3": { "type": "array", "items": { "type": "string" } },
+    "next_target": { "type": "string" },
+    "comparable_l3_papers": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0",
+  "updated_utc": "2026-11-27T00:00:00Z",
+  "wip_limit": 10,
+  "max_jobs": 16,
+  "default_worker_model": "primary-reasoner",
+  "infra_blockers": [],
+  "projects": [
+    {
+      "id": "example-theorem-project",
+      "title_short": "Example open problem in extremal combinatorics",
+      "domain": "combinatorics",
+      "track": "high",
+      "stage": "SCOUT",
+      "target_venue": "TBD",
+      "gates": {
+        "G0": "PENDING",
+        "G1": "PENDING",
+        "G2": "PENDING",
+        "G3": "PENDING",
+        "G4": "PENDING"
+      },
+      "next_action": "ar.py precedent example-theorem-project --query \"<keywords>\"",
+      "notes": "Starter skeleton \u2014 copy to autoresearch/registry.json to initialize a workspace."
+    }
+  ]
+}

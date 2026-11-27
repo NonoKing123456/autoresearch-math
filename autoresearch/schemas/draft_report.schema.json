@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "target_journal", "main_tex", "author_guide", "build_ok", "overfull_count", "ai_policy_source", "ai_disclosure_location", "author_facts_to_confirm", "citations_unverified"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "target_journal": { "type": "string" },
+    "main_tex": { "type": "string" },
+    "author_guide": { "type": "string" },
+    "build_ok": { "type": "boolean" },
+    "overfull_count": { "type": "integer" },
+    "ai_policy_source": { "type": "string", "description": "URL of the journal's AI policy actually consulted" },
+    "ai_disclosure_location": { "type": "string" },
+    "author_facts_to_confirm": { "type": "array", "items": { "type": "string" } },
+    "citations_unverified": { "type": "array", "items": { "type": "string" }, "description": "must be empty before Gate 4 passes" }
+  }
+}

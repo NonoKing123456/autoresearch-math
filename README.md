@@ -153,9 +153,37 @@ See [`CATALOG.md`](CATALOG.md) for all **36 L2** and **4 L1** Zenodo preprints a
 
 ## Repository Contents
 
-- `docs/` — GitHub Pages static site (Editorial Monograph UI, interactive 5-gate explorer, SVG throughput charts, live unit-cost calculator, L0–L5 benchmark ladder, searchable 21-paper Zenodo ledger) + machine-readable `docs/data.json`
-- [`README.zh-CN.md`](README.zh-CN.md) — Simplified Chinese README
-- [`VENUE_TIERS.md`](VENUE_TIERS.md) — Frozen L0–L5 journal tier ladder and mapping to JCR / CAS / CCF / MathSciNet / OpenAlex
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Detailed state machine, evidence contracts, and dual-track orchestration rules
-- [`CATALOG.md`](CATALOG.md) — Complete annotated Zenodo corpus with DOIs, HAL links, and per-paper compute metrics
-- [`LICENSE`](LICENSE) — MIT License
+```text
+autoresearch-math/
+├── autoresearch/                   # Model-agnostic 5-gate pipeline (no AI vendor SDK/CLI)
+│   ├── ar.py                       # Deterministic 5-gate state machine, prose linter, bundler
+│   ├── autopilot.py                # Parallel scheduler with WIP cap, repair/revise limits & holds
+│   ├── worker_runner.py            # Pluggable LLM/agent backend interface (AUTORESEARCH_WORKER_CMD)
+│   ├── precedent_gate.py           # Gate 0 Crossref + open-problem collision checker
+│   ├── venue_benchmark.py          # Gate 3 Crossref fetcher (>=5 real recent papers per journal)
+│   ├── venue_tiers.py / .json      # Frozen L0–L5 journal ladder (116 journals) + OpenAlex lookup
+│   ├── check_latex.py              # Portable pdflatex + bibtex verifier (0 overfull / 0 undef)
+│   ├── dashboard.py                # Registry validator & BOARD.md generator
+│   ├── export_zenodo_batch.py      # Universal journal-LaTeX -> neutral preprint exporter
+│   ├── upload_zenodo.py            # Official Zenodo REST API uploader (reads ZENODO_TOKEN env)
+│   ├── registry.example.json       # Minimal starter registry skeleton
+│   ├── schemas/                    # 11 JSON Schemas enforcing structured worker verdicts
+│   ├── prompts/                    # 11 isolated role system prompts (prover, verifier, redteam, ...)
+│   └── templates/                  # PROOF_NOTE.md & AUTHOR_REVIEW_GUIDE.md templates
+├── docs/                           # GitHub Pages site + machine-readable docs/data.json
+├── README.zh-CN.md                 # Simplified Chinese README
+├── VENUE_TIERS.md                  # L0–L5 ladder & JCR / CAS / CCF / OpenAlex mapping
+├── ARCHITECTURE.md                 # State machine & evidence contract specification
+├── CATALOG.md                      # Complete annotated catalog of 49 Zenodo preprints
+└── requirements.txt                # Minimal dependencies (requests, jsonschema)
+```
+
+### Quick Start (Model-Agnostic)
+```bash
+pip install -r requirements.txt
+cp autoresearch/registry.example.json autoresearch/registry.json
+python autoresearch/venue_tiers.py --lookup "Advances in Mathematics"
+python autoresearch/ar.py status
+# Plug in any LLM/agent CLI or API wrapper via AUTORESEARCH_WORKER_CMD, or inspect prompts dry-run:
+python autoresearch/worker_runner.py --project demo --role prove --prompt "Prove Theorem 1" --dry-run
+```

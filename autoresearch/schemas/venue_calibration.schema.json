@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "overall_publishability",
+    "paper_archetype",
+    "venue_evaluations",
+    "recommended_primary_venue",
+    "recommended_fallback_venue",
+    "desk_reject_triggers_to_fix",
+    "must_strengthen_before_submission"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "overall_publishability": {
+      "type": "string",
+      "enum": ["STRONG_JOURNAL_PAPER", "SOLID_SPECIALIST_PAPER", "SHORT_NOTE_OR_LETTER", "NOT_PUBLISHABLE_AS_IS"]
+    },
+    "paper_archetype": { "type": "string" },
+    "venue_evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "journal_name",
+          "issn",
+          "benchmark_comparison",
+          "desk_reject_risk",
+          "fit_verdict",
+          "top_editor_objection"
+        ],
+        "properties": {
+          "journal_name": { "type": "string" },
+          "issn": { "type": "string" },
+          "benchmark_comparison": { "type": "string" },
+          "desk_reject_risk": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+          "fit_verdict": { "type": "string", "enum": ["RECOMMENDED", "STRETCH", "UNDER_LEVEL", "MISMATCH"] },
+          "top_editor_objection": { "type": "string" }
+        }
+      }
+    },
+    "recommended_primary_venue": { "type": "string" },
+    "recommended_fallback_venue": { "type": "string" },
+    "desk_reject_triggers_to_fix": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "must_strengthen_before_submission": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,1668 @@
+[
+  {
+    "level": "L5",
+    "name": "Annals of Mathematics",
+    "issn": "0003-486X",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Annals of Mathematics",
+      "publisher": "Princeton University",
+      "mean_citedness_2yr": 12.01,
+      "h_index": 378,
+      "works_count": 6311
+    }
+  },
+  {
+    "level": "L5",
+    "name": "Acta Mathematica",
+    "issn": "0001-5962",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Acta Mathematica",
+      "publisher": "Mittag-Leffler Institute",
+      "mean_citedness_2yr": 15.37,
+      "h_index": 228,
+      "works_count": 2246
+    }
+  },
+  {
+    "level": "L5",
+    "name": "Journal of the American Mathematical Society",
+    "issn": "0894-0347",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of the American Mathematical Society",
+      "publisher": "American Mathematical Society",
+      "mean_citedness_2yr": 9.28,
+      "h_index": 202,
+      "works_count": 1293
+    }
+  },
+  {
+    "level": "L5",
+    "name": "Inventiones Mathematicae",
+    "issn": "0020-9910",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Inventiones mathematicae",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 9.59,
+      "h_index": 300,
+      "works_count": 4877
+    }
+  },
+  {
+    "level": "L5",
+    "name": "Publications Mathématiques de l'IHÉS",
+    "issn": "0073-8301",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Publications mathématiques de l IHÉS",
+      "publisher": "Institut des Hautes Études Scientifiques",
+      "mean_citedness_2yr": 7.94,
+      "h_index": 179,
+      "works_count": 609
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Duke Mathematical Journal",
+    "issn": "0012-7094",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Duke Mathematical Journal",
+      "publisher": "Duke University Press",
+      "mean_citedness_2yr": 7.64,
+      "h_index": 215,
+      "works_count": 6803
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Communications on Pure and Applied Mathematics",
+    "issn": "0010-3640",
+    "field": "综合/分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Communications on Pure and Applied Mathematics",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 5.7,
+      "h_index": 284,
+      "works_count": 4281
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Journal of the European Mathematical Society",
+    "issn": "1435-9855",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of the European Mathematical Society",
+      "publisher": "European Mathematical Society",
+      "mean_citedness_2yr": 5.75,
+      "h_index": 116,
+      "works_count": 1891
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Geometric and Functional Analysis",
+    "issn": "1016-443X",
+    "field": "分析/几何",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Geometric and Functional Analysis",
+      "publisher": "Birkhäuser",
+      "mean_citedness_2yr": 5.48,
+      "h_index": 128,
+      "works_count": 1452
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Journal of Combinatorial Theory, Series B",
+    "issn": "0095-8956",
+    "field": "组合/图论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Combinatorial Theory Series B",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 3.02,
+      "h_index": 153,
+      "works_count": 4085
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Annals of Probability",
+    "issn": "0091-1798",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "The Annals of Probability",
+      "publisher": "Institute of Mathematical Statistics",
+      "mean_citedness_2yr": 5.92,
+      "h_index": 216,
+      "works_count": 4883
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Probability Theory and Related Fields",
+    "issn": "0178-8051",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Probability Theory and Related Fields",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 4.62,
+      "h_index": 194,
+      "works_count": 5244
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Advances in Mathematics",
+    "issn": "0001-8708",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Advances in Mathematics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 3.09,
+      "h_index": 238,
+      "works_count": 12248
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Transactions of the American Mathematical Society",
+    "issn": "0002-9947",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Transactions of the American Mathematical Society",
+      "publisher": "American Mathematical Society",
+      "mean_citedness_2yr": 2.49,
+      "h_index": 296,
+      "works_count": 21123
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Mathematische Annalen",
+    "issn": "0025-5831",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematische Annalen",
+      "publisher": "Springer Nature",
+      "mean_citedness_2yr": 3.18,
+      "h_index": 238,
+      "works_count": 14327
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Combinatorica",
+    "issn": "0209-9683",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "COMBINATORICA",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.5,
+      "h_index": 132,
+      "works_count": 1932
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Journal of Combinatorial Theory, Series A",
+    "issn": "0097-3165",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Combinatorial Theory Series A",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.34,
+      "h_index": 131,
+      "works_count": 5825
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Combinatorics, Probability and Computing",
+    "issn": "0963-5483",
+    "field": "组合/概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Combinatorics Probability Computing",
+      "publisher": "Cambridge University Press",
+      "mean_citedness_2yr": 1.75,
+      "h_index": 86,
+      "works_count": 1770
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Random Structures & Algorithms",
+    "issn": "1042-9832",
+    "field": "组合/概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Random Structures and Algorithms",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 1.78,
+      "h_index": 117,
+      "works_count": 2281
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Annals of Applied Probability",
+    "issn": "1050-5164",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "The Annals of Applied Probability",
+      "publisher": "Institute of Mathematical Statistics",
+      "mean_citedness_2yr": 4.64,
+      "h_index": 159,
+      "works_count": 2917
+    }
+  },
+  {
+    "level": "L3",
+    "name": "SIAM Journal on Matrix Analysis and Applications",
+    "issn": "0895-4798",
+    "field": "数值线代",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "SIAM Journal on Matrix Analysis and Applications",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "mean_citedness_2yr": 4.5,
+      "h_index": 166,
+      "works_count": 2946
+    }
+  },
+  {
+    "level": "L3",
+    "name": "SIAM Journal on Numerical Analysis",
+    "issn": "0036-1429",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "SIAM Journal on Numerical Analysis",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "mean_citedness_2yr": 4.78,
+      "h_index": 269,
+      "works_count": 6305
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Mathematics of Computation",
+    "issn": "0025-5718",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematics of Computation",
+      "publisher": "American Mathematical Society",
+      "mean_citedness_2yr": 3.18,
+      "h_index": 334,
+      "works_count": 10789
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Numerische Mathematik",
+    "issn": "0029-599X",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Numerische Mathematik",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 3.18,
+      "h_index": 195,
+      "works_count": 5085
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Mathematics of Operations Research",
+    "issn": "0364-765X",
+    "field": "运筹",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematics of Operations Research",
+      "publisher": "Institute for Operations Research and the Management Sciences",
+      "mean_citedness_2yr": 4.08,
+      "h_index": 189,
+      "works_count": 3142
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Mathematical Programming",
+    "issn": "0025-5610",
+    "field": "运筹/优化",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematical Programming",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 4.87,
+      "h_index": 271,
+      "works_count": 5782
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Proceedings of the American Mathematical Society",
+    "issn": "0002-9939",
+    "field": "综合（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Proceedings of the American Mathematical Society",
+      "publisher": "American Mathematical Society",
+      "mean_citedness_2yr": 1.39,
+      "h_index": 191,
+      "works_count": 33849
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Electronic Journal of Combinatorics",
+    "issn": "1077-8926",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "The Electronic Journal of Combinatorics",
+      "publisher": "Electronic Journal of Combinatorics",
+      "mean_citedness_2yr": 1.45,
+      "h_index": 84,
+      "works_count": 5406
+    }
+  },
+  {
+    "level": "L2",
+    "name": "European Journal of Combinatorics",
+    "issn": "0195-6698",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "European Journal of Combinatorics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.85,
+      "h_index": 101,
+      "works_count": 5213
+    }
+  },
+  {
+    "level": "L2",
+    "name": "SIAM Journal on Discrete Mathematics",
+    "issn": "0895-4801",
+    "field": "组合/离散",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "SIAM Journal on Discrete Mathematics",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "mean_citedness_2yr": 2.14,
+      "h_index": 118,
+      "works_count": 3448
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Graph Theory",
+    "issn": "0364-9024",
+    "field": "图论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Graph Theory",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 1.62,
+      "h_index": 115,
+      "works_count": 4638
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Electronic Journal of Probability",
+    "issn": "1083-6489",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Electronic Journal of Probability",
+      "publisher": "Institute of Mathematical Statistics",
+      "mean_citedness_2yr": 2.55,
+      "h_index": 87,
+      "works_count": 2818
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Electronic Communications in Probability",
+    "issn": "1083-589X",
+    "field": "概率（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Electronic Communications in Probability",
+      "publisher": "Institute of Mathematical Statistics",
+      "mean_citedness_2yr": 1.56,
+      "h_index": 60,
+      "works_count": 1710
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Theoretical Probability",
+    "issn": "0894-9840",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Theoretical Probability",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.41,
+      "h_index": 70,
+      "works_count": 2379
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Potential Analysis",
+    "issn": "0926-2601",
+    "field": "概率/位势",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Potential Analysis",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.73,
+      "h_index": 68,
+      "works_count": 1844
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Spectral Theory",
+    "issn": "1664-039X",
+    "field": "谱理论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Spectral Theory",
+      "publisher": "European Mathematical Society",
+      "mean_citedness_2yr": 2.21,
+      "h_index": 36,
+      "works_count": 636
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Linear Algebra and its Applications",
+    "issn": "0024-3795",
+    "field": "线性代数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Linear Algebra and its Applications",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.44,
+      "h_index": 185,
+      "works_count": 18163
+    }
+  },
+  {
+    "level": "L2",
+    "name": "BIT Numerical Mathematics",
+    "issn": "0006-3835",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "BIT Numerical Mathematics",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.47,
+      "h_index": 125,
+      "works_count": 5273
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Electronic Transactions on Numerical Analysis",
+    "issn": "1068-9613",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "ETNA - Electronic Transactions on Numerical Analysis",
+      "publisher": null,
+      "mean_citedness_2yr": 1.34,
+      "h_index": 49,
+      "works_count": 624
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Numerical Linear Algebra with Applications",
+    "issn": "1070-5325",
+    "field": "数值线代",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Numerical Linear Algebra with Applications",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 1.73,
+      "h_index": 82,
+      "works_count": 2011
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Operations Research Letters",
+    "issn": "0167-6377",
+    "field": "运筹（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Operations Research Letters",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.69,
+      "h_index": 136,
+      "works_count": 4410
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Social Choice and Welfare",
+    "issn": "0176-1714",
+    "field": "社会选择/博弈",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Social Choice and Welfare",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.57,
+      "h_index": 109,
+      "works_count": 2449
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Algorithmica",
+    "issn": "0178-4617",
+    "field": "算法",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Algorithmica",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.98,
+      "h_index": 146,
+      "works_count": 3690
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Discrete Mathematics",
+    "issn": "0012-365X",
+    "field": "组合/图论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Discrete Mathematics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.59,
+      "h_index": 164,
+      "works_count": 18961
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Discrete Applied Mathematics",
+    "issn": "0166-218X",
+    "field": "离散",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Discrete Applied Mathematics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.69,
+      "h_index": 159,
+      "works_count": 12284
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Graphs and Combinatorics",
+    "issn": "1435-5914",
+    "field": "图论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Graphs and Combinatorics",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.02,
+      "h_index": 68,
+      "works_count": 3325
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Ars Mathematica Contemporanea",
+    "issn": "1855-3966",
+    "field": "组合/图论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Ars Mathematica Contemporanea",
+      "publisher": "Society of Mathematicians, Physicists and Astronomers of Slovenia",
+      "mean_citedness_2yr": 0.93,
+      "h_index": 34,
+      "works_count": 922
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Theoretical Computer Science",
+    "issn": "0304-3975",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Theoretical Computer Science",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.64,
+      "h_index": 231,
+      "works_count": 17708
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Statistics & Probability Letters",
+    "issn": "0167-7152",
+    "field": "概率（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Statistics & Probability Letters",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.03,
+      "h_index": 115,
+      "works_count": 10554
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Electronic Journal of Linear Algebra",
+    "issn": "1081-3810",
+    "field": "线性代数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Electronic Journal of Linear Algebra",
+      "publisher": "University of Wyoming",
+      "mean_citedness_2yr": 1.17,
+      "h_index": 46,
+      "works_count": 1378
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Linear and Multilinear Algebra",
+    "issn": "0308-1087",
+    "field": "线性代数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Linear and Multilinear Algebra",
+      "publisher": "Taylor & Francis",
+      "mean_citedness_2yr": 1.15,
+      "h_index": 76,
+      "works_count": 5065
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Computational and Applied Mathematics",
+    "issn": "0377-0427",
+    "field": "数值",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Computational and Applied Mathematics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.95,
+      "h_index": 192,
+      "works_count": 17911
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Numerical Algorithms",
+    "issn": "1017-1398",
+    "field": "数值",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Numerical Algorithms",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.89,
+      "h_index": 99,
+      "works_count": 4522
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Applied Mathematics Letters",
+    "issn": "0893-9659",
+    "field": "应用数学（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Applied Mathematics Letters",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.86,
+      "h_index": 139,
+      "works_count": 9582
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Information Processing Letters",
+    "issn": "0020-0190",
+    "field": "理论计算机（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Information Processing Letters",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.21,
+      "h_index": 159,
+      "works_count": 8696
+    }
+  },
+  {
+    "level": "L4",
+    "name": "Journal of the ACM",
+    "issn": "0004-5411",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of the ACM",
+      "publisher": "Association for Computing Machinery",
+      "mean_citedness_2yr": 7.26,
+      "h_index": 331,
+      "works_count": 3341
+    }
+  },
+  {
+    "level": "L3",
+    "name": "SIAM Journal on Computing",
+    "issn": "0097-5397",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "SIAM Journal on Computing",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "mean_citedness_2yr": 3.15,
+      "h_index": 272,
+      "works_count": 3920
+    }
+  },
+  {
+    "level": "L3",
+    "name": "ACM Transactions on Algorithms",
+    "issn": "1549-6325",
+    "field": "算法",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "ACM Transactions on Algorithms",
+      "publisher": "Association for Computing Machinery",
+      "mean_citedness_2yr": 3.43,
+      "h_index": 96,
+      "works_count": 1065
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Theory of Computing",
+    "issn": "1557-2862",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Theory of Computing",
+      "publisher": "University of Chicago",
+      "mean_citedness_2yr": 0.75,
+      "h_index": 58,
+      "works_count": 398
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Combinatorial Theory",
+    "issn": "2766-1334",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Combinatorial Theory",
+      "publisher": "eScholarship Publishing, University of California",
+      "mean_citedness_2yr": 2.96,
+      "h_index": 19,
+      "works_count": 281
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Discrete & Computational Geometry",
+    "issn": "0179-5376",
+    "field": "离散几何",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Discrete & Computational Geometry",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.69,
+      "h_index": 130,
+      "works_count": 3225
+    }
+  },
+  {
+    "level": "L3",
+    "name": "IEEE Transactions on Information Theory",
+    "issn": "0018-9448",
+    "field": "信息论/编码",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "IEEE Transactions on Information Theory",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "mean_citedness_2yr": 4.3,
+      "h_index": 475,
+      "works_count": 20550
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Games and Economic Behavior",
+    "issn": "0899-8256",
+    "field": "博弈论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Games and Economic Behavior",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.11,
+      "h_index": 189,
+      "works_count": 4352
+    }
+  },
+  {
+    "level": "L3",
+    "name": "SIAM Journal on Optimization",
+    "issn": "1052-6234",
+    "field": "优化",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "SIAM Journal on Optimization",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "mean_citedness_2yr": 6.03,
+      "h_index": 212,
+      "works_count": 2979
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Operations Research",
+    "issn": "0030-364X",
+    "field": "运筹",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Operations Research",
+      "publisher": "Institute for Operations Research and the Management Sciences",
+      "mean_citedness_2yr": 5.95,
+      "h_index": 336,
+      "works_count": 7980
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Bernoulli",
+    "issn": "1350-7265",
+    "field": "概率/统计",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Bernoulli",
+      "publisher": "Chapman and Hall London",
+      "mean_citedness_2yr": 3.43,
+      "h_index": 125,
+      "works_count": 2417
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Stochastic Processes and their Applications",
+    "issn": "0304-4149",
+    "field": "概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Stochastic Processes and their Applications",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.22,
+      "h_index": 144,
+      "works_count": 6602
+    }
+  },
+  {
+    "level": "L3",
+    "name": "Constructive Approximation",
+    "issn": "0176-4276",
+    "field": "逼近论/特殊函数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Constructive Approximation",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.2,
+      "h_index": 88,
+      "works_count": 1489
+    }
+  },
+  {
+    "level": "L3",
+    "name": "IMA Journal of Numerical Analysis",
+    "issn": "0272-4979",
+    "field": "数值分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "IMA Journal of Numerical Analysis",
+      "publisher": "Oxford University Press",
+      "mean_citedness_2yr": 3.17,
+      "h_index": 115,
+      "works_count": 2640
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Bulletin of the London Mathematical Society",
+    "issn": "0024-6093",
+    "field": "综合（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Bulletin of the London Mathematical Society",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 1.66,
+      "h_index": 182,
+      "works_count": 8768
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Annals of Combinatorics",
+    "issn": "0218-0006",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Annals of Combinatorics",
+      "publisher": "Birkhäuser",
+      "mean_citedness_2yr": 1.47,
+      "h_index": 53,
+      "works_count": 1242
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Algebraic Combinatorics",
+    "issn": "0925-9899",
+    "field": "代数组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Algebraic Combinatorics",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.63,
+      "h_index": 75,
+      "works_count": 2048
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Algebraic Combinatorics",
+    "issn": "2589-5486",
+    "field": "代数组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Algebraic Combinatorics",
+      "publisher": "TheCombinatorics Consortium",
+      "mean_citedness_2yr": 2.2,
+      "h_index": 28,
+      "works_count": 519
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Combinatorial Designs",
+    "issn": "1063-8539",
+    "field": "组合设计",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Combinatorial Designs",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 0.75,
+      "h_index": 46,
+      "works_count": 1715
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Designs, Codes and Cryptography",
+    "issn": "0925-1022",
+    "field": "编码/设计",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Designs Codes and Cryptography",
+      "publisher": "Springer Nature",
+      "mean_citedness_2yr": 1.76,
+      "h_index": 99,
+      "works_count": 3906
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Finite Fields and Their Applications",
+    "issn": "1071-5797",
+    "field": "有限域/编码",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Finite Fields and Their Applications",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.77,
+      "h_index": 74,
+      "works_count": 2568
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Experimental Mathematics",
+    "issn": "1058-6458",
+    "field": "计算驱动",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Experimental Mathematics",
+      "publisher": "Taylor & Francis",
+      "mean_citedness_2yr": 1.39,
+      "h_index": 69,
+      "works_count": 1493
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Symbolic Computation",
+    "issn": "0747-7171",
+    "field": "符号计算",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Symbolic Computation",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.52,
+      "h_index": 119,
+      "works_count": 3398
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Number Theory",
+    "issn": "0022-314X",
+    "field": "数论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Number Theory",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.01,
+      "h_index": 92,
+      "works_count": 8107
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Acta Arithmetica",
+    "issn": "0065-1036",
+    "field": "数论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Acta Arithmetica",
+      "publisher": "Polish Academy of Sciences",
+      "mean_citedness_2yr": 0.95,
+      "h_index": 91,
+      "works_count": 5588
+    }
+  },
+  {
+    "level": "L2",
+    "name": "The Ramanujan Journal",
+    "issn": "1382-4090",
+    "field": "数论/特殊函数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "The Ramanujan Journal",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.07,
+      "h_index": 59,
+      "works_count": 2824
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Approximation Theory",
+    "issn": "0021-9045",
+    "field": "逼近论/正交多项式",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Approximation Theory",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.01,
+      "h_index": 105,
+      "works_count": 6165
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Computer and System Sciences",
+    "issn": "0022-0000",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Computer and System Sciences",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.26,
+      "h_index": 213,
+      "works_count": 4019
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Theory of Computing Systems",
+    "issn": "1432-4350",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Theory of Computing Systems",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.28,
+      "h_index": 98,
+      "works_count": 4344
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Information and Computation",
+    "issn": "0890-5401",
+    "field": "理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Information and Computation",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.88,
+      "h_index": 154,
+      "works_count": 5839
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Applied Probability",
+    "issn": "0021-9002",
+    "field": "应用概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Applied Probability",
+      "publisher": "Cambridge University Press",
+      "mean_citedness_2yr": 1.02,
+      "h_index": 146,
+      "works_count": 6832
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Advances in Applied Probability",
+    "issn": "0001-8678",
+    "field": "应用概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Advances in Applied Probability",
+      "publisher": "Cambridge University Press",
+      "mean_citedness_2yr": 1.62,
+      "h_index": 142,
+      "works_count": 4591
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Queueing Systems",
+    "issn": "0257-0130",
+    "field": "排队/应用概率",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Queueing Systems",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.68,
+      "h_index": 98,
+      "works_count": 2052
+    }
+  },
+  {
+    "level": "L2",
+    "name": "European Journal of Operational Research",
+    "issn": "0377-2217",
+    "field": "运筹",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "European Journal of Operational Research",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 8.76,
+      "h_index": 456,
+      "works_count": 24872
+    }
+  },
+  {
+    "level": "L2",
+    "name": "International Journal of Game Theory",
+    "issn": "0020-7276",
+    "field": "博弈论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "International Journal of Game Theory",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.17,
+      "h_index": 106,
+      "works_count": 1942
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Mathematical Economics",
+    "issn": "0304-4068",
+    "field": "数理经济",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Mathematical Economics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.62,
+      "h_index": 104,
+      "works_count": 3075
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Economic Theory",
+    "issn": "0938-2259",
+    "field": "经济理论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Economic Theory",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.02,
+      "h_index": 120,
+      "works_count": 2956
+    }
+  },
+  {
+    "level": "L2",
+    "name": "Journal of Scientific Computing",
+    "issn": "0885-7474",
+    "field": "数值",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Scientific Computing",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 3.37,
+      "h_index": 133,
+      "works_count": 4994
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Comptes Rendus Mathématique",
+    "issn": "1631-073X",
+    "field": "综合（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Comptes Rendus Mathématique",
+      "publisher": "Académie des sciences",
+      "mean_citedness_2yr": 1.43,
+      "h_index": 90,
+      "works_count": 6236
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Archiv der Mathematik",
+    "issn": "0003-889X",
+    "field": "综合（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Archiv der Mathematik",
+      "publisher": "Birkhäuser",
+      "mean_citedness_2yr": 0.98,
+      "h_index": 95,
+      "works_count": 9930
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Results in Mathematics",
+    "issn": "1422-6383",
+    "field": "综合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Results in Mathematics",
+      "publisher": "Birkhäuser",
+      "mean_citedness_2yr": 1.45,
+      "h_index": 62,
+      "works_count": 4330
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Mathematical Analysis and Applications",
+    "issn": "0022-247X",
+    "field": "分析",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Mathematical Analysis and Applications",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.63,
+      "h_index": 252,
+      "works_count": 35852
+    }
+  },
+  {
+    "level": "L1",
+    "name": "The American Mathematical Monthly",
+    "issn": "0002-9890",
+    "field": "综合（短文/阐述）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "American Mathematical Monthly",
+      "publisher": "Taylor & Francis",
+      "mean_citedness_2yr": 0.58,
+      "h_index": 302,
+      "works_count": 42641
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Order",
+    "issn": "0167-8094",
+    "field": "序/组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Order",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 0.79,
+      "h_index": 51,
+      "works_count": 1497
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Australasian Journal of Combinatorics",
+    "issn": "1034-4942",
+    "field": "组合",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Australas. J Comb.",
+      "publisher": null,
+      "mean_citedness_2yr": 0.44,
+      "h_index": 41,
+      "works_count": 1816
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Integer Sequences",
+    "issn": "1530-7638",
+    "field": "计数/数列",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "J. Integer Seq.",
+      "publisher": null,
+      "mean_citedness_2yr": 0.0,
+      "h_index": 28,
+      "works_count": 456
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Integers",
+    "issn": "1553-1732",
+    "field": "组合数论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Integers",
+      "publisher": null,
+      "mean_citedness_2yr": 0.0,
+      "h_index": 1,
+      "works_count": 1
+    }
+  },
+  {
+    "level": "L1",
+    "name": "International Journal of Number Theory",
+    "issn": "1793-0421",
+    "field": "数论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "International Journal of Number Theory",
+      "publisher": "World Scientific",
+      "mean_citedness_2yr": 0.84,
+      "h_index": 41,
+      "works_count": 2548
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Integral Transforms and Special Functions",
+    "issn": "1065-2469",
+    "field": "特殊函数",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Integral Transforms and Special Functions",
+      "publisher": "Taylor & Francis",
+      "mean_citedness_2yr": 1.3,
+      "h_index": 61,
+      "works_count": 2303
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Discrete Mathematics & Theoretical Computer Science",
+    "issn": "1365-8050",
+    "field": "离散/理论计算机",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Discrete Mathematics & Theoretical Computer Science",
+      "publisher": "French association",
+      "mean_citedness_2yr": 1.07,
+      "h_index": 50,
+      "works_count": 2321
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Graph Algorithms and Applications",
+    "issn": "1526-1719",
+    "field": "图算法",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Graph Algorithms and Applications",
+      "publisher": null,
+      "mean_citedness_2yr": 1.18,
+      "h_index": 54,
+      "works_count": 734
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Computational Geometry",
+    "issn": "0925-7721",
+    "field": "计算几何",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Computational Geometry",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.17,
+      "h_index": 89,
+      "works_count": 1808
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Combinatorial Optimization",
+    "issn": "1382-6905",
+    "field": "组合优化",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Combinatorial Optimization",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.27,
+      "h_index": 72,
+      "works_count": 2778
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Advances in Mathematics of Communications",
+    "issn": "1930-5346",
+    "field": "编码",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Advances in Mathematics of Communications",
+      "publisher": "American Institute of Mathematical Sciences",
+      "mean_citedness_2yr": 1.25,
+      "h_index": 42,
+      "works_count": 1101
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Optimization Letters",
+    "issn": "1862-4472",
+    "field": "优化（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Optimization Letters",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.85,
+      "h_index": 71,
+      "works_count": 2326
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Mathematical Methods of Operations Research",
+    "issn": "1432-2994",
+    "field": "运筹",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematical Methods of Operations Research",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.86,
+      "h_index": 85,
+      "works_count": 3128
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Scheduling",
+    "issn": "1094-6136",
+    "field": "调度",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Scheduling",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.41,
+      "h_index": 92,
+      "works_count": 1157
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Naval Research Logistics",
+    "issn": "0894-069X",
+    "field": "运筹",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Naval Research Logistics (NRL)",
+      "publisher": "Wiley",
+      "mean_citedness_2yr": 2.68,
+      "h_index": 115,
+      "works_count": 2801
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Global Optimization",
+    "issn": "0925-5001",
+    "field": "优化",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Global Optimization",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 2.61,
+      "h_index": 136,
+      "works_count": 3662
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Economics Letters",
+    "issn": "0165-1765",
+    "field": "经济（短文）",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Economics Letters",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 3.18,
+      "h_index": 232,
+      "works_count": 15313
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Mathematical Social Sciences",
+    "issn": "0165-4896",
+    "field": "社会选择/博弈",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Mathematical Social Sciences",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 1.03,
+      "h_index": 92,
+      "works_count": 2942
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Applied Numerical Mathematics",
+    "issn": "0168-9274",
+    "field": "数值",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Applied Numerical Mathematics",
+      "publisher": "Elsevier BV",
+      "mean_citedness_2yr": 2.62,
+      "h_index": 121,
+      "works_count": 5634
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Calcolo",
+    "issn": "0008-0624",
+    "field": "数值",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "CALCOLO",
+      "publisher": "Springer Science+Business Media",
+      "mean_citedness_2yr": 1.7,
+      "h_index": 59,
+      "works_count": 1744
+    }
+  },
+  {
+    "level": "L1",
+    "name": "Journal of Mathematics and Music",
+    "issn": "1745-9737",
+    "field": "数学音乐理论",
+    "openalex": {
+      "status": "ok",
+      "openalex_name": "Journal of Mathematics and Music",
+      "publisher": "Taylor & Francis",
+      "mean_citedness_2yr": 1.03,
+      "h_index": 27,
+      "works_count": 332
+    }
+  }
+]

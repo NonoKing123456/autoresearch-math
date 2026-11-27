@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "status", "proof_note_path", "main_claims", "genuinely_new_idea", "open_gaps", "dependencies", "suggested_checks"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["PROVED", "PARTIAL", "FAILED"] },
+    "proof_note_path": { "type": "string" },
+    "main_claims": { "type": "array", "items": { "type": "string" } },
+    "genuinely_new_idea": { "type": "boolean", "description": "true only if this attempt used an idea not tried in previous attempts" },
+    "open_gaps": { "type": "array", "items": { "type": "string" } },
+    "dependencies": { "type": "array", "items": { "type": "string" }, "description": "external results used, with precise citation" },
+    "suggested_checks": { "type": "array", "items": { "type": "string" }, "description": "claims an independent verifier should test by code" }
+  }
+}

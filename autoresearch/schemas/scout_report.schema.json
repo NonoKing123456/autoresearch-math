@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "searches_performed",
+    "candidates",
+    "rejected"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string"
+    },
+    "searches_performed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "working_id",
+          "title",
+          "problem_statement",
+          "source",
+          "open_status",
+          "l3_case",
+          "slide_floor",
+          "attack_plan",
+          "first_kill_test",
+          "verification_route",
+          "p_full_solution",
+          "p_reach_floor",
+          "collision_risks",
+          "red_flags",
+          "domain_bucket",
+          "target_journals"
+        ],
+        "properties": {
+          "working_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "problem_statement": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "citation",
+              "doi_or_url",
+              "venue",
+              "year",
+              "location_in_source",
+              "provenance"
+            ],
+            "properties": {
+              "citation": {
+                "type": "string"
+              },
+              "doi_or_url": {
+                "type": "string"
+              },
+              "venue": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer"
+              },
+              "location_in_source": {
+                "type": "string"
+              },
+              "provenance": {
+                "type": "string",
+                "enum": [
+                  "PUBLISHED",
+                  "BOOK",
+                  "SURVEY"
+                ]
+              }
+            }
+          },
+          "open_status": {
+            "type": "string"
+          },
+          "l3_case": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "argument",
+              "comparable_l3_papers"
+            ],
+            "properties": {
+              "argument": {
+                "type": "string"
+              },
+              "comparable_l3_papers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "slide_floor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "partial_result",
+              "expected_level"
+            ],
+            "properties": {
+              "partial_result": {
+                "type": "string"
+              },
+              "expected_level": {
+                "type": "string",
+                "enum": [
+                  "L2",
+                  "L1"
+                ]
+              }
+            }
+          },
+          "attack_plan": {
+            "type": "string"
+          },
+          "first_kill_test": {
+            "type": "string"
+          },
+          "verification_route": {
+            "type": "string"
+          },
+          "p_full_solution": {
+            "type": "number"
+          },
+          "p_reach_floor": {
+            "type": "number"
+          },
+          "collision_risks": {
+            "type": "string"
+          },
+          "red_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "domain_bucket": {
+            "type": "string"
+          },
+          "target_journals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "problem",
+          "reason"
+        ],
+        "properties": {
+          "problem": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
