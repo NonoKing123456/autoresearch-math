@@ -13,6 +13,7 @@
     en: {
       nav_arch: "Architecture",
       nav_econ: "Throughput & Cost",
+      nav_tiers: "Tier Ladder",
       nav_corpus: "Zenodo Corpus",
       nav_inv: "Invariants",
       hero_eyebrow: "MONOGRAPH & SYSTEM REPORT · NOVEMBER 2026",
@@ -40,6 +41,11 @@
       rate_cached: "Cached in ($/1M)",
       rate_output: "Output ($/1M)",
       role_table_title: "Per-Role Execution Telemetry",
+      tiers_title: "Journal Tier Ladder (L0–L5) & Academic Benchmarks",
+      tiers_sub:
+        "All papers are calibrated against a frozen ladder of 100+ peer-reviewed mathematics journals across 12 fields. Because pure mathematics has long citation half-lives, tiers anchor to community standing and Gate-3 paper-to-paper Crossref benchmarks rather than raw 2-year Impact Factor alone.",
+      tiers_note:
+        "Why raw Impact Factor misleads in mathematics: L3 flagships such as Transactions of the AMS (OpenAlex 2yr-citedness 2.49, h=296) and JCTA (2.34) have lower short-window citation counts than broader L1 applied journals such as JCAM (2.95) or Applied Mathematics Letters (2.86).",
       corpus_title: "Published Zenodo Preprint Corpus",
       corpus_sub:
         "All 21 preprints publicly archived on Zenodo with permanent DOIs (ORCID 0009-0002-0607-1355), including 11 manuscripts submitted to 11 distinct journals with zero venue collision. Click any row to inspect the abstract, HAL deposit, and exact compute ledger.",
@@ -50,6 +56,7 @@
     zh: {
       nav_arch: "流水线架构",
       nav_econ: "产出效率与成本",
+      nav_tiers: "L等级标准",
       nav_corpus: "Zenodo 论文总目",
       nav_inv: "工程硬不变量",
       hero_eyebrow: "系统工程报告与预印本目录 · 2026年11月",
@@ -77,6 +84,11 @@
       rate_cached: "缓存输入 ($/1M)",
       rate_output: "输出 ($/1M)",
       role_table_title: "分角色执行明细",
+      tiers_title: "L0–L5 期刊分级标准与主流学术指标对照",
+      tiers_sub:
+        "全部成果统一对照在定级前即冻结的 100+ 本正规数学期刊阶梯（覆盖 12 个学科方向）。每篇论文的 Lx 严格取自 Gate 3 对照目标期刊 >=5 篇 2024–2026 真论文后选定的主投期刊等级，不为迁就单篇结果改档。",
+      tiers_note:
+        "为何数学领域不能只看影响因子（IF）：纯数学引用周期长达 10–30 年，公认 L3 旗舰如 Trans. AMS（OpenAlex 2年均引 2.49，h=296）与 JCTA（2.34）的短期均引反而低于 L1 应用数值刊如 JCAM（2.95）或 AML（2.86）。",
       corpus_title: "已发布 Zenodo 预印本全集",
       corpus_sub:
         "全部 21 篇预印本均已在 Zenodo 正式发布并绑定 ORCID 0009-0002-0607-1355（永久 DOI），其中 11 篇已投至 11 本互不撞车期刊。点击任意一行可展开摘要、HAL 镜像及该篇实测算力账单。",
@@ -629,6 +641,129 @@
     });
   }
 
+  const TIER_LADDER = [
+    {
+      tier: "L5",
+      oa: "7.9 – 15.4",
+      count: "0",
+      en: {
+        def: "Apex of all mathematics (once-in-years breakthroughs)",
+        journals: "Annals of Math., Acta Math., JAMS, Inventiones, IHÉS",
+        metrics: "Math Top 4/5 · JCR Q1 (Top ~1%) · CAS 1区 Top · MathSciNet MCQ Top 1%",
+      },
+      zh: {
+        def: "全数学最顶尖（数年一遇的突破）",
+        journals: "Annals of Math., Acta Math., JAMS, Inventiones, IHÉS",
+        metrics: "数学四大/五大 · JCR Q1（前 ~1%）· 中科院数学 1 区 Top · MCQ 前 1%",
+      },
+    },
+    {
+      tier: "L4",
+      oa: "3.0 – 7.6",
+      count: "0",
+      en: {
+        def: "Top general journals & apex subfield flagships",
+        journals: "Duke Math. J., CPAM, JEMS, GAFA, JCTB, Ann. Probab., PTRF, J. ACM",
+        metrics: "Math Tier-1 · JCR Q1 (Top ~3–5%) · CAS 1区 Top · CCF-A (J. ACM)",
+      },
+      zh: {
+        def: "顶尖综合刊 / 各方向最高专业顶刊",
+        journals: "Duke Math. J., CPAM, JEMS, GAFA, JCTB, Ann. Probab., PTRF, J. ACM",
+        metrics: "数学一流/顶刊 · JCR Q1（前 ~3–5%）· 中科院 1 区 Top · CCF-A（J. ACM）",
+      },
+    },
+    {
+      tier: "L3",
+      oa: "1.7 – 6.0",
+      count: "8 (3 sub.)",
+      en: {
+        def: "Strong general & premier subfield flagships (High Track target)",
+        journals: "Adv. Math., Trans. AMS, Math. Ann., JCTA, SINUM, SIMAX, MOR, IEEE TIT, SICOMP, DCG",
+        metrics: "Strong Q1 / Subfield Flagship · JCR Q1 (Top ~5–15%) · CAS 1区–2区 Top · CCF-A (IEEE TIT, SICOMP)",
+      },
+      zh: {
+        def: "强综合刊 / 各方向公认一流专业旗舰（冲击档目标）",
+        journals: "Adv. Math., Trans. AMS, Math. Ann., JCTA, SINUM, SIMAX, MOR, IEEE TIT, SICOMP, DCG",
+        metrics: "强 Q1 / 学科旗舰 · JCR Q1（前 ~5–15%）· 中科院 1 区–2 区 Top · CCF-A（IEEE TIT, SICOMP）",
+      },
+    },
+    {
+      tier: "L2",
+      oa: "1.0 – 3.4",
+      count: "9 (7 sub.)",
+      en: {
+        def: "Solid mainstream respected specialist journals (Standard Track core)",
+        journals: "PAMS, BIT Numer. Math., Eur. J. Combin., E-JC, JTP, LAA, ORL, SIDMA, Algorithmica, DCC",
+        metrics: "Mainstream SCI Specialist · JCR Q1–Q2 (Q3 in low-IF pure math) · CAS 2区–3区 · CCF-B",
+      },
+      zh: {
+        def: "各方向主流、受尊重的专业刊（标准档主力）",
+        journals: "PAMS, BIT Numer. Math., Eur. J. Combin., E-JC, JTP, LAA, ORL, SIDMA, Algorithmica, DCC",
+        metrics: "扎实 SCI 专业刊 · JCR Q1–Q2（部分低引纯数 Q3）· 中科院 2 区–3 区 · CCF-B",
+      },
+    },
+    {
+      tier: "L1",
+      oa: "0.6 – 3.0",
+      count: "4 (1 sub.)",
+      en: {
+        def: "Reputable broad-scope specialist & short-note journals",
+        journals: "Discrete Math., Stat. Probab. Lett., JMAA, TCS, JCAM, Appl. Math. Lett., Arch. Math.",
+        metrics: "Reputable SCI/SCIE · JCR Q2–Q3 (Q1 in applied niches like JCAM/AML) · CAS 3区–4区 · CCF-B/C",
+      },
+      zh: {
+        def: "有声誉、接收面较宽的正规专业刊 / 短文刊",
+        journals: "Discrete Math., Stat. Probab. Lett., JMAA, TCS, JCAM, Appl. Math. Lett., Arch. Math.",
+        metrics: "正规 SCI/SCIE · JCR Q2–Q3（数值应用类可达 Q1）· 中科院 3 区–4 区 · CCF-B/C",
+      },
+    },
+    {
+      tier: "L0",
+      oa: "varies",
+      count: "0",
+      en: {
+        def: "Other legitimate peer-reviewed non-predatory journals",
+        journals: "Unlisted peer-reviewed journals (predatory / pay-to-publish strictly banned)",
+        metrics: "SCIE / ESCI / Scopus / MathSciNet peer-reviewed baseline",
+      },
+      zh: {
+        def: "其他正规同行评审期刊（严格禁投掠夺性/收费即发刊物）",
+        journals: "表外非掠夺性正规同行评审期刊",
+        metrics: "SCIE / ESCI / Scopus / MathSciNet 同行评审底线",
+      },
+    },
+  ];
+
+  function renderTierLadder() {
+    const { lang } = getState();
+    const th =
+      lang === "en"
+        ? ["Tier", "Definition & Representative Journals", "Common Academic Metrics (Approx.)", "OpenAlex 2yr", "Corpus"]
+        : ["等级", "定位与代表性期刊", "常见学术指标大致对应", "OpenAlex 2年均引", "本库已发"];
+    document.getElementById("tier-ladder-wrap").innerHTML = `
+      <table class="data-table">
+        <thead><tr>
+          <th>${th[0]}</th><th>${th[1]}</th><th>${th[2]}</th><th class="num">${th[3]}</th><th class="num">${th[4]}</th>
+        </tr></thead>
+        <tbody>
+          ${TIER_LADDER.map((row) => {
+            const t = row[lang];
+            const tagCls = row.tier === "L3" || row.tier === "L2" || row.tier === "L1" ? row.tier : "";
+            return `<tr>
+              <td><span class="tier-tag ${tagCls}">${row.tier}</span></td>
+              <td>
+                <span class="paper-title" style="font-size:0.95rem">${esc(t.def)}</span>
+                <span class="paper-sub">${esc(t.journals)}</span>
+              </td>
+              <td style="font-size:0.83rem;color:var(--ink-2)">${esc(t.metrics)}</td>
+              <td class="num mono" style="white-space:nowrap;font-size:0.8rem">${esc(row.oa)}</td>
+              <td class="num mono" style="white-space:nowrap;font-size:0.8rem;${row.tier === "L3" ? "color:var(--accent);font-weight:600" : ""}">${esc(row.count)}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+
   function renderInvariants() {
     const { lang } = getState();
     document.getElementById("invariants-list").innerHTML = INVARIANTS.map((item, idx) => {
@@ -657,6 +792,7 @@
     renderRoleChart();
     renderUnitTable();
     renderRoleTable();
+    renderTierLadder();
     renderCorpusControls();
     renderCorpusTable();
     renderInvariants();

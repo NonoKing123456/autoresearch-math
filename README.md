@@ -1,5 +1,7 @@
 # AutoResearch 2.0 — Evidence-Gated Autonomous Mathematical Research
 
+**English** · [简体中文](README.zh-CN.md) · [Journal Tiers & Benchmarks](VENUE_TIERS.md) · [Architecture](ARCHITECTURE.md) · [21 Zenodo Preprints](CATALOG.md)
+
 **Live Monograph & Interactive Corpus (GitHub Pages):** https://nonoking123456.github.io/autoresearch-math/  
 **Author:** Yiheng Fang, New York University ([ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355))
 
@@ -24,7 +26,24 @@ All figures below are aggregated directly from the append-only worker ledger (`u
 
 ---
 
-## 2. Five-Gate Pipeline & Dual-Track Architecture
+## 2. Journal Tier Ladder (L0–L5) & Standard Academic Metrics
+
+To prevent LLM venue inflation, all projects are calibrated against a **frozen L0–L5 ladder** of 100+ peer-reviewed mathematics journals across 12 fields (see [`VENUE_TIERS.md`](VENUE_TIERS.md) for the full methodology). Each paper's reported `Lx` is strictly the fixed tier of its Gate-3 calibrated primary journal (anchored to >=5 real 2024–2026 Crossref papers).
+
+| Tier | Definition | Representative Journals | Approximate Academic Benchmark Mapping | OpenAlex 2yr-Citedness | Corpus Count |
+|---|---|---|---|---:|---:|
+| **L5** | Apex of mathematics (field-defining breakthroughs) | *Annals of Math.*, *Acta Math.*, *JAMS*, *Inventiones*, *IHÉS* | **Math Top 4/5** · JCR Q1 (Top ~1%) · CAS 1区 Top · MathSciNet MCQ Top 1% | 7.9 – 15.4 | 0 |
+| **L4** | Top general & apex subfield flagships | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **Math Tier-1** · JCR Q1 (Top ~3–5%) · CAS 1区 Top · CCF-A (*J. ACM*) | 3.0 – 7.6 | 0 |
+| **L3** | Strong general & premier subfield flagships *(High Track target)* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **Strong Q1 / Subfield Flagship** · JCR Q1 (Top ~5–15%) · CAS 1区–2区 Top · CCF-A (*IEEE TIT*, *SICOMP*) · UTD24 (*OR*) | 1.7 – 6.0 | **8** *(3 submitted)* |
+| **L2** | Mainstream respected specialist journals *(Standard Track core)* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **Solid SCI Specialist** · JCR Q1–Q2 (occasional Q3 in low-citation pure math) · CAS 2区–3区 · CCF-B (*JCSS*, *I&C*, *Algorithmica*) | 1.0 – 3.4 | **9** *(7 submitted)* |
+| **L1** | Reputable broad-scope & short-note journals | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **Reputable SCI/SCIE** · JCR Q2–Q3 (Q1 in applied niches like *JCAM*/*AML*) · CAS 3区–4区 · CCF-B/C (*TCS*, *IPL*) | 0.6 – 3.0 | **4** *(1 submitted)* |
+| **L0** | Baseline legitimate peer-reviewed journals | Unlisted non-predatory peer-reviewed journals (predatory venues banned) | SCIE / ESCI / Scopus / MathSciNet baseline | varies | 0 |
+
+*Note on raw Impact Factor in mathematics:* Pure math venues have long citation half-lives (10–30 years) and concise bibliographies; **L3** flagships such as *Transactions of the AMS* (`2.49`, `h=296`) and *JCTA* (`2.34`) have lower 2-year citedness than **L1** applied venues such as *JCAM* (`2.95`), which is why community standing and paper-to-paper benchmarking take precedence over raw IF.
+
+---
+
+## 3. Five-Gate Pipeline & Dual-Track Architecture
 
 The orchestrator (`ar.py` + `autopilot.py`) separates **orchestration & gate enforcement** (Director) from **isolated, schema-validated worker roles** (`gpt-6.2-sol` and `gpt-6.2-astra`). No LaTeX manuscript may exist until independent verification, cold red-teaming, and benchmark-anchored venue calibration all pass.
 
@@ -50,7 +69,7 @@ Full architectural specification: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
-## 3. Throughput & Per-Paper Unit Economics
+## 4. Throughput & Per-Paper Unit Economics
 
 Measured directly from the **21 published Zenodo papers** (13 Standard Track L1–L2, 8 High Track L3). Reference API-equivalent USD figures below use **$2.50 / 1M uncached input, $0.25 / 1M cached input, $15.00 / 1M output** (interactive rate calculator available on the [GitHub Pages site](https://nonoking123456.github.io/autoresearch-math/#economics)):
 
@@ -65,7 +84,7 @@ Measured directly from the **21 published Zenodo papers** (13 Standard Track L1�
 
 ---
 
-## 4. Published Zenodo Preprint Corpus (21 Papers)
+## 5. Published Zenodo Preprint Corpus (21 Papers)
 
 All 21 published preprints are archived with permanent DOIs on Zenodo (full abstracts, HAL mirrors, and per-paper compute ledgers in [`CATALOG.md`](CATALOG.md) and the [interactive web catalog](https://nonoking123456.github.io/autoresearch-math/#corpus)):
 
@@ -86,7 +105,9 @@ See [`CATALOG.md`](CATALOG.md) for all 9 L2 and 4 L1 Zenodo preprints (including
 
 ## Repository Contents
 
-- `docs/` — GitHub Pages static site (Editorial Monograph UI, interactive 5-gate explorer, SVG throughput charts, live unit-cost calculator, searchable 21-paper Zenodo ledger) + machine-readable `docs/data.json`
+- `docs/` — GitHub Pages static site (Editorial Monograph UI, interactive 5-gate explorer, SVG throughput charts, live unit-cost calculator, L0–L5 benchmark ladder, searchable 21-paper Zenodo ledger) + machine-readable `docs/data.json`
+- [`README.zh-CN.md`](README.zh-CN.md) — Simplified Chinese README
+- [`VENUE_TIERS.md`](VENUE_TIERS.md) — Frozen L0–L5 journal tier ladder and mapping to JCR / CAS / CCF / MathSciNet / OpenAlex
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — Detailed state machine, evidence contracts, and dual-track orchestration rules
 - [`CATALOG.md`](CATALOG.md) — Complete annotated Zenodo corpus with DOIs, HAL links, and per-paper compute metrics
 - [`LICENSE`](LICENSE) — MIT License
