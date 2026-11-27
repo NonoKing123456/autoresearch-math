@@ -1,9 +1,55 @@
-# AutoResearch 2.0 — Evidence-Gated Autonomous Mathematical Research
+<div align="center">
 
-**English** · [简体中文](README.zh-CN.md) · [Journal Tiers & Benchmarks](VENUE_TIERS.md) · [Architecture](ARCHITECTURE.md) · [21 Zenodo Preprints](CATALOG.md)
+# AutoResearch 2.0
 
-**Live Monograph & Interactive Corpus (GitHub Pages):** https://nonoking123456.github.io/autoresearch-math/  
-**Author:** Yiheng Fang, New York University ([ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355))
+**Evidence-Gated Autonomous Mathematical Research**
+
+[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (21)](CATALOG.md)
+
+Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
+
+</div>
+
+<details>
+<summary><strong>简体中文（点击原地展开，无需跳转）</strong></summary>
+
+<br>
+
+**AutoResearch 2.0** 是一套确定性的**五关状态机编排系统**，将公开数学问题从文献查重推进至独立代码验算、双模型冷红队审查、真实期刊基准校准、LaTeX 成稿、稿后严审闭环与 Zenodo 预印本归档。每一关均凭落盘证据放行，不采信模型口头自评。
+
+### 核心实测数据（2026-11-19 — 2026-11-27）
+* **立项与成稿**：累计立项 **97** 篇（冲击档 60 / 标准档 37）→ 已完成全套成稿 **67** 篇 → 已发布 Zenodo 预印本 **21** 篇（**8 L3 · 9 L2 · 4 L1**，永久 DOI）→ 已投 **11 本互不撞车期刊**（另 7 篇同步 HAL）。
+* **吞吐与缓存**：实测 **1,998** 次 Worker 调用（成功率 **99.3%**，累计 **368.3 核时**，最高 **16 路并发**，单日峰值 **876 次**）；62.7 亿输入 Token 中前缀缓存命中率 **95.7%**。
+* **单篇等价成本**（按 \$2.50 / \$0.25 / \$15.00 每百万 Token 测算）：
+  * **标准档（L1–L2，n=13）**：中位 **6 次调用 · 43.1 分钟 · \$4.80**（无缓存等价 \$24.95）
+  * **冲击档（L3 顶刊，n=8）**：中位 **14 次调用 · 135.4 分钟 · \$14.90** / 均值 **\$22.58**（无缓存等价 \$74.47 / \$134.01）
+
+### L0–L5 等级定位与主流学术指标对照（详见 [`VENUE_TIERS.md`](VENUE_TIERS.md)）
+
+| 等级 | 定位 | 代表期刊（冻结表） | 主流学术指标大致对应 | OpenAlex 2年均引 | 本库已发 |
+|---|---|---|---|---:|---:|
+| **L5** | 全数学最顶尖 | *Annals of Math.*, *Acta Math.*, *JAMS*, *Inventiones*, *IHÉS* | 数学四大/五大 · JCR Q1(前1%) · 中科院 1 区 Top | 7.9 – 15.4 | 0 |
+| **L4** | 顶尖综合/专业顶刊 | *Duke*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *J. ACM* | 数学一流 · JCR Q1(前3–5%) · 中科院 1 区 Top · CCF-A | 3.0 – 7.6 | 0 |
+| **L3** | **强综合/学科旗舰** *（冲击档）* | *Adv. Math.*, *Trans. AMS*, *JCTA*, *SINUM*, *SIMAX*, *MOR*, *IEEE TIT*, *DCG* | 强 Q1 / 学科旗舰 · 中科院 1–2 区 Top · CCF-A · UTD24 | 1.7 – 6.0 | **8** *(3已投)* |
+| **L2** | **主流受尊重专刊** *（标准档）* | *PAMS*, *BIT*, *Eur. J. Combin.*, *E-JC*, *JTP*, *LAA*, *ORL*, *DCC* | 扎实 SCI 专刊 · JCR Q1–Q2 · 中科院 2–3 区 · CCF-B | 1.0 – 3.4 | **9** *(7已投)* |
+| **L1** | 正规宽口专刊/短文 | *Discrete Math.*, *SPL*, *JMAA*, *TCS*, *JCAM*, *AML* | 正规 SCI/SCIE · JCR Q2–Q3 · 中科院 3–4 区 · CCF-B/C | 0.6 – 3.0 | **4** *(1已投)* |
+| **L0** | 其他正规同行评审刊 | 表外非掠夺性期刊（严禁掠夺性刊物） | SCIE / ESCI / Scopus / MathSciNet 底线 | 视方向 | 0 |
+
+### L3 旗舰档 Zenodo 预印本（8 篇，全部 21 篇见 [`CATALOG.md`](CATALOG.md)）
+1. *Advances in Mathematics* — [Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid](https://zenodo.org/record/24591315)
+2. *Transactions of the AMS* — [Determining convex bodies from directly congruent planar shadows](https://zenodo.org/record/24591325)
+3. *Transactions of the AMS* *(已投)* — [Dimension-free spectral norm bound for weighted Rademacher matrices](https://zenodo.org/record/24548153)
+4. *Mathematics of Operations Research* *(已投)* — [Revenue optimality of the straight-jacket auction for independent uniform goods](https://zenodo.org/record/24549555)
+5. *SIAM J. Numerical Analysis* *(已投)* — [Sharp deterministic cubature rates for Sobolev spaces of small mixed smoothness](https://zenodo.org/record/24557248)
+6. *J. Combinatorial Theory, Series A* — [An exact recurrence for extremal binary deletion-ball intersections](https://zenodo.org/record/24591331)
+7. *IEEE Trans. Information Theory* — [Sharp list sizes for random linear codes under list recovery from errors](https://zenodo.org/record/24591337)
+8. *SIAM J. Matrix Analysis and Applications* — [Sharp spectral-spread bounds for changes in Ritz values](https://zenodo.org/record/24591352)
+
+完整独立中文文档见 [`README.zh-CN.md`](README.zh-CN.md)，交互式单篇成本计算器与全集检索见 [GitHub Pages 官网](https://nonoking123456.github.io/autoresearch-math/)。
+
+</details>
+
+---
 
 AutoResearch 2.0 is a deterministic five-gate orchestration system for autonomous mathematical research, verification, benchmark-anchored journal calibration, and publication-ready LaTeX production. Every stage advances strictly on machine-checkable artifacts rather than model self-assessment.
 
