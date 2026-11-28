@@ -48,6 +48,7 @@ a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
 .only-mobile { display: none; }
+.katex { font-size: 1.01em; }
 
 .shell {
   max-width: 1180px;

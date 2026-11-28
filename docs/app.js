@@ -729,6 +729,32 @@
   const { renderTierLadder, renderCodebase, renderInvariants } = P3;
 
   const TIER_RANK = { L3: 3, L2: 2, L1: 1, L0: 0 };
+  const BUCKET_EN = {
+    "几何": "Geometry",
+    "分析/特殊函数": "Analysis & Special Functions",
+    "博弈/社会选择": "Game Theory & Social Choice",
+    "数值": "Numerical Analysis",
+    "数论": "Number Theory",
+    "概率/统计": "Probability & Statistics",
+    "组合/图论": "Combinatorics & Graph Theory",
+    "编码/设计/有限域": "Coding, Designs & Finite Fields",
+    "运筹/优化": "Operations Research & Optimization",
+  };
+  const fmtBucket = (b, curLang) => (curLang === "en" ? BUCKET_EN[b] || b : b);
+
+  function typesetMath(el) {
+    if (!el || typeof window.renderMathInElement !== "function") return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (_) {}
+  }
 
   function renderCorpusControls() {
     const { lang, activeTier, activeBucket, activeSort } = getState();
@@ -753,11 +779,11 @@
       });
     });
 
-    const buckets = Array.from(new Set(p.map((x) => x.bucket))).sort();
+    const buckets = Array.from(new Set(p.map((x) => x.bucket))).sort((a, b) => fmtBucket(a, lang).localeCompare(fmtBucket(b, lang)));
     const sel = document.getElementById("bucket-filter");
     sel.innerHTML =
       `<option value="ALL">${lang === "en" ? "All fields" : "全部学科"}</option>` +
-      buckets.map((b) => `<option value="${esc(b)}" ${b === activeBucket ? "selected" : ""}>${esc(b)}</option>`).join("");
+      buckets.map((b) => `<option value="${esc(b)}" ${b === activeBucket ? "selected" : ""}>${esc(fmtBucket(b, lang))}</option>`).join("");
 
     const sorts =
       lang === "en"
@@ -797,7 +823,7 @@
         if (activeTier === "CODE" && !x.has_code) return false;
         if (activeBucket !== "ALL" && x.bucket !== activeBucket) return false;
         if (q) {
-          const hay = `${x.title} ${x.venue} ${x.doi} ${x.domain} ${x.bucket} ${x.id}`.toLowerCase();
+          const hay = `${x.title} ${x.venue} ${x.doi} ${x.domain} ${x.bucket} ${fmtBucket(x.bucket, "en")} ${x.id}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -833,14 +859,14 @@
               <span class="tier-tag ${esc(x.tier)}">${esc(x.tier)}</span>
               <span class="only-mobile">
                 <span class="status-mark ${stCls}">${esc(stTxt)}</span>
-                <span class="muted" style="font-size:0.74rem">${esc(x.bucket)}</span>
+                <span class="muted" style="font-size:0.74rem">${esc(fmtBucket(x.bucket, lang))}</span>
               </span>
             </td>
             <td>
               <span class="paper-title">${esc(x.title)}</span>
               <span class="paper-sub">${esc(x.venue)}${x.has_code ? (lang === "en" ? " · Verified code" : " · 含验证代码") : ""}</span>
             </td>
-            <td class="col-hide-m" style="white-space:nowrap;font-size:0.8rem;color:var(--ink-2)">${esc(x.bucket)}</td>
+            <td class="col-hide-m" style="white-space:nowrap;font-size:0.8rem;color:var(--ink-2)">${esc(fmtBucket(x.bucket, lang))}</td>
             <td class="col-hide-m" style="white-space:nowrap"><span class="status-mark ${stCls}">${esc(stTxt)}</span></td>
             <td class="col-doi-row mono" style="white-space:nowrap;font-size:0.78rem">
               <a href="${esc(x.zenodo_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(doiShort)}</a>
@@ -879,13 +905,15 @@
       })
       .join("");
 
-    document.getElementById("corpus-table-wrap").innerHTML = `
+    const corpusWrap = document.getElementById("corpus-table-wrap");
+    corpusWrap.innerHTML = `
       <table class="data-table corpus-table">
         <thead><tr>
           <th>${th[0]}</th><th>${th[1]}</th><th>${th[2]}</th><th>${th[3]}</th><th>${th[4]}</th><th class="num">${th[5]}</th>
         </tr></thead>
         <tbody>${body}</tbody>
       </table>`;
+    typesetMath(corpusWrap);
 
     document.querySelectorAll("tr.paper-row").forEach((tr) => {
       tr.addEventListener("click", () => {
@@ -1009,4 +1037,5 @@
 
   renderAll();
   initScrollAndNav();
+  window.addEventListener("load", () => typesetMath(document.getElementById("corpus-table-wrap")));
 })();
