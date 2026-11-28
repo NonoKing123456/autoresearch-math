@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>AutoResearch 2.0 — Evidence-Gated Autonomous Mathematical Research</title>
   <meta name="description" content="Architecture, empirical throughput, per-paper unit economics, and 49 published Zenodo preprints from AutoResearch 2.0.">
+  <meta name="theme-color" content="#F7F5F0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -12,21 +13,36 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="shell masthead-inner">
-      <div class="brand">
+    <div class="shell masthead-top">
+      <a class="brand" href="#top">
         <span class="brand-name">AutoResearch 2.0</span>
         <span class="brand-meta">NYU · Yiheng Fang</span>
-      </div>
-      <nav class="nav" aria-label="Primary">
-        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="#economics" data-i18n="nav_econ">Throughput &amp; Cost</a>
-        <a href="#tiers" data-i18n="nav_tiers">Tier Ladder</a>
-        <a href="#corpus" data-i18n="nav_corpus">Zenodo Corpus</a>
-        <a href="#invariants" data-i18n="nav_inv">Invariants</a>
-        <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav desktop-nav" aria-label="Primary">
+          <a href="#architecture" data-sec="architecture" data-i18n="nav_arch">Architecture</a>
+          <a href="#economics" data-sec="economics" data-i18n="nav_econ">Throughput &amp; Cost</a>
+          <a href="#tiers" data-sec="tiers" data-i18n="nav_tiers">Tier Ladder</a>
+          <a href="#corpus" data-sec="corpus" data-i18n="nav_corpus">Zenodo Corpus</a>
+          <a href="#code" data-sec="code" data-i18n="nav_code">Codebase</a>
+          <a href="#invariants" data-sec="invariants" data-i18n="nav_inv">Invariants</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+        </nav>
         <button id="lang-toggle" class="lang-btn" type="button" aria-label="Toggle language">中文</button>
-      </nav>
+      </div>
     </div>
+    <nav class="mobile-nav" aria-label="Mobile section navigation">
+      <div class="shell mobile-nav-inner">
+        <a href="#architecture" data-sec="architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="#economics" data-sec="economics" data-i18n="nav_econ">Throughput &amp; Cost</a>
+        <a href="#tiers" data-sec="tiers" data-i18n="nav_tiers">Tier Ladder</a>
+        <a href="#corpus" data-sec="corpus" data-i18n="nav_corpus">Zenodo Corpus</a>
+        <a href="#code" data-sec="code" data-i18n="nav_code">Codebase</a>
+        <a href="#invariants" data-sec="invariants" data-i18n="nav_inv">Invariants</a>
+        <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="read-progress"></div></div>
   </header>
 
   <main class="shell">
@@ -35,10 +51,13 @@
         <p class="eyebrow" data-i18n="hero_eyebrow">MONOGRAPH &amp; SYSTEM REPORT · NOVEMBER 2026</p>
         <h1 data-i18n="hero_title">Evidence-Gated Autonomous Mathematical Research</h1>
         <p class="lead" data-i18n="hero_lead">
-          AutoResearch 2.0 is a deterministic five-gate orchestration system that takes open mathematical problems from literature triage to independently verified proofs, benchmark-calibrated journal manuscripts, and archived Zenodo preprints. Every gate advances strictly on machine-checkable artifacts rather than model self-reports.
+          AutoResearch 2.0 is a deterministic five-gate orchestration system that takes open mathematical problems from literature triage to independently verified proofs, benchmark-calibrated manuscripts, and archived Zenodo preprints.
         </p>
+        <blockquote class="thesis-quote" data-i18n="hero_thesis">
+          Before a single line of LaTeX is written, independent code re-implements every finite check from raw definitions, two isolated models try to refute the proof, and at least five recent published papers from target journals calibrate its weight.
+        </blockquote>
         <div class="hero-links">
-          <a class="action-link primary" href="#corpus" data-i18n="hero_cta_corpus">Browse 21 Zenodo Preprints</a>
+          <a class="action-link primary" href="#corpus" data-i18n="hero_cta_corpus">Browse 49 Zenodo Preprints</a>
           <a class="action-link" href="#economics" data-i18n="hero_cta_cost">Inspect Per-Paper Cost</a>
           <a class="action-link" href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a>
         </div>
@@ -58,19 +77,19 @@
         <span class="sec-num">01</span>
         <div>
           <h2 data-i18n="arch_title">Five-Gate Pipeline &amp; Dual-Track Architecture</h2>
-          <p class="sec-sub" data-i18n="arch_sub">
-            A Director orchestrates isolated Codex workers (gpt-6.2-sol and gpt-6.2-astra) across five strict state-machine gates. Standard Track targets solid specialist venues (L1–L2); High Track adds multi-round proving, weight checks, dual-model cold red-teaming, and pre/post-draft mock refereeing for L3+ flagships.
-          </p>
+          <p class="sec-sub" data-i18n="arch_sub"></p>
         </div>
       </div>
 
       <div class="gate-strip" id="gate-strip" role="tablist" aria-label="Pipeline Gates"></div>
-
       <div class="gate-detail" id="gate-detail"></div>
 
       <div class="sub-block">
-        <h3 data-i18n="funnel_title">Portfolio Conversion Funnel</h3>
-        <div id="funnel-chart" class="chart-wrap"></div>
+        <div class="panel-head">
+          <h3 data-i18n="funnel_title">Portfolio Conversion Funnel</h3>
+          <span class="mono muted" data-i18n="funnel_unit">projects · share of 100</span>
+        </div>
+        <div id="funnel-chart"></div>
       </div>
     </section>
 
@@ -79,9 +98,7 @@
         <span class="sec-num">02</span>
         <div>
           <h2 data-i18n="econ_title">Throughput, Cache Mechanics &amp; Per-Paper Cost</h2>
-          <p class="sec-sub" data-i18n="econ_sub">
-            Measured directly across 1,998 logged worker invocations (368.3 worker-hours, 99.3% completion rate) running up to 16 concurrent jobs. Long-context prompt prefix caching averaged 95.7% across 6.27 billion input tokens, cutting effective input cost by an order of magnitude.
-          </p>
+          <p class="sec-sub" data-i18n="econ_sub"></p>
         </div>
       </div>
 
@@ -98,7 +115,7 @@
             <h3 data-i18n="role_title">Compute Time by Worker Role</h3>
             <span class="mono muted" data-i18n="role_unit">mean min · total hrs</span>
           </div>
-          <div id="role-chart" class="chart-wrap"></div>
+          <div id="role-chart"></div>
         </div>
       </div>
 
@@ -106,25 +123,27 @@
         <div class="cost-header">
           <div>
             <h3 data-i18n="calc_title">Per-Paper Unit Economics (Observed Tokens)</h3>
-            <p class="sec-sub" data-i18n="calc_sub">
-              Token medians and means are computed from the 21 published Zenodo papers (13 Standard Track, 8 High Track). Adjust $/1M token rates below to evaluate equivalent API spend under any pricing schedule.
-            </p>
+            <p class="sec-sub" data-i18n="calc_sub"></p>
           </div>
-          <div class="calc-controls">
-            <label>
-              <span data-i18n="rate_uncached">Uncached in ($/1M)</span>
-              <input id="rate-uncached" type="number" step="0.1" min="0" value="2.50">
-            </label>
-            <label>
-              <span data-i18n="rate_cached">Cached in ($/1M)</span>
-              <input id="rate-cached" type="number" step="0.05" min="0" value="0.25">
-            </label>
-            <label>
-              <span data-i18n="rate_output">Output ($/1M)</span>
-              <input id="rate-output" type="number" step="0.5" min="0" value="15.00">
-            </label>
+          <div class="calc-right">
+            <div class="preset-row" id="rate-presets" role="group" aria-label="Pricing presets"></div>
+            <div class="calc-controls">
+              <label>
+                <span data-i18n="rate_uncached">Uncached in ($/1M)</span>
+                <input id="rate-uncached" type="number" step="0.1" min="0" value="2.50" inputmode="decimal">
+              </label>
+              <label>
+                <span data-i18n="rate_cached">Cached in ($/1M)</span>
+                <input id="rate-cached" type="number" step="0.05" min="0" value="0.25" inputmode="decimal">
+              </label>
+              <label>
+                <span data-i18n="rate_output">Output ($/1M)</span>
+                <input id="rate-output" type="number" step="0.5" min="0" value="15.00" inputmode="decimal">
+              </label>
+            </div>
           </div>
         </div>
+        <div class="cache-note mono" id="cache-savings-line"></div>
         <div id="unit-table-wrap"></div>
       </div>
 
@@ -139,15 +158,11 @@
         <span class="sec-num">03</span>
         <div>
           <h2 data-i18n="tiers_title">Journal Tier Ladder (L0–L5) &amp; Academic Benchmarks</h2>
-          <p class="sec-sub" data-i18n="tiers_sub">
-            All papers are calibrated against a frozen ladder of 100+ peer-reviewed mathematics journals across 12 fields. Because pure mathematics has long citation half-lives, tiers anchor to community standing and Gate-3 paper-to-paper Crossref benchmarks rather than raw 2-year Impact Factor alone.
-          </p>
+          <p class="sec-sub" data-i18n="tiers_sub"></p>
         </div>
       </div>
-      <div class="ledger-table-wrap" id="tier-ladder-wrap"></div>
-      <p class="sec-sub" style="margin-top:14px;font-size:0.84rem" data-i18n="tiers_note">
-        Why raw Impact Factor misleads in mathematics: L3 flagships such as Transactions of the AMS (OpenAlex 2yr-citedness 2.49, h=296) and JCTA (2.34) have lower short-window citation counts than broader L1 applied journals such as JCAM (2.95) or Applied Mathematics Letters (2.86).
-      </p>
+      <div id="tier-ladder-wrap"></div>
+      <p class="footnote" data-i18n="tiers_note"></p>
     </section>
 
     <section class="section" id="corpus">
@@ -155,9 +170,7 @@
         <span class="sec-num">04</span>
         <div>
           <h2 data-i18n="corpus_title">Published Zenodo Preprint Corpus</h2>
-          <p class="sec-sub" data-i18n="corpus_sub">
-            All 21 preprints publicly archived on Zenodo with permanent DOIs (ORCID 0009-0002-0607-1355), including 11 manuscripts submitted to 11 distinct journals with zero venue collision. Click any row to inspect the abstract, HAL deposit, and exact compute ledger.
-          </p>
+          <p class="sec-sub" data-i18n="corpus_sub"></p>
         </div>
       </div>
 
@@ -165,22 +178,32 @@
         <div class="filter-tabs" id="tier-tabs" role="tablist"></div>
         <div class="toolbar-right">
           <select id="bucket-filter" aria-label="Filter by mathematical field"></select>
+          <select id="sort-select" aria-label="Sort papers"></select>
           <input id="search-input" type="search" placeholder="Search title, journal, DOI...">
         </div>
       </div>
 
       <div class="corpus-count mono muted" id="corpus-count"></div>
-      <div class="ledger-table-wrap" id="corpus-table-wrap"></div>
+      <div id="corpus-table-wrap"></div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="section-header">
+        <span class="sec-num">05</span>
+        <div>
+          <h2 data-i18n="code_title">Model-Agnostic Codebase</h2>
+          <p class="sec-sub" data-i18n="code_sub"></p>
+        </div>
+      </div>
+      <div id="code-table-wrap"></div>
     </section>
 
     <section class="section" id="invariants">
       <div class="section-header">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <div>
           <h2 data-i18n="inv_title">Hard Engineering Invariants</h2>
-          <p class="sec-sub" data-i18n="inv_sub">
-            Six structural rules enforced in code by ar.py to prevent premature formatting, venue inflation, and unverified claims.
-          </p>
+          <p class="sec-sub" data-i18n="inv_sub"></p>
         </div>
       </div>
       <ol class="invariants-list" id="invariants-list"></ol>
@@ -195,8 +218,9 @@
       </div>
       <div class="footer-links mono">
         <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/NonoKing123456/autoresearch-math/tree/main/autoresearch" target="_blank" rel="noopener">Codebase</a>
         <a href="data.json" target="_blank" rel="noopener">data.json</a>
-        <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID</a>
+        <a href="#top" data-i18n="back_top">Top</a>
       </div>
     </div>
   </footer>
