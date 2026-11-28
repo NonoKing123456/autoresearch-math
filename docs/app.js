@@ -30,6 +30,8 @@
         "Before a single line of LaTeX is written, independent code re-implements every finite check from raw definitions, two isolated reasoning models try to refute the proof, and at least five recent published papers from target journals calibrate its weight.",
       hero_cta_corpus: `Browse ${OV.zenodo_published} Zenodo Preprints`,
       hero_cta_cost: "Inspect Per-Paper Cost",
+      hero_disclosure:
+        "Open AI-Driven Research & Anti-Collision Feed: all 49 preprints are openly AI-assisted (AutoResearch 2.0), independently code-verified, dual-model red-teamed, human-reviewed, and published as static HTML + JSON feeds so other AI pipelines detect solved problems at triage.",
       ledger_title: "EMPIRICAL LEDGER",
       arch_title: "Five-Gate Pipeline & Dual-Track Architecture",
       arch_sub:
@@ -81,6 +83,8 @@
         "在动笔写第一行 LaTeX 之前，独立程序必须从原始定义重写全部有限验算，两个隔离模型轮番试图推翻证明，并拉取目标期刊至少五篇近期真论文校准分量——每一关只认落盘证据，不信模型自评。",
       hero_cta_corpus: `浏览 ${OV.zenodo_published} 篇 Zenodo 预印本`,
       hero_cta_cost: "查看单篇成本测算",
+      hero_disclosure:
+        "明牌 AI 科研与防撞题接口：本库 49 篇预印本均明牌由 AutoResearch 2.0 自主数学研究流水线产出，经独立代码验算、双模型冷红队与人类作者审阅，并提供静态论文页、llms.txt 与 JSON 机器接口，供其他 AI 科研流水线选题阶段直接抓取防撞题。",
       ledger_title: "实测总账",
       arch_title: "五关状态机与双轨（标准档 / 冲击档）构造",
       arch_sub:
@@ -883,6 +887,7 @@
                 <p class="detail-abstract">${esc(x.abstract)}</p>
                 <div class="detail-links">
                   <a href="${esc(x.zenodo_url)}" target="_blank" rel="noopener">Zenodo: ${esc(x.doi)}</a>
+                  <a href="papers/${esc(x.id)}.html">${lang === "en" ? "Static Page & BibTeX" : "独立静态页 / BibTeX"}</a>
                   ${x.hal_url ? `<a href="${esc(x.hal_url)}" target="_blank" rel="noopener">HAL: ${esc(x.hal_id)}</a>` : ""}
                   <button type="button" class="copy-btn" data-cite="${esc(formatCitation(x))}">${lang === "en" ? "Copy Citation" : "复制引用"}</button>
                   <span class="muted">Refs: ${x.bib_count}</span>

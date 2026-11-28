@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Depth-independent approximation at fixed hierarchically semiseparable rank — AutoResearch 2.0</title>
+  <meta name="description" content="Hierarchically semiseparable compression uses nested row and column spaces to represent off-diagonal interactions at several scales. With a fixed rank budget, successive truncations can accumulate error as the tree deepens. For arbitrary real matrices on a balanced binary partiti">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/fixed-rank-hss-approximation.html">
+  <meta name="citation_title" content="Depth-independent approximation at fixed hierarchically semiseparable rank">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_online_date" content="2026/11/27">
+  <meta name="citation_doi" content="10.5281/zenodo.24596346">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/fixed-rank-hss-approximation.html">
+  <meta name="citation_public_url" content="https://zenodo.org/record/24596346">
+  <meta name="citation_keywords" content="Hierarchically semiseparable matrices, structured low-rank approximation, nested subspaces, semidefinite relaxation, Frobenius norm; AI-driven mathematical research; AutoResearch 2.0">
+  <meta name="DC.title" content="Depth-independent approximation at fixed hierarchically semiseparable rank">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-11-27">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.24596346">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261128">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Depth-independent approximation at fixed hierarchically semiseparable rank",
+  "name": "Depth-independent approximation at fixed hierarchically semiseparable rank",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-11-27",
+  "identifier": "https://doi.org/10.5281/zenodo.24596346",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/fixed-rank-hss-approximation.html",
+  "sameAs": [
+    "https://zenodo.org/record/24596346"
+  ],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Published Preprint",
+  "inLanguage": "en",
+  "keywords": [
+    "Hierarchically semiseparable matrices",
+    "structured low-rank approximation",
+    "nested subspaces",
+    "semidefinite relaxation",
+    "Frobenius norm",
+    "AI-driven mathematical research",
+    "AutoResearch 2.0",
+    "solved open problem"
+  ],
+  "about": "Analysis & Special Functions",
+  "abstract": "Hierarchically semiseparable compression uses nested row and column spaces to represent off-diagonal interactions at several scales. With a fixed rank budget, successive truncations can accumulate error as the tree deepens. For arbitrary real matrices on a balanced binary partition of depth $L$ with leaves of size $2k$, we give a deterministic explicit-entry algorithm whose squared Frobenius error is at most $\\min\\{2L-1,2(k+1)+\\delta\\}$ times the best error at the same hierarchically semiseparable rank $k$, for $0<\\delta\\le1$. The algorithm takes polynomially many operations in the matrix dimension and $1/\\delta$ in a model with exact singular value decompositions. The depth-independent term follows from a semidefinite relaxation in cumulative discarded spaces and a rounding procedure that extends compatible discards up the tree. A greedy approximation supplies the scale for solving the relaxation to relative accuracy. A one-sided version gives subtree guarantees and yields computable bounds when dimensions are reserved for selected singular directions. An explicit family shows that the depth-dependent factor is sharp for a specified greedy implementation.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1090/S0002-9939-1966-0203464-1",
+    "https://doi.org/10.1137/19M1288048",
+    "https://doi.org/10.1137/22M1528574",
+    "https://doi.org/10.1137/25M176622X"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch 2.0</span>
+        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav desktop-nav">
+          <a href="../index.html#corpus">All 49 Preprints</a>
+          <a href="../solved-problems.json">solved-problems.json</a>
+          <a href="../llms.txt">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#corpus">← Back to 49 Zenodo Preprints</a> · <span>L2</span> · <span>Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-27</p>
+    <h1 class="paper-h1">Depth-independent approximation at fixed hierarchically semiseparable rank</h1>
+    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://zenodo.org/record/24596346" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24596346)</a>
+      
+      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2>Abstract</h2>
+      <p class="paper-abstract">Hierarchically semiseparable compression uses nested row and column spaces to represent off-diagonal interactions at several scales. With a fixed rank budget, successive truncations can accumulate error as the tree deepens. For arbitrary real matrices on a balanced binary partition of depth $L$ with leaves of size $2k$, we give a deterministic explicit-entry algorithm whose squared Frobenius error is at most $\min\{2L-1,2(k+1)+\delta\}$ times the best error at the same hierarchically semiseparable rank $k$, for $0&lt;\delta\le1$. The algorithm takes polynomially many operations in the matrix dimension and $1/\delta$ in a model with exact singular value decompositions. The depth-independent term follows from a semidefinite relaxation in cumulative discarded spaces and a rounding procedure that extends compatible discards up the tree. A greedy approximation supplies the scale for solving the relaxation to relative accuracy. A one-sided version gives subtree guarantees and yields computable bounds when dimensions are reserved for selected singular directions. An explicit family shows that the depth-dependent factor is sharp for a specified greedy implementation.</p>
+      
+      <div class="meta-grid mono">
+        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
+        <div><span>Tier / Track</span><strong>L2 · high</strong></div>
+        <div><span>Calibrated Venue</span><strong>BIT Numerical Mathematics</strong></div>
+        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24596346</strong></div>
+        <div><span>MSC 2020</span><strong>65F55, 65F30, 15A23, 90C22</strong></div>
+        <div><span>Compute Ledger</span><strong>25 runs · 283.0 min · 4 refs</strong></div>
+      </div>
+      <div class="sub-block">
+        <h3>BibTeX</h3>
+        <pre class="bibtex-box mono">@misc{fang2026_fixed_rank_hss_approximation,
+  author = {Fang, Yiheng},
+  title = {{Depth-independent approximation at fixed hierarchically semiseparable rank}},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.24596346},
+  url = {https://zenodo.org/record/24596346},
+  note = {AI-driven mathematical research (AutoResearch 2.0), human-verified}
+}</pre>
+      </div>
+      <section class="sub-block"><h3>Cited Literature DOIs (4)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1090/S0002-9939-1966-0203464-1" target="_blank" rel="noopener">10.1090/S0002-9939-1966-0203464-1</a></li><li><a href="https://doi.org/10.1137/19M1288048" target="_blank" rel="noopener">10.1137/19M1288048</a></li><li><a href="https://doi.org/10.1137/22M1528574" target="_blank" rel="noopener">10.1137/22M1528574</a></li><li><a href="https://doi.org/10.1137/25M176622X" target="_blank" rel="noopener">10.1137/25M176622X</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=20261128">
+  <link rel="alternate" type="application/json" title="Solved Open Problems Feed" href="solved-problems.json">
+  <link rel="stylesheet" href="styles.css?v=20261128b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
@@ -63,6 +64,14 @@
           <a class="action-link primary" href="#corpus" data-i18n="hero_cta_corpus">Browse 49 Zenodo Preprints</a>
           <a class="action-link" href="#economics" data-i18n="hero_cta_cost">Inspect Per-Paper Cost</a>
           <a class="action-link" href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a>
+        </div>
+        <div class="disclosure-bar">
+          <span data-i18n="hero_disclosure">Open AI-Driven Research &amp; Anti-Collision Feed: all 49 preprints are explicitly AI-assisted (AutoResearch 2.0), independently verified, human-reviewed, and exposed in machine-readable formats so other AI pipelines can detect solved problems at triage.</span>
+          <div class="feed-links">
+            <a href="llms.txt">llms.txt</a>
+            <a href="solved-problems.json">solved-problems.json</a>
+            <a href="sitemap.xml">sitemap.xml (49 static pages)</a>
+          </div>
         </div>
       </div>
 
@@ -221,14 +230,15 @@
       </div>
       <div class="footer-links mono">
         <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">Repository</a>
-        <a href="https://github.com/NonoKing123456/autoresearch-math/tree/main/autoresearch" target="_blank" rel="noopener">Codebase</a>
-        <a href="data.json" target="_blank" rel="noopener">data.json</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="solved-problems.json">solved-problems.json</a>
+        <a href="sitemap.xml">sitemap.xml</a>
         <a href="#top" data-i18n="back_top">Top</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261128"></script>
-  <script src="app.js?v=20261128"></script>
+  <script src="data.js?v=20261128b"></script>
+  <script src="app.js?v=20261128b"></script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality — AutoResearch 2.0</title>
+  <meta name="description" content="In the two-choice i.i.d. prophet problem, an online decision maker selects at most two rewards from a known distribution and competes with the sum of the two largest observations. We prove that the optimal worst-case ratio at every finite horizon is strictly larger than its infin">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/multiunit-prophet-worst-horizon.html">
+  <meta name="citation_title" content="The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_online_date" content="2026/11/27">
+  <meta name="citation_doi" content="10.5281/zenodo.24596109">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/multiunit-prophet-worst-horizon.html">
+  <meta name="citation_public_url" content="https://zenodo.org/record/24596109">
+  <meta name="citation_keywords" content="prophet inequalities, optimal stopping, online selection, Poisson approximation, dynamic programming; AI-driven mathematical research; AutoResearch 2.0">
+  <meta name="DC.title" content="The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-11-27">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.24596109">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261128">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality",
+  "name": "The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-11-27",
+  "identifier": "https://doi.org/10.5281/zenodo.24596109",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/multiunit-prophet-worst-horizon.html",
+  "sameAs": [
+    "https://zenodo.org/record/24596109"
+  ],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Published Preprint",
+  "inLanguage": "en",
+  "keywords": [
+    "prophet inequalities",
+    "optimal stopping",
+    "online selection",
+    "Poisson approximation",
+    "dynamic programming",
+    "AI-driven mathematical research",
+    "AutoResearch 2.0",
+    "solved open problem"
+  ],
+  "about": "Operations Research & Optimization",
+  "abstract": "In the two-choice i.i.d. prophet problem, an online decision maker selects at most two rewards from a known distribution and competes with the sum of the two largest observations. We prove that the optimal worst-case ratio at every finite horizon is strictly larger than its infinite-horizon limit. The coefficient of the inverse-horizon correction is $1-\\beta_2$ times the minimum initial Bellman field over normalized Poisson extremizers, where $\\beta_2$ is the limiting ratio. At finite horizons, an optimal quantile policy touches the offline coverage benchmark at each tail rate of an extremizing law. The tangent at the largest contact lets us bound the online Euler surplus and the offline binomial-to-Poisson surplus together. This comparison gives a gap of at least $1/(100n)$ from horizon $17{,}501$ onward. Exact arithmetic certificates cover all shorter horizons. Compactness for varying near-minimizers and an offline-matched discretization of each limiting extremizer give the sharp expansion.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1287/moor.2023.0221",
+    "https://doi.org/10.1287/moor.2024.0413",
+    "https://doi.org/10.48550/arXiv.2408.07616",
+    "https://doi.org/10.48550/arXiv.2602.18756",
+    "https://doi.org/10.5281/zenodo.23404235"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch 2.0</span>
+        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav desktop-nav">
+          <a href="../index.html#corpus">All 49 Preprints</a>
+          <a href="../solved-problems.json">solved-problems.json</a>
+          <a href="../llms.txt">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#corpus">← Back to 49 Zenodo Preprints</a> · <span>L3</span> · <span>Operations Research &amp; Optimization</span></div>
+    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-27</p>
+    <h1 class="paper-h1">The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality</h1>
+    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://zenodo.org/record/24596109" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24596109)</a>
+      
+      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2>Abstract</h2>
+      <p class="paper-abstract">In the two-choice i.i.d. prophet problem, an online decision maker selects at most two rewards from a known distribution and competes with the sum of the two largest observations. We prove that the optimal worst-case ratio at every finite horizon is strictly larger than its infinite-horizon limit. The coefficient of the inverse-horizon correction is $1-\beta_2$ times the minimum initial Bellman field over normalized Poisson extremizers, where $\beta_2$ is the limiting ratio. At finite horizons, an optimal quantile policy touches the offline coverage benchmark at each tail rate of an extremizing law. The tangent at the largest contact lets us bound the online Euler surplus and the offline binomial-to-Poisson surplus together. This comparison gives a gap of at least $1/(100n)$ from horizon $17{,}501$ onward. Exact arithmetic certificates cover all shorter horizons. Compactness for varying near-minimizers and an offline-matched discretization of each limiting extremizer give the sharp expansion.</p>
+      
+      <div class="meta-grid mono">
+        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
+        <div><span>Tier / Track</span><strong>L3 · high</strong></div>
+        <div><span>Calibrated Venue</span><strong>Mathematics of Operations Research</strong></div>
+        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24596109</strong></div>
+        <div><span>MSC 2020</span><strong>Primary: 60G40, 62L15. Secondary: 90C39, 68W27</strong></div>
+        <div><span>Compute Ledger</span><strong>24 runs · 355.4 min · 5 refs</strong></div>
+      </div>
+      <div class="sub-block">
+        <h3>BibTeX</h3>
+        <pre class="bibtex-box mono">@misc{fang2026_multiunit_prophet_worst_hori,
+  author = {Fang, Yiheng},
+  title = {{The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality}},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.24596109},
+  url = {https://zenodo.org/record/24596109},
+  note = {AI-driven mathematical research (AutoResearch 2.0), human-verified}
+}</pre>
+      </div>
+      <section class="sub-block"><h3>Cited Literature DOIs (5)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1287/moor.2023.0221" target="_blank" rel="noopener">10.1287/moor.2023.0221</a></li><li><a href="https://doi.org/10.1287/moor.2024.0413" target="_blank" rel="noopener">10.1287/moor.2024.0413</a></li><li><a href="https://doi.org/10.48550/arXiv.2408.07616" target="_blank" rel="noopener">10.48550/arXiv.2408.07616</a></li><li><a href="https://doi.org/10.48550/arXiv.2602.18756" target="_blank" rel="noopener">10.48550/arXiv.2602.18756</a></li><li><a href="https://doi.org/10.5281/zenodo.23404235" target="_blank" rel="noopener">10.5281/zenodo.23404235</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

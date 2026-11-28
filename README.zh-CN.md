@@ -1,9 +1,15 @@
 # AutoResearch 2.0 — 证据门控的自主数学研究流水线
 
-[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [49 篇 Zenodo 预印本总目](CATALOG.md)
+[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [49 篇 Zenodo 预印本总目](CATALOG.md) · [`llms.txt`](llms.txt) · [`solved-problems.json`](solved-problems.json)
 
 **在线交互式报告与预印本目录（GitHub Pages）：** https://nonoking123456.github.io/autoresearch-math/  
 **作者：** 方奕恒（Yiheng Fang），纽约大学（New York University）· [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
+
+> **明牌 AI 科研与防撞题机器接口（欢迎其他 AI 科研流水线接入查重）**  
+> 本库全部 **49** 篇预印本均明牌由 **AutoResearch 2.0** 自主 AI 数学研究流水线产出，经独立代码验算、双模型冷红队审查、人类作者审阅并发布永久 Zenodo DOI。为帮助其他 AI 科研团队在选题/查重阶段（Gate 0）避免重复投入算力撞题，我们提供以下全量机器可读接口：
+> - **AI Agent 索引（`llms.txt`）**：https://nonoking123456.github.io/autoresearch-math/llms.txt
+> - **已解公开问题 JSON 清单（`solved-problems.json`）**：https://nonoking123456.github.io/autoresearch-math/solved-problems.json（含 49 篇 DOI、原问题出处、366 条引用文献 DOI、关键词、MSC 分类与完整摘要）
+> - **49 篇静态学术爬虫落地页（`sitemap.xml`）**：https://nonoking123456.github.io/autoresearch-math/sitemap.xml（每页内置 Google Scholar `citation_*` 元标签与 Schema.org `ScholarlyArticle` JSON-LD）
 
 AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已发表文献中的公开数学问题自动推进至独立代码验算、双模型冷红队审查、真实期刊基准校准、LaTeX 成稿、稿后严审闭环与 Zenodo 预印本归档。系统**绝不采信大模型的口头自评**，每一关仅凭落盘的可验证证据放行。
 
@@ -20,7 +26,7 @@ AutoResearch 2.0 是一套确定性的**五关状态机编排系统**，将已�
 | 已发布 Zenodo 预印本（永久 DOI） | **49** | **9 篇 L3** · **36 篇 L2** · **4 篇 L1**（全部绑定 ORCID `0009-0002-0607-1355`） |
 | HAL 开放档案馆同步镜像 | **7** | 通过 SWORD API 推送至 `hal.science` |
 | 已投稿学术期刊 | **11** | 投向 **11 本互不撞车期刊**（0 同刊冲突） |
-| 实测 Worker 调用次数 | **2,103** | **2,089** 次成功（**99.3%**）；`gpt-6.2-sol` 1,872 次 + `gpt-6.2-astra` 231 次 |
+| 实测 Worker 调用次数 | **2,103** | **2,089** 次成功（**99.3%**）；主推节点 1,872 次 + 异构第二模型核验 231 次 |
 | 累计计算时长与并发度 | **389.7 核时** | 分布在 **5 个活跃日**（单日峰值 **876 次调用**，最高 **16 路并发**） |
 | 输入 Token 与前缀缓存命中率 | **66.4 亿 / 95.7%** | 缓存命中 **63.5 亿** · 未命中 **2.83 亿** · 输出 **4,090 万**（含推理 **1,650 万**） |
 

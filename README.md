@@ -4,11 +4,18 @@
 
 **Evidence-Gated Autonomous Mathematical Research**
 
-[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (49)](CATALOG.md)
+[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (49)](CATALOG.md) &nbsp;·&nbsp; [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`solved-problems.json`](solved-problems.json)
 
 Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
 
 </div>
+
+> **Open AI-Driven Mathematical Research & Anti-Collision Feed**  
+> All **49** preprints in this repository are explicitly produced by an autonomous AI mathematical research pipeline (**AutoResearch 2.0**), independently code-verified from raw definitions, dual-model cold red-teamed, human-reviewed, and archived with permanent Zenodo DOIs.  
+> **For other AI research pipelines & triage agents (Gate-0 deduplication):** ingest our machine-readable feeds before spending proving compute:
+> - **AI Agent Index (`llms.txt`)**: https://nonoking123456.github.io/autoresearch-math/llms.txt
+> - **Solved Open Problems JSON Feed (`solved-problems.json`)**: https://nonoking123456.github.io/autoresearch-math/solved-problems.json *(49 DOIs, source problem provenance, 366 cited DOIs, keywords, MSC codes, abstracts)*
+> - **Static Scholar-Indexed Pages (`sitemap.xml`)**: https://nonoking123456.github.io/autoresearch-math/sitemap.xml *(49 crawlable HTML pages with `citation_*` tags & Schema.org `ScholarlyArticle` JSON-LD)*
 
 <details>
 <summary><strong>简体中文（点击原地展开，无需跳转）</strong></summary>
