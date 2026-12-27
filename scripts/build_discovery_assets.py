@@ -8,11 +8,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import pathlib
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 SITE_URL = "https://nonoking123456.github.io/autoresearch-math"
 REPO_URL = "https://github.com/NonoKing123456/autoresearch-math"
@@ -90,7 +91,50 @@ def build_bibtex(p: dict) -> str:
     )
 
 
-def render_paper_html(p: dict, entry: dict) -> str:
+def public_stress_url(repo: pathlib.Path, paper: dict) -> str | None:
+    """Link only a release explicitly confirmed in the public paper catalog.
+
+    After verifying the GitHub release, set stress_tests.published to true and
+    record its commit and checklist sha256. Never infer publication from a local
+    export, private workspace, or registry. The offline build trusts this attestation.
+    """
+    release = paper.get("stress_tests")
+    if not isinstance(release, dict) or release.get("published") is not True:
+        return None
+    pid, commit = paper.get("id"), release.get("commit")
+    if not isinstance(pid, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", pid):
+        return None
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit) or commit == "0" * 40:
+        return None
+    if paper.get("status") not in ("Preprint", "Submitted", "Published"):
+        return None
+    try:
+        published = date.fromisoformat(paper["published_date"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    doi = re.fullmatch(r"10\.5281/zenodo\.([1-9][0-9]*)", str(paper.get("doi")))
+    if not doi or published > datetime.now(timezone.utc).date():
+        return None
+    if paper.get("zenodo_url") not in (
+        f"https://zenodo.org/record/{doi[1]}", f"https://zenodo.org/records/{doi[1]}"
+    ):
+        return None
+
+    checklist = repo / "papers" / pid / "STRESS_TESTS.md"
+    try:
+        if any(path.is_symlink() for path in (checklist.parent.parent, checklist.parent, checklist)):
+            return None
+        if not checklist.is_file():
+            return None
+        data = checklist.read_bytes()
+    except OSError:
+        return None
+    if not data.startswith(b"# Stress tests for ") or hashlib.sha256(data).hexdigest() != release.get("sha256"):
+        return None
+    return f"{REPO_URL}/blob/{commit}/papers/{pid}/STRESS_TESTS.md"
+
+
+def render_paper_html(p: dict, entry: dict, *, stress_url: str | None = None) -> str:
     esc = html.escape
     page_url = entry["paper_page_url"]
     field_en = entry["field"]
@@ -151,6 +195,12 @@ def render_paper_html(p: dict, entry: dict) -> str:
         f'      <a class="action-link" href="{esc(hexagon_url)}" target="_blank" rel="noopener">'
         f'Read on Hexagon ({esc(entry["hexagon_id"].removeprefix("hexagon:"))})</a>\n'
         if hexagon_url
+        else ""
+    )
+    stress_link = (
+        f'\n      <a class="action-link" href="{esc(stress_url)}" target="_blank" rel="noopener">'
+        'Stress-test checklist on GitHub</a>'
+        if stress_url
         else ""
     )
     bib_txt = build_bibtex(p)
@@ -215,7 +265,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
       <a class="action-link primary" href="{esc(p['zenodo_url'])}" target="_blank" rel="noopener">Read Full PDF on Zenodo ({esc(p['doi'])})</a>
-      {hal_link}
+      {hal_link}{stress_link}
 {hexagon_link}      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
@@ -335,7 +385,8 @@ def main() -> None:
             "abstract": p["abstract"],
         }
         entries.append(entry)
-        (papers_dir / f"{pid}.html").write_text(render_paper_html(p, entry), encoding="utf-8")
+        page = render_paper_html(p, entry, stress_url=public_stress_url(repo, p))
+        (papers_dir / f"{pid}.html").write_text(page, encoding="utf-8")
 
     # 1. solved-problems.json (docs/ + repo root)
     feed = {

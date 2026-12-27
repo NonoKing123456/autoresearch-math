@@ -13,6 +13,21 @@
     "minor_concerns": { "type": "array", "items": { "type": "string" } },
     "novelty_assessment": { "type": "string" },
     "significance_assessment": { "type": "string" },
-    "required_changes": { "type": "array", "items": { "type": "string" } }
+    "required_changes": { "type": "array", "items": { "type": "string" } },
+    "resolutions": {
+      "type": "array",
+      "description": "Post-draft clearance only. Cover every G3 major_concerns[i] and required_changes[i] exactly once (zero-based). Cite a current source line and explain the resolution.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["item", "file", "line", "quote", "explanation"],
+        "properties": {
+          "item": {"type": "string", "pattern": "^(major_concerns|required_changes)\\[[0-9]+\\]$"},
+          "file": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "quote": {"type": "string", "minLength": 4},
+          "explanation": {"type": "string", "minLength": 1}
+        }
+      }
+    }
   }
 }

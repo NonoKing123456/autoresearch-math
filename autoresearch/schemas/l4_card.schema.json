@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id", "input_sha256", "problem", "baseline", "claim", "impact",
+    "downstream", "prior_method_exclusion", "l3_doi", "l3_comparison", "l4_comparables",
+    "routes", "independent_routes_confirmed", "decisive_test", "decisive_test_minutes",
+    "expected_gain", "stop_rule", "overlap_scope", "overlap", "novelty_reviewed",
+    "independent_review", "l4_recommended"
+  ],
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "problem": {"type": "string"},
+    "baseline": {"type": "string"},
+    "claim": {"type": "string"},
+    "impact": {"type": "string"},
+    "downstream": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doi", "location"],
+        "properties": {
+          "doi": {"type": "string"},
+          "location": {"type": "string"}
+        }
+      }
+    },
+    "prior_method_exclusion": {"type": "string"},
+    "l3_doi": {"type": "string"},
+    "l3_comparison": {"type": "string"},
+    "l4_comparables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["venue", "year", "doi", "location", "comparison"],
+        "properties": {
+          "venue": {
+            "type": "string",
+            "enum": [
+              "Duke Mathematical Journal",
+              "Communications on Pure and Applied Mathematics",
+              "Journal of the European Mathematical Society",
+              "Geometric and Functional Analysis",
+              "Journal of Combinatorial Theory, Series B",
+              "Annals of Probability",
+              "Probability Theory and Related Fields",
+              "Journal of the ACM"
+            ]
+          },
+          "year": {"type": "integer", "enum": [2024, 2025, 2026]},
+          "doi": {"type": "string"},
+          "location": {"type": "string"},
+          "comparison": {"type": "string"}
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method", "failure_test"],
+        "properties": {
+          "method": {"type": "string"},
+          "failure_test": {"type": "string"}
+        }
+      }
+    },
+    "independent_routes_confirmed": {"type": "boolean"},
+    "decisive_test": {"type": "string"},
+    "decisive_test_minutes": {"type": "integer"},
+    "expected_gain": {"type": "string"},
+    "stop_rule": {"type": "string"},
+    "overlap_scope": {"type": "string", "enum": ["NONE", "PARTIAL", "FULL", "UNKNOWN"]},
+    "overlap": {"type": "string"},
+    "novelty_reviewed": {"type": "boolean"},
+    "independent_review": {"type": "string"},
+    "l4_recommended": {"type": "boolean"}
+  }
+}

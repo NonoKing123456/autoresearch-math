@@ -23,6 +23,7 @@ ACTIVE_STAGES = {"GATE1_MVP", "GATE2_VERIFY", "GATE3_CALIBRATE", "GATE4_DRAFT"}
 
 def load_usage_totals() -> dict:
     totals = {
+        "missing_usage": 0,
         "runs": 0,
         "ok_runs": 0,
         "uncached_input_tokens": 0,
@@ -41,7 +42,9 @@ def load_usage_totals() -> dict:
         totals["runs"] += 1
         if rec.get("returncode") == 0 and not rec.get("timed_out"):
             totals["ok_runs"] += 1
-        u = rec.get("usage", {})
+        u = rec.get("usage") or {}
+        if not u:
+            totals["missing_usage"] += 1
         for k in ("uncached_input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens"):
             totals[k] += int(u.get(k, 0) or 0)
         pid = rec.get("project_id", "unknown")
@@ -70,6 +73,7 @@ def main() -> int:
     warnings = [f"{i['project'] or '-'}: {i['msg']}" for i in lint_issues if i["level"] in ("ERROR", "WARN")]
     errors = [i for i in lint_issues if i["level"] == "ERROR"]
     scouts = [p for p in projects if p["stage"] == "SCOUT"]
+    occupancy = sum(ar.in_wip(p) for p in projects)
     open_blockers = [b for b in reg.get("infra_blockers", []) if b.get("status") not in ("CLOSED", "RESOLVED")]
 
     def gate_str(p):
@@ -82,10 +86,11 @@ def main() -> int:
     cur_lines = [
         f"AutoResearch 2.0 Control Summary (auto-generated {now_str})",
         f"SSOT: autoresearch/registry.json | Full board: autoresearch/BOARD.md",
-        f"Workflow: v2.0 (WIP limit: {len(active)}/{wip_limit}) | Default worker: {reg.get('default_worker_model', 'primary-reasoner')}",
-        f"v2.0 Sol runs: {usage['ok_runs']}/{usage['runs']} ok | uncached_in={usage['uncached_input_tokens']:,} | cached_in={usage['cached_input_tokens']:,} | out={usage['output_tokens']:,}",
+        f"Workflow: v2.0 (WIP limit: {occupancy}/{wip_limit}) | Default worker: {reg.get('default_worker_model', 'primary-reasoner')}",
+        f"Worker runs: {usage['ok_runs']}/{usage['runs']} ok | uncached_in={usage['uncached_input_tokens']:,} | cached_in={usage['cached_input_tokens']:,} | out={usage['output_tokens']:,}",
         "",
-        "=== ACTIVE WIP (MAX 3) ===",
+        f"Usage unavailable for {usage['missing_usage']} runs. Token totals cover known records only.",
+        "=== ACTIVE PROOFS AND MANUSCRIPTS ===",
     ]
     for p in active:
         cur_lines.append(
@@ -113,7 +118,7 @@ def main() -> int:
     # 2. Full readable autoresearch/BOARD.md
     b = [
         f"# AutoResearch 2.0 Portfolio Board",
-        f"Updated: `{now_str}` | WIP: `{len(active)}/{wip_limit}` | Default Worker: `{reg.get('default_worker_model', 'primary-reasoner')}`",
+        f"Updated: `{now_str}` | WIP: `{occupancy}/{wip_limit}` | Default Worker: `{reg.get('default_worker_model', 'primary-reasoner')}`",
         "",
     ]
     if warnings:
@@ -124,7 +129,7 @@ def main() -> int:
         b.append("")
 
     b.extend([
-        "## Active WIP Pipeline (Strict Limit: 3)",
+        "## Active Proofs and Manuscripts",
         "",
         "| ID | Stage | Title | Target Venue | Gates | Director Note | Suggested Command |",
         "|---|---|---|---|---|---|---|",
@@ -138,7 +143,7 @@ def main() -> int:
         for p in ready:
             b.append(f"| `{p['id']}` | {p['title_short']} | {p.get('target_venue', '-')} | {p.get('blocker', ar.suggest(p))} |")
     if scouts:
-        b.extend(["", "## Scouting (Gate 0, not counted in WIP)", "", "| ID | Title | Suggested Command |", "|---|---|---|"])
+        b.extend(["", "## Scouting (Gate 0, included in WIP)", "", "| ID | Title | Suggested Command |", "|---|---|---|"])
         for p in scouts:
             b.append(f"| `{p['id']}` | {p['title_short']} | `{ar.suggest(p)}` |")
 
@@ -178,7 +183,8 @@ def main() -> int:
 
     b.extend([
         "",
-        "## v2.0 Sol Runner Usage (`autoresearch/usage_log.jsonl`)",
+        "## Worker Usage (`autoresearch/usage_log.jsonl`)",
+        f"- Runs without token telemetry: {usage['missing_usage']} (excluded from token totals)",
         f"- Total runs: `{usage['runs']}` (`{usage['ok_runs']}` succeeded)",
         f"- Uncached input: `{usage['uncached_input_tokens']:,}` | Cached input: `{usage['cached_input_tokens']:,}` | Output: `{usage['output_tokens']:,}` (reasoning: `{usage['reasoning_output_tokens']:,}`)",
     ])
@@ -190,7 +196,7 @@ def main() -> int:
             {
                 "ok": not errors,
                 "lint_errors": len(errors),
-                "active_wip": len(active),
+                "active_wip": occupancy,
                 "wip_limit": wip_limit,
                 "warnings": warnings,
                 "current_research_lines": len(cur_lines),

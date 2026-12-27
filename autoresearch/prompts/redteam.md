@@ -14,3 +14,6 @@ You are an adversarial referee hired to BREAK this result before any time is was
    - `KILL` if there is a fatal unfixable mathematical flaw or direct prior coverage of the main theorem.
    - `REVISE_PROOF` if the core idea looks valid but has fixable gaps, missing boundary cases, or unverified dependencies.
    - `PASS` ONLY if every main step checks out and no fatal/major issue remains.
+5. In `strongest_objection`, identify the precise lemma, calculation or boundary case at risk.
+   State what you checked independently and which assumption, calculation or source resolved the
+   objection, or why it remains open. A general assurance of correctness is insufficient.

@@ -1,5 +1,8 @@
 <div align="center">
 
+[Local setup and offline worker audit (中文)](LOCAL_REVIEW.zh-CN.md)
+
+
 # AutoResearch 2.0
 
 **Evidence-Gated Autonomous Mathematical Research**
@@ -99,7 +102,7 @@ To prevent LLM venue inflation, all projects are calibrated against a **frozen L
 
 ## 3. Five-Gate Pipeline & Dual-Track Architecture
 
-The orchestrator (`ar.py` + `autopilot.py`) separates **orchestration & gate enforcement** (Director) from **isolated, schema-validated worker roles** (`gpt-6.2-sol` and `gpt-6.2-astra`). No LaTeX manuscript may exist until independent verification, cold red-teaming, and benchmark-anchored venue calibration all pass.
+The orchestrator (`ar.py` + `autopilot.py`) separates **orchestration & gate enforcement** (Director) from **isolated, schema-validated worker roles** (general work on `gpt-6.3-astra`, cold reviews as specified below). No LaTeX manuscript may exist until independent verification, cold red-teaming, and benchmark-anchored venue calibration all pass.
 
 ```text
 [G0: SCOUT] ──► [G1: PROVE] ──► [G2: VERIFY + REDTEAM] ──► [G3: CALIBRATE + REFEREE] ──► [G4: DRAFT + RE-REFEREE + BUNDLE]
@@ -114,7 +117,7 @@ The orchestrator (`ar.py` + `autopilot.py`) separates **orchestration & gate enf
 ### Hard Engineering Invariants
 1. **Single Source of Truth**: Every project state, gate verdict, and transition is recorded in `registry.json` and `history.jsonl`.
 2. **No Premature LaTeX**: Any `.tex` file created before Gate 2 and Gate 3 pass is rejected by `ar.py lint`.
-3. **Dual-Model Adversarial Verification**: High-track claims require independent code re-implementation (forbidden to read author scripts) plus two isolated cold adversarial red-teams on distinct models (`gpt-6.2-sol` and `gpt-6.2-astra`).
+3. **Dual-Model Adversarial Verification**: High-track claims require independent code re-implementation (forbidden to read author scripts) plus two isolated cold adversarial red-teams on distinct model versions (`gpt-6.2-astra` first and `gpt-6.3-astra` second).
 4. **Benchmark-Anchored Venues**: Venues are never selected from generic Aims & Scope; Gate 3 fetches ≥5 recent published papers (2024–2026) per candidate journal across ≥2 publishers from Crossref and enforces a ≤2 in-flight cap per primary journal.
 5. **Closed-Loop Post-Draft Referee**: Whenever Gate 3's mock referee raises any `major_concern`, Gate 4 injects every required change into drafting and blocks bundling until `referee_draft` confirms `major_concerns == 0` on the finished `main.tex`.
 6. **Human Sign-Off**: Every paper ships with a 20-minute `AUTHOR_REVIEW_GUIDE.md` highlighting the 3–5 hardest proof steps and exact verification commands. All journal submissions and Zenodo releases require explicit author authorization.

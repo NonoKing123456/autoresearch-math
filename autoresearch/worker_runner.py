@@ -35,6 +35,15 @@ PROMPTS_DIR = AR_DIR / "prompts"
 USAGE_LOG = AR_DIR / "usage_log.jsonl"
 
 ROLE_PROMPT_MAP = {
+    "policy_review": None, "paper_review": None,
+    "literature": None,
+    "speed_validation": None,
+    "l4_overlap": None,
+    "l4_topic": PROMPTS_DIR / "l4_card.md",
+    "l4_upgrade": PROMPTS_DIR / "l4_card.md",
+    "priority": None,
+    "director": PROMPTS_DIR / "director.md",
+    "triage": PROMPTS_DIR / "triage.md",
     "prove": PROMPTS_DIR / "prover.md",
     "verify": PROMPTS_DIR / "verifier.md",
     "redteam": PROMPTS_DIR / "redteam.md",
@@ -85,7 +94,7 @@ class WorkerBackend:
                 "No worker backend configured. Set AUTORESEARCH_WORKER_CMD or subclass "
                 "WorkerBackend in autoresearch/worker_runner.py (use --dry-run to inspect prompts)."
             )
-        formatted = cmd_tpl.format(
+        fields = dict(
             project=project,
             role=role,
             model=model,
@@ -97,7 +106,7 @@ class WorkerBackend:
             timeout=timeout,
             search="1" if search else "0",
         )
-        cmd = shlex.split(formatted)
+        cmd = [arg.format(**fields) for arg in shlex.split(cmd_tpl)]
         t0 = time.monotonic()
         proc = subprocess.run(
             cmd,
@@ -118,13 +127,7 @@ class WorkerBackend:
             "returncode": proc.returncode,
             "elapsed_s": elapsed,
             "timed_out": False,
-            "usage": {
-                "input_tokens": 0,
-                "cached_input_tokens": 0,
-                "uncached_input_tokens": 0,
-                "output_tokens": 0,
-                "reasoning_output_tokens": 0,
-            },
+            "usage": None,  # This adapter has no provider usage telemetry.
             "stderr": proc.stderr[-500:] if proc.returncode != 0 else "",
         }
 
@@ -140,7 +143,7 @@ def main() -> int:
     ap.add_argument("--project", required=True)
     ap.add_argument("--role", required=True, choices=[*ROLE_PROMPT_MAP.keys(), "custom"])
     ap.add_argument("--model", default="primary-reasoner", help="Abstract model slot name")
-    ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh"])
+    ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max", "ultra", "persistent"])
     ap.add_argument("--sandbox", default="read-only", choices=["read-only", "workspace-write"])
     ap.add_argument("--prompt", help="Inline prompt string")
     ap.add_argument("--prompt-file", help="Path to task prompt markdown/text file")
@@ -164,6 +167,8 @@ def main() -> int:
             "project_id": args.project,
             "role": args.role,
             "model_slot": args.model,
+            "effort": args.effort,
+            "timeout": args.timeout,
             "sandbox": args.sandbox,
             "schema": args.schema,
             "prompt_chars": len(full_prompt),
@@ -173,19 +178,26 @@ def main() -> int:
         return 0
 
     backend = WorkerBackend()
-    res = backend.invoke(
-        full_prompt=full_prompt,
-        project=args.project,
-        role=args.role,
-        model=args.model,
-        effort=args.effort,
-        sandbox=args.sandbox,
-        schema=args.schema,
-        out=args.out,
-        cwd=str(Path(args.cwd).resolve()),
-        timeout=args.timeout,
-        search=args.search,
-    )
+    started = time.monotonic()
+    try:
+        res = backend.invoke(
+            full_prompt=full_prompt,
+            project=args.project,
+            role=args.role,
+            model=args.model,
+            effort=args.effort,
+            sandbox=args.sandbox,
+            schema=args.schema,
+            out=args.out,
+            cwd=str(Path(args.cwd).resolve()),
+            timeout=args.timeout,
+            search=args.search,
+        )
+    except (subprocess.TimeoutExpired, OSError, RuntimeError, ValueError) as exc:
+        expired = isinstance(exc, subprocess.TimeoutExpired)
+        res = dict(ok=False, returncode=124 if expired else 1,
+                   timed_out=expired, elapsed_s=round(time.monotonic() - started, 2),
+                   stderr="worker timed out" if expired else str(exc)[:500], usage=None)
     record = {
         "ts_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "project_id": args.project,

@@ -9,3 +9,18 @@ autoresearch/autopilot*.log
 autoresearch/autopilot*.json
 autoresearch/autopilot.lock
 .env
+autoresearch/registry.lock
+
+# Local research engines, downloaded evidence and private review inputs
+/research-review/
+/session/
+/research-cloud/
+/worker-records*/
+*.sqlite*
+*.zip
+*.lock
+.venv/
+.env.*
+/autoresearch/require_*
+/autoresearch/unavailable-*
+/autoresearch/autopilot_reload

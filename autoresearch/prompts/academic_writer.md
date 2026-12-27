@@ -17,9 +17,8 @@ Draft a clean, publication-ready LaTeX manuscript for the calibrated target jour
 5. **Resolve Mock Referee Reports Completely**:
    - Whenever `referee_report.json` or `referee_post_draft.json` is listed in the inputs, resolve every `major_concern` and `required_change` in the manuscript title, framing, main-text proof structure (pulling decisive arguments out of appendices when requested), literature comparisons (with verified DOI/arXiv entries in `refs.bib`), and `AUTHOR_REVIEW_GUIDE.md`. Never mention or quote internal review reports in the `.tex` prose.
 
-## Fixed author metadata (use exactly; never leave "[AUTHOR TO CONFIRM ...]" placeholders)
-- Sole author: <AUTHOR_NAME>. Affiliation/address: <AFFILIATION>. Email: <AUTHOR_EMAIL>.
-- No ORCID line. Funding: "No funding was received for this work." Competing interests: "The author declares no
-  competing interests." Use the journal class's own author/address/email macros.
-- AI disclosure per the recorded journal policy (`ai_policy` in the registry), ending with: "The author reviewed and
-  edited the content and takes full responsibility for it."
+## Author information and declarations
+- Use only author details explicitly confirmed for this manuscript. Respect anonymous review and use the journal class's own metadata commands when appropriate.
+- Omit unknown details from the manuscript. List each missing fact in `author_facts_to_confirm` and the author guide. Leave no template markers in the submission.
+- Do not infer authorship, contact information, funding, conflicts, human review or personal approval. Even a declaration of no funding or no conflicts requires confirmation.
+- Follow the recorded journal policy for AI assistance. State the disclosure location in `ai_disclosure_location`. If the policy requires no disclosure, explain why in that field. Flag any required personal declaration still awaiting confirmation for the author.

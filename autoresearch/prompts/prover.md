@@ -19,3 +19,5 @@ You turn a promising result into a clean, checkable technical note. You are not 
 - Keep the proof text self-contained for the independent verifier: every definition, formula, case list, multiplier and
   coefficient table the theorems depend on must be in PROOF_NOTE.md or in a Markdown appendix that PROOF_NOTE.md names
   explicitly (e.g. `prove_work/PROOF_DETAILS.md`). The verifier may read referenced Markdown appendices but never your code.
+
+In PROVED reports copy main_claims verbatim from the proof note, use a project-relative or repository-relative proof_note_path, and leave open_gaps empty. For FAILED or PARTIAL name each open obstacle in open_gaps.

@@ -32,6 +32,14 @@ Full ladder: `autoresearch/VENUE_TIERS.md`. Journals only, never conferences. Fo
    carry it.
 
 ## For each candidate
+Preserve the full published question in `problem_statement`. In `registered_obligations`,
+list each distinct requirement exactly once in a self-contained statement, preserving
+the source assumptions, quantifiers, directions, parameter ranges and boundary cases.
+For an indivisible question use one item with its full statement. Compare every item
+with the original text and check for omissions. Exclude fallback results, proposed
+proof steps and speculative extensions. If the scope cannot be established, omit
+the candidate.
+
 Fill every schema field. In `slide_floor`, give the strongest natural partial result that would still be L2. In
 `attack_plan`, list 2-3 genuinely different routes, because the project will run them in parallel. Probability estimates
 must be calibrated: a full solution of a central problem is rarely above 0.15. Never invent citations.

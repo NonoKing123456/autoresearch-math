@@ -14,3 +14,5 @@ You are an experienced Chief/Associate Editor screening incoming submissions in 
    - If the work is genuinely a strong full paper (e.g., resolves a notable published conjecture with real structural machinery or sharp universal refutation), say so and justify against the benchmarks.
    - If it is really a crisp `SHORT_NOTE_OR_LETTER`, recommend respectable Letters/Short-Note journals or specialist Q2 journals—do NOT call it a stretch for a flagship journal just to be polite.
 5. Return ONLY valid JSON conforming strictly to the provided output schema.
+
+Use canonical names from autoresearch/venue_tiers.json. Cite at least one relevant benchmark paper by DOI in each benchmark_comparison. The primary must fit and the fallback must be a distinct evaluated journal.

@@ -38,6 +38,7 @@ def main() -> int:
 
     cmd = [
         str(PDFLATEX),
+        "-no-shell-escape",
         "-interaction=nonstopmode",
         "-halt-on-error",
         "-recorder",
@@ -55,14 +56,34 @@ def main() -> int:
     for var in ("BIBINPUTS", "BSTINPUTS", "TEXINPUTS"):
         env[var] = str(tex_path.parent) + sep + env.get(var, "")
     log_text = ""
+    fls = out_dir / (tex_path.stem + ".fls")
+    recorded = {}
     for i in range(3):
         proc = subprocess.run(cmd, cwd=str(tex_path.parent), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if proc.returncode != 0:
             print(json.dumps({"ok": False, "pass": i + 1, "returncode": proc.returncode, "tail": proc.stdout[-1500:]}, indent=2))
             return proc.returncode
-        if i == 0 and (BIBTEX.exists() or shutil.which(str(BIBTEX))) and list(tex_path.parent.glob("*.bib")):
+        # The recorder truncates its log every pass. Keep first-pass-only inputs too.
+        recorded.update(dict.fromkeys(fls.read_text(encoding="utf-8", errors="replace").splitlines()))
+        if i == 0:
             aux = out_dir / (tex_path.stem + ".aux")
-            if aux.exists() and "\\bibdata" in aux.read_text(encoding="utf-8", errors="replace"):
+            aux_text = aux.read_text(encoding="utf-8", errors="replace") if aux.is_file() else ""
+            names = [name.strip() for row in re.findall(r"\\bibdata\{([^}]+)\}", aux_text)
+                     for name in row.split(",")]
+            databases = [tex_path.parent / (n if n.endswith(".bib") else n + ".bib") for n in names]
+            # A hand-supplied .bbl may intentionally have no .bib sources.
+            if databases and (any(f.is_file() for f in databases) or not tex_path.with_suffix(".bbl").is_file()):
+                if not all(f.is_file() and f.resolve().is_relative_to(tex_path.parent) for f in databases):
+                    print(json.dumps({"ok": False, "step": "bibtex", "error": "missing or external bibliography"}))
+                    return 1
+                for name in re.findall(r"\\bibstyle\{([^}]+)\}", aux_text):
+                    style = tex_path.parent / (name + ".bst")
+                    if not style.resolve().is_relative_to(tex_path.parent):
+                        print(json.dumps({"ok": False, "step": "bibtex", "error": "external bibliography style"}))
+                        return 1
+                if not (BIBTEX.exists() or shutil.which(str(BIBTEX))):
+                    print(json.dumps({"ok": False, "step": "bibtex", "error": "bibtex is required"}))
+                    return 1
                 bib = subprocess.run([str(BIBTEX), aux.name], cwd=str(out_dir), env=env,
                                      capture_output=True, text=True, encoding="utf-8", errors="replace")
                 if bib.returncode != 0:
@@ -70,6 +91,7 @@ def main() -> int:
                                       "tail": (bib.stdout + bib.stderr)[-1500:]}, indent=2))
                     return bib.returncode
 
+    fls.write_text("\n".join(recorded) + "\n", encoding="utf-8")
     log_file = out_dir / (tex_path.stem + ".log")
     if log_file.exists():
         log_text = log_file.read_text(encoding="utf-8", errors="replace")
@@ -81,7 +103,8 @@ def main() -> int:
                             r"|(?:LaTeX|Package \S+) Warning: Citation [^\n]*undefined[^\n]*", log_text)
     pdf_path = out_dir / (tex_path.stem + ".pdf")
 
-    ok = pdf_path.exists() and not undef_ref and not undef_cite
+    duplicate = re.findall(r"(?:LaTeX|Package \S+) Warning: .*multiply[- ]defined[^\n]*", log_text, re.I)
+    ok = pdf_path.exists() and not undef_ref and not undef_cite and not duplicate
     print(
         json.dumps(
             {
@@ -92,6 +115,7 @@ def main() -> int:
                 "overfull_sample": overfull[:5],
                 "undefined_refs": undef_ref[:10],
                 "undefined_cites": undef_cite[:10],
+                "duplicate_labels": duplicate[:10],
             },
             ensure_ascii=False,
             indent=2,

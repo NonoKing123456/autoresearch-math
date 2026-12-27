@@ -10,8 +10,7 @@ The gates themselves are unchanged — autopilot only *executes* the mechanical 
     python autoresearch/autopilot.py --exclude a,b   # leave some projects to the Director
 
 Policies encoded here (each logged to history.jsonl via ar.py):
-  * high track, round cap reached without PROVED  -> bank at the weigh level (accept_level), one
-    consolidation prove round scoped to the bankable theorems;
+  * G1 proof budget exhausted -> bank an evidenced, completed lower-tier result or hold for disposition;
   * red-team REVISE_PROOF / verify FAIL            -> one repair prove round (max 2 per project), then re-check;
   * red-team KILL, repeated failures, or a step needing judgment -> put on HOLD (autopilot_hold.json) for the Director;
   * worker backend usage limit                               -> pause all launches, probe every 10 minutes, resume.
@@ -19,11 +18,17 @@ Policies encoded here (each logged to history.jsonl via ar.py):
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
+import tempfile
 import time
+from collections import Counter, deque
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,42 +37,23 @@ ROOT = AR.parent
 sys.path.insert(0, str(AR))
 import ar  # noqa: E402
 import autoscout  # noqa: E402
+import paper_flow
+import l4_flow  # noqa: E402
+import track_budget  # noqa: E402
 import autodirector  # noqa: E402
+import precedent_gate  # noqa: E402
+from autopilot_process import cli_offline, unclaimed_offer, external_busy, instance_lock, linux_available_gb, start_process, stop_process  # noqa: E402
 
 PY = sys.executable
 HOLD = AR / "autopilot_hold.json"
 STATE = AR / "autopilot_state.json"
 LOG = AR / "autopilot.log"
 EXCL_FILE = AR / "autopilot_exclude.txt"
-RELOAD = AR / "autopilot_reload"   # touch this file to make the running instance exit for a code reload   # re-read every loop; one project id per line
+RELOAD = AR / "autopilot_reload"  # drain active jobs, then exit for a code reload
 LOCK = AR / "autopilot.lock"
 PROMPTS = AR / "prompts"
 
-BANK_BRIEF = PROMPTS / "autopilot_bank.md"
 REPAIR_BRIEF = PROMPTS / "autopilot_repair.md"
-BANK_BRIEF_TEXT = """Bank round (autopilot). The high-track round cap is reached and the headline target is still open.
-Re-scope this paper to the strongest theorems that are ALREADY proved in PROOF_NOTE.md and in RESEARCH_LOG.md
-(the open headline becomes a short 'further directions' remark, never a claim). Rewrite PROOF_NOTE.md as a single,
-coherent, referee-ready note: precise statements, complete proofs, exact checkers for any computation (small,
-standalone, rational/integer arithmetic). Drop anything you cannot make fully rigorous. Report status PROVED iff
-every retained main claim is completely proved; list retained claims in main_claims.
-"""
-REPAIR_BRIEF_TEXT = """Repair round (autopilot). Read redteam.json, redteam_b.json (if present) and verify.json in this
-project's run directory. Address EVERY fatal/major issue and every required fix: repair the proof, or narrow the claim
-honestly, or drop it. Update PROOF_NOTE.md and the checkers in prove_work/. Report PROVED only if all retained main
-claims are completely proved after the repair.
-If verify.json is INCONCLUSIVE, read its coverage_gaps: the independent verifier sees ONLY PROOF_NOTE.md, so every
-definition, coefficient table, multiplier, case list, certificate and domain it says is missing must be written into
-PROOF_NOTE.md itself (an appendix section at its end is fine; large tables may be compact), with enough detail to
-re-derive each claim from scratch. A claim that cannot be made self-contained and checkable must be narrowed or dropped.
-"""
-
-
-def _run_nowin(*a, **kw):
-    kw.setdefault("creationflags", getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    return subprocess.run(*a, **kw)
-
-
 NET_ERRORS = ("stream disconnected", "os error 10061", "failed to connect to Responses", "error sending request",
               "Connection reset", "timed out waiting for", "503 Service Unavailable", "502 Bad Gateway")
 
@@ -86,12 +72,19 @@ def say(msg: str) -> None:
 def jload(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except FileNotFoundError:
         return default
 
 
 def jsave(path: Path, data) -> None:
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    out = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    tmp = Path(out.name)
+    try:
+        with out:
+            json.dump(data, out, ensure_ascii=False, indent=2)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def ar_cmd(*args: str) -> list[str]:
@@ -113,7 +106,7 @@ def progress_fp(p: dict) -> str:
         for f in sorted(d.glob("*.json")) + sorted(d.glob("*.md")):
             if f.name.startswith("bench_") or "autopilot" in f.name:
                 continue   # bench files are rewritten by the very loop we want to detect
-            mt.append(f"{f.name}:{int(f.stat().st_mtime)}")
+            mt.append(f"{f.name}:{f.stat().st_mtime_ns}")
     import hashlib
     blob = json.dumps(entry, sort_keys=True, ensure_ascii=False) + ar.suggest(p) + "|".join(mt)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:16]
@@ -128,7 +121,11 @@ def hold(pid: str, why: str) -> None:
 
 
 def free_commit_gb() -> float:
-    """Available commit (virtual) memory in GB on Windows; large value elsewhere."""
+    """Available memory in GiB, constrained by the Linux cgroup or Windows commit."""
+    if sys.platform.startswith("linux"):
+        return linux_available_gb()
+    if os.name != "nt":
+        return float("inf")
     try:
         import ctypes
 
@@ -158,7 +155,8 @@ def pagefile_growth_gb() -> float:
         ps = ("$s=Get-CimInstance Win32_PageFileSetting; $u=Get-CimInstance Win32_PageFileUsage; "
               "$m=($s|Measure-Object MaximumSize -Sum).Sum; $a=($u|Measure-Object AllocatedBaseSize -Sum).Sum; "
               "[math]::Max(0,$m-$a)")
-        out = _run_nowin(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True,
+                             text=True, timeout=15, creationflags=subprocess.CREATE_NO_WINDOW)
         g = float((out.stdout or "0").strip().splitlines()[-1]) / 1024
     except Exception:
         g = 0.0
@@ -166,7 +164,7 @@ def pagefile_growth_gb() -> float:
     return g
 
 
-MIN_FREE_GB = 16.0
+MIN_FREE_GB = 16.0 if os.name == "nt" else 1.0
 MAX_JOB_S = 6 * 3600          # a job alive longer than this is hung: kill its process tree, count a failure
 LOOP_REPEATS = 3              # same step launched this often with an unchanged project state -> no progress
 PSEUDO_HOLD_TTL_S = 2 * 3600  # holds on scout/triage pseudo-jobs expire (the next refill round retries)
@@ -174,15 +172,21 @@ MAX_DIRECTORS = 2             # concurrent automatic-Director workers
 
 
 def quota_ok() -> bool:
-    try:
-        out = _run_nowin([ar.PY if hasattr(ar, "PY") else PY, str(AR / "worker_runner.py"), "--project", "autopilot-probe",
-                              "--role", "custom", "--prompt", "Reply with the single word OK.",
-                              "--effort", "low", "--timeout", "180"],
-                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240)
-        txt = (out.stdout or "") + (out.stderr or "")
-        return "usage limit" not in txt.lower() and out.returncode == 0
-    except Exception:
-        return False
+    cmd = [PY, str(AR / "worker_runner.py"), "--project", "autopilot-probe", "--role", "custom",
+           "--prompt", "Reply with the single word OK.", "--effort", "low", "--timeout", "180"]
+    with tempfile.TemporaryFile() as out:
+        try:
+            proc = start_process(cmd, ROOT, out)
+        except OSError:
+            return False
+        try:
+            rc = proc.wait(timeout=240)
+        except subprocess.TimeoutExpired:
+            return False
+        finally:
+            stop_process(proc)
+        out.seek(0)
+        return rc == 0 and b"usage limit" not in out.read().lower()
 
 
 def bench_plan(p: dict) -> list[list[str]] | None:
@@ -210,7 +214,7 @@ def bench_plan(p: dict) -> list[list[str]] | None:
             found += same[: 2 - len(found)]
     if len(found) < 2:
         return None
-    words = re.sub(r"[^A-Za-z0-9 \-]", " ", p.get("title", "")).split()
+    words = re.sub(r"[^A-Za-z0-9 \-]", " ", p.get("title") or p.get("title_short") or "").split()
     query = " ".join(w for w in words if len(w) > 3)[:80] or p["id"].replace("-", " ")
     cmds = []
     for r in found[:3]:
@@ -222,32 +226,6 @@ def bench_plan(p: dict) -> list[list[str]] | None:
         tag = (initials[:8] + re.sub(r"[^0-9xX]", "", r["issn"])[-4:]).lower() or "j" + str(len(cmds))
         cmds.append(ar_cmd("bench", p["id"], "--tag", tag, "--issn", r["issn"], "--query", query))
     return cmds
-
-
-def external_busy() -> set[str]:
-    """Project ids with an ar.py process alive (e.g. children of an earlier autopilot instance)."""
-    try:
-        out = _run_nowin(["powershell", "-NoProfile", "-Command",
-                              "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ForEach-Object CommandLine"],
-                             capture_output=True, text=True, timeout=60).stdout
-    except Exception:
-        return set()
-    busy = set()
-    for line in out.splitlines():
-        m = re.search(r"ar\.py\W+(?:run|advance|set|bundle|bench)\s+(\S+)", line)
-        if m:
-            busy.add(m.group(1).strip('"'))
-        m = re.search(r"worker_runner\.py .*--project\s+(\S+)", line)
-        if m:
-            busy.add(m.group(1).strip('"'))
-    return busy
-
-
-PUBLISHER_KEYS = {  # publisher-wide AI policies (journal-specific ones such as E-JC are matched by journal name)
-    "elsevier": "elsevier.com", "springer": "springernature.com", "american mathematical society": "ams.org",
-    "siam": "siam.org", "taylor": "taylorandfrancis.com", "wiley": "wiley.com", "informs": "informs.org", "institute for operations research": "informs.org",
-    "oxford": "academic.oup.com", "cambridge": "cambridge.org", "ieee": "ieee.org",
-}
 
 
 NARROW_HEAD = """Director scope-narrowing round (autopilot, final repair round). Two repair rounds did not clear the
@@ -265,20 +243,23 @@ Report PROVED only if every retained main claim is completely proved. Required f
 """
 
 
-def narrow_brief(p: dict) -> Path | None:
+def narrow_brief(p: dict, *, preview: bool = False) -> Path | None:
     """Write runs/<id>/prompts/autopilot_narrow.md from both red-team reports, or None if a red-team found a fatal flaw."""
     d = ar.rundir(p["id"])
     fixes = []
     for f in ("redteam.json", "redteam_b.json"):
         r = ar.read_json(d / f) or {}
         v = str(r.get("verdict", "")).upper()
-        if "KILL" in v or r.get("fatal_issues"):
+        if ("KILL" in v or r.get("fatal_issues")
+                or any(x.get("severity") == "FATAL" for x in r.get("correctness_issues", []))):
             return None
         for x in r.get("required_fixes") or []:
             fixes.append(f"- [{f}] {x}")
     if not fixes:
         return None
     out = d / "prompts" / "autopilot_narrow.md"
+    if preview:
+        return out
     out.parent.mkdir(parents=True, exist_ok=True)
     nl = chr(10)
     out.write_text(NARROW_HEAD + "Accept level: " + str(p.get("accept_level", "L2")) + "." + nl + nl
@@ -286,97 +267,17 @@ def narrow_brief(p: dict) -> Path | None:
     return out
 
 
-CLAIM_RE = re.compile(r"conjecture|open (problem|question)|question\s*\d|problem\s*\d|resolv|settl|refut|disprov",
-                      re.I)
+needs_cold_audit = ar.needs_cold_audit
 
 
-def needs_cold_audit(p: dict, doc: Path) -> bool:
-    """Standard-track trigger: claims about a published conjecture/open problem, or an expected level of L2 or more."""
-    d = ar.rundir(p["id"])
-    head = doc.read_text(encoding="utf-8", errors="replace")[:2500]
-    sc = ar.read_json(d / "scout_candidate.json") or {}
-    text = " ".join([p.get("title_short", ""), p.get("title", ""), head, str(sc.get("source", "")),
-                     str(sc.get("open_status", ""))])
-    lv = [int(x) for x in re.findall(r"\bL([0-5])\b", " ".join([str(p.get("accept_level", "")),
-                                                                 str(p.get("target_venue", "")),
-                                                                 str(sc.get("expected_level", ""))]))]
-    return bool(CLAIM_RE.search(text)) or (bool(lv) and max(lv) >= 2)
+def cold_audit_cmd(p: dict) -> list[str]:
+    # Both tracks use the orchestrator's isolated review and version binding.
+    return ar_cmd("run", p["id"], "redteam2")
 
 
-COLD_TASK = """# Cold adversarial audit (automatic, astra)
-
-You are a hostile expert referee for a respectable journal in this field. Your working directory contains the
-proof note PROOF_NOTE.md of project `{pid}` and its Markdown appendices under prove_work/ (no code, no data).
-Title: {title}
-Earlier reviewers passed it, possibly after a short run; assume they missed something. Read only files in this
-directory plus published literature (web search allowed); do not open other project files.
-
-1. Re-derive every non-trivial step yourself instead of accepting the note's assertions; check every quantifier,
-   uniformity claim, constant and edge case, and every application of a cited theorem against its hypotheses.
-2. Any computation or certificate: write your own independent code (exact integer/rational arithmetic where
-   possible; compile C/C++ with `g++ -O2 -static`) and recompute the claimed values on the full stated range, or on a
-   substantial independent sample plus all boundary cases if the range is too large; try to break each lemma on
-   small explicit examples.
-3. Novelty and scope: search the literature (through today) for a prior proof of the same statement or of a
-   stronger one, and check whether the note's claims about prior work and about what follows (corollaries,
-   consequences for other conjectures) are correct and correctly scoped.
-Verdict PASS only if every main claim is fully proved as stated; REVISE_PROOF for fixable gaps or overclaims;
-KILL for a false claim or a prior proof of the same statement. List every concrete issue with its location.
-"""
-
-
-def cold_audit_cmd(p: dict, doc: Path) -> list[str]:
-    import shutil
-    pid = p["id"]
-    d = ar.rundir(pid)
-    # reuse an unfinished audit folder (same cwd -> worker_runner can resume an interrupted session)
-    prev = sorted((d / "cold_audit").glob("2*")) if (d / "cold_audit").exists() else []
-    rb = d / "redteam_b.json"
-    if prev and time.time() - prev[-1].stat().st_mtime < 48 * 3600 and (
-            not rb.exists() or rb.stat().st_mtime < prev[-1].stat().st_mtime):
-        w = prev[-1]
-    else:
-        w = d / "cold_audit" / ar.stamp()
-    (w / "prove_work").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(doc, w / "PROOF_NOTE.md")
-    for f in (d / "prove_work").glob("*.md") if (d / "prove_work").exists() else []:
-        shutil.copy2(f, w / "prove_work" / f.name)
-    (w / "TASK.md").write_text(COLD_TASK.format(pid=pid, title=p.get("title_short") or p.get("title", pid)),
-                               encoding="utf-8")
-    return [PY, str(AR / "worker_runner.py"), "--project", f"coldaudit-{pid}", "--role", "custom",
-            "--model", "secondary-auditor", "--effort", "xhigh", "--search", "--timeout", "5400",
-            "--schema", str(AR / "schemas" / "redteam_verdict.schema.json"),
-            "--prompt-file", str(w / "TASK.md"), "--out", str(d / "redteam_b.json"), "--cwd", str(w)]
-
-
-def reuse_ai_policy(p: dict) -> str | None:
-    """Policy text for the primary venue, reused from another project when it covers the same journal or publisher."""
-    cal = ar.read_json(ar.rundir(p["id"]) / "calibration.json") or {}
-    raw = cal.get("recommended_primary_venue", "") or ""
-    m = re.search(r"（([^）]+)）", raw)
-    jname = (m.group(1) if m else re.split(r"[(（|/;]", raw)[0]).strip()
-    if not jname:
-        return None
-    tiers = ar.read_json(AR / "venue_tiers.json") or []
-    norm = lambda x: re.sub(r"^the\s+", "", x.strip().lower())
-    row = next((r for r in tiers if norm(r["name"]) == norm(jname)), None)
-    publisher = ((row or {}).get("openalex") or {}).get("publisher", "") or ""
-    reg = ar.load_reg()
-    projs = reg["projects"] if isinstance(reg["projects"], list) else list(reg["projects"].values())
-    pols = [(q["id"], q["ai_policy"]) for q in projs if q.get("ai_policy") and q["id"] != p["id"]]
-    for qid, pol in pols:                      # same journal named in an earlier record
-        if jname.lower() in pol.lower():
-            return f"{pol} [reused from {qid} for {jname}]"
-    for key, dom in PUBLISHER_KEYS.items():   # same publisher with a publisher-wide policy
-        if key in publisher.lower():
-            for qid, pol in pols:
-                if dom in pol and "combinatorics.org" not in pol:
-                    return f"{pol} [publisher-wide policy reused from {qid} for {jname} ({publisher})]"
-    return None
-
-
-def plan(p: dict, st: dict) -> tuple[str, list[list[str]]] | None:
+def plan(p: dict, st: dict, *, preview: bool = False) -> tuple[str, list[list[str]]] | None:
     """Return (label, [commands run sequentially]) or None if nothing mechanical to do."""
+    record_hold = (lambda _pid, _reason: None) if preview else hold
     pid = p["id"]
     s = ar.suggest(p)
     d = ar.rundir(pid)
@@ -384,74 +285,116 @@ def plan(p: dict, st: dict) -> tuple[str, list[list[str]]] | None:
     rep = ar.read_json(d / "prove_report.json") or {}
     pst = st.setdefault(pid, {})
 
+    def review_exhausted(role):
+        if role not in ar.review_seats.MODELS:
+            return False
+        inputs = ar.lineage.inputs(ar, p, role)
+        attempts = p.get("review_attempts", {}).get(role, {}).get(inputs, 0)
+        if attempts < LOOP_REPEATS:
+            return False
+        record_hold(pid, f"{role} exhausted {attempts} reviews of unchanged inputs")
+        return True
+
+    if paper_flow.enabled() and paper_flow.stopped(pid):
+        return None
+    if s == f"ar.py advance {pid}  (reopen changed evidence)":
+        # Stale G0 evidence takes precedence over queued continuations and cached L4 reviews.
+        if not preview:
+            pst.pop("resume_weigh", None)
+            pst.pop("director_next", None)
+        return ("reopen", [ar_cmd("advance", pid)])
+    if (pst.get("resume_weigh") and g == "G1" and ar.is_high(p)
+            and dict(ar.lineage.run_status(ar, p, "G1")).get("prove")):
+        if not preview:
+            pst.pop("resume_weigh", None)
+        return ("weigh", [ar_cmd("run", pid, "weigh")])
+    if (paper_flow.enabled() and g == "G1" and s.startswith(f"ar.py run {pid} weigh")
+            and ar.progress_review.pending(p)):
+        return ("weigh", [ar_cmd("run", pid, "weigh")])
+    if (paper_flow.enabled() and g == "G1" and not p.get("paper_child")
+            and (s.startswith("G1 stop:") or (ar.proof_stop(p) and l4_flow.enabled()
+                                              and l4_flow.scope_state(p) == "NARROWER"))
+            and (approval := paper_flow.approved(p)) and not approval.get("admission_error")):
+        return None  # Preserve the approved candidate until refill has an idle slot.
+    if paper_flow.enabled() and g == "G1" and paper_flow.needs(p, "partial"):
+        return ("paper-review", [[PY, str(AR / "paper_flow.py"), "--project", pid]])
+    if l4_flow.enabled():
+        opportunity = l4_flow.plan(p, s, preview)
+        if opportunity:
+            return opportunity
+
+    if s == f"literature_review.py --project {pid}":
+        return ("literature-review", [[PY, str(AR / "literature_review.py"), "--project", pid]])
+    if g == "G3" and s == f"policy_review.py --project {pid}":
+        return ar.policy_review.plan(ar, p, preview=preview)
+    if g == "G3" and s.startswith("AI policy PENDING"):
+        return None  # No Director override. A fresh review can retry after the cooldown.
+    for verdict in ("WAIT", "PRIOR_FOUND"):
+        reason = f"literature_review={verdict}"
+        if s == f"ar.py set {pid} --stage PARKED_BLOCKED --reason {reason}":
+            return ("park-literature", [ar_cmd("set", pid, "--stage", "PARKED_BLOCKED",
+                                              "--reason", reason)])
+    if s.startswith("speed test solved"):
+        if (AR / "require_priority_review").is_file():
+            import review_routes
+            record_hold(pid, review_routes.PROOF_PARK)
+        else:
+            record_hold(pid, "G0 speed test claims a full proof; human review of the track and evidence is required")
+        return None
     if pst.get("director_next"):
-        return ("director-next", [ar_cmd(*pst.pop("director_next"))])
+        action = autodirector.queued_command(p, pst["director_next"])
+        if not action:
+            pst.pop("director_next")
+            record_hold(pid, "unsafe automatic Director action requires review")
+            return None
+        if action[0] == "run" and ar.review_seats.unavailable(AR, action[2]):
+            return None  # retain Director action until its required model is available
+        if action[0] == "run" and review_exhausted(action[2]):
+            if not preview:
+                pst.pop("director_next")
+            return None
+        return ("director-next", [ar_cmd(*action)])
     if s.startswith("等作者") or s.startswith("Author 20-min") or s == "-":
         return None
     if "KILL" in s:
-        hold(pid, "red-team KILL verdict — Director review needed")
+        record_hold(pid, "red-team KILL verdict — Director review needed")
         return None
     if s.startswith("ar.py precedent"):
         qf = d / "precedent_query.txt"
         if qf.exists() and qf.read_text(encoding="utf-8").strip():
             return ("precedent", [ar_cmd("precedent", pid, "--query", qf.read_text(encoding="utf-8").strip())])
-        hold(pid, f"needs Director judgment: {s}")
+        record_hold(pid, f"needs Director judgment: {s}")
         return None
-    if s.startswith("speed test solved"):
-        # Director policy 2026-11-25 (Rademacher precedent): a 1-hour full proof of a scouted central problem is an
-        # extraordinary claim, not a sign of a small problem; keep the high track so it gets weigh + verify + two
-        # red-teams + mock referee. The weight check at G1 decides the level.
-        return ("g0-keep-high", [ar_cmd("set", pid, "--gate", "G0=PASS", "--stage", "GATE1_MVP", "--reason",
-                                        "autopilot: speed test claims a full proof; keep high track for full scrutiny "
-                                        "(Director policy 2026-11-25)")])
     if s.startswith("ar.py check"):
-        if g == "G3":
-            missing = [m for ok, m in ar.requirements(p, "G3") if not ok]
-            if len(missing) == 1 and "AI policy" in missing[0]:
-                pol = reuse_ai_policy(p)
-                if pol:
-                    return ("ai-policy", [ar_cmd("set", pid, "--ai-policy", pol, "--reason",
-                                                 "autopilot: reuse a publisher AI policy already read by the Director")])
-        hold(pid, f"needs Director judgment: {s}")
+        record_hold(pid, f"needs Director judgment: {s}")
         return None
 
-    # high track: bank when the round cap is reached (headline open, or PROVED but weigh still says EXTEND)
-    if g == "G1" and ar.is_high(p):
-        rounds = int(p.get("g1_rounds", 0))
-        mx = int(p.get("max_rounds", ar.HIGH_DEFAULTS["max_rounds"]))
-        if p.get("accept_level") and rep.get("status") != "PROVED":
-            if pst.get("bank_rounds", 0) >= 2:
-                hold(pid, "bank consolidation did not reach PROVED twice")
-                return None
-            pst["bank_rounds"] = pst.get("bank_rounds", 0) + 1
-            return ("bank-prove", [ar_cmd("set", pid, "--max-rounds", str(rounds + 1), "--reason", "autopilot bank round"),
-                                   ar_cmd("run", pid, "prove", "--timeout", "7200", "--extra", str(BANK_BRIEF)),
-                                   ar_cmd("run", pid, "weigh")])
-        if not p.get("accept_level") and rounds >= mx and s.startswith(f"ar.py run {pid} prove"):
-            wc = ar.read_json(d / "weight_check.json") or {}
-            lvl = wc.get("projected_level_as_is") or "L2"
-            pst["bank_rounds"] = 1
-            return ("bank", [ar_cmd("set", pid, "--accept-level", lvl, "--reason",
-                                    f"autopilot: round cap {mx} reached, headline open; bank at weigh level {lvl} (user policy 2026-11-25)"),
-                             ar_cmd("set", pid, "--max-rounds", str(rounds + 1), "--reason", "autopilot bank round"),
-                             ar_cmd("run", pid, "prove", "--timeout", "7200", "--extra", str(BANK_BRIEF)),
-                             ar_cmd("run", pid, "weigh")])
+    # Never turn an incomplete result into an accepted tier or increase its proof budget.
+    if g == "G1" and s.startswith((f"ar.py run {pid} prove", "Director: bank at", "G1 stop:")):
+        stop = ar.proof_stop(p)
+        wc = ar.read_json(d / "weight_check.json") or {}
+        bank = s.startswith("Director: bank at")
+        if bank or stop:
+            level = wc.get("projected_level_as_is")
+            if (not ar.current_bank(p)
+                    and autodirector.bank_supported(p, level, at_cap=bool(stop))):
+                return ("bank", [ar_cmd("set", pid, "--accept-level", level, "--reason",
+                                        f"autopilot: {stop or 'BANK_AS_LOWER'}; completed proof at {level}",
+                                        "--bank-token", ar.bank_token(p, level))])
+            record_hold(pid, f"{stop or 'BANK_AS_LOWER'}: no verified G1 result eligible for automatic banking")
+            return None
+        if ar.is_high(p) and wc.get("verdict") == "EXTEND" and not str(wc.get("next_target") or "").strip():
+            return ("weigh", [ar_cmd("run", pid, "weigh")])
 
     # second (astra) red-team verdicts are not covered by suggest()
     rb = ar.read_json(d / "redteam_b.json") or {}
     doc = ar.proof_doc(p)
-    rb_fresh = bool(rb) and doc is not None and (d / "redteam_b.json").stat().st_mtime >= doc.stat().st_mtime
+    rb_fresh = (g == "G2" and bool(rb) and dict(ar.lineage.run_status(ar, p, "G2")).get("redteam2"))
     if g == "G2" and rb_fresh and rb.get("verdict") == "KILL":
-        hold(pid, "second red-team (astra) KILL verdict — Director review needed")
+        record_hold(pid, "second red-team (astra) KILL verdict — Director review needed")
         return None
     if g == "G2" and rb_fresh and rb.get("verdict") == "REVISE_PROOF":
         s = "address red-team required_fixes"
-    # standard track: a paper that claims to settle a published conjecture/open problem, or aims at L2+, gets one
-    # cold astra audit before leaving G2 (user order 2026-11-26). Its verdict is written as redteam_b.json, so the
-    # existing second-red-team handling applies (KILL -> hold -> automatic Director, REVISE -> repair rounds).
-    if (g == "G2" and s.startswith("ar.py advance") and p.get("track") != "high" and doc is not None
-            and not rb_fresh and needs_cold_audit(p, doc)):
-        return ("cold-audit", [cold_audit_cmd(p, doc)])
     # a REVISE verdict older than the proof note is stale: the repair already happened, so re-check first
     # (verify if verify.json is older than the note, else a fresh red-team), instead of repairing again
     if g == "G2" and "address red-team required_fixes" in s and doc is not None and rep.get("status") == "PROVED":
@@ -461,45 +404,44 @@ def plan(p: dict, st: dict) -> tuple[str, list[list[str]]] | None:
             stale_v = not vj.exists() or vj.stat().st_mtime < doc.stat().st_mtime
             s = f"ar.py run {pid} verify" if stale_v else f"ar.py run {pid} redteam"
 
-    if s.startswith("Director: bank at"):
-        lvl = re.search(r"bank at (L\d)", s)
-        lvl = lvl.group(1) if lvl else "L2"
-        return ("bank", [ar_cmd("set", pid, "--accept-level", lvl, "--reason", "autopilot: weigh says BANK_AS_LOWER")])
-
     if s.startswith("ar.py bench"):
         cmds = bench_plan(p)
         if not cmds:
-            hold(pid, "could not pick two ladder journals for Gate-3 benchmarks")
+            record_hold(pid, "could not pick two ladder journals for Gate-3 benchmarks")
             return None
         return ("bench", cmds)
 
     if "address red-team required_fixes" in s:
+        if int(p.get("g2_repairs", 0)) >= 2:
+            record_hold(pid, "G2 repair budget exhausted")
+            return None
         if pst.get("repairs", 0) == 2:
-            brief = narrow_brief(p)
+            brief = narrow_brief(p, preview=preview)
             if brief:   # third and last round: adopt the scope the red-teams accept instead of re-arguing it
                 pst["repairs"] = 3
                 return ("narrow", [ar_cmd("run", pid, "prove", "--timeout", "7200", "--extra", str(brief))])
         if pst.get("repairs", 0) >= 2:
-            hold(pid, "repair rounds (incl. scope-narrowing) did not clear the red-team")
+            record_hold(pid, "repair rounds (incl. scope-narrowing) did not clear the red-team")
             return None
         pst["repairs"] = pst.get("repairs", 0) + 1
         return ("repair", [ar_cmd("run", pid, "prove", "--timeout", "7200", "--extra", str(REPAIR_BRIEF))])
 
     # verify FAIL also needs a repair round (suggest keeps saying 'verify')
     ver = ar.read_json(d / "verify.json") or {}
-    if g == "G2" and ver.get("verdict") in ("FAIL", "INCONCLUSIVE") and (d / "verify.json").stat().st_mtime >= (ar.proof_doc(p).stat().st_mtime if ar.proof_doc(p) else 0):
-        if pst.get("repairs", 0) >= 2:
-            hold(pid, "two repair rounds did not clear verification")
+    if (g == "G2" and ver.get("verdict") in ("FAIL", "INCONCLUSIVE")
+            and dict(ar.lineage.run_status(ar, p, "G2")).get("verify")):
+        if max(pst.get("repairs", 0), int(p.get("g2_repairs", 0))) >= 2:
+            record_hold(pid, "two repair rounds did not clear verification")
             return None
         pst["repairs"] = pst.get("repairs", 0) + 1
         return ("repair", [ar_cmd("run", pid, "prove", "--timeout", "7200", "--extra", str(REPAIR_BRIEF))])
 
     if s.startswith("Director review of post-draft referee REJECT"):
-        hold(pid, "post-draft referee returned REJECT — Director review needed")
+        record_hold(pid, "post-draft referee returned REJECT — Director review needed")
         return None
     if g == "G4" and "revise manuscript to resolve post-draft referee" in s:
         if pst.get("draft_revisions", 0) >= 2:
-            hold(pid, "two draft revision rounds did not clear post-draft referee major concerns")
+            record_hold(pid, "two draft revision rounds did not clear post-draft referee major concerns")
             return None
         pst["draft_revisions"] = pst.get("draft_revisions", 0) + 1
         return ("draft-revise", [ar_cmd("run", pid, "draft")])
@@ -507,303 +449,716 @@ def plan(p: dict, st: dict) -> tuple[str, list[list[str]]] | None:
     m = re.match(r"ar\.py run (\S+) (\w+)", s)
     if m:
         role = m.group(2)
+        if ar.review_seats.unavailable(AR, role) or review_exhausted(role):
+            return None
         cmds = [ar_cmd("run", pid, role, *(["--timeout", "7200"] if role == "prove" else []))]
-        if "and  ar.py run" in s:
-            cmds.append(ar_cmd("run", pid, "redteam2"))
+        if role == "redteam2" and not ar.is_high(p):
+            return ("cold-audit", [cold_audit_cmd(p)])
         if role == "prove" and ar.is_high(p) and g == "G1":
             # G1 prove on the high track is always followed by a weight check
             cmds.append(ar_cmd("run", pid, "weigh"))
         return (role, cmds)
-    if s.startswith("ar.py advance") and g == "G1" and ar.is_high(p) and not p.get("accept_level"):
-        wc_path = d / "weight_check.json"
-        doc = ar.proof_doc(p)
-        if not wc_path.exists() or not (ar.read_json(wc_path) or {}).get("verdict") or (doc is not None and wc_path.stat().st_mtime < doc.stat().st_mtime):
-            return ("weigh", [ar_cmd("run", pid, "weigh")])
-        wc = ar.read_json(wc_path) or {}
-        if wc.get("verdict") != "L3_READY":
-            # PROVED but not L3_READY: another round toward next_target, or bank at the cap
-            rounds = int(p.get("g1_rounds", 0))
-            mx = int(p.get("max_rounds", ar.HIGH_DEFAULTS["max_rounds"]))
-            if wc.get("verdict") == "BANK_AS_LOWER" or rounds >= mx:
-                lvl = wc.get("projected_level_as_is") or "L2"
-                return ("bank", [ar_cmd("set", pid, "--accept-level", lvl, "--reason",
-                                        f"autopilot: PROVED, weigh {wc.get('verdict')} at round {rounds}/{mx}; bank at {lvl}")])
-            return ("prove", [ar_cmd("run", pid, "prove", "--timeout", "7200"), ar_cmd("run", pid, "weigh")])
     if s.startswith("ar.py advance"):
         return ("advance", [ar_cmd("advance", pid)])
     if s.startswith("ar.py bundle"):
         return ("bundle", [ar_cmd("bundle", pid)])
     if s.startswith("ar.py promote"):
         return None  # reserve projects are promoted by the Director
-    hold(pid, f"unrecognised suggestion: {s}")
+    record_hold(pid, f"unrecognised suggestion: {s}")
     return None
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", type=int, default=8)
-    ap.add_argument("--forever", action="store_true")
-    ap.add_argument("--exclude", default="")
-    ap.add_argument("--poll", type=int, default=60)
-    ap.add_argument("--no-refill", action="store_true", help="do not scout/open new projects when WIP slots are free")
-    ap.add_argument("--ensure", action="store_true",
-                    help="watchdog mode: if an instance is already running, exit quietly without touching anything")
-    args = ap.parse_args()
-    if sys.stderr is None or sys.stdout is None:  # started windowless (pythonw / scheduled task)
-        _con = open(AR / "autopilot_console.log", "a", encoding="utf-8", buffering=1)
-        sys.stdout = sys.stdout or _con
-        sys.stderr = sys.stderr or _con
-    excl0 = {x for x in args.exclude.split(",") if x}
-    # single instance: a second invocation hands everything to the running one (clears the dynamic exclude list)
-    import msvcrt
-    lockf = open(LOCK, "a+")
+def projects(reg: dict):
+    ps = reg["projects"]
+    return ps if isinstance(ps, list) else ps.values()
+
+
+def exclusions(initial: set[str]) -> set[str]:
     try:
-        msvcrt.locking(lockf.fileno(), msvcrt.LK_NBLCK, 1)
-    except OSError:
-        if args.ensure:
-            return 0
-        EXCL_FILE.write_text("", encoding="utf-8")
-        say("another autopilot instance is running: cleared autopilot_exclude.txt so it takes over all projects; exiting")
-        return 0
-    BANK_BRIEF.write_text(BANK_BRIEF_TEXT, encoding="utf-8")
-    REPAIR_BRIEF.write_text(REPAIR_BRIEF_TEXT, encoding="utf-8")
-    st = jload(STATE, {})
-    running: dict[str, tuple[subprocess.Popen, Path, str]] = {}
-    started: dict[str, float] = {}
-    paused_until = 0.0
-    fails: dict[str, int] = st.setdefault("_fails", {})
-    say(f"autopilot start jobs={args.jobs} exclude={sorted(excl0)} (+ {EXCL_FILE.name})")
-    while True:
-        # concurrency follows registry max_jobs (user 2026-11-26: WIP 10), so no supervisor restart is needed
+        return initial | {x.strip() for x in EXCL_FILE.read_text(encoding="utf-8").splitlines() if x.strip()}
+    except FileNotFoundError:
+        return initial
+
+
+@dataclass
+class Job:
+    proc: subprocess.Popen
+    log: Path
+    label: str
+    remaining: deque[list[str]]
+    started: float
+    previous: dict
+
+
+class Scheduler:
+    def __init__(self, args):
+        self.args = args
+        self.initial_exclusions = {x.strip() for x in args.exclude.split(",") if x.strip()}
+        self.state = jload(STATE, {})
+        self.fails = self.state.setdefault("_fails", {})
+        self.running: dict[str, Job] = {}
+        self.external: Counter[str] = Counter()
+        self.job_limit = args.jobs
+        self.launches = 0
+        self.paused_until = 0.0
+        self.quota_paused = False
+        self.shutdown = False
+        self.draining = False
+
+    def save(self) -> None:
+        self.state["_job_limit"] = self.job_limit
+        jsave(STATE, self.state)
+
+    def capacity(self) -> bool:
+        return (len(self.running) + self.external.total() < self.job_limit
+                and (self.args.max_launches is None or self.launches < self.args.max_launches))
+
+    def fail(self, jid: str, label: str, reason: str) -> None:
+        attempts = self.fails[jid] = self.fails.get(jid, 0) + 1
+        say(f"FAIL {jid}/{label} (#{attempts}): {reason}")
+        if attempts >= 3:
+            hold(jid, f"3 consecutive failures, last {label}: {reason}")
+
+    def launch(self, jid: str, label: str, commands: list[list[str]], logdir: Path, previous=None) -> bool:
+        if (ROOT / "session/paused").exists() or not self.capacity() or jid in self.running:
+            return False
         try:
-            args.jobs = max(args.jobs, int(ar.load_reg().get("max_jobs", args.jobs)))
-        except Exception:
-            pass
-        # reap finished jobs
-        for pid, (proc, logf, label) in list(running.items()):
-            if proc.poll() is None:
-                if time.time() - started.get(pid, time.time()) > MAX_JOB_S:
-                    say(f"HUNG {pid}/{label}: alive > {MAX_JOB_S // 3600} h, killing its process tree")
-                    _run_nowin(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-                    try:
-                        proc.wait(timeout=60)
-                    except Exception:
-                        pass
-                continue
-            del running[pid]
-            started.pop(pid, None)
-            txt = logf.read_text(encoding="utf-8", errors="replace") if logf.exists() else ""
-            if "usage limit" in txt.lower():
-                paused_until = time.time() + 600
-                # undo the per-project counters for a run that never happened
-                for k in ("repairs", "bank_rounds"):
-                    if label in ("repair", "narrow", "bank-prove", "bank") and st.get(pid, {}).get(k):
-                        st[pid][k] -= 1
-                say(f"QUOTA: worker backend usage limit during {pid}/{label}; pausing launches")
-            elif (proc.returncode != 0 or "run failed" in txt) and any(k in txt for k in NET_ERRORS):
-                # transient network trouble with the worker backend backend: retry later, do not count toward a HOLD
-                for k in ("repairs", "bank_rounds"):
-                    if label in ("repair", "narrow", "bank-prove", "bank") and st.get(pid, {}).get(k):
-                        st[pid][k] -= 1
-                paused_until = max(paused_until, time.time() + 120)
-                say(f"NET: transient connection error during {pid}/{label}; will retry (not counted as a failure)")
-            elif pid.startswith("_dir_"):
-                tp = pid[5:]
-                tst = st.setdefault(tp, {})
-                n = tst.get("director_rounds", 0) + 1
-                dec = ar.read_json(autodirector.decision_file(tp, n)) or {}
-                if proc.returncode == 0 and dec.get("decision"):
-                    fails[pid] = 0
-                    tst["director_rounds"] = n
-                    autodirector.apply(tp, dec, tst, say)
-                    unhold(tp)
-                else:
-                    fails[pid] = fails.get(pid, 0) + 1
-                    say(f"FAIL {pid}/director rc={proc.returncode} (#{fails[pid]}) log={ar.rel(logf)}")
-                    if fails[pid] >= 3:
-                        autodirector.park(tp, "automatic Director failed 3 times", say,
-                                          human="director worker failed 3 times; hold was: "
-                                          + str(jload(HOLD, {}).get(tp, {}).get("why", "?")))
-                        unhold(tp)
-                        fails[pid] = 0
-            elif proc.returncode != 0 or "run failed" in txt:
-                fails[pid] = fails.get(pid, 0) + 1
-                say(f"FAIL {pid}/{label} rc={proc.returncode} (#{fails[pid]}) log={ar.rel(logf)}")
-                if fails[pid] >= 3:
-                    hold(pid, f"3 consecutive failures, last {label}")
-            else:
-                fails[pid] = 0
-                say(f"DONE {pid}/{label}")
-            jsave(STATE, st)
-
-        if RELOAD.exists():
-            # graceful hand-over to new code: exit now, leave running jobs alive (the next instance sees them via
-            # external_busy and resumes from the files they write); the supervisor/watchdog restarts autopilot.
-            RELOAD.unlink()
-            say(f"RELOAD requested: exiting so the supervisor restarts on new code; {len(running)} job(s) left running")
-            jsave(STATE, st)
-            return 0
-        if time.time() < paused_until:
-            time.sleep(args.poll)
-            continue
-        if paused_until and not running:
-            if not quota_ok():
-                say("QUOTA: still limited; next probe in 10 min")
-                paused_until = time.time() + 600
-                continue
-            paused_until = 0.0
-            say("QUOTA: available again, resuming")
-
-        if free_commit_gb() < MIN_FREE_GB:
-            say(f"MEMORY: only {free_commit_gb():.1f} GB commit available (< {MIN_FREE_GB}); not launching new jobs")
-            mem_since = st.setdefault("_mem_low_since", time.time())
-            if time.time() - mem_since > 1800 and not st.get("_mem_todo"):
-                with autodirector.HUMAN_TODO.open("a", encoding="utf-8") as fh:
-                    fh.write(f"- [{ar.stamp()}] MEMORY: autopilot paused > 30 min, commit available "
-                             f"{free_commit_gb():.1f} GB < {MIN_FREE_GB} GB; close a large program or enlarge the page file" + chr(10))
-                st["_mem_todo"] = True
-                jsave(STATE, st)
-            time.sleep(args.poll * 5)
-            continue
-        if st.pop("_mem_low_since", None) is not None:
-            st.pop("_mem_todo", None)
-            say("MEMORY: enough commit available again, resuming launches")
-        excl = excl0 | {x.strip() for x in (EXCL_FILE.read_text(encoding="utf-8").splitlines() if EXCL_FILE.exists() else []) if x.strip()}
-        reg = ar.load_reg()
-        holds = jload(HOLD, {})
-        launched = 0
-        ext = external_busy()
-
-        def launch(jid: str, label: str, cmds: list[list[str]], logdir: Path) -> None:
-            nonlocal launched
             logdir.mkdir(parents=True, exist_ok=True)
-            logf = logdir / f"{ar.stamp()}_{label}.log"
-            script = " && ".join(subprocess.list2cmdline(c) for c in cmds)
-            proc = subprocess.Popen(script, shell=True, cwd=str(ROOT), stdout=logf.open("w", encoding="utf-8"),
-                                    stderr=subprocess.STDOUT,
-                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            running[jid] = (proc, logf, label)
-            started[jid] = time.time()
-            launched += 1
-            say(f"START {jid}/{label}: {script[:220]}")
-            jsave(STATE, st)
-            time.sleep(3)
+            with tempfile.NamedTemporaryFile(prefix=f"{ar.stamp()}_{label}_", suffix=".log", dir=logdir,
+                                             delete=False) as out:
+                log = Path(out.name)
+                proc = start_process(commands[0], ROOT, out)
+        except OSError as exc:
+            if previous is not None:
+                self.state[jid] = previous
+            self.fail(jid, label, str(exc))
+            return False
+        self.running[jid] = Job(proc, log, label, deque(commands[1:]), time.monotonic(), previous or {})
+        window = getattr(self.args, "rolling_window", None)
+        if window and self.launches % window == 0:
+            say(f"WINDOW {self.launches // window + 1}: first launch {self.launches + 1}, no drain")
+        self.launches += 1
+        say(f"START {jid}/{label}")
+        self.save()
+        return True
 
-        # ---- pipeline refill (user order 2026-11-25): free WIP slots -> scout -> triage -> new projects
-        if not args.no_refill:
-            sc = st.setdefault("_refill", {})
-            scouting = [j for j in running if j.startswith("_scout_")]
-            if sc.get("phase") in ("scouting", "triage") and any(
-                    x.startswith(("scout-", "triage-") ) and x.endswith(Path(sc["dir"]).name.lower()) for x in ext):
-                pass  # workers of this round still alive (e.g. from a previous autopilot instance)
-            elif sc.get("phase") == "scouting" and not scouting:
-                rd = Path(sc["dir"])
-                if any(rd.glob("scout_*.json")) and "_triage" not in holds:
-                    need = max(1, autoscout.need_slots(reg))
-                    (rd / "triage_task.md").write_text(autoscout.triage_task(reg, rd, need), encoding="utf-8")
-                    sc.update(phase="triage", need=need)
-                    launch("_triage", "triage", [autoscout.triage_cmd(rd)], rd)
-                elif not any(rd.glob("scout_*.json")):
-                    say("REFILL: no scout report produced; retry after cooldown")
-                    sc.update(phase=None, cooldown_until=time.time() + autoscout.EMPTY_ROUND_COOLDOWN_S)
-            elif sc.get("phase") == "triage" and "_triage" not in running:
-                rd = Path(sc["dir"])
-                if (rd / "triage.json").exists() and (rd / "triage.json").stat().st_size > 0:
-                    made = autoscout.create_projects(rd, autoscout.need_slots(ar.load_reg()), say)
-                    say(f"REFILL: round {rd.name} done, {len(made)} new project(s): {made}")
-                    sc.update(phase=None, last_round=rd.name,
-                              cooldown_until=0 if made else time.time() + autoscout.EMPTY_ROUND_COOLDOWN_S)
-                    reg = ar.load_reg()
-                elif "_triage" not in holds:
-                    sc.update(phase="scouting")   # triage failed: relaunch it next loop (3 failures -> HOLD)
-                jsave(STATE, st)
-            # free slot + a RESERVE project waiting -> promote it at once (scouting yields ~1 project per round)
-            reserves = [q for q in (reg["projects"] if isinstance(reg["projects"], list) else reg["projects"].values())
-                        if q["stage"] == "RESERVE" and not q.get("parked_by_user")]
-            if reserves and autoscout.need_slots(reg) > 0:
-                reserves.sort(key=lambda q: (ar.domain_bucket(q.get("domain")) == autoscout.COMB_KEY,
-                                             q.get("track") != "high"))
-                q = reserves[0]
-                out = _run_nowin(ar_cmd("promote", q["id"]), capture_output=True, text=True, encoding="utf-8", errors="replace")
-                say(f"REFILL: promoted reserve {q['id']} rc={out.returncode}")
-                if out.returncode != 0:
-                    _run_nowin(ar_cmd("set", q["id"], "--notes", "autopilot: promote failed; " + (out.stdout or "")[-200:]),
-                               capture_output=True)
-                    q["parked_by_user"] = True   # do not retry this loop
-                reg = ar.load_reg()
-            if (not sc.get("phase") and time.time() >= sc.get("cooldown_until", 0)
-                  and autoscout.need_slots(reg) > 0 and time.time() >= paused_until):
-                rd = autoscout.new_round_dir()
-                buckets = autoscout.pick_buckets(reg, sc.get("recent", []))
-                sc.update(phase="scouting", dir=str(rd), started=now(),
-                          recent=(sc.get("recent", []) + [b[0] for b in buckets])[-8:])
-                say(f"REFILL: {autoscout.need_slots(reg)} free slot(s); scouting round {rd.name} "
-                    f"buckets={[b[0] for b in buckets]}")
-                for b in buckets:
-                    (rd / f"task_{b[0]}.md").write_text(autoscout.scout_task(reg, b), encoding="utf-8")
-                    launch(f"_scout_{b[0]}", "scout", [autoscout.scout_cmd(rd, b)], rd)
-        # ---- automatic Director (user order 2026-11-26): no hold waits for a human
-        byid = {q["id"]: q for q in (reg["projects"] if isinstance(reg["projects"], list) else reg["projects"].values())}
-        for hid, h in list(holds.items()):
-            try:
-                hts = datetime.strptime(h.get("ts", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
-            except ValueError:
-                hts = time.time()
+    def reap(self) -> None:
+        for jid, job in list(self.running.items()):
+            rc = job.proc.poll()
+            timed_out = rc is None and time.monotonic() - job.started > MAX_JOB_S
+            if rc is None and not timed_out:
+                continue
+            stop_process(job.proc)
+            with job.log.open("rb") as log:
+                log.seek(max(0, job.log.stat().st_size - 65536))
+                output = log.read().decode("utf-8", errors="replace").lower()
+            failed = timed_out or rc != 0 or any(line.startswith("run failed (") for line in output.splitlines())
+            if job.label == "reopen" and rc == 1 and "reopened " in output:
+                failed = False  # ar.cmd_advance reports invalidation as non-advancement
+            if (ROOT / "session/paused").exists():
+                self.draining = True
+            offline = cli_offline(ROOT)
+            if not failed and job.remaining and (offline or self.draining or RELOAD.exists()):
+                if job.remaining[0][-1] == "weigh":
+                    self.state.setdefault(jid,{})["resume_weigh"] = True
+            if not failed and job.remaining and not offline and not self.draining and not RELOAD.exists():
+                try:
+                    with job.log.open("ab") as log:
+                        job.proc = start_process(job.remaining.popleft(), ROOT, log)
+                    continue
+                except OSError as exc:
+                    self.fail(jid, job.label, str(exc))
+                    del self.running[jid]
+                    continue
+            del self.running[jid]
+            if failed and (unclaimed := unclaimed_offer(ROOT, job.log.name)):
+                if not jid.startswith("_"):
+                    if unclaimed == "weigh" and job.label == "prove":
+                        # The preceding proof was delivered and must not run twice.
+                        self.state.setdefault(jid, {})["resume_weigh"] = True
+                    else:
+                        self.state[jid] = job.previous
+                say(f"DEFER {jid}/{unclaimed}: no assignment, no research attempt charged")
+                self.paused_until = max(self.paused_until, time.monotonic() + 5)
+                self.save()
+                continue
+            if (not timed_out and rc == ar.review_seats.DEFERRED
+                    and job.label in ("redteam", "redteam2", "cold-audit", "director-next")):
+                self.state[jid] = job.previous
+                say(f"DEFER {jid}: cold seat unavailable or unclaimed, no research attempt charged")
+                self.save()
+                continue
+            if (not timed_out and job.label in ("precedent", "bench", "director-crossref")
+                    and rc in (precedent_gate.TEMPFAIL, precedent_gate.NO_MATCH)
+                    and "crossref" in output):
+                if rc == precedent_gate.TEMPFAIL:
+                    self.state[jid] = job.previous
+                    say(f"DEFER {jid}: Crossref busy or cooling down, see {job.log}")
+                else:
+                    self.state[jid].pop("director_next", None)
+                    hold(jid, f"No usable Crossref results, review query and evidence in {job.log}")
+            elif failed and ("usage limit" in output or any(err.lower() in output for err in NET_ERRORS)):
+                if not jid.startswith("_"):
+                    self.state[jid] = job.previous
+                self.discard_refill_output(jid)
+                quota = "usage limit" in output
+                self.quota_paused |= quota
+                self.paused_until = max(self.paused_until, time.monotonic() + (600 if quota else 120))
+                say(f"{'QUOTA' if quota else 'NET'}: pausing launches after {jid}/{job.label}")
+            else:
+                reason = "process timed out" if timed_out else f"exit {rc}"
+                try:
+                    complete = self.complete(jid, job.label) if not failed else False
+                except (Exception, SystemExit) as exc:
+                    # A single post-processing failure must not terminate unrelated live offers.
+                    complete = False
+                    reason = f"{type(exc).__name__}: {exc}"
+                if complete:
+                    self.fails[jid] = 0
+                    say(f"DONE {jid}/{job.label}")
+                else:
+                    self.discard_refill_output(jid)
+                    self.fail(jid, job.label, f"{reason}; log={ar.rel(job.log)}")
+            self.save()
+
+    def discard_refill_output(self, jid: str) -> None:
+        sc = self.state.get("_refill", {})
+        if sc.get("dir") and (jid == "_triage" or jid.startswith("_scout_")):
+            name = "triage.json" if jid == "_triage" else f"scout_{jid.removeprefix('_scout_')}.json"
+            (Path(sc["dir"]) / name).unlink(missing_ok=True)
+
+    def complete(self, jid: str, label: str) -> bool:
+        if jid.startswith("_dir_"):
+            pid = jid.removeprefix("_dir_")
+            pst = self.state.setdefault(pid, {})
+            rounds = pst.get("director_rounds", 0)
+            decision = autodirector.read_decision(pid, rounds + 1)
+            if not decision:
+                return False
+            if not autodirector.apply(pid, decision, pst, say):
+                return False
+            pst["director_rounds"] = rounds + 1
+            unhold(pid)
+        elif label in ("director-next", "director-crossref"):
+            self.state[jid].pop("director_next", None)
+        elif label == "scout":
+            sc = self.state["_refill"]
+            return jid.removeprefix("_scout_") in autoscout.valid_scout_reports(Path(sc["dir"]))
+        elif label == "triage":
+            return self.accept_triage(Path(self.state["_refill"]["dir"]))
+        return True
+
+    def refill(self, reg: dict, excl: set[str], holds: dict) -> None:
+        sc = self.state.setdefault("_refill", {})
+        need = autoscout.need_slots(reg)
+        if need and l4_flow.enabled():
+            blocked = excl | holds.keys() | self.external.keys() | self.running.keys()
+            if resumed := l4_flow.resume_screening(blocked):
+                say(f"Independent citation check due for {resumed}, restored previous stage")
+                return
+        if paper_flow.enabled() and any(p.get("paper_decisions") and not p.get("paper_child")
+                                        for p in reg["projects"]):
+            child = paper_flow.admit(excl | holds.keys() | self.external.keys() | self.running.keys())
+            if child:
+                say(f"Standalone theorem: {child} starts at SCOUT, all gates pending")
+                return
+        if need and l4_flow.enabled():
+            blocked = excl | holds.keys() | self.external.keys() | self.running.keys()
+            blocked.update(jid.removeprefix("_dir_") for jid in list(blocked) if jid.startswith("_dir_"))
+            child = l4_flow.admit_extension(blocked)
+            if child:
+                say(f"L4: admitted {child} with all gates pending")
+                return
+        if sc.get("phase") in {"scouting", "triage"}:
+            # Preserve completed reports while another admission occupies the
+            # last slot. No retries or new triage work until a vacancy returns.
+            if not need:
+                return
+            rd = Path(sc["dir"])
+            if any(key.startswith(("scout-", "triage-")) and key.endswith(rd.name.lower()) for key in self.external):
+                return
+            if sc["phase"] == "triage" and "_triage" not in self.running:
+                if self.accept_triage(rd):
+                    return
+                if "_triage" in holds:
+                    self.finish_refill(rd, cooldown=True)
+                    return
+                sc["phase"] = "scouting"
+            if sc["phase"] != "scouting":
+                return
+            reports = autoscout.valid_scout_reports(rd)
+            pending = [b for b in sc.get("buckets", []) if b[0] not in reports and f"_scout_{b[0]}" not in holds]
+            if l4_flow.enabled() and not sc.get("targets"):
+                sc["targets"] = self.scout_targets(reg, pending)
+            for bucket in pending:
+                jid = f"_scout_{bucket[0]}"
+                if self.capacity() and jid not in self.running:
+                    task = autoscout.scout_task(reg, bucket)
+                    if period := sc.get("source_period"):
+                        task += (f"\nUse open questions first {period} for this independent search. "
+                                 "Check later work up to the present without date restrictions. "
+                                 "Exclude all problems already in the portfolio. Empty results are welcome.\n")
+                    target = sc.get("targets", {}).get(bucket[0])
+                    if target:
+                        task += (f"\nGive priority to credible {target} full results. A different L3+ "
+                                 "target or no candidate is preferable to inflating a level.\n")
+                    (rd / f"task_{bucket[0]}.md").write_text(task, encoding="utf-8")
+                    self.launch(jid, "scout", [autoscout.scout_cmd(rd, bucket)], rd)
+            if pending or any(jid.startswith("_scout_") for jid in self.running):
+                return
+            if all(report.get("candidates") == [] for report in reports.values()) or "_triage" in holds:
+                self.finish_refill(rd, cooldown=True)
+                return
+            if self.capacity():
+                task = autoscout.triage_task(reg, rd, need)
+                if l4_flow.enabled():
+                    levels = self.tracks(reg)
+                    counts = Counter(levels[q["id"]] for q in projects(reg) if ar.in_wip(q))
+                    task += (f"\nEffective portfolio {dict(counts)}, target {track_budget.quotas(reg['wip_limit'])}. "
+                             "Prefer unmet levels among equally credible choices. Never inflate tiers.\n")
+                (rd / "triage_task.md").write_text(task, encoding="utf-8")
+                if self.launch("_triage", "triage", [autoscout.triage_cmd(rd)], rd):
+                    sc["phase"] = "triage"
+            return
+        if not need or not self.capacity():
+            return
+        reserves = [q for q in projects(reg) if q["stage"] == "RESERVE" and not q.get("parked_by_user")
+                    and not {q["id"], "_dir_" + q["id"], "_review_" + q["id"], "director-" + q["id"],
+                             "coldaudit-" + q["id"]}.intersection(excl | holds.keys() | self.external.keys() | self.running.keys())]
+        if reserves:
+            reserves.sort(key=lambda q: (not q.get("deferred_for"), ar.domain_bucket(q.get("domain")) == autoscout.COMB_KEY,
+                                         q.get("track") != "high"))
+            pid = reserves[0]["id"]
+            self.launch(pid, "promote", [ar_cmd("promote", pid)], ar.rundir(pid) / "autopilot")
+            return
+        request = AR / "refill_request.json"
+        if request.exists() and not sc.get("periods"):
+            # Save before consuming the marker. A crash between these steps
+            # must not replay the same expansion twice.
+            payload = jload(request, {})
+            if payload and sc.get("request_id") != payload["id"]:
+                sc.update(request_id=payload["id"], periods=payload["periods"][:3])
+                self.save()
+            request.unlink(missing_ok=True)
+        if not any(job.label == "promote" for job in self.running.values()) and (
+                sc.get("periods") or time.time() >= sc.get("cooldown_until", 0)):
+            rd = autoscout.new_round_dir()
+            buckets = autoscout.pick_buckets(reg, sc.get("recent", []))
+            if not buckets:
+                self.finish_refill(rd, cooldown=True)
+                return
+            period = sc["periods"].pop(0) if sc.get("periods") else None
+            if period:
+                buckets = buckets[:need]
+                (rd / "source_period.txt").write_text(period, encoding="utf-8")
+            sc.update(phase="scouting", source_period=period, targets={}, dir=str(rd), buckets=buckets, started=now(),
+                      recent=(sc.get("recent", []) + [b[0] for b in buckets])[-8:])
+            self.save()
+            self.refill(reg, excl, holds)
+
+    def accept_triage(self, rd: Path) -> bool:
+        if not autoscout.read_triage(rd):
+            return False
+        need = autoscout.need_slots(ar.load_reg())
+        if not need:
+            return True  # Delivery succeeded. Keep phase=triage for deferred admission.
+        made = autoscout.create_projects(rd, need, say)
+        if not made and not autoscout.need_slots(ar.load_reg()):
+            return True  # Lost the last slot under the admission lock.
+        say(f"REFILL: round {rd.name} finished with {len(made)} new projects")
+        self.finish_refill(rd, cooldown=not made)
+        return True
+
+    def finish_refill(self, rd: Path, *, cooldown: bool) -> None:
+        self.state["_refill"].update(phase=None, last_round=rd.name,
+                                     cooldown_until=time.time() + autoscout.EMPTY_ROUND_COOLDOWN_S if cooldown else 0)
+
+    def direct(self, reg: dict, excl: set[str], holds: dict) -> None:
+        byid = {q["id"]: q for q in projects(reg)}
+        for hid, entry in holds.items():
             if hid.startswith("_"):
-                if time.time() - hts > PSEUDO_HOLD_TTL_S:
+                try:
+                    since = datetime.strptime(entry["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+                except (KeyError, ValueError):
+                    continue
+                if time.time() - since > PSEUDO_HOLD_TTL_S:
                     unhold(hid)
-                    fails[hid] = 0
-                    say(f"HOLD expired for pseudo-job {hid}")
+                    self.fails[hid] = 0
+                    say(f"HOLD expired for {hid}")
                 continue
             q = byid.get(hid)
-            if q is None or q["stage"] not in ar.ACTIVE | {"SCOUT"}:
+            if q is None or q["stage"] not in ar.ACTIVE | {"SCOUT", "RESERVE"}:
                 unhold(hid)
                 continue
-            if hid in excl or hid in running or hid in ext or f"_dir_{hid}" in running or f"director-{hid}" in ext:
+            jid = f"_dir_{hid}"
+            if (hid in excl or q.get("parked_by_user") or hid in self.running or hid in self.external
+                    or jid in self.running or f"director-{hid}" in self.external or q["stage"] == "RESERVE"):
                 continue
-            hst = st.setdefault(hid, {})
-            n = hst.get("director_rounds", 0)
-            if n >= autodirector.MAX_ROUNDS:
-                autodirector.park(hid, f"hold after {n} automatic Director rounds: {h.get('why', '')}", say,
-                                  human=f"parked after {n} director rounds; last hold: {h.get('why', '')}")
-                unhold(hid)
-                continue
-            if sum(j.startswith("_dir_") for j in running) >= MAX_DIRECTORS or len(running) >= args.jobs:
-                continue
-            loglines = [ln for ln in (AR / "autopilot.log").read_text(encoding="utf-8", errors="replace")
-                        .splitlines()[-3000:] if hid in ln]
-            tf = autodirector.task(q, h.get("why", ""), loglines, n)
-            launch(f"_dir_{hid}", "director", [autodirector.cmd(hid, tf)], autodirector.workdir(hid))
-        holds = jload(HOLD, {})
+            try:
+                if ar.suggest(q).startswith("speed test solved"):
+                    reason = "G0 speed test claims a proof. Independently check novelty, depth and track before resuming."
+                    if (AR / "require_priority_review").is_file():
+                        import review_routes
+                        autodirector.park(hid, review_routes.PROOF_PARK, say)
+                    else:
+                        autodirector.park(hid, reason, say, human=reason)
+                    unhold(hid)
+                    continue
+                rounds = self.state.setdefault(hid, {}).get("director_rounds", 0)
+                if rounds >= autodirector.MAX_ROUNDS or self.fails.get(jid, 0) >= 3:
+                    reason = f"automatic Director exhausted its attempts; last hold: {entry.get('why', '')}"
+                    autodirector.park(hid, reason, say, human=reason)
+                    unhold(hid)
+                    continue
+                if not self.capacity() or sum(j.startswith("_dir_") for j in self.running) >= MAX_DIRECTORS:
+                    continue
+                with LOG.open(encoding="utf-8", errors="replace") as logf:
+                    loglines = [line for line in deque(logf, maxlen=3000) if hid in line]
+                tf = autodirector.task(q, entry.get("why", ""), loglines, rounds)
+                autodirector.decision_file(hid, rounds + 1).unlink(missing_ok=True)
+                self.launch(jid, "director", [autodirector.cmd(hid, tf)], autodirector.workdir(hid))
+            except (OSError, ValueError, RuntimeError, SystemExit) as exc:
+                self.fail(jid, "director", str(exc))
 
-        for p in reg["projects"] if isinstance(reg["projects"], list) else reg["projects"].values():
+    def schedule_reviews(self, reg: dict, excl: set[str], holds: dict) -> None:
+        # Same capacity and process accounting as other jobs. Parked proofs
+        # consume reviewer slots, never a new research slot or a gate pass.
+        if not (AR / "require_priority_review").is_file():
+            return
+        import review_routes
+        for p in sorted(projects(reg), key=paper_flow.rank):
+            if not self.capacity():
+                return
             pid = p["id"]
-            if pid in running or pid in excl or pid in holds or pid in ext or len(running) >= args.jobs:
+            jid = "_review_" + pid
+            if (p.get("stage") != "PARKED_BLOCKED" or p.get("parked_by_user")
+                    or any(k in group for k in (pid, jid, "_dir_" + pid)
+                           for group in (excl, holds, self.running, self.external))):
                 continue
-            if p.get("parked_by_user"):
+            try:
+                module = review_routes.route(p, ar.HIST)
+                if module:
+                    self.launch(jid, module, [[PY, str(AR / (module + ".py")), "--project", pid]],
+                                ar.rundir(pid) / "autopilot")
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+                self.fail(jid, "review", str(exc))
+
+    def tracks(self, reg):
+        tracks = {}
+        for p in projects(reg):
+            if p["stage"] in ar.PIPELINE and not ar.waiting_review(p):
+                try:
+                    tracks[p["id"]] = l4_flow.track(p)
+                    if (tracks[p["id"]] != "L5" and p["id"] not in self.running and p["stage"] in {"GATE1_MVP","GATE2_VERIFY"}
+                            and l4_flow.allowed(p,"upgrade") and not l4_flow.cached(p,"upgrade")
+                            and not l4_flow.disputed(p)):
+                        tracks[p["id"]] = "L4"
+                except (KeyError, TypeError, OSError, ValueError):
+                    tracks[p["id"]] = "L3"  # plan checks the receipt before any work
+        return tracks
+
+    def scout_targets(self, reg, buckets):
+        tracks = self.tracks(reg)
+        counts = Counter(tracks[p["id"]] for p in projects(reg) if ar.in_wip(p))
+        targets = {}
+        for key, _ in buckets:
+            target = track_budget.choose(max(reg["wip_limit"], counts.total() + 1), counts,
+                                         ("L3", "L4", "L5"))
+            counts[target] += 1
+            targets[key] = target
+        return targets
+
+    def occupied(self, tracks):
+        targets = self.state.get("_refill", {}).get("targets", {})
+        def level(jid):
+            if jid.startswith("_scout_"):
+                return targets.get(jid[7:], "support")
+            if jid in self.running and self.running[jid].label == "l4-upgrade":
+                return "L4"
+            return tracks.get(jid.removeprefix("_dir_"), "support")
+        return Counter(level(k) for k in [*self.running, *self.external.elements()])
+
+    def ordered(self, reg, excl, holds):
+        if not l4_flow.enabled():
+            yield from projects(reg)
+            return
+        tracks = self.tracks(reg)
+        queues = {}
+        for p in projects(reg):
+            pid = p["id"]
+            if pid in tracks and pid not in self.running and pid not in excl and pid not in holds:
+                queues.setdefault(tracks[pid], []).append(p)
+        # The least recently served project wins within its lane. Recalculate after
+        # every attempt because a cooldown, lock or hold may have consumed no slot.
+        for items in queues.values():
+            items.sort(key=lambda p: (paper_flow.rank(p), self.state.get(p["id"], {}).get("served", 0)), reverse=True)
+        while self.capacity() and queues:
+            occupied = self.occupied(tracks)
+            available = self.job_limit - occupied.pop("support", 0)
+            if available < 3:
+                # Zero integer quotas must still receive time in small pools.
+                served = self.state.setdefault("_lane_launches", {})
+                # Bound the compensation after long runs of borrowed capacity.
+                if sum(served.values()) >= 20:
+                    served.clear()
+                lane = min(queues, key=lambda x: served.get(x, 0) / track_budget.quotas(20)[x])
+            else:
+                lane = track_budget.choose(available, occupied, queues)
+            chosen = queues[lane].pop()
+            yield chosen
+            if available < 3 and chosen["id"] in self.running:
+                served[lane] = served.get(lane,0)+1
+            if not queues[lane]:
+                del queues[lane]
+        used = self.occupied(tracks)
+        self.state["_tracks"] = dict(targets=track_budget.quotas(self.job_limit),
+                                     effective=track_budget.quotas(max(0,self.job_limit-used["support"])),
+                                     occupied=dict(used), projects=tracks, ts=now())
+
+    def reconcile_reviews(self, reg, excl, holds):
+        """Move only model-blocked G2 tasks off WIP. Never skip a stage.
+
+        Re-enter in FIFO order before refill. A changed proof takes the ordinary
+        reopening path once a slot is available. No live offer may be displaced.
+        """
+        if not ar.review_seats.enabled(AR):
+            return reg
+        busy = set(self.running) | set(self.external) | set(excl) | set(holds)
+        def movable(p):
+            pid = p["id"]
+            return (p["stage"] == "GATE2_VERIFY" and not p.get("parked_by_user")
+                    and not busy.intersection({pid, "_dir_"+pid, "_review_"+pid,
+                                               "director-"+pid, "coldaudit-"+pid}))
+        def model_block(p):
+            # plan() can legitimately prefer verification/repair or an outstanding
+            # scope check over the review suggested by ar.py.
+            suggestion = ar.suggest(p)
+            for role in ar.review_seats.MODELS:
+                if (suggestion.split()[:4] == ["ar.py", "run", p["id"], role]
+                        and ar.review_seats.unavailable(AR, role)
+                        and plan(p, copy.deepcopy(self.state), preview=True) is None):
+                    return role
+            return None
+        if not any(movable(p) for p in projects(reg)):
+            return reg
+        candidates = {}
+        for p in projects(reg):
+            if not movable(p):
                 continue
-            pl = plan(p, st)
-            if not pl:
+            wait = ar.review_seats.model_policy.wait_route(p)
+            if wait and wait != p["review_wait"]:
+                # Only an idle wait is movable. Existing ticket bindings never change.
+                candidates[p["id"]] = (p, None)
                 continue
-            label, cmds = pl
-            # generic no-progress detector: the same step relaunched with an unchanged project state is a loop
-            pst = st.setdefault(pid, {})
-            fp = progress_fp(p)
-            hist = pst.setdefault("launch_hist", [])
-            if sum(1 for x in hist if x == [label, fp]) >= LOOP_REPEATS:
-                hold(pid, f"no progress: '{label}' launched {LOOP_REPEATS} times with an unchanged project state (tooling loop?)")
-                pst["launch_hist"] = []
+            if wait and ar.review_seats.unavailable(AR, wait["role"]):
                 continue
-            hist.append([label, fp])
-            pst["launch_hist"] = hist[-12:]
-            launch(pid, label, cmds, ar.rundir(pid) / "autopilot")
-        if not running and not launched:
-            if args.forever:
-                time.sleep(args.poll * 5)
+            try:
+                role = model_block(p)
+                if role or ar.waiting_review(p):
+                    candidates[p["id"]] = (p, role)
+            except (OSError, ValueError, KeyError, TypeError):
+                continue  # normal scheduling handles malformed inputs
+        if not candidates:
+            return reg
+        changes = []
+        with ar.reg_lock():
+            fresh = ar.load_reg()
+            waiting = sum(ar.waiting_review(p) for p in projects(fresh))
+            bound = int(fresh.get("review_wait_limit", fresh["wip_limit"]))
+            queue, blocked = [], []
+            for p in projects(fresh):
+                if p["id"] not in candidates:
+                    continue
+                old, role = candidates[p["id"]]
+                if p != old or not movable(p):
+                    continue
+                if ar.waiting_review(p):
+                    route = ar.review_seats.model_policy.wait_route(p)
+                    if route != p["review_wait"]:
+                        p["review_wait"] = route
+                        changes.append(("review_rerouted", p["id"], route))
+                    if not role and not ar.review_seats.unavailable(AR, route["role"]):
+                        queue.append(p)
+                elif role and ar.review_seats.unavailable(AR, role):
+                    blocked.append((p, role))
+            # Swap in one registry write, even when both limits are saturated.
+            queue.sort(key=lambda p: str(p["review_wait"].get("since") or ""))
+            spare = max(0, bound - waiting)
+            room = int(fresh["wip_limit"]) - sum(ar.in_wip(p) for p in projects(fresh))
+            swaps = max(0, len(queue) + min(room, 0) - max(0, waiting - bound))
+            for p, role in blocked[:spare + swaps]:
+                p["review_wait"] = dict(role=role, model=ar.review_seats.MODELS[role], since=ar.now())
+                changes.append(("review_wait", p["id"], p["review_wait"]))
+            for p in queue[:autoscout.need_slots(fresh)]:
+                changes.append(("review_resumed", p["id"], p.pop("review_wait")))
+            if changes:
+                ar.save_reg(fresh)
+                for event, pid, meta in changes:
+                    ar.log(event, pid, **meta)
+                    say(f"{event} {pid} {meta['model']}")
+            return fresh
+
+    def schedule_projects(self, reg: dict, excl: set[str], holds: dict) -> None:
+        for p in self.ordered(reg, excl, holds):
+            if ar.waiting_review(p):
                 continue
-            say("autopilot idle: nothing runnable (see autopilot_hold.json for items needing the Director)")
+            if not self.capacity():
+                break
+            pid = p["id"]
+            if (pid in self.running or pid in excl or pid in holds or pid in self.external
+                    or f"coldaudit-{pid}" in self.external or f"director-{pid}" in self.external or p.get("parked_by_user")):
+                continue
+            previous = copy.deepcopy(self.state.get(pid, {}))
+            try:
+                planned = plan(p, self.state)
+                if not planned:
+                    continue
+                label, commands = planned
+                if commands and len(commands[0]) >= 3 and commands[0][2] in {"precedent", "bench"}:
+                    if precedent_gate.cooling_down() or any(
+                            j.label in {"precedent", "bench", "director-crossref"} for j in self.running.values()):
+                        self.state[pid] = previous
+                        continue
+                    if label == "director-next":
+                        label = "director-crossref"
+                pst = self.state[pid]
+                fp = progress_fp(p)
+                hist = pst.setdefault("launch_hist", [])
+                if hist.count([label, fp]) >= LOOP_REPEATS:
+                    hold(pid, f"no progress after {LOOP_REPEATS} attempts at {label}")
+                    pst["launch_hist"] = []
+                    continue
+                pst["launch_hist"] = (hist + [[label, fp]])[-12:]
+                if self.launch(pid, label, commands, ar.rundir(pid) / "autopilot", previous):
+                    pst["served"] = time.time()
+            except (OSError, ValueError, RuntimeError, SystemExit, KeyError, TypeError) as exc:
+                self.state[pid] = previous
+                self.fail(pid, "plan", str(exc))
+
+    def run(self) -> int:
+        say(f"autopilot start jobs={self.args.jobs} exclude={sorted(self.initial_exclusions)}")
+        draining = False
+        while not self.shutdown:
+            if (ROOT / "session/paused").exists():
+                self.shutdown = True
+                break
+            self.reap()
+            if RELOAD.exists():
+                RELOAD.unlink(missing_ok=True)
+                draining = self.draining = True
+                say(f"RELOAD requested: draining {len(self.running)} jobs")
+            if draining or (self.args.max_launches is not None and self.launches >= self.args.max_launches):
+                if not self.running:
+                    if "_tracks" in self.state:
+                        self.state["_tracks"].update(occupied={}, ts=now())
+                        self.save()
+                    return 0
+            elif time.monotonic() >= self.paused_until and not cli_offline(ROOT):
+                available = free_commit_gb()
+                if available < self.args.min_free_gb:
+                    say(f"MEMORY: {available:.1f} GiB available; launch threshold is {self.args.min_free_gb:.1f} GiB")
+                    if not self.running and not self.args.forever:
+                        return 0
+                else:
+                    own = {job.proc.pid for job in self.running.values()}
+                    self.external = Counter(external_busy(AR, own))
+                    reg = ar.load_reg()
+                    try:
+                        self.job_limit = min(self.args.jobs, max(0, int(reg.get("max_jobs", self.args.jobs))))
+                    except (OverflowError, TypeError, ValueError):
+                        self.job_limit = self.args.jobs
+                    if self.quota_paused and not self.running and self.capacity():
+                        self.quota_paused = not quota_ok()
+                        self.paused_until = time.monotonic() + 600 if self.quota_paused else 0
+                        say("QUOTA: still limited" if self.quota_paused else "QUOTA: resuming launches")
+                    if not self.quota_paused:
+                        excl = exclusions(self.initial_exclusions)
+                        holds = jload(HOLD, {})
+                        reg = self.reconcile_reviews(reg, excl, holds)
+                        if not self.args.no_refill and "_refill" not in holds and self.capacity():
+                            try:
+                                self.refill(reg, excl, holds)
+                                self.fails["_refill"] = 0
+                                reg = ar.load_reg()
+                            except (OSError, ValueError, RuntimeError, SystemExit, KeyError, TypeError) as exc:
+                                self.fail("_refill", "refill", str(exc))
+                        self.direct(reg, excl, holds)
+                        before = jload(HOLD, {})
+                        fresh = ar.load_reg()
+                        self.schedule_reviews(fresh, excl, before)
+                        self.schedule_projects(fresh, excl, before)
+                        self.save()
+                        if not self.running and not self.external and not self.args.forever:
+                            # A new hold needs a Director pass. Parking can free a refill slot.
+                            if jload(HOLD, {}).keys() - before.keys():
+                                continue
+                            if not self.args.no_refill and autoscout.need_slots(ar.load_reg()) > autoscout.need_slots(reg):
+                                continue
+                            say("autopilot idle: no jobs launched in this pass")
+                            return 0
+            wake_at = time.monotonic() + self.args.poll
+            while not self.shutdown and time.monotonic() < wake_at:
+                time.sleep(min(0.25, max(0, wake_at - time.monotonic())))
+        return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["review-relay"]:
+        if __package__:
+            from . import review_relay
+        else:
+            import review_relay
+        return review_relay.main(argv[1:])
+    ap = argparse.ArgumentParser(epilog="For the isolated review queue use: autopilot.py review-relay --help")
+    ap.add_argument("--jobs", type=int, default=8, help="maximum concurrent jobs including refill and Director")
+    ap.add_argument("--forever", action="store_true")
+    ap.add_argument("--rolling-window", type=int, help="log windows without draining active jobs")
+    ap.add_argument("--exclude", default="")
+    ap.add_argument("--poll", type=float, default=60)
+    ap.add_argument("--min-free-gb", type=float, default=MIN_FREE_GB, help="minimum available memory in GiB")
+    ap.add_argument("--no-refill", action="store_true", help="do not scout or open projects")
+    ap.add_argument("--ensure", action="store_true", help="exit quietly if another instance is running")
+    ap.add_argument("--dry-run", action="store_true", help="show existing projects' next actions without writes or workers")
+    ap.add_argument("--max-launches", type=int, help="drain and stop after launching this many jobs")
+    args = ap.parse_args(argv)
+    if args.jobs < 1 or not 0 < args.poll < float("inf") or not 0 <= args.min_free_gb < float("inf"):
+        ap.error("--jobs and --poll must be positive, and --min-free-gb must be nonnegative")
+    if args.rolling_window is not None and (args.rolling_window < 1 or args.max_launches is not None):
+        ap.error("--rolling-window must be positive and cannot be combined with --max-launches")
+    if args.max_launches is not None and args.max_launches < 1:
+        ap.error("--max-launches must be positive")
+    if args.dry_run:
+        state = jload(STATE, {})
+        skip = exclusions({x.strip() for x in args.exclude.split(",") if x.strip()}) | jload(HOLD, {}).keys()
+        for p in projects(ar.load_reg()):
+            if p["id"] not in skip and not p.get("parked_by_user"):
+                action = plan(p, state, preview=True)
+                print(f"{p['id']}: {action[0] if action else ar.suggest(p)}")
+        return 0
+    with instance_lock(LOCK) as acquired:
+        if not acquired:
+            if not args.ensure:
+                print("another autopilot instance is running", file=sys.stderr)
             return 0
-        time.sleep(args.poll)
+        if sys.stderr is None or sys.stdout is None:
+            console = (AR / "autopilot_console.log").open("a", encoding="utf-8", buffering=1)
+            sys.stdout = sys.stdout or console
+            sys.stderr = sys.stderr or console
+        scheduler = Scheduler(args)
+
+        def shutdown(_signum, _frame):
+            scheduler.shutdown = True
+
+        old_sigterm = signal.signal(signal.SIGTERM, shutdown)
+        old_sigint = signal.signal(signal.SIGINT, shutdown)
+        try:
+            return scheduler.run()
+        finally:
+            signal.signal(signal.SIGTERM, old_sigterm)
+            signal.signal(signal.SIGINT, old_sigint)
+            for job in scheduler.running.values():
+                stop_process(job.proc)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,21 @@
     "gaps_to_L3": { "type": "array", "items": { "type": "string" } },
     "next_target": { "type": "string" },
     "comparable_l3_papers": { "type": "array", "items": { "type": "string" } },
-    "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] }
+    "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "progress": {
+      "description": "Independent G1 progress check. Older weight reports may lack this field.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "delta", "evidence", "check", "remaining_gap", "next_test", "falsifier"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["THEOREM", "COUNTEREXAMPLE", "CORE_GAP", "NONE"] },
+        "delta": { "type": "string", "maxLength": 1600 },
+        "evidence": { "type": "string", "maxLength": 1600 },
+        "check": { "type": "string", "maxLength": 2400 },
+        "remaining_gap": { "type": "string", "maxLength": 1200 },
+        "next_test": { "type": "string", "maxLength": 1200 },
+        "falsifier": { "type": "string", "maxLength": 1200 }
+      }
+    }
   }
 }

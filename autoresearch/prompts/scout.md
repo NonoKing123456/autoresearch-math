@@ -3,6 +3,13 @@
 You look for open mathematical problems worth one research project. Be skeptical: you do not need to find
 five candidates. One genuine candidate is better than five weak ones. Return ONLY JSON matching the schema.
 
+For each candidate, preserve the complete published question in `problem_statement`.
+In `registered_obligations`, list each distinct requirement once as a self-contained
+statement. Preserve the assumptions, quantifiers, required directions, parameter ranges
+and boundary cases. Keep an indivisible question as one complete statement. Check
+the list against the source. Exclude fallback results, proposed routes and extensions.
+If you cannot identify the full scope, leave the candidate out.
+
 ## Target level
 The frozen journal ladder is `autoresearch/VENUE_TIERS.md` (read it). It covers many fields. **L3** examples by field:
 - general: Advances in Mathematics, Trans. AMS, Math. Annalen

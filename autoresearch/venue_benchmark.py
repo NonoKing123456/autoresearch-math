@@ -15,7 +15,12 @@ from pathlib import Path
 
 import requests
 
-HEADERS = {"User-Agent": "AutoResearch/2.0 (mailto:researcher@example.edu)"}
+if __package__:
+    from . import precedent_gate
+else:
+    import precedent_gate
+
+HEADERS = precedent_gate.HEADERS
 
 
 def strip_html(text: str) -> str:
@@ -79,6 +84,8 @@ def fetch_benchmark_works(issn: str, query: str, since_year: int, rows: int) -> 
             doi = w.get("doi") or w.get("title")
             if doi and doi not in seen and len(items) < rows:
                 seen.add(doi)
+                # Keep the origin visible so latest-issue filler cannot satisfy a topic benchmark.
+                w["source"] = "query" if params.get("query.bibliographic") else "latest"
                 items.append(w)
 
     if query:
@@ -113,7 +120,7 @@ def render_md(meta: dict, query: str, works: list[dict]) -> str:
     for i, w in enumerate(works, 1):
         auth = ", ".join(w["authors"]) if w["authors"] else "Unknown"
         lines.append(
-            f"{i}. **{w['title']}** ({w['published']}) — {auth} | pp. `{w['page'] or '?'}` | refs: `{w['references_count']}` | DOI: `{w['doi']}`"
+            f"{i}. **{w['title']}** ({w['published']}) — {auth} | {w.get('source', 'unrecorded')} | pp. `{w['page'] or '?'}` | refs: `{w['references_count']}` | DOI: `{w['doi']}`"
         )
         if w["abstract"]:
             lines.append(f"   - Abstract: {w['abstract']}")
@@ -129,8 +136,24 @@ def main() -> int:
     ap.add_argument("--out", help="Output markdown path (JSON written alongside)")
     args = ap.parse_args()
 
-    meta = fetch_journal_meta(args.issn)
-    works = fetch_benchmark_works(args.issn, args.query, args.since, args.rows)
+    def fetch():
+        try:
+            meta = fetch_journal_meta(args.issn)
+            works = fetch_benchmark_works(args.issn, args.query, args.since, args.rows)
+            return dict(meta=meta, works=works)
+        except requests.RequestException as exc:
+            response = exc.response
+            status = getattr(response, "status_code", None)
+            if status is not None and status not in (408, 429) and not 500 <= status < 600:
+                raise
+            return dict(transient=True, http_status=status, error=type(exc).__name__,
+                        retry_after=getattr(response, "headers", {}).get("Retry-After", ""))
+
+    result = precedent_gate.guarded_call(fetch)
+    if result is None or result.get("transient"):
+        print("Crossref deferred: venue benchmark", precedent_gate._backoff())
+        return precedent_gate.TEMPFAIL
+    meta, works = result["meta"], result["works"]
     payload = {
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "journal": meta,

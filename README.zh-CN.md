@@ -1,5 +1,8 @@
 # AutoResearch 2.0 — 证据门控的自主数学研究流水线
 
+[本地安装与离线审核](LOCAL_REVIEW.zh-CN.md)
+
+
 [English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [49 篇 Zenodo 预印本总目](CATALOG.md) · [`llms.txt`](llms.txt) · [`solved-problems.json`](solved-problems.json)
 
 **在线交互式报告与预印本目录（GitHub Pages）：** https://nonoking123456.github.io/autoresearch-math/  

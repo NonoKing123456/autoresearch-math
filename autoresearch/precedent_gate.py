@@ -15,13 +15,79 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import time
+from email.utils import parsedate_to_datetime
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import requests
+try:
+    import requests
+except ImportError:
+    requests = None  # Autopilot can still inspect offline queue state.
 
-HEADERS = {"User-Agent": "AutoResearch/2.0 (mailto:researcher@example.edu)"}
+if __package__:
+    from .autopilot_process import instance_lock
+else:
+    from autopilot_process import instance_lock
+
+SERVICE_DIR = Path(__file__).resolve().parent / "runs"
+TEMPFAIL = 75
+NO_MATCH = 65
+MIN_DELAY = 300
+
+
+def _retry_at(value: str, now: float) -> float:
+    """Retry-After can be decimal seconds or a GMT date."""
+    try:
+        if value.strip().isdigit():
+            seconds = int(value)
+            dt.datetime.fromtimestamp(now + seconds, dt.timezone.utc)
+            return now + seconds
+        return parsedate_to_datetime(value).timestamp()
+    except (ValueError, TypeError, OverflowError, OSError):
+        return now
+
+
+def _backoff() -> dict:
+    try:
+        return json.loads((SERVICE_DIR / "_crossref_backoff.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def cooling_down() -> bool:
+    return _backoff().get("retry_at", 0) > time.time()
+
+
+def guarded_crossref(query: str, rows: int) -> dict | None:
+    return guarded_call(lambda: query_crossref(query, rows))
+
+
+def guarded_call(fetch) -> dict | None:
+    """Single flight across projects. Never retry on a cooldown poll."""
+    SERVICE_DIR.mkdir(parents=True, exist_ok=True)
+    state = SERVICE_DIR / "_crossref_backoff.json"
+    with instance_lock(SERVICE_DIR / "_crossref.lock") as acquired:
+        if not acquired or cooling_down():
+            return None
+        result = fetch()
+        if result.get("transient"):
+            attempts = _backoff().get("attempts", 0) + 1
+            now = time.time()
+            delay = min(3600, MIN_DELAY * 2**min(attempts-1, 4))
+            retry = max(now + delay, _retry_at(result.get("retry_after", ""), now))
+            result["retry_at"] = retry
+            record = dict(attempts=attempts, error=result["error"], http_status=result.get("http_status"),
+                          retry_at=retry, retry_utc=dt.datetime.fromtimestamp(retry, dt.timezone.utc).isoformat())
+            tmp = state.with_suffix(".tmp")
+            tmp.write_text(json.dumps(record), encoding="utf-8")
+            tmp.replace(state)
+        else:
+            state.unlink(missing_ok=True)
+        return result
+
+HEADERS = {"User-Agent": "AutoResearch/2.0"}
 
 
 def strip_html(text: str) -> str:
@@ -66,9 +132,17 @@ def query_crossref(query: str, rows: int = 10) -> dict:
                     "abstract": strip_html(it.get("abstract", ""))[:600],
                 }
             )
+        if not items or not all(it["title"].strip() for it in items):
+            return {"status": "error", "error": "No usable Crossref results for this query", "items": []}
         return {"status": "ok", "count": len(items), "items": items}
     except Exception as exc:
-        return {"status": "error", "error": str(exc), "items": []}
+        response = getattr(exc, "response", None)
+        code = getattr(response, "status_code", None)
+        transient = code in (408, 429) or (code is not None and 500 <= code < 600)
+        if code is None:
+            transient = isinstance(exc, (requests.RequestException, OSError))
+        return {"status": "error", "error": str(exc), "items": [], "http_status": code,
+                "transient": transient, "retry_after": getattr(response, "headers", {}).get("Retry-After", "")}
 
 
 def query_arxiv(query: str, max_results: int = 8) -> dict:
@@ -187,6 +261,8 @@ def main() -> int:
     ap.add_argument("--out-dir", help="Directory to write precedent_report.{json,md}")
     args = ap.parse_args()
 
+    if requests is None:
+        ap.error("requests is required to run live precedent checks")
     root = Path(__file__).resolve().parent.parent
     out_dir = (
         Path(args.out_dir)
@@ -195,13 +271,18 @@ def main() -> int:
     )
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    crossref = guarded_crossref(args.query, args.rows)
+    if crossref is None:
+        print("Crossref deferred: query in flight or provider cooldown", _backoff())
+        return TEMPFAIL
+    ok = crossref["status"] == "ok"
     report = {
         "project_id": args.project,
         "query": args.query,
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "crossref": query_crossref(args.query, rows=args.rows),
-        "arxiv": query_arxiv(args.query, max_results=min(8, args.rows)),
-        "open_problems_nla": query_open_problems_nla(args.query),
+        "crossref": crossref,
+        "arxiv": query_arxiv(args.query, max_results=min(8, args.rows)) if ok else {"status": "skipped", "items": []},
+        "open_problems_nla": query_open_problems_nla(args.query) if ok else {"status": "skipped", "hits": []},
     }
 
     json_path = out_dir / "precedent_report.json"
@@ -223,6 +304,9 @@ def main() -> int:
             indent=2,
         )
     )
+    if not ok:
+        print("Crossref query failed:", crossref)
+        return TEMPFAIL if crossref.get("transient") else NO_MATCH
     return 0
 
 

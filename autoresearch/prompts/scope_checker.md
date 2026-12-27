@@ -41,3 +41,5 @@ another field's terminology.
    `原始目标：...` / `中途变化：...` / `最终结果：...`.
 
 Return ONLY JSON matching the schema. `project_id` must be the given id.
+
+Copy final_theorems verbatim from prove_report.json main_claims after checking every statement against the note. A missing or altered theorem is blocking.

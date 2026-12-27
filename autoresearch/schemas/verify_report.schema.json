@@ -14,12 +14,28 @@
         "additionalProperties": false,
         "required": ["claim", "script", "command", "exit_code", "result", "decisive_output"],
         "properties": {
+          "coverage": {"type": "string", "enum": ["SAMPLE", "EXHAUSTIVE"]},
+          "coverage_argument": {"type": "string"},
           "claim": { "type": "string" },
           "script": { "type": "string" },
           "command": { "type": "string" },
           "exit_code": { "type": "integer" },
           "result": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
           "decisive_output": { "type": "string" }
+        }
+      }
+    },
+    "proof_checks": {
+      "type": "array",
+      "description": "Independent proof records for claims not settled by an executable check",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "derivation", "result"],
+        "properties": {
+          "claim": { "type": "string" },
+          "derivation": { "type": "string" },
+          "result": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] }
         }
       }
     },
