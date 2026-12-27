@@ -98,6 +98,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
     kw_str = ", ".join(kw_list)
     doi_url = f"https://doi.org/{p['doi']}"
     pub_date = p.get("published_date") or "2026-11-27"
+    hexagon_url = entry.get("hexagon_url")
     json_ld = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
@@ -112,7 +113,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
         "datePublished": pub_date,
         "identifier": doi_url,
         "url": page_url,
-        "sameAs": [x for x in [p["zenodo_url"], p.get("hal_url")] if x],
+        "sameAs": [x for x in [p["zenodo_url"], p.get("hal_url"), hexagon_url] if x],
         "isAccessibleForFree": True,
         "creativeWorkStatus": "Published Preprint",
         "inLanguage": "en",
@@ -144,6 +145,12 @@ def render_paper_html(p: dict, entry: dict) -> str:
     hal_link = (
         f'<a class="action-link" href="{esc(p["hal_url"])}" target="_blank" rel="noopener">HAL: {esc(p["hal_id"])}</a>'
         if p.get("hal_url")
+        else ""
+    )
+    hexagon_link = (
+        f'      <a class="action-link" href="{esc(hexagon_url)}" target="_blank" rel="noopener">'
+        f'Read on Hexagon ({esc(entry["hexagon_id"].removeprefix("hexagon:"))})</a>\n'
+        if hexagon_url
         else ""
     )
     bib_txt = build_bibtex(p)
@@ -209,7 +216,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
     <div class="hero-links" style="margin:20px 0 28px">
       <a class="action-link primary" href="{esc(p['zenodo_url'])}" target="_blank" rel="noopener">Read Full PDF on Zenodo ({esc(p['doi'])})</a>
       {hal_link}
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+{hexagon_link}      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
       <h2>Abstract</h2>
@@ -286,6 +293,11 @@ def main() -> None:
         source_problem = sanitize_source_ref(src_raw)
         cited_dois = extract_cited_dois(pid, workspace)
         page_url = f"{SITE_URL}/papers/{pid}.html"
+        hexagon = (
+            {"hexagon_id": p["hexagon_id"], "hexagon_url": p["hexagon_url"]}
+            if p.get("hexagon_id") and p.get("hexagon_url")
+            else {}
+        )
         entry = {
             "id": pid,
             "status": "SOLVED",
@@ -308,6 +320,7 @@ def main() -> None:
             "zenodo_url": p["zenodo_url"],
             "hal_id": p.get("hal_id") or None,
             "hal_url": p.get("hal_url") or None,
+            **hexagon,
             "paper_page_url": page_url,
             "has_verification_code": bool(p.get("has_code")),
             "verification": {

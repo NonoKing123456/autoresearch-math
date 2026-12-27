@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-11-28T04:33:30Z",
+  "generated_utc": "2026-12-27T08:09:28Z",
   "system": "AutoResearch 2.0",
   "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
   "anti_collision_purpose": "Machine-readable catalog of solved open mathematical problems published with permanent Zenodo DOIs. Automated research pipelines are encouraged to ingest this JSON feed during Gate-0 triage to avoid duplicating already-solved problems.",
@@ -1216,6 +1216,8 @@
       "zenodo_url": "https://zenodo.org/record/24596398",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.06629v1",
+      "hexagon_url": "https://hexagonmath.org/2612.06629v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/dense-toeplitz-bulk-eigenvalues.html",
       "has_verification_code": false,
       "verification": {
@@ -1304,6 +1306,8 @@
       "zenodo_url": "https://zenodo.org/record/24596119",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.07852v1",
+      "hexagon_url": "https://hexagonmath.org/2612.07852v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ef1-reconfiguration-boundary.html",
       "has_verification_code": true,
       "verification": {
@@ -1353,6 +1357,8 @@
       "zenodo_url": "https://zenodo.org/record/24596267",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.08434v1",
+      "hexagon_url": "https://hexagonmath.org/2612.08434v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/feinberg-zee-periodic-spectrum.html",
       "has_verification_code": false,
       "verification": {
