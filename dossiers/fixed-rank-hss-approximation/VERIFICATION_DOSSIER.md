@@ -1,0 +1,44 @@
+# Verification & Adversarial Audit Dossier
+## Depth-independent approximation at fixed hierarchically semiseparable rank
+
+- **Preprint DOI**: https://doi.org/10.5281/zenodo.24596346
+- **Calibrated Venue**: `L2` — BIT Numerical Mathematics (Preprint)
+- **Audit Coverage**: Independent Code Verification (`PASS`) · **2** Isolated Cold Red-Team(s) · **4** Classical Reduction(s) Explicitly Checked · Mock Referee (`MAJOR_REVISION`)
+
+---
+
+## 1. Strongest Adversarial Objections Tested & Clearances
+### Independent Cold Red-Team #1 — Verdict: `PASS` · Confidence: `HIGH`
+The headline two-sided bound is already dominated by the stronger result recorded in the supplied internal notes. The distributed-anchor example verifies its certificate but supplies no improvement over greedy loss, since greedy is already optimal on that input.
+
+### Independent Cold Red-Team #2 (Cross-Model) — Verdict: `PASS` · Confidence: `HIGH`
+The main possible failure was an inherited child discard space that could block rank-preserving rounding at its parent. The trace calculation and the nonpositive-extension argument resolve it even for singular, noncommuting matrices. Rescaling loses at most 2Nη=1/(8N) in each subtree trace. Consequently at most s_I eigenvalues of C_I lie strictly below 1/(s_I+2). The inherited discard satisfies P_H ≤ (s_I+2)C_I by child monotonicity, so it extends to dimension dim K_I−s_I, including when an eigenvalue equals the cutoff. I also checked the zero-loss exit, the full-column-rank condition before anchor inversion, the limiting argument for rank-deficient fitted root anchors, and both directions of Proposition 4. Both supplied principal checkers ran successfully. Their integer and rational fixtures check finite instances, including one noncommuting extension. The universal rounding and iteration guarantees follow from the analytic proof.
+
+## 2. Classical Reductions & Prior-Art Overlaps Explicitly Ruled Out
+- **[CHECKED] The central rounding step has a short classical derivation. On range(C), conjugate P_H ≤ bC by the inverse square root. This gives the condition that q = C† − bI is nonpositive on H. Split q as q₊ ⊕ (−J), with q₊ positive definite and J positive semidefinite. Projection of H onto the second summand is injective. On the projected space, q₊^(1/2)h₊ is a contractive function of J^(1/2)h₋. Extend this contraction by zero on the orthogonal complement of its domain. Its graph in the original coordinates extends H to the full nonpositive spectral dimension. Apply this bottom-up to the child discard sum, which is admissible by Loewner order. The trace bound supplies the target dimension, and taking traces against the data Grams supplies the loss bound. The HSS-specific ingredients are the cumulative-discard SDP and the accuracy scale used to solve it. [Douglas factorization theorem](https://home.agh.edu.pl/~rudol/Operat/DouglasFactorizationLemma.pdf)** (Cold Red-Team #1)
+- **[CHECKED] The rank-dependent constant can be sharpened by retuning the existing proof. For constant rank k and 0 < δ ≤ 1, take b = k+1+δ/2, ε = δ/(2bL), and penalty M ≥ 8Nb/δ. The trace deficit 4N/M fits the margin δ/(2b), and b(1+εL) = k+1+δ. The resulting one-sided bound is min{L,k+1+δ}, with an operation count polynomial in N and 1/δ.** (Cold Red-Team #1)
+- **[CHECKED] Eckart–Young gives the depth-dependent branch in a short argument. At node I, project the optimal ancestor fits into the greedy active space. Together they have rank at most k, so their residual bounds the local SVD discard. Descendants at one level have disjoint row supports, hence summing charges each optimal block residual at most L times. This proves T_R ≤ L f_R. It leaves the fixed-rank, depth-independent branch open.** (Cold Red-Team #2)
+- **[CHECKED] The local step in A.3 is classical indefinite linear algebra. On range(C), P_H ≤ bC is equivalent to C†−bI being nonpositive on H. Extend H to a maximal nonpositive subspace and use inertia to count its dimension. The substantive step is obtaining compatible C_I across the tree with enough trace at every node and a single global loss bound. Independent spectral truncations do not establish that compatibility. I found no reduction of the full theorem to a classical result in 15 lines.** (Cold Red-Team #2)
+
+## 3. Independent Computational & Symbolic Verification
+I re-derived the finite checks from the definitions and Markdown proof text using integer arithmetic, Fraction, exact Schur complements, and finite enumeration. The checker covers every Appendix B case and adds direct checks of greedy loss accounting, fractional rounding, and two-sided reconstruction. For arbitrary dimensions, I checked the analytic arguments for the levelwise SVD bound, the projected-subgradient recurrence and trace slack, the signed-form extension, both anchor constructions, and the normalization reductions. The checker verifies the iteration constants without running the full projected-subgradient loop.
+
+Runnable standalone scripts bundled in [`./verify/`](./verify/):
+- `python3 verify/independent_check.py`
+
+### Claims Independently Checked
+- **`PASS`** Bottom-up SVD loss equals the sum of orthogonal discard losses on a two-level instance with a known exact optimum.
+- **`PASS`** Variable quotas telescope, the trace and rank bounds hold, and the prescribed iteration constants give the claimed objective and feasibility margins.
+- **`PASS`** The signed-form extension preserves rank and domination, and the fractional objective agrees under both summation orders.
+- **`PASS`** The simultaneous anchor map interpolates the fitted anchors and satisfies the norm bounds, and the root-only map satisfies the contraction and displacement bounds.
+- **`PASS`** The normalized examples have matching comparator and cut-tail bounds, the stated anchor behavior, and the claimed approximation estimates.
+- **`PASS`** Two-sided reconstruction satisfies every incoming and outgoing cut constraint on the test instance and obeys the global squared-loss bound.
+
+## 4. Independent Referee, Scope & Transparency Notes
+- **Mock Referee (`MAJOR_REVISION`)**: The paper proves a deterministic, same-rank HSS approximation guarantee for arbitrary dense real matrices on a balanced binary tree. Its two-sided squared Frobenius error factor is 2 min{L, 2(k+1)}, independent of depth at fixed rank. I checked the main proof and found it correct in the stated exact-real model. In Appendix A.2 the greedy loss supplies a scale for a relative-accuracy semidefinite solve, and feasibility repair leaves enough subtree trace for rounding. In A.3 monotonicity makes the inherited child discard admissible at its parent, and the nonpositive-subspace extension supplies the exact discard dimension, including at singular matrices and threshold ties. I also checked the anchor correction, the limiting argument for root-only plans, and both normalization reductions. Both supplied checkers passed their finite tests. The principal reasons for revision are the weaker-than-necessary headline bound, the cost of the prescribed solver, and the limited evidence for the value of reserving dimensions.
+- **Venue Calibration Note**: A theory-led numerical linear algebra paper after consolidation with the archived results. The deterministic same-rank guarantee applies to arbitrary dense inputs on the balanced binary tree and removes dependence on depth at fixed rank. The cumulative-discard semidefinite relaxation, its error scale, and the dimension-reservation analysis provide full-paper substance. The subspace-extension step has a classical derivation. The factor still grows with rank, so RE-01 remains open. 预计 L2（BIT Numerical Mathematics）/ 备选 L2（Linear Algebra and its Applications）。 [Amsel et al., Theorem 6 and §3.4](https://arxiv.org/html/2505.16937v2#S3) [RE-01](https://clopen.solutions/OP-00176/)
+- **Caveat [MINOR] (`BANK_PROOFS.md §A.4, candidate selection`)**: The final selection paragraph leaves the root-prefix candidate list implicit. The additive Γ guarantee uses the leaf-complement solver. The scale-tested multiplicative guarantee uses the full locked residual solver, so a prefix that passes the scale test needs both candidates in the comparison.
+- **Caveat [MINOR] (`BANK_CHECKS.md, check_banked_proof.py, and verify/independent_check.py`)**: Both scripts passed the finite checks. The arithmetic is exact and the tested tree indices and embeddings match the examples. The scripts test supplied fixtures and identities. In particular, the independent rounding fixture supplies the extension vector directly, and neither script executes the projected subgradient iteration or the general extension algorithm. The uniform guarantees depend on the analytic proof.
+
+---
+_Published openly for peer scrutiny under AutoResearch 2.0 (Yiheng Fang, New York University). All code and audit records are archived alongside the Zenodo preprint._

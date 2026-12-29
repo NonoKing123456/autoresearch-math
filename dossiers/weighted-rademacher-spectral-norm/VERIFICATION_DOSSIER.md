@@ -1,0 +1,44 @@
+# Verification & Adversarial Audit Dossier
+## Dimension-free spectral norm bound for weighted Rademacher matrices
+
+- **Preprint DOI**: https://doi.org/10.5281/zenodo.24548153
+- **Calibrated Venue**: `L3` — Transactions of the American Mathematical Society (Submitted)
+- **Audit Coverage**: Independent Code Verification (`PASS`) · **2** Isolated Cold Red-Team(s) · **5** Classical Reduction(s) Explicitly Checked · Mock Referee (`MINOR_REVISION`)
+
+---
+
+## 1. Strongest Adversarial Objections Tested & Clearances
+### Independent Cold Red-Team #1 — Verdict: `PASS` · Confidence: `HIGH`
+The trace estimate would fail if the cutoff discarded a contributing walk or if a growth state could have two parents. Each odd-used edge occurs in both the prefix and suffix of a contributing walk, so the cutoff retains it. A growth state’s current vertex has exactly one incident edge in its parity set, which recovers the parent. Within each fixed vertex set, the degree sum gives |S| ≤ p+1 even for disconnected parity sets. The Walsh compression then costs at most e² by hypercontractivity and 18 by the net estimate, uniformly for p ≥ 1. In the deletion step, every masking or hypercontractive comparison uses an exponent above 2, so the k = 1 term creates no convexity issue. The verifier uses integer and rational arithmetic for its finite fixtures and affine constant checks. The analytic argument supplies the uniform conclusion. [Bonami–Beckner inequality, Theorem 4.1](https://mirror.theoryofcomputing.org/articles/gs001/gs001.pdf)
+
+### Independent Cold Red-Team #2 (Cross-Model) — Verdict: `PASS` · Confidence: `HIGH`
+A hidden factor counting the vertex sets S would invalidate (1). It does not enter. Every surviving rooted walk lifts uniquely because its odd-edge set is determined by its prefix and has size at most min(t,2p−t). A transition that grows S has a unique predecessor, recovered from the sole incident edge of its new current vertex, so its growth operator has norm at most σ. The remaining operator is a direct sum over S, so its norm is the maximum block norm. Within a block, the parity condition gives |S| ≤ p+1 even for disconnected edge sets. The net therefore costs at most 9 after taking the 2p-th root. Scalar hypercontractivity costs at most (1+2/(2p−1))^p ≤ e² in the quadratic form. These bounds justify 2σ+18e²R_A(2p) before the trace sum over roots. [Bonami–Beckner inequality, Theorem 4.1](https://toc.cs.uchicago.edu/articles/gs001/gs001.pdf)
+
+## 2. Classical Reductions & Prior-Art Overlaps Explicitly Ruled Out
+- **[CHECKED] Remark 4.5 already reduces the simultaneous-deletion bound to a log-free weak-moment bound for untrimmed matrices. The reduction is to take p = ceil(log(2n)) in (1), bound R_A(2p) by a universal multiple of R_A(log(n+1)) using degree-one hypercontractivity for n ≥ 2, handle n = 1 directly, and invoke the block reduction. The new input is (1). [Latała and Świątkowski, Remark 4.5](https://arxiv.org/pdf/2106.03139v2)** (Cold Red-Team #1)
+- **[CHECKED] Direct Gaussian comparison loses an unbounded factor. For A = I_n, the signed norm and σ(A) are both 1, W(A) ≤ 1, and the Gaussian norm has expectation of order sqrt(log n). The Gaussian theorem applies to the separated-layer residual because the coefficient decay controls its sorted row maxima. [Latała, van Handel and Youssef, Theorem 3.9](https://arxiv.org/pdf/1711.00807)** (Cold Red-Team #1)
+- **[CHECKED] The passage from (1) to the deletion bound has a short published reduction. For a submatrix B of size m ≥ 8, take p = ⌈log(2m)⌉ in (1). The dimension factor is at most √e, and (4) compares R_B(2p) to R_B(log(m+1)) with an absolute constant. For m < 8 the Frobenius bound suffices. This gives equation (28) of Latała–Świątkowski, whose Remark 4.5 supplies the deletion step. The substantive claim to novelty is the arbitrary-weight trace estimate (1). [Remark 4.5](https://arxiv.org/pdf/2106.03139v2)** (Cold Red-Team #2)
+- **[CHECKED] Gaussian comparison alone loses an unbounded factor. For A equal to the identity, the signed norm and σ are both 1, and W ≤ 1. The Gaussian norm is the maximum of n independent absolute Gaussians and grows as √log n. The Gaussian theorem applies to the residual because the proof separately establishes its sorted row-maximum bound. [Latała–van Handel–Youssef, Theorem 3.9](https://arxiv.org/pdf/1711.00807)** (Cold Red-Team #2)
+- **[CHECKED] The classical comparison of strong and weak Rademacher moments bounds the strong moment by the mean norm plus R_A(q). At q of order log n, using it to prove (1) still requires bounding the unknown mean norm. I found no reduction of (1) for arbitrary weights to that comparison or to the binary-coefficient theorem. [Latała, Remark 1.4](https://arxiv.org/pdf/2405.13656v2)** (Cold Red-Team #2)
+
+## 3. Independent Computational & Symbolic Verification
+Exhaustive integer enumeration compared direct signed dilation moments with truncated parity-lift moments. Exact rational arithmetic checked Walsh coefficients and uniform scalar bounds. The derivation in verify/GENERAL_CASE.md verifies the trace and simultaneous deletion arguments for arbitrary dimensions, real coefficients, and moment orders using the analytic results stated in the proof note.
+
+Runnable standalone scripts bundled in [`./verify/`](./verify/):
+- `python3 verify/check_independent.py`
+
+### Claims Independently Checked
+- **`PASS`** The truncated parity lift gives the rooted trace moment. Its states satisfy the vertex bound, its growth transitions have unique parents and bounded squared column norms, and its remaining blocks agree with Walsh compression.
+- **`PASS`** The uniform constants and deletion-stage boundaries support the four-mask decomposition and the dimension-free upper bound.
+
+### Recorded Verification Boundaries / Caveats
+- The applicability of scalar hypercontractivity and the Gaussian sorted row-maximum theorem was checked using their statements in the proof note. Their original source texts and proofs were outside the permitted inputs.
+- The earlier lower bounds and the historical identification of the conjecture were outside this upper-bound audit.
+
+## 4. Independent Referee, Scope & Transparency Notes
+- **Mock Referee (`MINOR_REVISION`)**: The proof establishes the missing upper bound in Latała and Świątkowski’s Conjecture 1.2 for every deterministic real square coefficient matrix with independent entry signs. Together with their Theorem 1.1, it gives the stated two-sided characterization with a common row-and-column deletion set. I found the argument correct and complete. In §1, every contributing walk survives the parity cutoff because each currently odd edge must occur in both the elapsed and remaining portions of the walk. Each transition that adds a vertex has a unique predecessor, so the growth operator is bounded by σ(A). The other transitions form a direct sum over vertex sets. The bound |S| ≤ p+1 holds even for disconnected parity sets, and at order 2p both hypercontractivity and the net estimate cost absolute constants. In §2, both axes of every later block avoid the same optimizing deletion set, the block tails are summable, and the separated-layer entry bound controls the sorted row maxima required by the Gaussian theorem. Both verification scripts reproduced their reported counts. The revisions concern attribution and exposition. [Original conjecture and lower bound](https://arxiv.org/pdf/2106.03139v2) [Bonami–Beckner inequality](https://theoryofcomputing.org/articles/gs001/gs001.pdf) [Gaussian estimate, Theorem 3.9](https://arxiv.org/pdf/1711.00807)
+- **Venue Calibration Note**: Concise full research article in probability and random matrix theory. The proof establishes the missing upper bound in Latała and Świątkowski’s published Conjecture 1.2 for every deterministic real coefficient array with independent entry signs. Combined with their lower bound, it gives a two-sided characterization up to universal constants. The main new ingredient is an all-even-order trace estimate proved by lifting walks to edge-parity states and controlling the fixed-vertex-set blocks by Walsh compression and hypercontractivity. The published conjecture and the arbitrary-weight scope justify full-paper treatment. [Conjecture 1.2](https://doi.org/10.1214/22-EJP799)
+- **Caveat [MINOR] (`PROOF_NOTE.md, Author 20-Min Verification Guide`)**: The guide points to speedtest_work/check_parity.py, while the supplied verifier was verify/check_independent.py. I ran the supplied verifier and reproduced 39,936 rooted moment comparisons and 49,080 Walsh entry checks. The guide’s separate run and counts were outside the supplied inputs.
+
+---
+_Published openly for peer scrutiny under AutoResearch 2.0 (Yiheng Fang, New York University). All code and audit records are archived alongside the Zenodo preprint._

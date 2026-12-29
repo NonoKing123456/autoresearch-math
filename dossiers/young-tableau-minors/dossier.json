@@ -1,0 +1,104 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:26Z",
+  "id": "young-tableau-minors",
+  "title": "Young tableau reconstruction from minors: Refuting Conjecture 7.1 and establishing four sharp thresholds",
+  "tier": "L1",
+  "venue": "Discrete Mathematics",
+  "zenodo_doi": "10.5281/zenodo.24519849",
+  "zenodo_url": "https://zenodo.org/records/24519849",
+  "redteam_count": 1,
+  "reductions_ruled_out": 2,
+  "verify_verdict": "PASS",
+  "verify_method": "Exhaustive integer enumeration and exact set comparison verified every finite claim in Theorems 1 and 2. Literal grid slides checked the optimized deletion rules and collision seeds. Complete deck scans used exact bitsets, and the extension checks enumerated deletion histories directly. The sibling verifier retained the surviving labels above a fixed cutoff and exhausted every unresolved corner placement. The independent derivations in verify/DERIVATIONS.md cover the collision families for arbitrary k and the rectangle bound beyond the finite sibling scans. The verification confirmed thresholds 11, 13, 15, and 18 for k=3, 4, 5, and 6 respectively.",
+  "verify_independence": "I read only the supplied PROOF_NOTE.md as input. I wrote and ran fresh verification code from the tableau and deletion definitions. I did not open, import, or copy any author code or certificate.",
+  "verify_coverage_gaps": [],
+  "verify_checks": [
+    {
+      "claim": "Both ballot seeds are universal at the required lengths, and literal grid deletion confirms the collision constructions, including the same-shape counterexample at k=6 and n=17.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "All 3-decks at n=11 are distinct.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "All 4-decks at n=13 are distinct.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=5, no repeated deck class survives the extension from size 14 to 15.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=6, the repeated deck classes at size 15 yield 82 classes at size 16, 12 at size 17, and zero at size 18.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=3, all sibling pairs requiring comparison at sizes 12 through 14 have distinct decks.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=4, all sibling pairs requiring comparison at sizes 14 through 23 have distinct decks.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=5, all sibling pairs requiring comparison at sizes 15 through 34 separate by projection depth 3.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "For k=6, all sibling pairs requiring comparison at sizes 16 through 47 separate by projection depth 4, and only size 16 reaches depth 4.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "verify_families.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The critical risk was that the sibling projection could discard lower-label fillings whose decks behave differently. Every path through lower labels exits at a removable corner, and deleting that corner directly realizes the same upper-label transition. Absorbing the smallest surviving upper label preserves the state description, and every projection tie is refined over all possible corners for the next label. The packed code stays within its integer widths and compares full bitsets within fingerprint buckets. I audited the C++ source against the Director’s full run and independently matched the sibling shape-pair and initial suffix counts at all 69 checked sizes, including the four cutoffs. Fresh Python exact-deck scans reproduced the k=3 and k=4 bases. For k=5 they found 30 repeated classes among 2,390,480 size-14 tableaux, then separated all 172 extensions within those classes and all 126,126 size-15 sibling pairs whose card-shape sets agree."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "The large-size induction has a short reduction to prior work. For equal k-decks, Lemma 3.4 gives equal k-decks after removing the maximum. Apply injectivity at size n−1 to identify the common parent. For n ≥ k²+2k, Monks’s Theorem 2.5 identifies the common shape from the card shapes, and its difference from the parent shape locates the maximum. The journal’s Theorem 5.1 gives the same last step directly. This reduction leaves the finite bases, the sibling checks below the cutoff, and the collision constructions to prove. [Monks](https://www.mathematicalgemstones.com/maria/papers/Partitions.pdf), [Erickson et al., preprint](https://arxiv.org/html/2307.13161), [journal version](https://www.sciencedirect.com/science/article/abs/pii/S009731652400089X).",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Ordinary binary subsequence reconstruction does not give the two-row result. Deleting a top-row entry can move a surviving bottom-row entry into the top row, so equality of ordinary subsequence decks and equality of tableau minor decks require different arguments.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [
+    {
+      "source": "Cold Red-Team #1",
+      "severity": "MINOR",
+      "location": "PROOF_NOTE.md §3, same-shape collisions",
+      "issue": "In the two-deletion simulation, specify that either input can produce either three-letter prefix. Choose 112 when the target begins with P and 121 when it begins with Q. The current use of “respectively” can suggest that this choice depends on the input."
+    }
+  ],
+  "referee_recommendation": "",
+  "referee_summary": "",
+  "calibration_summary": "A short combinatorics research note with a uniform refutation of the published JCTA Conjecture 7.1 and four computer-assisted sharp thresholds. Explicit same-shape two-row tableaux have equal sets of k-minors at n = 2k+5 for every k ≥ 6. The constructions give noninjectivity through max(2k+4, 3k−1), and exact C++ enumeration with an induction proves thresholds 11, 13, 15, and 18 for k = 3, 4, 5, and 6. The sharp threshold remains open for k ≥ 7. The ballot-word deletion argument and the reduction to finite comparisons between extensions of a common tableau give the note mathematical substance. The recorded independent verification and cold red-team review both passed.",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/young-tableau-minors/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/young-tableau-minors/verify"
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:23Z",
+  "id": "sharp-list-recovery-random-linear-codes",
+  "title": "Sharp list sizes for random linear codes under list recovery from errors",
+  "tier": "L3",
+  "venue": "IEEE Transactions on Information Theory",
+  "zenodo_doi": "10.5281/zenodo.24591337",
+  "zenodo_url": "https://zenodo.org/record/24591337",
+  "redteam_count": 2,
+  "reductions_ruled_out": 4,
+  "verify_verdict": "PASS",
+  "verify_method": "Exhaustive integer enumeration and outward-rounded rational intervals reproduced every Appendix F case. The checker constructs image counts by adding column spans and computes output laws by convolution. Independent analytic derivations in verify/GENERAL_CHECKS.md cover the unrestricted parameters in Theorems 1–3, including a quotient-space proof of C2 for arbitrary matrix sizes. Those derivations were checked analytically.",
+  "verify_independence": "I used only the permitted proof note as project input. I did not open, import, copy, or run any author code, executable, or machine-readable certificate.",
+  "verify_coverage_gaps": [],
+  "verify_checks": [
+    {
+      "claim": "Appendix F active-noise images have uniform fiber counts, admit a uniform coordinate projection, and satisfy the mean-rank inequality.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The Appendix F entropy cases satisfy the C2 lower bound, with exact product laws at rank zero.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Appendix A subset containment counts and probability bounds hold in every Appendix F case.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Appendix A linear containment probabilities and upper bounds agree with direct subspace enumeration over GF(3) and GF(4) in dimensions 1 and 2.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "check_exact.py",
+    "check_independent.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The main novelty claim is narrower than a sharp-threshold result for random linear codes. Prior work already supplies the fixed-witness threshold machinery, the 1/ε scale, the lower coefficient K, and the plain-random coefficient. The part that survives is the exact optimization of bounded dimension. Its lower bound hinges on uniformity over all projection ranks. The proof supplies it through the noise-rank bound and repeated shifted-list estimation at large rank, then uses the two-scale perturbation to make critical core projections strict at bounded rank."
+    },
+    {
+      "source": "Independent Cold Red-Team #2 (Cross-Model)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The main threat to (1) is a high-rank projection of the repeated construction that mixes the nonpivot symbols so thoroughly that the shared shifted list cannot be recovered. Appendix C resolves it uniformly. Conditional on the active uniform inputs, an image of rank a contributes a uniform coordinates, and the remaining pivots contribute at least (f−a)hθ. Averaging gives (C2), so bounded entropy surplus forces bounded field rank of the nonpivot matrix. A positive fraction of pivot rows then have identical coefficients and shifts, and their observations recover the common list with error tending to zero. At bounded rank, the separate perturbation in (C4) supplies strict margins even for critical core projections with missing support. I found no failed projection or unclosed limit in this argument."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "At fixed witness size t, Appendix A follows from the standard implied-type threshold theorem. Translate a bad list by one of its codewords, choose a basis, and encode the list by its coefficient set A and a row law X. Each rank-d implied type QX has first-moment threshold 1−H_q(QX)/d. Maximize this threshold over projections, then minimize over bad witness types. This gives the same projection tests away from threshold equality. The classical theorem leaves the witness dimension dependent on t, so the bounded-dimensional formula still requires the structural reduction and matching construction. [Mosheiff et al., Section 2.2](https://arxiv.org/html/1909.06430v4#S2.SS2)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Theorem 3 reduces to prior work and standard coupling. Use Resch–Yuan's Bernoulli lower bound at rate R*−ε−ε². With high probability its size is below the target fixed size. Couple both sets as prefixes of a uniform permutation and use monotonicity of M. For the upper bound, sum the expected number of t-word witnesses over all N^n list strings to get q^{n(K₀−εt)+O(log n)} at fixed t. These bounds yield K₀ after taking n to infinity first and then ε to zero. [Resch–Yuan, Theorem 1.2](https://arxiv.org/html/2205.01513v1#S1)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #2",
+      "candidate": "Theorem 3 follows in a few lines from Resch–Yuan. For fixed small ε, randomly order the ambient words. Couple Bernoulli codes at rates R*−ε−ε² and R*−ε+ε² to initial segments of that ordering using their binomial sizes. By concentration, those sizes bracket q^floor((R*−ε)n) with probability tending to one. The middle segment is a uniform subset of the prescribed size. Monotonicity brackets its maximum list size between the two Bernoulli maxima. Resch–Yuan Theorem 1.2 bounds these by K₀/(ε+ε²)−O(1) from below and K₀/(ε−ε²)+O(1) from above. Multiplying by ε gives the claimed coefficient. [Resch–Yuan, Theorem 1.2](https://arxiv.org/html/2205.01513v1#S1)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #2",
+      "candidate": "The fixed-width projection tests in Appendix A are an instance of the known random-linear-code threshold criterion. Applying that criterion leaves a witness whose width grows as ε decreases. I found no short reduction that compresses those witnesses to the bounded core in (1) and proves the matching construction for every projection. [Mosheiff et al., Section 2](https://arxiv.org/abs/1909.06430)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [
+    {
+      "source": "Cold Red-Team #1",
+      "severity": "MINOR",
+      "location": "prove_work/PROOF_DETAILS.md, inequality (3)",
+      "issue": "The standalone estimation lemma needs b ≥ 2 and an estimator valued in the stated b-element alphabet. Otherwise log_q(b−1) can be undefined or the error event can leave b possibilities. Appendix C uses an estimator valued in the list alphabet with N ≥ 2, so its application is valid."
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "severity": "MINOR",
+      "location": "prove_work/check_repair.py",
+      "issue": "The script uses assert for its substantive checks, so an optimized Python run can print PASS without executing them. The audited run used optimization level zero. All three supplied scripts passed, including 3,174 strict entropy comparisons and 52 exact product-law identities in each Appendix F reproduction. The comparisons use exact counts and outward-rounded logarithm bounds."
+    },
+    {
+      "source": "Cold Red-Team #2",
+      "severity": "MINOR",
+      "location": "prove_work/check_repair.py, Appendix F reproduction command",
+      "issue": "The script uses Python assertions and prints PASS unconditionally after its loops. An environment with PYTHONOPTIMIZE set can suppress the checks. I reran it with `python -B -E`, with assertions active. It passed all 1,512 mask checks, 3,174 strict entropy comparisons, 52 identities and 2,517 subset checks. The independently implemented `verify/check_independent.py` reproduced those counts and certified a minimum strict entropy gap of at least 0.022982 natural-log units. This affects reproducibility of the command only."
+    }
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorems 1–3 are correct as stated. The main result determines the exact leading constant for positive-error list recovery at every fixed admissible q, ℓ and ρ, with n tending to infinity at each fixed gap to capacity. In Appendix B, the conditional divergence budget supplies asymptotically product samples for every shifted-list entropy test. The retained coordinate forms provide distinct pivots, and compression to the span of the affine shifts preserves the moves and can only increase the objective. In Appendix C, (C2) forces a bounded number of distinct nonpivot coefficient rows whenever the entropy surplus is bounded. Repeated pivot observations then recover a common shifted list, giving the uniform large-rank bound (C3). The support-preserving perturbation and the uniform mixture in (C4) supply the strict margins at bounded rank. I found no missing projection case or unjustified exchange of limits. I reran the independent finite checker and reproduced its reported results. The unrestricted estimates follow from the analytic arguments.",
+  "calibration_summary": "Full-length theoretical coding paper. It determines the exact leading constant of the maximum output list size near capacity for every fixed finite field, admissible input-list size, and interior positive error radius. The proof compresses growing witness configurations to a bounded-dimensional space of affine symmetries and constructs matching witnesses with entropy margins at every projection rank. The q=4, ℓ=2 example refutes the published coefficient conjecture throughout 0<ρ<1/2 and exceeds even the unstructured random-code coefficient. [Resch–Yuan conjecture and ensemble benchmark](https://arxiv.org/html/2205.01513v1#S1)",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sharp-list-recovery-random-linear-codes/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/sharp-list-recovery-random-linear-codes/verify"
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:23Z",
+  "id": "infinite-words-abelian-min",
+  "title": "Sharp 2^{d-1} minimal abelian complexity for rationally independent frequencies",
+  "tier": "L2",
+  "venue": "Electronic Journal of Combinatorics",
+  "zenodo_doi": "10.5281/zenodo.24520493",
+  "zenodo_url": "https://zenodo.org/record/24520493",
+  "redteam_count": 1,
+  "reductions_ruled_out": 2,
+  "verify_verdict": "INCONCLUSIVE",
+  "verify_method": "All finite checks passed. The universal lower bound remains analytically dependent. The verifier generates words from local mechanical clocks, enumerates Parikh vectors with integer prefix differences, and certifies additional occurrences from exact endpoint counts. Algebraic quantities use outward-rounded dyadic enclosures with integer endpoints. Volume models use exact cell enumeration. The full run is recorded in verify/verification.log. The problem is [Andrieu–Vivion, Question 1](https://arxiv.org/html/2605.01577v2#S1).",
+  "verify_independence": "No author code or certificate was opened, imported, or copied. The verifier was written from the two authorized statement documents and the original question.",
+  "verify_coverage_gaps": [
+    "The decisive universal lower bound was not machine-checked. The finite tests do not certify the all-time Borel coboundary, the full Kronecker factor and compact-group splitting, or the conditional-support construction for arbitrary invariant measures.",
+    "The volume enumeration covers finite unions of unit cubes with finite cyclic factors. The general Haar volume inequality for measurable supports uses Tonelli, Lebesgue density, and Brunn–Minkowski.",
+    "The passage from Kronecker correlations to simultaneous Parikh vectors at a single length remains analytic, as do the Cesàro estimates, the average and arithmetic-progression conclusions in general, and the pure-point consequence.",
+    "The finite constructor checks do not certify the general claims for every frequency vector and every length, including the equidistribution argument for limiting pattern frequencies, arbitrary onset delays, and eventual constancy for general optimal words."
+  ],
+  "verify_checks": [
+    {
+      "claim": "The recursive constructions in dimensions 2, 3, and 4 have the predicted Parikh support and respect the 2^(d-1) bound through length 1,024.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The equal-slope examples have the stated initial complexity counts and the stated four-letter witness.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The prime-square-root frequency examples reproduce the reported finite maxima and first attainment lengths.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Six delayed-onset examples have exactly d patterns for the prescribed early lengths and attain every full-onset pattern at the predicted length.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The lower-bound stress words reach 2^(d-1) or higher within the tested horizon.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The coordinate discrepancy and range bounds hold on the tested factors and construction supports.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The positive-correlation volume is at least 2^m times the original volume in the tested Euclidean cube models with finite compact factors.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "verify_words.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The volume bound counts displacements over a single Kronecker fiber, and the theorem needs all of them to occur at one actual length. Projecting only to the frequency torus would leave possible extra eigenvalues in the correlation error and could invalidate that step. The supplied proof uses the full Kronecker factor. The finitely many box correlations then have continuous positive lower bounds on one common open neighborhood. Equidistribution supplies positive lower density of visits, and the union of the exceptional lag sets from Wiener’s lemma has density zero. This yields a common lag with distinct actual displacements."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "The geometric inequality is an essential-difference-set consequence of McCrudden’s exponent-splitting theorem. The compact kernel satisfies BM(0) by translation invariance, and the Euclidean quotient satisfies BM(d−1). The proof note’s layer-cake argument independently establishes the needed inequality. [Jing–Tran–Zhang, Proposition 4.2](https://link.springer.com/article/10.1007/s00039-023-00647-6#Sec6)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Short reduction of the main theorem using exponent splitting and Wiener’s lemma, for m=d−1≥1.\n1. If the complexity is unbounded, the lower bound follows. Otherwise, sliding windows and prefix frequencies give uniformly bounded signed count discrepancies F_n on the two-sided language subshift.\n2. The bounded Borel function Z=−sup_n F_n, taken coordinatewise over signed n, satisfies Z∘S−Z=F_1.\n3. Under any ergodic invariant measure, Z modulo the lattice is an affine factor of the full Kronecker rotation (G,a). Recenter Z to obtain a surjection χ:G→T^m.\n4. Pull back R^m→T^m along χ to form H. Its projection to R^m is open and surjective with compact kernel. Normalize Haar measure λ by integrated lattice counting over G.\n5. The set A of positive conditional atoms of Z over G has λ(A)≥1. Let D be the set of shifts with positive overlap of A.\n6. Along a subsequence of shrinking Haar neighborhoods, normalized local averages of 1_A converge almost everywhere to 1_A. The points of A where the averages tend to 1 form a full-measure A*. Two such points have overlapping translates of A because both occupy more than half of a common translated neighborhood. Thus A*−A*⊂D.\n7. Compact inner approximation of A* and BM(m) on H give λ(D)≥2^mλ(A).\n8. Integrated lattice counting gives a fiber of D with at least 2^m distinct displacements.\n9. Select small pairs of boxes witnessing the corresponding positive conditional correlations at that fiber. Their displacement regions are disjoint by lattice spacing.\n10. Continuity preserves all these correlations near the chosen fiber. Equidistribution visits that neighborhood with positive lower density, and Wiener’s lemma removes only a density-zero set of lags. At one common lag all box pairs occur, giving at least 2^m Parikh vectors.\n11. For sharpness at each prescribed frequency vector, use that vector as the positive billiard momentum. [Andrieu–Vivion, §3.2 and Theorem 8](https://www.i2m.univ-amu.fr/perso/andrieu-es.m/research/andrieu_vivion_minimal.pdf)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [
+    {
+      "source": "Cold Red-Team #1",
+      "severity": "MINOR",
+      "location": "RESULT.md, lower-bound setup",
+      "issue": "State the d=1 boundary explicitly before using the Brunn–Minkowski exponent 1/(d−1). The one-letter word has complexity 1 at every positive length."
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "severity": "MINOR",
+      "location": "check_coloring.py and example_onset.py",
+      "issue": "Both scripts reproduced the reported counts with Python assertions enabled. The strict rational upper endpoint in check_coloring.py is converted correctly to an integer floor bound, and the nested integer square roots in example_onset.py compute the exact fourth-root floors. Python -O disables the checks, including the floor certification in check_coloring.py. The analytic theorem is independent of both scripts."
+    }
+  ],
+  "referee_recommendation": "",
+  "referee_summary": "",
+  "calibration_summary": "Compact full research article in combinatorics on words and symbolic dynamics. The universal sharp lower bound settles Andrieu–Vivion’s Question 1 in every previously open alphabet size, improving the known bound from d+1 to 2^(d−1) for d≥4. The main proof uses the full Kronecker factor to turn a Brunn–Minkowski volume bound into distinct Parikh vectors at one common word length. The mean lower bound, density-one saturation for extremizers, and pure point spectrum for every ergodic invariant measure on an extremizer’s language subshift add structural content. The prescribed-frequency billiard upper bound is prior work. [Andrieu–Vivion, Question 1](https://arxiv.org/html/2605.01577v2#S1), [WORDS 2023, Theorem 8 and Corollary 1](https://www.i2m.univ-amu.fr/perso/andrieu-es.m/research/andrieu_vivion_minimal.pdf)",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/infinite-words-abelian-min/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/infinite-words-abelian-min/verify"
+}

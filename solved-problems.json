@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T08:09:28Z",
+  "generated_utc": "2026-12-29T13:31:35Z",
   "system": "AutoResearch 2.0",
   "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
   "anti_collision_purpose": "Machine-readable catalog of solved open mathematical problems published with permanent Zenodo DOIs. Automated research pipelines are encouraged to ingest this JSON feed during Gate-0 triage to avoid duplicating already-solved problems.",
@@ -59,12 +59,19 @@
       "hal_id": "hal-05882946",
       "hal_url": "https://hal.science/hal-05882946",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/small-smoothness-cubature.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/small-smoothness-cubature/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_cubature.py",
+          "check_definitions.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 22,
         "worker_minutes": 162.7
@@ -112,12 +119,18 @@
       "hal_id": "hal-05882488",
       "hal_url": "https://hal.science/hal-05882488",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/uniform-auction-lottery-optimality.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-auction-lottery-optimality/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_duplication.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 26,
         "worker_minutes": 397.5
@@ -164,12 +177,18 @@
       "hal_id": "hal-05882481",
       "hal_url": "https://hal.science/hal-05882481",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/weighted-rademacher-spectral-norm.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-rademacher-spectral-norm/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_independent.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 12,
         "worker_minutes": 77.4
@@ -216,12 +235,20 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/binary-deletion-reconstruction-recurrence.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-deletion-reconstruction-recurrence/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "radius_four.py",
+          "recurrence.py",
+          "verify_profiles.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 14,
         "worker_minutes": 112.5
@@ -271,12 +298,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/convex-body-planar-shadow-rigidity.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/convex-body-planar-shadow-rigidity/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_shadow_identities.py",
+          "verify_identities.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 16,
         "worker_minutes": 182.6
@@ -318,12 +352,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/multiunit-prophet-worst-horizon.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/multiunit-prophet-worst-horizon/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_certificates.py",
+          "check_math.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 24,
         "worker_minutes": 355.4
@@ -373,12 +414,29 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/regular-simplex-offset-sections.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/regular-simplex-offset-sections/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "check_curvature.py",
+          "check_definitions.py",
+          "check_dimension_four.py",
+          "check_transition.py",
+          "check_uniform.py",
+          "dyadic.py",
+          "exact_intervals.py",
+          "verify_curvature.py",
+          "verify_definitions.py",
+          "verify_polynomials.py",
+          "verify_transition.py",
+          "verify_uniform.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 26,
         "worker_minutes": 405.1
@@ -423,12 +481,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ritz-value-sine-majorization.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ritz-value-sine-majorization/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "independent_check.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 12,
         "worker_minutes": 102.9
@@ -472,12 +536,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/sharp-list-recovery-random-linear-codes.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sharp-list-recovery-random-linear-codes/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_exact.py",
+          "check_independent.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 12,
         "worker_minutes": 122.6
@@ -524,12 +595,18 @@
       "hal_id": "hal-05881714",
       "hal_url": "https://hal.science/hal-05881714",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/cw-local-h-realrooted.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cw-local-h-realrooted/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "check_theorem.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 43.1
@@ -579,12 +656,18 @@
       "hal_id": "hal-05881699",
       "hal_url": "https://hal.science/hal-05881699",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/hho-nonobtuse-stability.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "verify.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 7,
         "worker_minutes": 85.9
@@ -633,12 +716,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/infinite-words-abelian-min.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/infinite-words-abelian-min/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "verify_words.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 4,
         "worker_minutes": 33.7
@@ -684,12 +773,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/jacobi-widom-monotonicity.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "check_substrip.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 53.4
@@ -737,12 +832,18 @@
       "hal_id": "hal-05881729",
       "hal_url": "https://hal.science/hal-05881729",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/stockout-threshold-optimal.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "verify_stockout.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 4,
         "worker_minutes": 24.7
@@ -786,12 +887,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/cube-1indep-connectivity.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "check.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 7,
         "worker_minutes": 70.7
@@ -837,12 +944,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/narayana-b-immanants.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/narayana-b-immanants/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "independent_verify.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 7,
         "worker_minutes": 69.0
@@ -888,12 +1001,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/rainbow-schur-small-r.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "independent_check.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 34.0
@@ -940,12 +1059,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/weighted-omms-identical.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-omms-identical/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "check_omms.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 36.5
@@ -985,12 +1110,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/atomic-routing-worst-ratio.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/atomic-routing-worst-ratio/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 1,
+        "runnable_verify_scripts": [
+          "verify_exact.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 39.4
@@ -1031,12 +1162,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/binary-plotkin-odd-lists.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-plotkin-odd-lists/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "check_independent.py",
+          "gate2_raw_definitions.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 31,
         "worker_minutes": 387.6
@@ -1077,12 +1215,31 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/c5-codegree-density.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/c5-codegree-density/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "check_definitions.py",
+          "check_discrepancy_algebra.py",
+          "check_local_claims.py",
+          "check_template_witnesses.py",
+          "crossing_checks.py",
+          "decode_appendix.py",
+          "gate2_independent.py",
+          "gate2_local.py",
+          "gate2_tables.py",
+          "run_verification.py",
+          "secondary_checks.py",
+          "template_checks.py",
+          "track_a_independent_exact.py",
+          "verify.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 55,
         "worker_minutes": 786.5
@@ -1122,12 +1279,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/colorful-translate-piercing.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/colorful-translate-piercing/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_polygons.py",
+          "check_verification.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 25,
         "worker_minutes": 329.5
@@ -1167,12 +1331,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/composite-alphabet-radius-two-tilings.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/composite-alphabet-radius-two-tilings/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "verify_finite.py",
+          "verify_symbolic.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 25,
         "worker_minutes": 313.6
@@ -1219,12 +1390,19 @@
       "hexagon_id": "hexagon:2612.06629v1",
       "hexagon_url": "https://hexagonmath.org/2612.06629v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/dense-toeplitz-bulk-eigenvalues.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/dense-toeplitz-bulk-eigenvalues/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_bulk_independent.py",
+          "verify_exact.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 11,
         "worker_minutes": 96.4
@@ -1265,12 +1443,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/discrete-lattice-central-slicing.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/discrete-lattice-central-slicing/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 8,
+        "runnable_verify_scripts": [
+          "check_exact.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 9,
         "worker_minutes": 53.7
@@ -1309,12 +1493,21 @@
       "hexagon_id": "hexagon:2612.07852v1",
       "hexagon_url": "https://hexagonmath.org/2612.07852v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ef1-reconfiguration-boundary.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ef1-reconfiguration-boundary/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "counterexamples.py",
+          "four_agents.py",
+          "local_obligations.py",
+          "verify.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 60.6
@@ -1360,12 +1553,21 @@
       "hexagon_id": "hexagon:2612.08434v1",
       "hexagon_url": "https://hexagonmath.org/2612.08434v1",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/feinberg-zee-periodic-spectrum.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/feinberg-zee-periodic-spectrum/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "gate2_independent_exact.py",
+          "gate2_track_a_rederived.py",
+          "independent_checks.py",
+          "verify_component_exact.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 31,
         "worker_minutes": 274.9
@@ -1406,12 +1608,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/fixed-rank-hss-approximation.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fixed-rank-hss-approximation/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "independent_check.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 25,
         "worker_minutes": 283.0
@@ -1449,12 +1657,39 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/fks-hypergraph-matching.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fks-hypergraph-matching/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_marginals.py",
+          "check_parametric.py",
+          "check_small_ground_sets.py",
+          "eight_edge_family.py",
+          "five_vertex_enumeration.py",
+          "gate2_exact.py",
+          "independent_gate2.py",
+          "local_bounds.py",
+          "local_certificates.py",
+          "matching_laws.py",
+          "pair_graphs.py",
+          "pair_layouts.py",
+          "structural_bounds.py",
+          "support_certificate.py",
+          "two_size_certificate.py",
+          "two_size_cover.py",
+          "verify_all.py",
+          "verify_fks.py",
+          "verify_small_universe.py",
+          "verify_star_and_family.py",
+          "vertex_certificate.py",
+          "vertex_domains.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 52,
         "worker_minutes": 640.8
@@ -1499,12 +1734,26 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/four-dimensional-lattice-point-product.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/four-dimensional-lattice-point-product/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 7,
+        "runnable_verify_scripts": [
+          "check_moduli.py",
+          "check_profiles.py",
+          "check_residue_patterns.py",
+          "verify.py",
+          "verify_cutoffs.py",
+          "verify_lattice_product.py",
+          "verify_profiles.py",
+          "verify_reduction.py",
+          "verify_residue_geometry.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 37,
         "worker_minutes": 364.4
@@ -1542,12 +1791,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/four-dimensional-reverse-loomis-whitney.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/four-dimensional-reverse-loomis-whitney/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_exact.py",
+          "check_six.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 30,
         "worker_minutes": 363.3
@@ -1588,12 +1844,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/grothendieck-rs-shape.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grothendieck-rs-shape/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "verify_records.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 57.4
@@ -1635,12 +1897,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/kregular-logconcavity-cutoff.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kregular-logconcavity-cutoff/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "check_gate2.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 28.9
@@ -1684,12 +1952,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/mixed-sobolev-linear-sampling.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_definitions.py",
+          "independent_gate2_audit.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 30,
         "worker_minutes": 332.6
@@ -1733,12 +2008,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ninth-order-runge-kutta-stage-count.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ninth-order-runge-kutta-stage-count/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "check_exclusions.py",
+          "verify_claims.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 30,
         "worker_minutes": 392.9
@@ -1780,12 +2062,21 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/odd-degree-scattered-rank.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/odd-degree-scattered-rank/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "bounds.py",
+          "finite_fields.py",
+          "run.py",
+          "structure.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 31,
         "worker_minutes": 411.0
@@ -1825,12 +2116,21 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/planar-monomials-odd-characteristic.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/planar-monomials-odd-characteristic/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "g2a_finite_independent.py",
+          "independent_track_a_finite.py",
+          "verify_exact_examples.py",
+          "verify_signed_grid.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 25,
         "worker_minutes": 329.5
@@ -1872,12 +2172,29 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/poisson-p1-degenerating-triangulations.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/poisson-p1-degenerating-triangulations/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_meshes.py",
+          "check_patches.py",
+          "check_paths.py",
+          "check_splines.py",
+          "exact_common.py",
+          "gate2a_20270118_independent.py",
+          "independent_gate2a.py",
+          "mesh_checks.py",
+          "path_checks.py",
+          "run_verification.py",
+          "spline_checks.py",
+          "verify_exact.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 33,
         "worker_minutes": 383.5
@@ -1918,12 +2235,20 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/random-saturation-linear.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-saturation-linear/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "independent.py",
+          "independent_checks.py",
+          "independent_gate2.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 13,
         "worker_minutes": 115.1
@@ -1963,12 +2288,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/seven-sphere-quartic-extension.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/seven-sphere-quartic-extension/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "independent_quartic_check.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 9,
         "worker_minutes": 61.2
@@ -2007,12 +2338,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/signed-graph-below-minus2.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/signed-graph-below-minus2/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "verify.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 60.4
@@ -2053,12 +2390,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/singular-cone-schatten-commutators.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/singular-cone-schatten-commutators/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 5,
+        "runnable_verify_scripts": [
+          "check_weyl_independent.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 11,
         "worker_minutes": 81.4
@@ -2100,12 +2443,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/square-order-plane-dual-distance.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/square-order-plane-dual-distance/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_distance.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 9,
         "worker_minutes": 95.0
@@ -2147,12 +2496,20 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/two-parity-msr-subpacketization.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-parity-msr-subpacketization/VERIFICATION_DOSSIER.md",
       "has_verification_code": false,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 4,
+        "runnable_verify_scripts": [
+          "check_theorem.py",
+          "track_a_independent.py",
+          "verify_bound.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 31,
         "worker_minutes": 327.8
@@ -2195,12 +2552,19 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/weighted-cake-cut-number.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-cake-cut-number/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
+        "cold_redteam_count": 2,
+        "classical_reductions_ruled_out": 6,
+        "runnable_verify_scripts": [
+          "verify_certificates.py",
+          "verify_structural.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 25,
         "worker_minutes": 316.6
@@ -2247,12 +2611,18 @@
       "hal_id": "hal-05881720",
       "hal_url": "https://hal.science/hal-05881720",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/young-tableau-minors.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/young-tableau-minors/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 2,
+        "runnable_verify_scripts": [
+          "verify_families.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 7,
         "worker_minutes": 70.1
@@ -2298,12 +2668,21 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/brownian-planar-moments.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/brownian-planar-moments/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 3,
+        "runnable_verify_scripts": [
+          "exact_tools.py",
+          "verify_ellipse.py",
+          "verify_low_moments.py",
+          "verify_square.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 6,
         "worker_minutes": 48.1
@@ -2348,12 +2727,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/simplex-covering-surface.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/simplex-covering-surface/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 1,
+        "runnable_verify_scripts": [
+          "check_independent.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 32.9
@@ -2402,12 +2787,18 @@
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/tournament-det-finiteness.html",
+      "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
+        "cold_redteam_count": 1,
+        "classical_reductions_ruled_out": 1,
+        "runnable_verify_scripts": [
+          "check_pfaffians.py"
+        ],
         "human_reviewed": true,
         "worker_runs": 5,
         "worker_minutes": 39.4

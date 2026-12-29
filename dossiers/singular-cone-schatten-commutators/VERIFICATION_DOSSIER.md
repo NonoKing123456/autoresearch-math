@@ -1,0 +1,42 @@
+# Verification & Adversarial Audit Dossier
+## Weyl laws for coordinate self-commutators on projective monomial cones
+
+- **Preprint DOI**: https://doi.org/10.5281/zenodo.24596485
+- **Calibrated Venue**: `L2` — Proceedings of the American Mathematical Society (Preprint)
+- **Audit Coverage**: Independent Code Verification (`PASS`) · **2** Isolated Cold Red-Team(s) · **5** Classical Reduction(s) Explicitly Checked · Mock Referee (`MAJOR_REVISION`)
+
+---
+
+## 1. Strongest Adversarial Objections Tested & Clearances
+### Independent Cold Red-Team #1 — Verdict: `PASS` · Confidence: `HIGH`
+Boundary weights can have negative eigenvalues of order 1/n even where the interior symbol tends to zero. For unit weights on support (0,2,3), take the coordinate at 3 and b=3. Equation (1) gives γ_i(n,3)=6/((n+1)(n+2))−1/n, so nγ_i(n,3) tends to −1 while σ_i(3/n) tends to zero. The all-weight degree estimate is therefore essential to the counting argument. The proof supplies it: the conformal moves preserve both conditioned splits, their binomial weight ratios yield a uniform variance-to-mean bound, and the resulting O(1/n) estimate gives a fixed bounded support for the rescaled count.
+
+### Independent Cold Red-Team #2 (Cross-Model) — Verdict: `PASS` · Confidence: `HIGH`
+Boundary eigenvalues can have the opposite sign from the interior symbol at leading order. For unit weights on (0,2,3,5), take b=3 and the label a_i=3. Equation (1) gives γ_i(n,3)=6/((n+1)(n+2))−1/n, so nγ_i tends to −1. This rules out extending the positive interior approximation uniformly to all attained weights. The submitted proof survives this example. Conditional on Y+Y′=s, each fixed conformal lattice move gives an injective inward translation, and the factorial weight gain yields E[(Y_i−Y′_i)² | s] ≤ C s_i with C independent of the fiber. Averaging gives Var(Y_i) ≤ C E[Y_i]. Since the squared toric defect equals Var(Y_i)/((n+1)E[Y_i]), the degree bound holds even for rare coordinates. It puts all counted cubes in a common bounded box. Boundary directions then have measure zero, and the change y=rx gives the claimed factor 1/m.
+
+## 2. Classical Reductions & Prior-Art Overlaps Explicitly Ruled Out
+- **[CHECKED] The full formula on smooth projective toric bases follows from the smooth-link Toeplitz model and the classical Weyl law. In effective torus coordinates the contact form is dψ + x·dφ, and the i-th coordinate has modulus √p_i and phase ψ + a_i·φ up to a constant. In symplectic action coordinates (r,y) = (r,rx), the absolute principal symbol of its self-commutator is |(1,a_i)·∂_(r,y)p_i(y/r)| = σ_i(x)/r. Integrating the Weyl phase volume over 0 < r < σ_i(x) gives the stated constant. The smooth-link hypothesis leaves the singular case open. [Engliš–Eschmeier](https://arxiv.org/abs/1312.6777) and [Boutet de Monvel–Guillemin, §13](https://doi.org/10.1515/9781400881444-013)** (Cold Red-Team #1)
+- **[CHECKED] The interior limit is a short consequence of uniform stationary phase. Write F(x) = log Z(θ(x)) − θ(x)·x, so F'' = −C⁻¹. Expand log A_N(k) at k/N through its smooth 1/N correction. The centered second difference along (N,k) = (n+s,b+s a_i) is −(a_i−x)ᵀC⁻¹(a_i−x)/n + O(n⁻²), while w_i A_n(b)/A_(n+1)(b+a_i) tends to p_i(x). Substitution in (1) gives the interior symbol. This reduction supplies no uniform estimate for weights approaching faces. [Tate–Zelditch, weighted lattice-path asymptotics](https://arxiv.org/abs/math/0305251)** (Cold Red-Team #1)
+- **[CHECKED] The simplex case has an elementary reduction, including repeated labels. Group coincident vertices and write W_g for the total weight at vertex g. Affine independence makes the group counts k_g unique. Substitution of the multinomial coefficient in (1) gives γ_i = (w_i/W_g)(n−k_g)/(n(n+1)) for n≥1. Counting these values on the normalized simplex gives the Weyl constant (w_i/W_g)^m q/((2q+1)m!). In particular the segment constant is 1/6 for an unrepeated vertex. These cases carry little independent novelty.** (Cold Red-Team #2)
+- **[CHECKED] The interior symbol is accessible by classical lattice stationary phase. For h=a_i−x, the quadratic Gaussian moment gives hᵀC⁻¹h, and the shift ratio supplies p_i. Tate and Zelditch already analyze the weighted lattice-path coefficients underlying A_n(b). Their leading relative error of order 1/n is the same order as the commutator after cancellation, so direct substitution of that estimate does not determine the symbol. The proof note resolves this by taking the finite difference inside the Fourier integral. [Tate and Zelditch, Theorem 10 and Proposition 1.6](https://arxiv.org/pdf/math/0305251)** (Cold Red-Team #2)
+- **[CHECKED] Once the compact-interior limit and the uniform degree bound are available, lattice counting gives the full Weyl law by dominated convergence. I found no reduction of the full theorem in 15 lines from a classical result that also supplies the required control at singular faces. The smooth toric Szegő calculus is a genuine overlap for smooth embeddings. [Shiffman, Tate and Zelditch](https://arxiv.org/abs/math/0303337)** (Cold Red-Team #2)
+
+## 3. Independent Computational & Symbolic Verification
+Exact integer and Fraction checks used direct Drury–Arveson monomial projections, binomial fiber weights, and rational convolutions. The finite runs covered specific supports. The all-degree bound, uniform interior asymptotic, Weyl count, and Schatten endpoint were independently derived for the full theorem in verify/INDEPENDENT_DERIVATION.md. The derivation uses the full toric defect, a rational tail estimate, and a double Fourier integral.
+
+Runnable standalone scripts bundled in [`./verify/`](./verify/):
+- `python3 verify/check_weyl_independent.py`
+
+### Claims Independently Checked
+- **`PASS`** Direct orthogonal projection gives the stated eigenvalues and the full toric defect identity. The repeated-vertex simplex has the stated closed formula.
+- **`PASS`** The inward translations preserve the sampled conditional fibers and satisfy the rational weight and second-moment bounds used in the independent degree estimate.
+- **`PASS`** Exponential tilting cancels in the weight ratios, and the signed Fourier coefficients yield the stated probability determinant.
+- **`PASS`** Strict threshold counts for the segment with difference lattice 3Z match the stated floor sums and bounds. Its lattice-normalized Weyl constant is 1/6.
+- **`PASS`** The two-cusp example has both stated holes in degrees 1–513, the stated rational symbols, and all 16 stated finite interior error bounds.
+
+## 4. Independent Referee, Scope & Transparency Notes
+- **Mock Referee (`MAJOR_REVISION`)**: The theorem in §2 is correct on the supplied proof record. It gives a positive Weyl constant for every coordinate self-commutator in the displayed monomial coordinates, including cones over nonnormal projective bases. The weight-line decomposition gives (1) with a zero backward term at a missing predecessor. In §3, the three probabilities in (2) use the same tilt, and the identity J₁² − J₀J₂ captures the first surviving term after cancellation. The Gaussian integral gives the stated symbol uniformly on compact interior sets and also proves eventual attainment of their lattice weights. I checked the all-degree estimate through both linked appendices. Conditioning two samples on their sum cancels the coefficient weights, and the injective conformal translations give the required variance-to-mean bound even for rare coordinates. This estimate puts the rescaled counting cubes in one bounded box. The discarded boundary directions have measure zero, and the Jacobian r^q gives the factor 1/m. The independently supplied exact checker also passed on rerun. The revisions needed for publication concern the organization of the proof and the positioning of the theorem.
+- **Venue Calibration Note**: A substantial operator-theory note proving an exact Weyl law with an explicit positive constant for every coordinate self-commutator on projectively monomial Drury–Arveson quotients, including singular bases. The main new ingredient is uniform degree control up to the boundary of the weight polytope. Classical lattice Fourier analysis gives the interior limit. The result gives a sharp endpoint for a full family of quotients and has a clear audience in multivariable operator theory and spectral asymptotics.
+
+---
+_Published openly for peer scrutiny under AutoResearch 2.0 (Yiheng Fang, New York University). All code and audit records are archived alongside the Zenodo preprint._

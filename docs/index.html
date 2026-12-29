@@ -3,242 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AutoResearch 2.0 — Evidence-Gated Autonomous Mathematical Research</title>
-  <meta name="description" content="Architecture, empirical throughput, per-paper unit economics, and 49 published Zenodo preprints from AutoResearch 2.0.">
+  <title>AutoResearch — Yiheng Fang</title>
+  <meta name="description" content="A pipeline that lets AI models do research mathematics under independent checks. 49 preprints on Zenodo, 11 under journal review.">
   <meta name="theme-color" content="#F7F5F0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="alternate" type="application/json" title="Solved Open Problems Feed" href="solved-problems.json">
-  <link rel="stylesheet" href="styles.css?v=20261128b">
+  <link rel="stylesheet" href="home.css?v=20261204d">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell masthead-top">
-      <a class="brand" href="#top">
-        <span class="brand-name">AutoResearch 2.0</span>
-        <span class="brand-meta">NYU · Yiheng Fang</span>
-      </a>
-      <div class="masthead-actions">
-        <nav class="nav desktop-nav" aria-label="Primary">
-          <a href="#architecture" data-sec="architecture" data-i18n="nav_arch">Architecture</a>
-          <a href="#economics" data-sec="economics" data-i18n="nav_econ">Throughput &amp; Cost</a>
-          <a href="#tiers" data-sec="tiers" data-i18n="nav_tiers">Tier Ladder</a>
-          <a href="#corpus" data-sec="corpus" data-i18n="nav_corpus">Zenodo Corpus</a>
-          <a href="#code" data-sec="code" data-i18n="nav_code">Codebase</a>
-          <a href="#invariants" data-sec="invariants" data-i18n="nav_inv">Invariants</a>
-          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
-        </nav>
-        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Toggle language">中文</button>
-      </div>
-    </div>
-    <nav class="mobile-nav" aria-label="Mobile section navigation">
-      <div class="shell mobile-nav-inner">
-        <a href="#architecture" data-sec="architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="#economics" data-sec="economics" data-i18n="nav_econ">Throughput &amp; Cost</a>
-        <a href="#tiers" data-sec="tiers" data-i18n="nav_tiers">Tier Ladder</a>
-        <a href="#corpus" data-sec="corpus" data-i18n="nav_corpus">Zenodo Corpus</a>
-        <a href="#code" data-sec="code" data-i18n="nav_code">Codebase</a>
-        <a href="#invariants" data-sec="invariants" data-i18n="nav_inv">Invariants</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="name" href="#"><span class="mark" aria-hidden="true"></span>AutoResearch</a>
+      <nav class="top-nav">
+        <a href="#results" data-i18n="nav_results">Results</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#papers" data-i18n="nav_papers">Papers</a>
         <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </nav>
-    <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="read-progress"></div></div>
+        <button id="lang" class="lang" type="button">中文</button>
+      </nav>
+    </div>
   </header>
 
-  <main class="shell">
-    <section class="hero" id="top">
-      <div class="hero-left">
-        <p class="eyebrow" data-i18n="hero_eyebrow">MONOGRAPH &amp; SYSTEM REPORT · NOVEMBER 2026</p>
-        <h1 data-i18n="hero_title">Evidence-Gated Autonomous Mathematical Research</h1>
-        <p class="lead" data-i18n="hero_lead">
-          AutoResearch 2.0 is a deterministic five-gate orchestration system that takes open mathematical problems from literature triage to independently verified proofs, benchmark-calibrated manuscripts, and archived Zenodo preprints.
-        </p>
-        <blockquote class="thesis-quote" data-i18n="hero_thesis">
-          Before a single line of LaTeX is written, independent code re-implements every finite check from raw definitions, two isolated models try to refute the proof, and at least five recent published papers from target journals calibrate its weight.
-        </blockquote>
-        <div class="hero-links">
-          <a class="action-link primary" href="#corpus" data-i18n="hero_cta_corpus">Browse 49 Zenodo Preprints</a>
-          <a class="action-link" href="#economics" data-i18n="hero_cta_cost">Inspect Per-Paper Cost</a>
-          <a class="action-link" href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a>
-        </div>
-        <div class="disclosure-bar">
-          <span data-i18n="hero_disclosure">Open AI-Driven Research &amp; Anti-Collision Feed: all 49 preprints are explicitly AI-assisted (AutoResearch 2.0), independently verified, human-reviewed, and exposed in machine-readable formats so other AI pipelines can detect solved problems at triage.</span>
-          <div class="feed-links">
-            <a href="llms.txt">llms.txt</a>
-            <a href="solved-problems.json">solved-problems.json</a>
-            <a href="sitemap.xml">sitemap.xml (49 static pages)</a>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 data-i18n="title">Can AI models do research mathematics that holds up?</h1>
+          <p class="lede" data-i18n="lede"></p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#papers" data-i18n="cta_papers">Browse the papers</a>
+            <a class="btn" href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener" data-i18n="cta_code">Read the code</a>
           </div>
         </div>
-      </div>
-
-      <aside class="hero-ledger" aria-label="System Telemetry">
-        <div class="ledger-head">
-          <span data-i18n="ledger_title">EMPIRICAL LEDGER</span>
-          <span class="mono" id="ledger-span">2026-11-19 — 11-27</span>
+        <div class="hero-panel">
+          <ul class="stats" id="stats"></ul>
         </div>
-        <dl class="ledger-grid" id="hero-metrics"></dl>
-      </aside>
-    </section>
-
-    <section class="section" id="architecture">
-      <div class="section-header">
-        <span class="sec-num">01</span>
-        <div>
-          <h2 data-i18n="arch_title">Five-Gate Pipeline &amp; Dual-Track Architecture</h2>
-          <p class="sec-sub" data-i18n="arch_sub"></p>
-        </div>
-      </div>
-
-      <div class="gate-strip" id="gate-strip" role="tablist" aria-label="Pipeline Gates"></div>
-      <div class="gate-detail" id="gate-detail"></div>
-
-      <div class="sub-block">
-        <div class="panel-head">
-          <h3 data-i18n="funnel_title">Portfolio Conversion Funnel</h3>
-          <span class="mono muted" data-i18n="funnel_unit">projects · share of 100</span>
-        </div>
-        <div id="funnel-chart"></div>
       </div>
     </section>
 
-    <section class="section" id="economics">
-      <div class="section-header">
-        <span class="sec-num">02</span>
-        <div>
-          <h2 data-i18n="econ_title">Throughput, Cache Mechanics &amp; Per-Paper Cost</h2>
-          <p class="sec-sub" data-i18n="econ_sub"></p>
+    <section id="results" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 data-i18n="feat_title">Three results now under review</h2>
         </div>
+        <div class="featured" id="featured"></div>
       </div>
+    </section>
 
-      <div class="two-col-charts">
-        <div class="chart-panel">
-          <div class="panel-head">
-            <h3 data-i18n="daily_title">Daily Worker Throughput</h3>
-            <span class="mono muted" data-i18n="daily_unit">runs / day</span>
+    <section id="how" class="block band">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 data-i18n="how_title">How it works</h2>
+          <p class="block-note" data-i18n="how_note"></p>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <p class="after-steps" id="after-steps"></p>
+      </div>
+    </section>
+
+    <section id="papers" class="block">
+      <div class="wrap papers-grid">
+        <aside class="papers-side">
+          <h2 data-i18n="papers_title">Papers</h2>
+          <input id="q" type="search" placeholder="Search" aria-label="Search papers">
+          <div class="spread" id="spread"></div>
+          <div class="side-group">
+            <div class="chips" id="chips"></div>
           </div>
-          <div id="daily-chart" class="chart-wrap"></div>
-        </div>
-        <div class="chart-panel">
-          <div class="panel-head">
-            <h3 data-i18n="role_title">Compute Time by Worker Role</h3>
-            <span class="mono muted" data-i18n="role_unit">mean min · total hrs</span>
+          <div class="side-group">
+            <p class="side-label" data-i18n="field_label">Field</p>
+            <div class="field-list" id="fields"></div>
           </div>
-          <div id="role-chart"></div>
+        </aside>
+        <div class="papers-main">
+          <ul class="paper-list" id="list"></ul>
+          <button type="button" class="btn more" id="more"></button>
         </div>
-      </div>
-
-      <div class="cost-section">
-        <div class="cost-header">
-          <div>
-            <h3 data-i18n="calc_title">Per-Paper Unit Economics (Observed Tokens)</h3>
-            <p class="sec-sub" data-i18n="calc_sub"></p>
-          </div>
-          <div class="calc-right">
-            <div class="preset-row" id="rate-presets" role="group" aria-label="Pricing presets"></div>
-            <div class="calc-controls">
-              <label>
-                <span data-i18n="rate_uncached">Uncached in ($/1M)</span>
-                <input id="rate-uncached" type="number" step="0.1" min="0" value="2.50" inputmode="decimal">
-              </label>
-              <label>
-                <span data-i18n="rate_cached">Cached in ($/1M)</span>
-                <input id="rate-cached" type="number" step="0.05" min="0" value="0.25" inputmode="decimal">
-              </label>
-              <label>
-                <span data-i18n="rate_output">Output ($/1M)</span>
-                <input id="rate-output" type="number" step="0.5" min="0" value="15.00" inputmode="decimal">
-              </label>
-            </div>
-          </div>
-        </div>
-        <div class="cache-note mono" id="cache-savings-line"></div>
-        <div id="unit-table-wrap"></div>
-      </div>
-
-      <div class="sub-block">
-        <h3 data-i18n="role_table_title">Per-Role Execution Telemetry</h3>
-        <div id="role-table-wrap"></div>
       </div>
     </section>
 
-    <section class="section" id="tiers">
-      <div class="section-header">
-        <span class="sec-num">03</span>
+    <section id="cost" class="block band">
+      <div class="wrap cost-grid">
         <div>
-          <h2 data-i18n="tiers_title">Journal Tier Ladder (L0–L5) &amp; Academic Benchmarks</h2>
-          <p class="sec-sub" data-i18n="tiers_sub"></p>
+          <h2 data-i18n="cost_title">What it took</h2>
+          <p class="cost-body" id="cost-body"></p>
+          <details class="more-numbers">
+            <summary data-i18n="cost_more">Per-role numbers</summary>
+            <div id="role-table"></div>
+          </details>
         </div>
+        <div class="daily" id="daily"></div>
       </div>
-      <div id="tier-ladder-wrap"></div>
-      <p class="footnote" data-i18n="tiers_note"></p>
-    </section>
-
-    <section class="section" id="corpus">
-      <div class="section-header">
-        <span class="sec-num">04</span>
-        <div>
-          <h2 data-i18n="corpus_title">Published Zenodo Preprint Corpus</h2>
-          <p class="sec-sub" data-i18n="corpus_sub"></p>
-        </div>
-      </div>
-
-      <div class="corpus-toolbar">
-        <div class="filter-tabs" id="tier-tabs" role="tablist"></div>
-        <div class="toolbar-right">
-          <select id="bucket-filter" aria-label="Filter by mathematical field"></select>
-          <select id="sort-select" aria-label="Sort papers"></select>
-          <input id="search-input" type="search" placeholder="Search title, journal, DOI...">
-        </div>
-      </div>
-
-      <div class="corpus-count mono muted" id="corpus-count"></div>
-      <div id="corpus-table-wrap"></div>
-    </section>
-
-    <section class="section" id="code">
-      <div class="section-header">
-        <span class="sec-num">05</span>
-        <div>
-          <h2 data-i18n="code_title">Model-Agnostic Codebase</h2>
-          <p class="sec-sub" data-i18n="code_sub"></p>
-        </div>
-      </div>
-      <div id="code-table-wrap"></div>
-    </section>
-
-    <section class="section" id="invariants">
-      <div class="section-header">
-        <span class="sec-num">06</span>
-        <div>
-          <h2 data-i18n="inv_title">Hard Engineering Invariants</h2>
-          <p class="sec-sub" data-i18n="inv_sub"></p>
-        </div>
-      </div>
-      <ol class="invariants-list" id="invariants-list"></ol>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <div>
-        <span class="brand-name">AutoResearch 2.0</span>
-        <span class="muted"> · Yiheng Fang, New York University · ORCID 0009-0002-0607-1355</span>
-      </div>
-      <div class="footer-links mono">
-        <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">Repository</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="solved-problems.json">solved-problems.json</a>
-        <a href="sitemap.xml">sitemap.xml</a>
-        <a href="#top" data-i18n="back_top">Top</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>
+        Yiheng Fang · New York University ·
+        <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener" data-i18n="foot_code">Code (MIT)</a>
+      </p>
+      <p class="quiet"><span data-i18n="foot_ai"></span>
+        <a href="llms.txt">llms.txt</a> · <a href="solved-problems.json">solved-problems.json</a></p>
     </div>
   </footer>
 
-  <script src="data.js?v=20261128b"></script>
-  <script src="app.js?v=20261128b"></script>
+  <script src="data.js?v=20261229"></script>
+  <script src="app.js?v=20261229"></script>
 </body>
 </html>

@@ -258,7 +258,14 @@
       "cached_tokens": 33611776,
       "output_tokens": 356762,
       "reasoning_tokens": 141559,
-      "worker_minutes": 162.7
+      "worker_minutes": 162.7,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/small-smoothness-cubature/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "uniform-auction-lottery-optimality",
@@ -290,7 +297,14 @@
       "cached_tokens": 115622144,
       "output_tokens": 725407,
       "reasoning_tokens": 347717,
-      "worker_minutes": 397.5
+      "worker_minutes": 397.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 1,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-auction-lottery-optimality/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "weighted-rademacher-spectral-norm",
@@ -321,7 +335,14 @@
       "cached_tokens": 15283840,
       "output_tokens": 136627,
       "reasoning_tokens": 48389,
-      "worker_minutes": 77.4
+      "worker_minutes": 77.4,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 1,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-rademacher-spectral-norm/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "binary-deletion-reconstruction-recurrence",
@@ -353,7 +374,14 @@
       "cached_tokens": 25873280,
       "output_tokens": 208689,
       "reasoning_tokens": 57609,
-      "worker_minutes": 112.5
+      "worker_minutes": 112.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 3,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-deletion-reconstruction-recurrence/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "convex-body-planar-shadow-rigidity",
@@ -385,7 +413,14 @@
       "cached_tokens": 60842368,
       "output_tokens": 319143,
       "reasoning_tokens": 118931,
-      "worker_minutes": 182.6
+      "worker_minutes": 182.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/convex-body-planar-shadow-rigidity/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "multiunit-prophet-worst-horizon",
@@ -417,7 +452,14 @@
       "cached_tokens": 94527616,
       "output_tokens": 618216,
       "reasoning_tokens": 265761,
-      "worker_minutes": 355.4
+      "worker_minutes": 355.4,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/multiunit-prophet-worst-horizon/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "regular-simplex-offset-sections",
@@ -448,7 +490,14 @@
       "cached_tokens": 138804224,
       "output_tokens": 630027,
       "reasoning_tokens": 287763,
-      "worker_minutes": 405.1
+      "worker_minutes": 405.1,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 12,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/regular-simplex-offset-sections/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "ritz-value-sine-majorization",
@@ -479,7 +528,14 @@
       "cached_tokens": 13471744,
       "output_tokens": 184303,
       "reasoning_tokens": 75195,
-      "worker_minutes": 102.9
+      "worker_minutes": 102.9,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 1,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ritz-value-sine-majorization/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "sharp-list-recovery-random-linear-codes",
@@ -510,7 +566,14 @@
       "cached_tokens": 22621056,
       "output_tokens": 226587,
       "reasoning_tokens": 84609,
-      "worker_minutes": 122.6
+      "worker_minutes": 122.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sharp-list-recovery-random-linear-codes/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "cw-local-h-realrooted",
@@ -541,7 +604,14 @@
       "cached_tokens": 7606272,
       "output_tokens": 76313,
       "reasoning_tokens": 24568,
-      "worker_minutes": 43.1
+      "worker_minutes": 43.1,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cw-local-h-realrooted/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "hho-nonobtuse-stability",
@@ -573,7 +643,14 @@
       "cached_tokens": 16578432,
       "output_tokens": 159186,
       "reasoning_tokens": 59694,
-      "worker_minutes": 85.9
+      "worker_minutes": 85.9,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "infinite-words-abelian-min",
@@ -604,7 +681,14 @@
       "cached_tokens": 5459584,
       "output_tokens": 61523,
       "reasoning_tokens": 17103,
-      "worker_minutes": 33.7
+      "worker_minutes": 33.7,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/infinite-words-abelian-min/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "jacobi-widom-monotonicity",
@@ -635,7 +719,14 @@
       "cached_tokens": 9756800,
       "output_tokens": 107046,
       "reasoning_tokens": 41145,
-      "worker_minutes": 53.4
+      "worker_minutes": 53.4,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "stockout-threshold-optimal",
@@ -666,7 +757,14 @@
       "cached_tokens": 4330240,
       "output_tokens": 45884,
       "reasoning_tokens": 10697,
-      "worker_minutes": 24.7
+      "worker_minutes": 24.7,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "cube-1indep-connectivity",
@@ -698,7 +796,14 @@
       "cached_tokens": 11895552,
       "output_tokens": 126862,
       "reasoning_tokens": 37752,
-      "worker_minutes": 70.7
+      "worker_minutes": 70.7,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "narayana-b-immanants",
@@ -730,7 +835,14 @@
       "cached_tokens": 13149184,
       "output_tokens": 135374,
       "reasoning_tokens": 57878,
-      "worker_minutes": 69.0
+      "worker_minutes": 69.0,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/narayana-b-immanants/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "rainbow-schur-small-r",
@@ -761,7 +873,14 @@
       "cached_tokens": 6955136,
       "output_tokens": 71326,
       "reasoning_tokens": 21587,
-      "worker_minutes": 34.0
+      "worker_minutes": 34.0,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "weighted-omms-identical",
@@ -792,7 +911,14 @@
       "cached_tokens": 7113600,
       "output_tokens": 69935,
       "reasoning_tokens": 22167,
-      "worker_minutes": 36.5
+      "worker_minutes": 36.5,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-omms-identical/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "atomic-routing-worst-ratio",
@@ -824,7 +950,14 @@
       "cached_tokens": 8825344,
       "output_tokens": 73421,
       "reasoning_tokens": 23126,
-      "worker_minutes": 39.4
+      "worker_minutes": 39.4,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 1,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/atomic-routing-worst-ratio/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "binary-plotkin-odd-lists",
@@ -856,7 +989,14 @@
       "cached_tokens": 71032064,
       "output_tokens": 661823,
       "reasoning_tokens": 324611,
-      "worker_minutes": 387.6
+      "worker_minutes": 387.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-plotkin-odd-lists/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "c5-codegree-density",
@@ -884,7 +1024,14 @@
       "cached_tokens": 174720128,
       "output_tokens": 1449685,
       "reasoning_tokens": 672867,
-      "worker_minutes": 786.5
+      "worker_minutes": 786.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 14,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/c5-codegree-density/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "colorful-translate-piercing",
@@ -915,7 +1062,14 @@
       "cached_tokens": 72022656,
       "output_tokens": 581601,
       "reasoning_tokens": 296426,
-      "worker_minutes": 329.5
+      "worker_minutes": 329.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/colorful-translate-piercing/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "composite-alphabet-radius-two-tilings",
@@ -944,7 +1098,14 @@
       "cached_tokens": 79484672,
       "output_tokens": 525408,
       "reasoning_tokens": 245393,
-      "worker_minutes": 313.6
+      "worker_minutes": 313.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/composite-alphabet-radius-two-tilings/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "dense-toeplitz-bulk-eigenvalues",
@@ -978,7 +1139,14 @@
       "cached_tokens": 26719488,
       "output_tokens": 157591,
       "reasoning_tokens": 53010,
-      "worker_minutes": 96.4
+      "worker_minutes": 96.4,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/dense-toeplitz-bulk-eigenvalues/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "discrete-lattice-central-slicing",
@@ -1009,7 +1177,14 @@
       "cached_tokens": 8053248,
       "output_tokens": 94717,
       "reasoning_tokens": 31067,
-      "worker_minutes": 53.7
+      "worker_minutes": 53.7,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 8,
+        "scripts": 1,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/discrete-lattice-central-slicing/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "ef1-reconfiguration-boundary",
@@ -1042,7 +1217,14 @@
       "cached_tokens": 12774912,
       "output_tokens": 120430,
       "reasoning_tokens": 44198,
-      "worker_minutes": 60.6
+      "worker_minutes": 60.6,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 4,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ef1-reconfiguration-boundary/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "feinberg-zee-periodic-spectrum",
@@ -1076,7 +1258,14 @@
       "cached_tokens": 50798336,
       "output_tokens": 564241,
       "reasoning_tokens": 228853,
-      "worker_minutes": 274.9
+      "worker_minutes": 274.9,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 2,
+        "scripts": 4,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/feinberg-zee-periodic-spectrum/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "fixed-rank-hss-approximation",
@@ -1108,7 +1297,14 @@
       "cached_tokens": 41398144,
       "output_tokens": 481261,
       "reasoning_tokens": 219847,
-      "worker_minutes": 283.0
+      "worker_minutes": 283.0,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 1,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fixed-rank-hss-approximation/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "fks-hypergraph-matching",
@@ -1137,7 +1333,14 @@
       "cached_tokens": 111688576,
       "output_tokens": 1218245,
       "reasoning_tokens": 577686,
-      "worker_minutes": 640.8
+      "worker_minutes": 640.8,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 22,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fks-hypergraph-matching/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "four-dimensional-lattice-point-product",
@@ -1168,7 +1371,14 @@
       "cached_tokens": 76286080,
       "output_tokens": 768992,
       "reasoning_tokens": 359901,
-      "worker_minutes": 364.4
+      "worker_minutes": 364.4,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 7,
+        "scripts": 9,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/four-dimensional-lattice-point-product/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "four-dimensional-reverse-loomis-whitney",
@@ -1198,7 +1408,14 @@
       "cached_tokens": 84942720,
       "output_tokens": 637367,
       "reasoning_tokens": 311210,
-      "worker_minutes": 363.3
+      "worker_minutes": 363.3,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/four-dimensional-reverse-loomis-whitney/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "grothendieck-rs-shape",
@@ -1230,7 +1447,14 @@
       "cached_tokens": 10929408,
       "output_tokens": 115058,
       "reasoning_tokens": 46492,
-      "worker_minutes": 57.4
+      "worker_minutes": 57.4,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grothendieck-rs-shape/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "kregular-logconcavity-cutoff",
@@ -1261,7 +1485,14 @@
       "cached_tokens": 7323776,
       "output_tokens": 61885,
       "reasoning_tokens": 18660,
-      "worker_minutes": 28.9
+      "worker_minutes": 28.9,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kregular-logconcavity-cutoff/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "mixed-sobolev-linear-sampling",
@@ -1293,7 +1524,14 @@
       "cached_tokens": 75064192,
       "output_tokens": 611864,
       "reasoning_tokens": 254071,
-      "worker_minutes": 332.6
+      "worker_minutes": 332.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "ninth-order-runge-kutta-stage-count",
@@ -1325,7 +1563,14 @@
       "cached_tokens": 117218432,
       "output_tokens": 616838,
       "reasoning_tokens": 289273,
-      "worker_minutes": 392.9
+      "worker_minutes": 392.9,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ninth-order-runge-kutta-stage-count/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "odd-degree-scattered-rank",
@@ -1357,7 +1602,14 @@
       "cached_tokens": 113300352,
       "output_tokens": 834270,
       "reasoning_tokens": 352843,
-      "worker_minutes": 411.0
+      "worker_minutes": 411.0,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 4,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/odd-degree-scattered-rank/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "planar-monomials-odd-characteristic",
@@ -1389,7 +1641,14 @@
       "cached_tokens": 96949120,
       "output_tokens": 603400,
       "reasoning_tokens": 269466,
-      "worker_minutes": 329.5
+      "worker_minutes": 329.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 4,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/planar-monomials-odd-characteristic/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "poisson-p1-degenerating-triangulations",
@@ -1421,7 +1680,14 @@
       "cached_tokens": 69928576,
       "output_tokens": 644485,
       "reasoning_tokens": 242414,
-      "worker_minutes": 383.5
+      "worker_minutes": 383.5,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 12,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/poisson-p1-degenerating-triangulations/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "random-saturation-linear",
@@ -1452,7 +1718,14 @@
       "cached_tokens": 18859520,
       "output_tokens": 242365,
       "reasoning_tokens": 85152,
-      "worker_minutes": 115.1
+      "worker_minutes": 115.1,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 3,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-saturation-linear/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "seven-sphere-quartic-extension",
@@ -1483,7 +1756,14 @@
       "cached_tokens": 11964928,
       "output_tokens": 97323,
       "reasoning_tokens": 28669,
-      "worker_minutes": 61.2
+      "worker_minutes": 61.2,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 1,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/seven-sphere-quartic-extension/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "signed-graph-below-minus2",
@@ -1515,7 +1795,14 @@
       "cached_tokens": 13758720,
       "output_tokens": 127544,
       "reasoning_tokens": 47406,
-      "worker_minutes": 60.4
+      "worker_minutes": 60.4,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/signed-graph-below-minus2/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "singular-cone-schatten-commutators",
@@ -1547,7 +1834,14 @@
       "cached_tokens": 11261696,
       "output_tokens": 132584,
       "reasoning_tokens": 41016,
-      "worker_minutes": 81.4
+      "worker_minutes": 81.4,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 1,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/singular-cone-schatten-commutators/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "square-order-plane-dual-distance",
@@ -1579,7 +1873,14 @@
       "cached_tokens": 21758976,
       "output_tokens": 185031,
       "reasoning_tokens": 84161,
-      "worker_minutes": 95.0
+      "worker_minutes": 95.0,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 1,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/square-order-plane-dual-distance/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "two-parity-msr-subpacketization",
@@ -1610,7 +1911,14 @@
       "cached_tokens": 58462080,
       "output_tokens": 590567,
       "reasoning_tokens": 287856,
-      "worker_minutes": 327.8
+      "worker_minutes": 327.8,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 3,
+        "referee": "MINOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-parity-msr-subpacketization/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "weighted-cake-cut-number",
@@ -1642,7 +1950,14 @@
       "cached_tokens": 69164160,
       "output_tokens": 587016,
       "reasoning_tokens": 293511,
-      "worker_minutes": 316.6
+      "worker_minutes": 316.6,
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 2,
+        "referee": "MAJOR_REVISION",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-cake-cut-number/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "young-tableau-minors",
@@ -1673,7 +1988,14 @@
       "cached_tokens": 13331584,
       "output_tokens": 135852,
       "reasoning_tokens": 46285,
-      "worker_minutes": 70.1
+      "worker_minutes": 70.1,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 2,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/young-tableau-minors/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "brownian-planar-moments",
@@ -1704,7 +2026,14 @@
       "cached_tokens": 14159104,
       "output_tokens": 91642,
       "reasoning_tokens": 20233,
-      "worker_minutes": 48.1
+      "worker_minutes": 48.1,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 3,
+        "scripts": 4,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/brownian-planar-moments/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "simplex-covering-surface",
@@ -1735,7 +2064,14 @@
       "cached_tokens": 5043072,
       "output_tokens": 67741,
       "reasoning_tokens": 19026,
-      "worker_minutes": 32.9
+      "worker_minutes": 32.9,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 1,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/simplex-covering-surface/VERIFICATION_DOSSIER.md"
+      }
     },
     {
       "id": "tournament-det-finiteness",
@@ -1767,7 +2103,14 @@
       "cached_tokens": 8952960,
       "output_tokens": 77632,
       "reasoning_tokens": 20416,
-      "worker_minutes": 39.4
+      "worker_minutes": 39.4,
+      "audit_stats": {
+        "redteams": 1,
+        "reductions": 1,
+        "scripts": 1,
+        "referee": "",
+        "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/VERIFICATION_DOSSIER.md"
+      }
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:24Z",
+  "id": "rainbow-schur-small-r",
+  "title": "Extremal sets for rainbow sum-free colorings with four to seven colors",
+  "tier": "L2",
+  "venue": "European Journal of Combinatorics",
+  "zenodo_doi": "10.5281/zenodo.24520300",
+  "zenodo_url": "https://zenodo.org/record/24520300",
+  "redteam_count": 1,
+  "reductions_ruled_out": 3,
+  "verify_verdict": "PASS",
+  "verify_method": "Integer enumeration of labelled colorings on restricted Schur triples generated from actual subsets. The checker propagates color constraints in vertex-degree order and counts the remaining independent vertices by a product. Fraction arithmetic certifies the scalar inequalities and both infinite tails beyond a fixed search rectangle. Each surviving hole pattern is realized on an integer interval, and the offset description shows that translating the two windows preserves its normalized count.",
+  "verify_independence": "I read only PROOF_NOTE.md as project input. I wrote and ran the checker from the raw definitions without opening, importing, copying, or running any author code or certificate.",
+  "verify_coverage_gaps": [
+    "The verification takes the cited dense-set bound and stability theorem (Theorems 1.5 and 1.8) in the form stated in PROOF_NOTE.md. Their original statements and proofs were outside the supplied inputs."
+  ],
+  "verify_checks": [
+    {
+      "claim": "The coloring counter agrees with exhaustive enumeration of all labelled maps on the test domain.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Theorem 1 gives the exact two coloring counts and their strict ordering.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The scalar bounds hold exactly, and the cutoffs exclude all excesses and hole counts beyond the search rectangle.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Every surviving hole placement satisfies its target bound. Equality occurs exactly at the seven stated interval cases, and the odd four-color maximum among survivors is 83/32.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "independent_check.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The finite certificate would be insufficient if the two matchings formed a cycle or if a Schur triple could involve a vertex outside the two windows. For m>n/3, every matching edge goes from below 2m to above 2m. An alternating walk shifts its lower endpoint by a fixed nonzero signed amount b−m every two steps, so a cycle cannot close. Every restricted triple has both summand offsets in [0,L] and sum offset in [1,L], with L=n−2m<m. All other vertices are free, so deleting their holes contributes exactly through the normalization. Both scripts reproduced all 38 parameter cases, 154 hole patterns, and seven equality cases using integer and rational arithmetic. A separate enumeration using literal color labels reproduced both n=14 counts."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "The dense four-color branch follows directly from the published estimate. For even n the dense upper bound is (6+o(1))2^n, below the interval's (25/4)2^n. For odd n a proper dense subset has at most (3+o(1))2^n colorings, while two-color maps alone give [n] at least 6·2^n−8. [Cheng et al., Theorem 1.5](https://arxiv.org/html/2005.14384v2#S1.SS3)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "I found no classical shortcut to the full classification. The published one-vertex argument gives an excess multiplier (3r−2)^2/r^3 greater than one for all four target values of r. The standard operator-norm bound supplies decay once the two matchings are proved to form paths. The exact maxima and uniqueness still require the finite comparisons. [Cheng et al., Proposition 5.1 and §5](https://arxiv.org/html/2005.14384v2#S5)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Disproving the printed even-n formula alone is elementary. At n=4 the two triples share vertices 1 and 3. Conditioning on whether their colors agree gives g([4],r)=r^3+4r(r−1), which exceeds the printed (3r−2)^2 by (r−1)(r−2)^2. The n=14 example separately shows a strict loss for the proposed interval even when that interval's two triples share only one vertex. [Cheng et al., Conjecture 6.1](https://arxiv.org/html/2005.14384v2#S6)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [],
+  "referee_recommendation": "",
+  "referee_summary": "",
+  "calibration_summary": "Concise extremal combinatorics research paper. It proves the sufficiently-large-n version of all three parts of Cheng et al.’s Conjecture 6.1, including uniqueness for every r from 4 through 7, and gives an n=14, r=4 counterexample to the printed even-n statement. The threshold is existential. The published dense-set bound and stability theorem supply the global reduction. The new step uses two matchings and a path-counting bound to reduce the remaining comparison to 38 parameter cases and 154 hole patterns. The cold red team passed the result, and the supplied certificate reproduced those checks and the counterexample on rerun. [Source conjecture](https://arxiv.org/html/2005.14384v2#S6).",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/rainbow-schur-small-r/verify"
+}

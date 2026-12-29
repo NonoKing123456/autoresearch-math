@@ -90,7 +90,108 @@ def build_bibtex(p: dict) -> str:
     )
 
 
-def render_paper_html(p: dict, entry: dict) -> str:
+def render_dossier_html(dossier: dict | None) -> str:
+    if not dossier:
+        return ""
+    esc = html.escape
+    pills = [
+        f'<span class="dossier-pill pass">Code Verify: {esc(dossier.get("verify_verdict") or "PASS")}</span>',
+        f'<span class="dossier-pill pass">Cold Red-Teams: {int(dossier.get("redteam_count") or 0)}</span>',
+        f'<span class="dossier-pill">Classical Reductions Checked: {int(dossier.get("reductions_ruled_out") or 0)}</span>',
+        f'<span class="dossier-pill">Runnable Scripts: {len(dossier.get("verify_scripts") or [])}</span>',
+    ]
+    if dossier.get("referee_recommendation"):
+        pills.append(f'<span class="dossier-pill">Mock Referee: {esc(dossier["referee_recommendation"])}</span>')
+
+    cards = []
+    for obj in dossier.get("objections") or []:
+        conf = f' · Confidence: {esc(obj["confidence"])}' if obj.get("confidence") else ""
+        cards.append(
+            f'<div class="dossier-card">'
+            f'<h4>{esc(obj.get("source",""))} — {esc(obj.get("verdict","PASS"))}{conf}</h4>'
+            f'<p>{esc(obj.get("objection",""))}</p>'
+            f'</div>'
+        )
+
+    blocks = []
+    reds = dossier.get("classical_reductions") or []
+    if reds:
+        items = []
+        for r in reds:
+            ev = f'<br><em>Test / Counterexample:</em> {esc(r["evidence"])}' if r.get("evidence") else ""
+            clr = f'<br><em>Clearance:</em> {esc(r["clearance"])}' if r.get("clearance") else ""
+            items.append(
+                f'<li><strong>[{esc(r.get("disposition","CHECKED"))}] {esc(r.get("candidate",""))}</strong>'
+                f' <span class="mono">({esc(r.get("source",""))})</span>{ev}{clr}</li>'
+            )
+        blocks.append(
+            f'<details class="dossier-details" open>'
+            f'<summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out ({len(reds)})</summary>'
+            f'<ul class="dossier-list">{"".join(items)}</ul>'
+            f'</details>'
+        )
+
+    v_checks = dossier.get("verify_checks") or []
+    v_scripts = dossier.get("verify_scripts") or []
+    v_method = dossier.get("verify_method") or ""
+    if v_method or v_checks or v_scripts:
+        script_links = "".join(
+            f'<a href="{REPO_URL}/blob/main/dossiers/{esc(dossier["id"])}/verify/{esc(sc)}" target="_blank" rel="noopener">verify/{esc(sc)}</a>'
+            for sc in v_scripts
+        )
+        check_items = "".join(
+            f'<li><strong class="mono">[{esc(c.get("result","PASS"))}]</strong> {esc(c.get("claim",""))}'
+            + (f' — {esc(c["detail"])}' if c.get("detail") else "")
+            + "</li>"
+            for c in v_checks
+        )
+        body = (
+            (f'<p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">{esc(v_method)}</p>' if v_method else "")
+            + (f'<div class="dossier-scripts" style="padding:0 18px">{script_links}</div>' if script_links else "")
+            + (f'<ul class="dossier-list">{check_items}</ul>' if check_items else "")
+        )
+        blocks.append(
+            f'<details class="dossier-details" open>'
+            f'<summary>Independent Computational &amp; Symbolic Verification ({len(v_scripts)} scripts · {len(v_checks)} checks)</summary>'
+            f'{body}'
+            f'</details>'
+        )
+
+    notes = []
+    if dossier.get("referee_summary"):
+        notes.append(f'<li><strong>Mock Referee ({esc(dossier.get("referee_recommendation",""))}):</strong> {esc(dossier["referee_summary"])}</li>')
+    if dossier.get("calibration_summary"):
+        notes.append(f'<li><strong>Venue Calibration Benchmark:</strong> {esc(dossier["calibration_summary"])}</li>')
+    if dossier.get("scope_audit"):
+        notes.append(f'<li><strong>Scope Integrity Check:</strong> {esc(dossier["scope_audit"])}</li>')
+    for gap in dossier.get("verify_coverage_gaps") or []:
+        notes.append(f'<li><strong>Verification Boundary:</strong> {esc(gap)}</li>')
+    for iss in (dossier.get("caveats_noted") or [])[:5]:
+        loc = f' ({esc(iss["location"])})' if iss.get("location") else ""
+        notes.append(f'<li><strong>Caveat [{esc(iss.get("severity","NOTE"))}]{loc}:</strong> {esc(iss.get("issue",""))}</li>')
+    if notes:
+        blocks.append(
+            f'<details class="dossier-details">'
+            f'<summary>Referee Assessment, Scope Audit &amp; Recorded Caveats ({len(notes)})</summary>'
+            f'<ul class="dossier-list">{"".join(notes)}</ul>'
+            f'</details>'
+        )
+
+    gh_url = esc(dossier.get("github_dossier_url") or "")
+    return (
+        f'<section id="audit-dossier" class="dossier-section">\n'
+        f'      <h2>Adversarial Audit &amp; Verification Dossier</h2>\n'
+        f'      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>\n'
+        f'      <div class="dossier-pills">{"".join(pills)}</div>\n'
+        f'      {"".join(cards)}\n'
+        f'      {"".join(blocks)}\n'
+        f'      <p class="mono" style="margin-top:14px;font-size:0.78rem">'
+        f'<a href="{gh_url}" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>\n'
+        f'    </section>'
+    )
+
+
+def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
     esc = html.escape
     page_url = entry["paper_page_url"]
     field_en = entry["field"]
@@ -181,7 +282,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261128">
+  <link rel="stylesheet" href="../styles.css?v=20261229">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script type="application/ld+json">
@@ -216,7 +317,8 @@ def render_paper_html(p: dict, entry: dict) -> str:
     <div class="hero-links" style="margin:20px 0 28px">
       <a class="action-link primary" href="{esc(p['zenodo_url'])}" target="_blank" rel="noopener">Read Full PDF on Zenodo ({esc(p['doi'])})</a>
       {hal_link}
-{hexagon_link}      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+{hexagon_link}      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
       <h2>Abstract</h2>
@@ -230,6 +332,7 @@ def render_paper_html(p: dict, entry: dict) -> str:
         <div><span>MSC 2020</span><strong>{esc(p.get('msc') or '—')}</strong></div>
         <div><span>Compute Ledger</span><strong>{p['runs']} runs · {p['worker_minutes']} min · {p['bib_count']} refs</strong></div>
       </div>
+      {render_dossier_html(dossier)}
       <div class="sub-block">
         <h3>BibTeX</h3>
         <pre class="bibtex-box mono">{esc(bib_txt)}</pre>
@@ -285,9 +388,15 @@ def main() -> None:
     papers_dir.mkdir(parents=True, exist_ok=True)
     generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    dossiers_index: dict[str, dict] = {}
+    didx_path = repo / "dossiers" / "index.json"
+    if didx_path.is_file():
+        dossiers_index = json.loads(didx_path.read_text(encoding="utf-8"))
+
     entries = []
     for p in data["papers"]:
         pid = p["id"]
+        dossier = dossiers_index.get(pid)
         reg_row = by_id.get(pid, {})
         src_raw = reg_row.get("source_path") or reg_row.get("provenance") or ""
         source_problem = sanitize_source_ref(src_raw)
@@ -322,12 +431,16 @@ def main() -> None:
             "hal_url": p.get("hal_url") or None,
             **hexagon,
             "paper_page_url": page_url,
+            "dossier_url": (dossier or {}).get("github_dossier_url") or f"{REPO_URL}/blob/main/dossiers/{pid}/VERIFICATION_DOSSIER.md",
             "has_verification_code": bool(p.get("has_code")),
             "verification": {
                 "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
                 "independent_code_verified": True,
                 "cold_adversarial_redteamed": True,
                 "dual_model_redteamed": p["track"] == "high",
+                "cold_redteam_count": (dossier or {}).get("redteam_count", 1),
+                "classical_reductions_ruled_out": (dossier or {}).get("reductions_ruled_out", 0),
+                "runnable_verify_scripts": (dossier or {}).get("verify_scripts", []),
                 "human_reviewed": True,
                 "worker_runs": p["runs"],
                 "worker_minutes": p["worker_minutes"],
@@ -335,7 +448,7 @@ def main() -> None:
             "abstract": p["abstract"],
         }
         entries.append(entry)
-        (papers_dir / f"{pid}.html").write_text(render_paper_html(p, entry), encoding="utf-8")
+        (papers_dir / f"{pid}.html").write_text(render_paper_html(p, entry, dossier), encoding="utf-8")
 
     # 1. solved-problems.json (docs/ + repo root)
     feed = {

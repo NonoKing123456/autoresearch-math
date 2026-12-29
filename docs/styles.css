@@ -1016,3 +1016,67 @@ h3 {
   .meta-grid { grid-template-columns: 1fr; }
   .doi-list { columns: 1; }
 }
+
+/* Verification & Adversarial Audit Dossier */
+.dossier-section {
+  margin: 34px 0 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule-strong);
+}
+.dossier-section h2 { margin: 0 0 8px; }
+.dossier-lead { margin: 0 0 16px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.62; }
+.dossier-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.dossier-pill {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+.dossier-pill.pass { border-left: 3px solid var(--slate); }
+.dossier-card {
+  margin: 14px 0;
+  padding: 15px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent);
+}
+.dossier-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.dossier-card p { margin: 0; font-size: 0.89rem; line-height: 1.66; color: var(--ink-2); }
+.dossier-details { margin: 14px 0; border: 1px solid var(--rule); background: var(--surface); }
+.dossier-details summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+}
+.dossier-details summary::-webkit-details-marker { display: none; }
+.dossier-details summary::before { content: "+ "; color: var(--accent); }
+.dossier-details[open] summary::before { content: "− "; }
+.dossier-details[open] summary { border-bottom: 1px solid var(--rule); }
+.dossier-list { margin: 0; padding: 14px 18px 14px 32px; font-size: 0.87rem; line-height: 1.64; color: var(--ink-2); }
+.dossier-list li { margin-bottom: 10px; }
+.dossier-list li:last-child { margin-bottom: 0; }
+.dossier-list strong { color: var(--ink); }
+.dossier-scripts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.dossier-scripts a {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--slate);
+  text-decoration: none;
+}
+.dossier-scripts a:hover { background: var(--ink); color: var(--paper); }

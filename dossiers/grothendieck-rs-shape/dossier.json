@@ -1,0 +1,84 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:25Z",
+  "id": "grothendieck-rs-shape",
+  "title": "Right-to-left records and the linear-scale Robinson--Schensted shape of Grothendieck permutations",
+  "tier": "L2",
+  "venue": "Journal of Theoretical Probability",
+  "zenodo_doi": "10.5281/zenodo.24596176",
+  "zenodo_url": "https://zenodo.org/record/24596176",
+  "redteam_count": 1,
+  "reductions_ruled_out": 2,
+  "verify_verdict": "PASS",
+  "verify_method": "Exhaustive enumeration with exact integer coefficients, exact rational comparisons, and symbolic algebra. The verifier compares literal pipe routing with independently implemented row and particle scans. The derivation in verify/analytic_checks.md establishes the geometric last-passage limit, limiting measure, record law, and Robinson–Schensted shape limits for general n asymptotics.",
+  "verify_independence": "I used PROOF_NOTE.md as the sole project input and wrote the verifier and analytic derivation independently. No author script, certificate, or file under prove_work was opened, imported, or copied.",
+  "verify_coverage_gaps": [
+    "The analytic verification uses Greene’s classical subsequence identities as stated in the supplied note. It does not re-prove those identities."
+  ],
+  "verify_checks": [
+    {
+      "claim": "Literal pipe routing, row comparators, three-class projection, and the finite Robinson–Schensted checks agree.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Finite record probabilities match extended rank passage, and the packed binary scan gives the prefix height distribution.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The tag CDF and shifted binary tail moments satisfy identity (1) throughout the stated diagnostic range.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Binary hop-time probabilities agree with independently enumerated geometric last-passage probabilities.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The symbolic identities for the shape, record density, limiting height, arc jump, and arc mass hold.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The geometric stationary update preserves the product weights, and its characteristic parameter gives the claimed passage shape.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "verify_records.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Once the finite row coupling converts a right-to-left record into a rank-passage event, established local equilibrium and one bond-current identity yield the pointwise law. Greene and Dubach then supply the shape bounds. The novelty therefore rests on the finite pipe-dream identification and its consequences for the dependent permutation. A claim of new exclusion hydrodynamics or of a full solution to §7.5 would overstate the result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "The analytic argument has a short classical reduction once the finite record event is identified with passage of the kth particle. Martin–Schmidt already give the same right-to-left update, its geometric last-passage recursion, and its step local equilibrium. Their second-class speed theorem uses an unsuppressed first sweep, so the reduction must account for the suppressed bond. [Martin–Schmidt, §§2.2–2.3 and Theorems 3.6 and 3.9](https://alea.math.cnrs.fr/articles/v8/08-17.pdf)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "1. Use the row coupling to write D_y = 1{Z_y < X_{n-y}(y)}.\n2. Let η be the binary step process and J(s,d) the probability of a jump across (d,d+1) in sweep s. Conservation and (1) give P(Z_s ≤ d) = 1 − Eη_{s−1}(d) + J(s,d).\n3. At d = floor(c(s−1)) − 1, Martin–Schmidt's Theorem 3.6 gives Bernoulli local equilibrium with density ρ(c), where ρ(c) = (1 − sqrt(q/(1−c)))/p in the fan and equals 1 or 0 outside its left or right edge.\n4. If the first hole to the right of an occupied d is at d+r, passage across (d,d+1) requires r consecutive successes. Truncation at r = R has error at most p^(R+1). Thus J(s,d) tends to pρ(c)(1−ρ(c))/(1−pρ(c)).\n5. Hence Z_s/s has limiting CDF F(c) = (1−ρ(c))/(1−pρ(c)), continuous at both fan edges.\n6. The integrated density limit in Theorem 3.6 gives X_{n−y}(y)/y → c_v, where ∫ from c_v to p of ρ(c) dc = (1−v)/v. Inverting gives c_v = h(1−v,v)/v.\n7. Squeeze at c_v ± ε. Continuity gives P(D_y=1) → F(c_v) = a_p(v), including v=q. No independence of the tag and rank is needed.\n8. Integrate to get E[Q_n/n] → γ_p. Greene and Dubach give the upper bounds 0 for each fixed row sum and γ_p for each fixed column sum. The inequality Q_n ≤ λ′_1 then gives the first-column and record-count limits and forces the later fixed columns to be sublinear.\n9. Apply the same decreasing-set upper bound to fμ_n and (M−f)μ_n for 0 ≤ f ≤ M. The record-count limit gives the matching lower bound and hence convergence of the record measure. [Martin–Schmidt](https://alea.math.cnrs.fr/articles/v8/08-17.pdf) · [Dubach](https://arxiv.org/html/2307.05768v2)",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [],
+  "referee_recommendation": "",
+  "referee_summary": "",
+  "calibration_summary": "A short probability paper that resolves the linear-scale part of the published Robinson–Schensted question for every fixed p in (0,1). The new finite coupling identifies right-to-left records with second-class rank passage. It yields the explicit first-column and record-count limits, convergence of the empirical record measure to the singular arc, and sublinearity of every other fixed row and column. The source already computes the arc density and mass. The residual square-root scale and limit shape remain open. [Published question, §7.5](https://arxiv.org/html/2407.21653v2#S7.SS5)",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grothendieck-rs-shape/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/grothendieck-rs-shape/verify"
+}

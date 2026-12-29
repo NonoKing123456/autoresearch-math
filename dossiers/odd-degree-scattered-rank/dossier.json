@@ -1,0 +1,132 @@
+{
+  "schema": "autoresearch-public-dossier-v1",
+  "generated_utc": "2026-12-29T13:29:25Z",
+  "id": "odd-degree-scattered-rank",
+  "title": "Scattered subspaces in three dimensions over odd-degree extensions: lower bounds and exact values in degree five and selected degree-seven cases",
+  "tier": "L2",
+  "venue": "SIAM Journal on Discrete Mathematics",
+  "zenodo_doi": "10.5281/zenodo.24596251",
+  "zenodo_url": "https://zenodo.org/record/24596251",
+  "redteam_count": 2,
+  "reductions_ruled_out": 5,
+  "verify_verdict": "PASS",
+  "verify_method": "Gate 2 Track A rerun against the final PROOF_NOTE.md (SHA-256 0a48379933cd551713a79b8f0e4fc9d4f5c73f89915b5b699ceab209bf1ee211). The existing independent checker was rebuilt from source and rerun from the project run directory. Exact rational arithmetic checked probability bounds and enclosed both logarithmic maxima. Integer finite-field arithmetic checked irreducibility, generator rank, fractional-linear orbit coverage, and graph root exclusions. Exhaustive projective enumeration also checked six small witnesses. The algebraic, monotonicity, and asymptotic reductions were reviewed for their extension to the stated ranges. The degree-five attribution was checked against the two cited primary sources. The director's production replay is recorded separately below.",
+  "verify_independence": "The preceding Track A checkers were written from PROOF_NOTE.md and its Markdown appendices. This rerun rebuilt and executed only those independent checkers for mathematical conclusions. I opened author replay source only to confirm the coverage descriptions, and the two production replay entries record separate runs by the director.",
+  "verify_coverage_gaps": [],
+  "verify_checks": [
+    {
+      "claim": "The independent finite-field checker builds with static linking.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "Three-Event Count equations (1) and (2) cover all ordered triple geometries with the stated factors.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The three-event estimate is positive at all three required corners, and the uniform effective thresholds satisfy their exact constant bounds.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "All five weighted collision certificates meet their sign, degree, and positivity requirements, and both maxima for the two root blocks are negative.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The degree-nine and split-construction bounds give positive success probability in their stated ranges.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The incidence counts, weighted pointwise inequality, and split determinant coefficient identities pass independent cross-checks.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "All ten generator witnesses have the claimed rank and are scattered.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "All graph witnesses are scattered and the verified seeds and bounds cover the required finite degree ranges.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The degree-five comparison in section 3 accurately accounts for q=4 and q=11 in the two cited theorems.",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "claim": "The pinned production Python replay has the stated scope and passed in normal and optimized modes.",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "verify_scripts": [
+    "bounds.py",
+    "finite_fields.py",
+    "run.py",
+    "structure.py"
+  ],
+  "objections": [
+    {
+      "source": "Independent Cold Red-Team #1",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The vulnerable step is the dependent third plane in Theorem 1. With three distinct image lines, the planes are pairwise disjoint. In dimension five the common one-space with P1⊕P2 has two nonzero projections. Its image is nonzero by independence of the first two image lines, and the second image is fresh uniform in K³. Collinearity costs at most Q^−2. In dimension four the third plane is exactly the graph of an F-isomorphism between the first two planes. With two distinct image lines fixed, the coordinate forms are independent uniform F-injections into K and exactly Q−1 out of (Q−1)(Q−q) choices of the second form are K-proportional to the first. This gives 1/(Q−q). The one-line bound counts all nonzero maps into that line. In the two-line case, injectivity on the plane mapping to the unique line forces it to avoid the sum of the repeated-line pair. Independent Fraction arithmetic via a Gaussian-binomial recurrence found the (4,5) lower bound approximately 0.020385303110, above the claimed 0.018, and direct RREF plane enumeration reproduced the dimension-four and dimension-five geometry at (q,k)=(2,5),(2,6),(3,5). The inline calculation returned 0. The factorial-moment argument, weighted truncations, tower lift, split determinant cases, trace-dual proof and semilinear obstruction also survived proof inspection."
+    },
+    {
+      "source": "Independent Cold Red-Team #2 (Cross-Model)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "I challenged the joint-event probabilities where a third F-plane sits in or meets the previous span. Three distinct image K-lines force pairwise disjoint input planes. With one mixed line of intersection, its image is nonzero by independence of the first two image-line generators, and one fresh image vector must enter a prescribed K-line (Q^-2). In a contained third plane both projections are isomorphisms, and the two independent injective functions must differ by a scalar; (Q−1) of (Q−1)(Q−q) choices qualify. With two image lines the singleton input plane must be disjoint from the other sum. With one image line one can overcount all nonzero maps from the d-span to that line, and for d=6 all blocks are independent. These give the displayed third factorial bound and the sign in Bonferroni. The five uniform errors have decreasing inverse powers on the stated ranges; the exceptional corner can be computed directly. With independent Gaussian counts and Python Fraction arithmetic, flooring 1000 times the raw lower bound gave 20,87,118,259 at (4,5),(4,6),(5,5),(11,5), respectively. The first exceeds the claimed 18. For the split construction, distinct supports force two independent normals per coordinate, while two shared normal directions on one support force the same mark by rigidity over the odd extension of the cubic subfield. In degree 9, restricting to surjections excludes same-support pairs. For three distinct supports in dimension three, the bilinear specialization of the trilinear determinant has rank drop on the two intersection directions or their single common direction. Frobenius of order three fixes each of the at most two singular points when the determinant is proportional to its conjugate. In the concurrent case the three coefficients proportional to 1/b_i force a common b_i class, yielding the stated sharper mark count. In the nonproportional case irreducibility makes the eliminant nonzero, giving at most 4Q parameter pairs. The restricted Cauchy–Schwarz and endpoint inequalities then leave positive probability. Executed from the run directory: .\\prove_work\\replay-env\\Scripts\\python.exe -B verify/run.py (exit 0, ALL CHECKS PASSED, 45 graph rows and 418 gcd tests); .\\prove_work\\replay-env\\Scripts\\python.exe -B -O verify/bounds.py (exit 0, all printed target intervals and margins); two independent in-memory scripts piped to .\\prove_work\\replay-env\\Scripts\\python.exe -B - for the exact Bonferroni calculation/divisor sieve and the binary certificate arithmetic. The latter used carryless multiplication followed by polynomial long division, field inversion by extended Euclid, and the prime-degree Rabin test at n=59,61. For (h₀,c)=(123,155712872255917127),(39,65342414897433397), all twelve gcds had degree zero. The complete replay also explicitly enumerated projective ratio coverage. CPython 3.13.7, SymPy 1.14.0, mpmath 1.3.0 were verified by importing them in that environment. No earlier reviewer verdict was used and no background check remains."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "The upper bound in Theorem 1 follows immediately from U direct sum lambda U. Blokhuis–Lavrauw, Theorems 4.3–4.4, already imply the rank-(m+2) family for m≡1 mod 3. For m=3s+1, auxiliary degree 3 and b=s+1 give 3b=m+2<m+3. Alfarano–Borello–Neri–Ravagnani explicitly use these parameters in the proof of Theorem 6.7. https://cage.ugent.be/~ml/BlLa2000.pdf and https://pure.tue.nl/ws/portalfiles/portal/242597740/1_s2.0_S0097316522000668_main.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Bartoli–Csajbók–Marino–Trombetti, Evasive subspaces, Theorem 5.1, already gives rank seven at q=4 via (p,h,s)=(2,0,2), with gcd(2,15)=1. Its cases also include q=2,3,5. Lia–Longobardi–Marino–Trombetti, Theorem 3.13, covers characteristic two with odd exponent and odd q congruent to 2 or 3 modulo 5. Combining either result with the classical bound gives equality. q=11 has characteristic 11 and residue 1 modulo 5, outside both stated families. A fresh Fraction evaluation of the three-event inequality at (11,5) gave a positive lower bound approximately 0.259738259708. https://arxiv.org/pdf/2005.08401v2#page=17 and https://arxiv.org/html/2306.01315v2#S3.Thmtheorem13",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #1",
+      "candidate": "Corollary 5 specializes Borello–Polverino–Zullo, Corollary 3.5. The new content is the supply of rank-(m+3) witnesses in the stated odd-degree ranges. Their length and distance follow from the prior characterization and agree with the direct trace-pairing proof. The length bound is also in Bartoli–Borello–Marino–Scotti, Theorems 3.4 and 4.7. https://arxiv.org/html/2604.02004v1#S3.Thmcorollary5 and https://arxiv.org/pdf/2507.00569",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #2",
+      "candidate": "Blokhuis–Lavrauw 4.3 gives the upper bound by twice the scattered rank. In 4.4 take r=3, t=m, r'=3, and 3k<m+3. For m=3s+1 the largest allowed 3k is m+2. This is exactly the odd case used in the proof of Alfarano et al. 6.7. It leaves a full dimension between this prior family and the m+3 result. https://cage.ugent.be/~ml/BlLa2000.pdf and https://pure.tue.nl/ws/portalfiles/portal/242597740/1_s2.0_S0097316522000668_main.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Cold Red-Team #2",
+      "candidate": "For the coding corollary, the trace-dual generator spans over K: a nonzero ordinary annihilator would put a whole K-line inside the scattered primal space. A word in direction L has support dimension m−dim_F(U∩L), so d=m−1, attained through any nonzero point of U. Since 2(m−1)>2m−3, the rank supports of nonzero words intersect even by the dimension formula. The equivalence and length bound are classical here; the new information comes from the covered odd parameters. https://arxiv.org/html/2604.02004v1#S3.Thmcorollary5 and https://arxiv.org/html/2507.00569v1#S4.Thmtheorem7",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "caveats_noted": [],
+  "referee_recommendation": "MAJOR_REVISION",
+  "referee_summary": "I find the arguments for Theorems 1–4, Corollary 5, and Proposition 6 sound in their stated ranges. In the three-event count, a mixed intersection line in dimension five leaves one fresh uniform image and costs a factor of Q⁻². In dimension four the third plane is the graph of an isomorphism, and proportionality of the two coordinate injections costs 1/(Q−q). The factorial-moment proof correctly imposes injectivity before bounding dependent tuples. The tower lift follows from the rank-three plane section and the two coordinate equations over the subfield. In degree nine, surjectivity excludes repeated supports, and the determinant analysis gives the required bound for the remaining triples. I reran the independent Track A checks against the current tables using the existing checker executable. The rational margins, 10 generator models, 45 graph rows, 418 root exclusions, and binary and ternary degree coverage all passed. The results have sufficient weight for this journal. Major revision is warranted because the central proofs and their relation to prior work are still dispersed across the proof note and its appendices.",
+  "calibration_summary": "Full-length finite-geometry and rank-metric coding paper. The fixed-(q,t) Poisson law and effective collision bounds provide the main proof contribution. A subfield lift and exact finite certificates extend the rank-m+3 existence results to infinite odd-degree families and yield intersecting codes that attain the known length bound. The exact rank results cover degree five for every q and degree seven for q = 2, 3, 4.",
+  "scope_audit": "",
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/odd-degree-scattered-rank/VERIFICATION_DOSSIER.md",
+  "github_verify_url": "https://github.com/NonoKing123456/autoresearch-math/tree/main/dossiers/odd-degree-scattered-rank/verify"
+}
