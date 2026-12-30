@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate crawler-ready static paper pages, JSON-LD, citation_* tags,
-llms.txt, solved-problems.json, sitemap.xml, and robots.txt for AutoResearch 2.0.
+llms.txt, solved-problems.json, sitemap.xml, and robots.txt for AutoResearch.
 
 Usage:
   python scripts/build_discovery_assets.py [--registry <path>] [--workspace <path>]
@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 SITE_URL = "https://nonoking123456.github.io/autoresearch-math"
 REPO_URL = "https://github.com/NonoKing123456/autoresearch-math"
 AI_DISCLOSURE = (
-    "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via "
+    "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via "
     "an evidence-gated autonomous reasoning pipeline, independently re-verified from "
     "raw definitions, audited by isolated cold red-teams, and reviewed/signed off by "
     "the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly "
@@ -590,7 +590,7 @@ def main() -> None:
     feed = {
         "schema_version": "1.0",
         "generated_utc": generated_utc,
-        "system": "AutoResearch 2.0",
+        "system": "AutoResearch",
         "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
         "anti_collision_purpose": (
             "Machine-readable catalog of solved open mathematical problems published with "

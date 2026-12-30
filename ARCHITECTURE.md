@@ -1,6 +1,6 @@
-# AutoResearch 2.0 — Pipeline Architecture & Evidence Contract
+# AutoResearch — Pipeline Architecture & Evidence Contract
 
-AutoResearch 2.0 replaces ad-hoc prompting with a deterministic state machine (`ar.py`) paired with a parallel job scheduler (`autopilot.py`). Every project advances one gate at a time, and each gate requires verifiable on-disk artifacts before unlocking the next stage.
+AutoResearch replaces ad-hoc prompting with a deterministic evidence-gated state machine (`ar.py` + `autopilot.py`, streamlined high-concurrency `AutoResearch-Slim` up to 30× parallel, and 3-specialist `Top-Tier Sprint` for L4 breakthroughs). Every project advances one gate at a time, and each gate requires verifiable on-disk artifacts before unlocking the next stage.
 
 ---
 

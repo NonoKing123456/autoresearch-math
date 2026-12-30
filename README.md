@@ -42,11 +42,11 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 
 <br>
 
-**AutoResearch 2.0** 是一套确定性的**五关状态机编排系统**，将公开数学问题从文献查重推进至独立代码验算、双模型冷红队审查、真实期刊基准校准、LaTeX 成稿、稿后严审闭环与 Zenodo 预印本归档。每一关均凭落盘证据放行，不采信模型口头自评。
+**AutoResearch** 是一套确定性的**五关证据门控编排系统**（含 2.0 状态机、Slim 精简高并发线与 Top-Tier 高刊冲刺线），将公开数学问题从文献查重推进至独立代码验算、双模型冷审、真实期刊基准校准、LaTeX 成稿、稿后终审与 Zenodo 预印本归档。每一关均凭落盘证据放行，不采信模型口头自评。
 
-### 第一批实测数据（Wave 1：2026-11-19 — 2026-11-27）
-* **立项与成稿**：第一批累计立项 **100** 篇 → 完成成稿 **68** 篇 → 发布 Zenodo 预印本 **49** 篇 → 已投 **11 本互不撞车期刊**（另 7 篇同步 HAL）；第二批（Slim + 高刊冲刺线，2026-12-30）新增 **80** 篇去重 L2+ 预印本，总公开库达 **129 篇（8 L4 · 46 L3 · 71 L2 · 4 L1）**。
-* **吞吐与缓存**：实测 **2,103** 次 Worker 调用（成功率 **99.3%**，累计 **389.7 核时**，最高 **16 路并发**，单日峰值 **876 次**）；66.4 亿输入 Token 中前缀缓存命中率 **95.7%**。
+### 全站累计实测数据（2026-11-19 — 2026-12-30）
+* **立项与成稿**：累计立项 **293** 题 → 独立冷审与代码验算拦下 **87** 篇 → 全套门控成稿 **169** 篇 → 现公开去重预印本 **129** 篇（**8 L4 · 46 L3 · 71 L2 · 4 L1**，附 129 份审验档案与 357 份可运行代码），其中 **11** 篇已投互不撞车期刊（另 7 篇同步 HAL）。
+* **吞吐与并发**：累计 **7 个活跃日**，实测 **3,990** 次 Worker 调用（成功率 **95.2%**，累计 **573.7 机时**，最高 **30 路并发**，单日峰值 **1,447 次调用**）；Token 计量批次前缀缓存命中率 **95.7%**。
 * **单篇等价成本**（按 \$2.50 / \$0.25 / \$15.00 每百万 Token 测算）：
   * **标准档（n=19）**：中位 **6 次调用 · 48.1 分钟 · \$5.23**（无缓存等价 \$27.18）
   * **冲击档（n=30，含多轮 L3 与冲击档落袋 L2）**：中位 **25 次调用 · 322.2 分钟 · \$33.85** / 均值 **\$31.35**（无缓存等价 \$190.34 / \$178.99）
@@ -79,24 +79,25 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 
 ---
 
-AutoResearch 2.0 is a deterministic five-gate orchestration system for autonomous mathematical research, verification, benchmark-anchored journal calibration, and publication-ready LaTeX production. Every stage advances strictly on machine-checkable artifacts rather than model self-assessment.
+AutoResearch is a deterministic evidence-gated orchestration system (combining the 5-gate state machine, high-throughput AutoResearch-Slim, and 3-specialist parallel Top-Tier Sprint) for autonomous mathematical research, independent code verification, benchmark-anchored journal calibration, and publication-ready LaTeX production. Every stage advances strictly on machine-checkable artifacts rather than model self-assessment.
 
 ---
 
-## 1. Empirical Summary (Wave 1 Audited Ledger: 2026-11-19 — 2026-11-27)
+## 1. Cumulative Empirical Summary (2026-11-19 — 2026-12-30)
 
-All figures below are aggregated directly from the Wave-1 append-only worker ledger (`usage_log.jsonl`), project state machine (`registry.json`), and verified Zenodo publication receipts (`docs/data.json`). Wave 2 (2026-12-30, AutoResearch-Slim + Top-Tier Sprint) added **80** unique L2+ preprints (including **8 L4**), bringing the total public corpus to **129** preprints.
+All figures below are aggregated directly from our append-only worker ledgers (`usage_log.jsonl`, `worker_logs/`, `TopTier/logs/`), project registries, and verified Zenodo publication receipts (`docs/data.json`).
 
 | Metric | Observed Value | Notes |
 |---|---:|---|
-| Tracked Research Projects | **100** | High Track (L3+ aim) & Standard Track (L1–L2) |
-| Completed Manuscripts (G4 Drafted) | **68** | Independently verified, benchmark-calibrated, cleanly compiled |
-| Published Zenodo Preprints (DOI) | **49** | **9 L3** · **36 L2** · **4 L1** (all bound to ORCID `0009-0002-0607-1355`) |
+| Tracked Research Projects | **293** | Deduplicated across Standard, High, Slim & Top-Tier Sprint tracks |
+| Proofs Stopped at Gate 2 (Audit/Verify) | **87** | 283 proved → 196 survived independent code verify + dual cold audits |
+| Completed Manuscripts (G4 Drafted) | **169** | Independently verified, benchmark-calibrated, cleanly compiled |
+| Public Unique Preprints & Dossiers | **129** | **8 L4 · 46 L3 · 71 L2 · 4 L1** (`357` runnable verification scripts; Zenodo DOIs bound to ORCID `0009-0002-0607-1355`) |
 | HAL Open Archive Mirrors | **7** | Deposited via SWORD API (`hal.science`) |
 | Journal Submissions | **11** | **11 distinct journals (zero venue collision)** |
-| Audited Worker Invocations | **2,103** | **2,089** succeeded (**99.3%** reliability); `1,872` `gpt-6.2-sol` + `231` `gpt-6.2-astra` |
-| Total Worker Compute Time | **389.7 h** | Executed across **5 active calendar days** (peak **876 runs/day**, up to **16×** parallel) |
-| Total Input Tokens / Cache Hit Rate | **6.64B / 95.7%** | **6.35B** cached input · **283.2M** uncached input · **40.9M** output (**16.5M** reasoning) |
+| Audited Worker Invocations | **3,990** | **3,797** succeeded (**95.2%** reliability) across **7 active days** |
+| Total Worker Compute Time | **573.7 h** | Peak **1,447 runs/day** (`2026-12-29`), up to **30×** parallel workers |
+| Token-Metered Cache Hit Rate | **95.7%** | Measured on 6.64B input tokens (6.35B cached · 283.2M uncached · 40.9M output) |
 
 ---
 

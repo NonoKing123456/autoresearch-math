@@ -150,10 +150,10 @@
       target: "Target:",
       work: (p) =>
         p.wave === 2
-          ? `${pl(p.audit_stats ? p.audit_stats.redteams : 2, "cold audit")} · ${pl(p.audit_stats ? p.audit_stats.scripts : 0, "verify script")} · ${pl(p.bib_count, "ref")}`
+          ? `${p.runs ? p.runs + " runs · " + hrs(p.worker_minutes, false) + " · " : ""}${pl(p.audit_stats ? p.audit_stats.redteams : 2, "cold audit")} · ${pl(p.audit_stats ? p.audit_stats.scripts : 0, "verify script")}`
           : `${p.runs} model runs · ${hrs(p.worker_minutes, false)} · about $${paperUsd(p).toFixed(0)}`,
       how_title: "How it works",
-      how_note: "Each step has to pass before the next one starts. The bars below show the Wave-1 (n=100) audited funnel.",
+      how_note: `Each step has to pass before the next one starts. The bars show how many of all ${OV.total_projects} attempted problems got through.`,
       steps: [
         ["Pick an open problem", "Search the literature first, so nothing already known — or a quick corollary of something known — gets proved again.", F["G0 Registered"], runsOf("scout_high", "speedtest")],
         ["Prove it", "A model writes the proof. Harder problems get several independent attempts.", F["G1 Proved"], runsOf("prove", "weigh")],
@@ -163,7 +163,7 @@
       ],
       passed: "passed",
       runs_lbl: "runs",
-      after_steps: `Across Wave 1 (AutoResearch 2.0) and Wave 2 (Slim + Top-Tier Sprint), <b>${PAPERS.length}</b> unique preprints (<b>${tierCount("L4")} L4 · ${tierCount("L3")} L3 · ${tierCount("L2")} L2 · ${tierCount("L1")} L1</b>) are openly indexed here with public audit dossiers, and <b>${nSub}</b> went to distinct journals.`,
+      after_steps: `Across all ${OV.total_projects} attempted problems (${OV.calendar_start} – ${OV.calendar_end}), <b>${F["G4 Drafted & Bundled"]}</b> manuscripts passed every gate; <b>${PAPERS.length}</b> unique preprints (<b>${tierCount("L4")} L4 · ${tierCount("L3")} L3 · ${tierCount("L2")} L2 · ${tierCount("L1")} L1</b>) are openly indexed here with public audit dossiers, and <b>${nSub}</b> went to distinct journals.`,
       papers_title: "Papers",
       search: "Search",
       spread: `Tier is the level of the calibrated journal: L4 apex flagship, L3 subfield flagship, L2 solid specialist, L1 broad-scope. ${nVenues} journals in all.`,
@@ -174,7 +174,7 @@
       empty: "No papers match.",
       facts: (p) =>
         p.wave === 2
-          ? `Wave 2 (${p.track === "toptier" ? "Top-Tier Sprint" : "Slim"}) · ${pl(p.bib_count, "reference")} · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo upload queued"}`
+          ? `${p.runs ? p.runs + " model runs · " + hrs(p.worker_minutes, false) + " · " : ""}${p.track === "toptier" ? "Top-Tier Sprint" : "AutoResearch-Slim"} · ${pl(p.bib_count, "reference")} · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo upload queued"}`
           : `${p.runs} model runs · ${hrs(p.worker_minutes, false)} of compute · about $${paperUsd(p).toFixed(2)} · ${pl(p.bib_count, "reference")}${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "Paper page & BibTeX",
       audit_dossier: "Audit dossier & code",
@@ -190,10 +190,10 @@
       },
       copy: "Copy citation",
       copied: "Copied",
-      cost_title: "What it took (Wave 1 audited ledger)",
-      cost_body: `Wave 1 (100 tracked projects → 49 published Zenodo preprints, 2026-11-19 to 2026-11-27) ran in <b>${OV.calendar_days} active days</b>: ${OV.total_worker_runs.toLocaleString("en-US")} total model invocations (1,924 core pipeline runs shown below plus 179 auxiliary/triage checks), about ${Math.round(OV.total_worker_hours)} worker-hours, up to ${OV.max_parallel_workers} in parallel. At typical frontier API prices, a standard paper costs about <b>$${costStd.toFixed(0)}</b> and a hard one about <b>$${costHigh.toFixed(0)}</b> (medians).`,
-      daily_cap: "Wave-1 model runs per day",
-      cost_more: "Per-role numbers (1,924 core runs)",
+      cost_title: "What it took",
+      cost_body: `Everything above (${OV.calendar_start} – ${OV.calendar_end}, ${OV.total_projects} problems attempted) ran in <b>${OV.calendar_days} active days</b>: <b>${OV.total_worker_runs.toLocaleString("en-US")}</b> total model runs (${(OV.core_role_runs || OV.total_worker_runs).toLocaleString("en-US")} core pipeline runs itemized below), about <b>${Math.round(OV.total_worker_hours)} worker-hours</b>, up to <b>${OV.max_parallel_workers}</b> workers in parallel. In the token-metered cohort, a standard paper costs about <b>$${costStd.toFixed(0)}</b> and a hard one about <b>$${costHigh.toFixed(0)}</b> (medians at frontier API prices).`,
+      daily_cap: "Model runs per active day",
+      cost_more: `Per-role numbers (${(OV.core_role_runs || OV.total_worker_runs).toLocaleString("en-US")} core runs)`,
       th: ["Role", "Runs", "Success", "Avg. min", "Total hrs"],
       foot_author: "Yiheng Fang · New York University",
       foot_code: "Code (MIT)",
@@ -225,10 +225,10 @@
       target: "目标期刊：",
       work: (p) =>
         p.wave === 2
-          ? `${p.audit_stats ? p.audit_stats.redteams : 2} 轮独立冷审 · ${p.audit_stats ? p.audit_stats.scripts : 0} 份验算脚本 · ${p.bib_count} 篇文献`
+          ? `${p.runs ? p.runs + " 次调用 · " + hrs(p.worker_minutes, true) + " · " : ""}${p.audit_stats ? p.audit_stats.redteams : 2} 轮冷审 · ${p.audit_stats ? p.audit_stats.scripts : 0} 份验算脚本`
           : `${p.runs} 次模型调用 · ${hrs(p.worker_minutes, true)} · 约 $${paperUsd(p).toFixed(0)}`,
       how_title: "工作方式",
-      how_note: "每一步通过了才能进下一步。下方进度条展示第一批（100 题）的实测漏斗。",
+      how_note: `每一步通过了才能进下一步。进度条实时统计全部 ${OV.total_projects} 个立项问题通过各关的数量。`,
       steps: [
         ["选一个公开问题", "先查文献，确认没人解决过，也不是已知结果的简单推论。", F["G0 Registered"], runsOf("scout_high", "speedtest")],
         ["证明", "模型写出证明，难题会从几条路线分别尝试。", F["G1 Proved"], runsOf("prove", "weigh")],
@@ -238,7 +238,7 @@
       ],
       passed: "通过",
       runs_lbl: "次调用",
-      after_steps: `两轮流水线合计已公开 <b>${PAPERS.length}</b> 篇去重预印本（<b>${tierCount("L4")} 篇 L4 · ${tierCount("L3")} 篇 L3 · ${tierCount("L2")} 篇 L2 · ${tierCount("L1")} 篇 L1</b>），全部配齐可复现审验档案与代码，其中 <b>${nSub}</b> 篇已投给不同期刊。`,
+      after_steps: `累计攻关 <b>${OV.total_projects}</b> 个公开问题（${OV.calendar_start} 至 ${OV.calendar_end}），共 <b>${F["G4 Drafted & Bundled"]}</b> 篇通过全套门控成稿；现公开 <b>${PAPERS.length}</b> 篇去重预印本（<b>${tierCount("L4")} 篇 L4 · ${tierCount("L3")} 篇 L3 · ${tierCount("L2")} 篇 L2 · ${tierCount("L1")} 篇 L1</b>），全部配齐可复现审验档案与代码，其中 <b>${nSub}</b> 篇已投给不同期刊。`,
       papers_title: "论文",
       search: "搜索",
       spread: `等级指目标期刊档次：L4 顶级综合/方向顶刊，L3 方向旗舰刊，L2 扎实专业刊，L1 综合刊。共涉及 ${nVenues} 本期刊。`,
@@ -249,7 +249,7 @@
       empty: "没有匹配的论文。",
       facts: (p) =>
         p.wave === 2
-          ? `第二批（${p.track === "toptier" ? "高刊冲刺线" : "Slim 精简线"}）· ${p.bib_count} 篇参考文献 · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo 自动挂载排队中"}`
+          ? `${p.runs ? p.runs + " 次模型调用 · 算力 " + hrs(p.worker_minutes, true) + " · " : ""}${p.track === "toptier" ? "高刊冲刺线" : "Slim 精简线"} · ${p.bib_count} 篇参考文献 · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo 自动挂载排队中"}`
           : `${p.runs} 次模型调用 · 算力 ${hrs(p.worker_minutes, true)} · 约 $${paperUsd(p).toFixed(2)} · ${p.bib_count} 篇参考文献${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "论文页与 BibTeX",
       audit_dossier: "审验档案与代码",
@@ -265,10 +265,10 @@
       },
       copy: "复制引用",
       copied: "已复制",
-      cost_title: "算力账单（第一批实测统计）",
-      cost_body: `第一批（2026-11-19 至 2026-11-27，立项 100 题 → 发布 49 篇 Zenodo 预印本）共耗时 <b>${OV.calendar_days} 个活跃日</b>：总计 ${OV.total_worker_runs.toLocaleString("en-US")} 次模型调用（含下表 1,924 次主流程调用与 179 次辅助/分诊检查），约 ${Math.round(OV.total_worker_hours)} 机时，最高 ${OV.max_parallel_workers} 路并行。按常见前沿模型 API 价格折算，一篇普通论文约 <b>$${costStd.toFixed(0)}</b>，一篇难题论文约 <b>$${costHigh.toFixed(0)}</b>（中位数）。`,
-      daily_cap: "第一批每日模型调用次数",
-      cost_more: "各角色明细（1,924 次主流程调用）",
+      cost_title: "算力与吞吐账单",
+      cost_body: `全站累计（${OV.calendar_start} 至 ${OV.calendar_end}，立项 ${OV.total_projects} 题 → 公开 ${PAPERS.length} 篇预印本）共耗时 <b>${OV.calendar_days} 个活跃日</b>：累计 <b>${OV.total_worker_runs.toLocaleString("en-US")}</b> 次模型调用（含下表 ${(OV.core_role_runs || OV.total_worker_runs).toLocaleString("en-US")} 次主流程调用），约 <b>${Math.round(OV.total_worker_hours)} 机时</b>，最高 <b>${OV.max_parallel_workers} 路并行</b>。按 Token 计量批次的前沿 API 费率折算，一篇标准论文约 <b>$${costStd.toFixed(0)}</b>，一篇高难冲击论文约 <b>$${costHigh.toFixed(0)}</b>（中位数）。`,
+      daily_cap: "各活跃日模型调用次数",
+      cost_more: `各角色明细（${(OV.core_role_runs || OV.total_worker_runs).toLocaleString("en-US")} 次主流程调用）`,
       th: ["角色", "调用", "成功率", "平均分钟", "总机时"],
       foot_author: "方奕恒（Yiheng Fang）· 纽约大学（New York University）",
       foot_code: "代码（MIT）",

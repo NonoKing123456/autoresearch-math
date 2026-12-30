@@ -9,6 +9,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from telemetry import compute_cumulative_telemetry
+
 PUB = pathlib.Path(__file__).resolve().parent.parent
 ROOT = PUB.parent
 DOCS = PUB / "docs"
@@ -319,6 +322,10 @@ def main() -> int:
             orig_papers.append(p)
     orig_ids = {p["id"] for p in orig_papers}
 
+    # Compute exact cumulative telemetry (Wave 1 + Wave 2)
+    tel_pre = compute_cumulative_telemetry(ROOT, zenodo_live=0, n_sub=0)
+    per_proj_tel = tel_pre["per_proj"]
+
     new_papers = []
     for source, root in (("toptier", TT_READY), ("slim", SLIM_READY)):
         for d in sorted(root.iterdir()):
@@ -371,8 +378,8 @@ def main() -> int:
                 "bib_count": bib_cnt,
                 "msc": extract_msc(tex),
                 "keywords": kws,
-                "runs": None,
-                "worker_minutes": None,
+                "runs": (per_proj_tel.get(d.name) or {}).get("runs") or None,
+                "worker_minutes": (per_proj_tel.get(d.name) or {}).get("minutes") or None,
                 "uncached_tokens": 0,
                 "cached_tokens": 0,
                 "output_tokens": 0,
@@ -411,6 +418,14 @@ def main() -> int:
     ov["l1_zenodo"] = sum(1 for p in all_papers if p["tier"] == "L1" and p.get("doi"))
     ov["dossiers_count"] = len(all_papers)
     ov["total_verify_scripts"] = sum(len((didx.get(p["id"]) or {}).get("verify_scripts") or []) for p in all_papers)
+
+    # Merge exact cumulative Wave 1 + Wave 2 funnel, daily_runs, role_stats & overview
+    n_sub = sum(1 for p in all_papers if p.get("status") == "Submitted")
+    tel = compute_cumulative_telemetry(ROOT, zenodo_live=ov["zenodo_published"], n_sub=n_sub)
+    ov.update(tel["overview_patch"])
+    data["funnel"] = tel["funnel"]
+    data["daily_runs"] = tel["daily_runs"]
+    data["role_stats"] = tel["role_stats"]
 
     (DOSSIERS / "index.json").write_text(json.dumps(didx, ensure_ascii=False, indent=2), encoding="utf-8")
     (DOCS / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
