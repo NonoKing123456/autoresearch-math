@@ -166,6 +166,209 @@
     "Check the final page for an accurate AI-assistance disclosure describing the assistance actually used. Add one if it is absent.",
     "Confirm that the closing paragraph compares the total obstruction probability with the lower bound in Lemma 7 and enlarges C to cover the finitely many small values of n."
   ],
+  "objections": [
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "The most fragile inference is (5) to (6). A bound on each individual t-th moment does not by itself force different families to have common witness support. I checked the single-deletion estimate before replacing it by the uniform bound. For U=X minus one point x, it gives Eμ Z_U≤(1+1/(N−1))^{δ/(tb)}≤1+δ/[tb(N−1)] for large n. The identity Z_x=N−(N−1)Z_U then gives Eμ Z_x≥1−δ/(tb), and averaging gives this for every nonempty subfamily. For qualifying families, the second moment consequently gives Eμ(Z_U−1)²≤1/(25t). The union bound leaves probability at least 21/25 that all t factors are at least 1/2, proving (6) without independence under μ. Linearity is used only after this estimate, when fixing the groups outside an edge makes the previous conditions a product. I also checked the final comparison: within-edge disjoint conflicts require m≥2, hence r≥3, and have exponent at most −1+2/r+tβ/2+o(1)<0. At r=2 that event is empty. Between-edge conflicts cost O(k e^w n^{−1/(2r)}), also polynomially small against the success lower bound exp(−z_h b). Isolates can be restored in the original host once n≥sq+mh, and enlarging C covers the finite remaining range. I found no mathematical defect in (T) or (S). I inspected the Python diagnostic as text. Its matching completions enlarge the bad sets, its counts use integer arithmetic, and its domain is limited to four vertices per side and local bound one. I did not execute it or independently authenticate the receipt. No theorem step relies on it."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Derive (T) from Sudakov–Tomon, Theorem 4, by substituting the claimed saving for the density coefficient.** — The structural hypotheses hold. Each witness has degree r, and a K_{r,r} would require r witnesses with the same r neighbours. Each such neighbourhood occurs only m<r times. Theorem 4 therefore gives little-o throughout. In its proof, Claim 11 obtains the lower count from the hypergraph removal constant δ of Lemma 8. To beat Claim 12 at a shrinking density coefficient ε requires quantitative control of δ as ε decreases. The stated lemma supplies only positivity for fixed parameters. [Sudakov–Tomon, Theorem 4 and Claims 10–12](https://arxiv.org/pdf/1910.11048) Clearance: Little-o permits a relative factor as slow as 1/log log n, which exceeds both claimed factors eventually. The proposed substitution does not follow from the theorem."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Derive all of (T) by containment in an (r−1)-fold subdivision covered by Sudakov–Tomon, Theorem 13.** — For an r-partite expanded support J, delete r−1−m witnesses per edge of J from its (r−1)-fold subdivision. The resulting graph is H, so Theorem 13 gives the stronger bound O(n^{2−1/r−μ}). I also checked containment in a larger partite support. For the Fano triples with s=2 and m=4 or 5, each of the fourteen bases has degree 3m>6 and must map to a base. Every pair of bases lies in a common six-element support edge. Its image witness forces those bases into distinct parts. Fourteen different parts would be required. [Sudakov–Tomon, Theorem 13](https://arxiv.org/pdf/1910.11048#page=6) Clearance: The containment argument proves the ordinary bound on the partite subclass. The fourteen-base example defeats the proposed general reduction in both rate regimes."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Derive (T) from the hedgehog-or-biclique conclusion of Axenovich–Zimmermann, Theorem 1.** — Take their W(k,r,0) with k≥sq. Each r-subset of its body has r−1 private witnesses, enough to embed the m witnesses of every expanded edge. A biclique of side size at least max(sq,mh) also contains H. This proves an ordinary embedding for each fixed positive density coefficient. The theorem chooses n₀ after that coefficient, and the proof uses a hypergraph removal constant in Claim 4. [Axenovich–Zimmermann, Theorem 1 and proof of Theorem 2](https://arxiv.org/pdf/2401.11296) Clearance: Both alternatives contain the correct pattern, but the stated dependence does not justify either shrinking coefficient in (T)."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Apply the linear-hypergraph counting lemma directly to obtain (T) or (S).** — Lemma 10 of Kohayakawa–Nagle–Rödl–Schacht does yield the Cartesian product of extension sets after the outside vertices are fixed. Its estimate on that product then uses regularity of the relevant tuple of vertex classes. In this problem the initial edge count gives a moment averaged over all groups. It does not itself give a lower bound on every qualifying product of different group families. [Kohayakawa–Nagle–Rödl–Schacht, proof of Lemma 10](https://www.math.uni-hamburg.de/home/schacht/2010/weak_reg.pdf#page=5) Clearance: Linearity supplies the product decomposition. An additional estimate such as (6) is needed to show that those products have enough witnesses."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Apply the bounded-degree rainbow embedding of Keevash–Mubayi–Sudakov–Verstraëte, Proposition 1.2, to (S).** — The witness-side degree satisfies the proposition's hypothesis exactly. Its proof finds a fixed body all of whose r-subsets have many common neighbours, then chooses rainbow witnesses greedily. The body is guaranteed at Cn^{2−1/r} edges for fixed parameters. Even after thinning incident conflicts, the analogous greedy choice here can exclude l(1+r²k) witnesses after l choices, with k growing. [Keevash–Mubayi–Sudakov–Verstraëte, Proposition 1.2 and proof](https://people.math.ethz.ch/~sudakovb/rainbowturan.pdf) Clearance: The proposition supplies neither a body at the lower edge threshold nor the growing common-neighbour reserve required by this greedy reduction."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "The critical mathematical objection was whether diagonal maximality in (A5) really controls mixed products, especially when m=r−1. I independently checked that the exact deletion ratio gives Eμ Z_(X−{x})≤1+δ/(tb(N−1)). Multiplying by N−1 therefore loses only δ/(tb), so every singleton has mean at least 1−δ/(tb). The second-moment bound then gives Eμ(Z_U−1)²≤1/(25t), and the union bound costs at most 4/25. This resolves the mixed-product objection without independence. I also checked the restricted moment summation, the positive trimming margin (r−1)/(2r), the endpoint bound w≤a(log n)^β, the Cartesian fibers and the unconditional collision comparison with exp(−z_h b). The arguments include r=2, h=1 and isolates. Static inspection of algebra.py found exact symbolic arithmetic on the stated nonnegative parameter domains. counting.py uses integer masks and exact fractions, checks oriented copies and samples only selected families when n=4,s=2. Neither script was executed, and neither is needed for the mathematical argument. I found no mathematical defect in (T)."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Füredi and Alon–Krivelevich–Sudakov, as stated in [Conlon–Lee, Theorem 1.1](https://arxiv.org/pdf/1807.05008), applied to either bipartition of H.** — The witness degrees are r. Reversing the bipartition gives maximum degree m times the maximum index degree in L. For the grouped Fano plane with s=2 and m=4 or 5, these two degrees are respectively 6 and 12 or 15. Even the degeneracy is 6. Clearance: The best applicable one-sided degree parameter in these examples is r. The classical estimate gives only O(n^(2−1/r)), with neither required saving."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**[Sudakov–Tomon, Theorem 13](https://doi.org/10.1090/proc/15042), via containment in a repeated subdivision of a partite hypergraph.** — If J has edges e×[s] and is r-partite, H is contained in J[r−1] and their power improvement implies both claimed rates. For the grouped Fano examples, every pair of the fourteen base vertices occurs together in an expanded edge. Their degrees exceed 6, forcing them onto the base side of any six-uniform subdivision. Each degree-six source witness then forces its six neighbors to have distinct part colors. Clearance: Containment would require fourteen distinct colors from six available colors. The shortcut covers the partite subclass but fails in both multiplicity regimes of the full theorem."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**[Sudakov–Tomon, Theorem 4 and Claims 10–12](https://people.math.ethz.ch/~sudakovb/turan-for-subdivisions.pdf), extracting quantitative rates through hypergraph removal.** — Their proof obtains a packing with density β proportional to a fixed power of the input coefficient ε and invokes removal with output δ(k,r,β). The final comparison needs the resulting copy density to dominate a polynomially small collision bound. Substitution of either shrinking ε from (T) is unjustified by their Lemma 8. [Gishboliner–Shapira, Theorem 1](https://arxiv.org/pdf/2202.07567) also excludes a general polynomial removal bound for nonpartite uniform patterns. Clearance: The qualitative removal theorem supplies no dependence sufficient for the substitution. The polynomial shortcut used for their Theorem 13 cannot generally be transferred to nonpartite supports. This does not exclude other quantitative removal arguments."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**[Conlon–Janzer–Lee, Lemma 3.4 and Theorem 3.7](https://arxiv.org/pdf/1903.10631) combined with [Kohayakawa–Nagle–Rödl–Schacht, Theorem 7 and Lemma 10](https://www.math.uni-hamburg.de/home/schacht/2010/weak_reg.pdf).** — Passing to ordered groups and common m-sets produces a natural weighted t-uniform auxiliary problem. The cited linear counting theorem assumes local density d and gives parameters ρ, ξ and n₀ depending on d. Its proof chooses a Ramsey number and a regularity partition bound T₀, with ρ proportional to 1/T₀ and ξ containing T₀^(−q). Here d can tend to zero. Lemma 10 instead starts with regular multipartite tuples. Clearance: Neither the needed shrinking-scale parameters nor simultaneous lower bounds on products of distinct restricted families follow from those hypotheses. The fiber factorization is classical, but the quantitative selection step remains necessary in this attempted derivation."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**[Baek–Conlon–Lee, Theorem 2.1](https://arxiv.org/pdf/2501.00521) and [Janzer–Sudakov, Theorem 2.16](https://arxiv.org/pdf/2211.02015), including containment in a larger reflective graph.** — For a biregular supergraph with part sizes A≤B, degrees D≥d and E edges, their exponent subtracted from two is (A−1)/(E−B)=(1−1/A)d/(D(d−1)). Containing either grouped Fano example requires D≥12 and d≥6, making this less than 1/10. Generalised face-incidence graphs are biregular by coset transitivity. For a reflective supergraph here each part has at least three vertices, and the folds in Definitions 2.9 and 2.12 preserve automorphism orbits. Expansion from every pair therefore forces one orbit per part. Clearance: Even a qualifying supergraph would need an exponent improvement greater than 1/6. The cited formula falls short for these examples."
+    },
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both registered rates. Single deletion in Lemma 3 controls every qualifying product. Linearity gives the exact conditional product in Lemma 4, and the total collision and conflict probability is smaller than the success probability in both regimes. The boundary cases r=2, m=r−1, a single hyperedge, isolated indices, and small n are covered. All three supplied scripts passed on rerun. The new verify/audit_a_check.py passed 2,448 induction steps across 612 host-pattern instances and detected the failure of product factorization in a nonlinear negative control. The incoming note attributes the full ordinary bound to a parent Theorem 2 whose public provenance remains unverified."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both registered rates, including the conflict-free strengthening. I checked the restricted moment estimates, degree trimming, finite maximization, single-deletion argument, conditional product decomposition, induction, and collision and conflict bounds. The endpoint parameter choice gives the required uniform subpolynomial loss. Isolated indices, repeated coordinates, zero denominators, and small n are handled correctly. The principal nontrivial contribution is the quantitative selection argument in Lemma 3 combined with the restricted moments and linearity. Live literature searches found stronger results for special cases and a qualitative general bound, but no prior proof or routine implication of the full statement. The unidentified parent manuscript leaves priority uncertain."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Conlon and Lee, Theorem 1.3, gives a stronger bound for r=2. https://arxiv.org/abs/1807.05008",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Sudakov and Tomon, Theorems 4 and 13, give a qualitative saving in general and a fixed power saving for the r-partite subcase. https://arxiv.org/abs/1910.11048",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kohayakawa, Nagle, Rödl and Schacht, proof of Lemma 10, gives the conditional product factorization used in Step 4. https://www.math.uni-hamburg.de/home/schacht/2010/weak_reg.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Keevash, Mubayi, Sudakov and Verstraëte, Proposition 1.2, gives the one-colouring bound at exponent 2−1/r. https://people.math.ethz.ch/~sudakovb/rainbowturan.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Janzer, Theorem 3.7, treats locally bounded conflicts for theta graphs. https://arxiv.org/abs/2006.01062",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Conlon and Lee, On the extremal number of subdivisions, Theorem 1.3](https://arxiv.org/pdf/1807.05008#page=2) establishes a stronger power saving for r=2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Sudakov and Tomon, Turán number of bipartite graphs with no K_{t,t}, Theorems 4 and 13](https://arxiv.org/pdf/1910.11048) establishes the qualitative general bound and a power saving for partite hypergraphs. Linearity alone does not imply this partiteness condition, as the Fano plane illustrates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Baek, Conlon and Lee, On the extremal number of incidence graphs, Theorem 2.1](https://arxiv.org/pdf/2501.00521#page=4) provides bounds for generalized face-incidence graphs under additional structural hypotheses.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kohayakawa, Nagle, Rödl and Schacht, Weak hypergraph regularity and linear hypergraphs, Lemma 10](https://www.math.uni-hamburg.de/home/schacht/2010/weak_reg.pdf#page=5) contains the related product-extension counting argument.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Janzer, Rainbow Turán number of even cycles, repeated patterns and blow-ups of cycles, Theorem 3.7](https://arxiv.org/pdf/2006.01062#page=11) uses a related local conflict condition for theta graphs.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "discarded nonempty fibers: 786\nempty fibers: 22161\nhosts and patterns: 612\nnonempty fibers: 59055\nprefix steps: 2448\nstrict prefix losses: 1100\nPASS (including nonlinear negative control)"
+    },
+    {
+      "claim": "python3 verify/check_claims.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "PASS: 1 registered statement, 2 round 2 statements in order"
+    },
+    {
+      "claim": "python3 verify/check_conflict_counts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "BETWEEN graphs 32768 reduced_cases 786432 exposed_equalities 36864 free_equalities 0\nWITHIN subsets 16 reduced_cases 384 nonempty_equalities 29\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/check_moments.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "PASS: restricted moment cases 24185\nPASS: systems satisfying (5) 574 nonconstant 544 excluded by (5) 974 mixed products 100584"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:28:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The mathematical argument supports both stated rates, including the conflict-free strengthening. The main theorem stays within the registered family and makes no optimality claim. The abstract and introduction use appropriate scholarly language, and the six references appear bibliographically credible. The only outstanding sign-off item is verification of the manuscript’s ending. The supplied excerpt stops mid-sentence, and workspace access was blocked. The final estimate follows from Lemma 4, but I could not verify its printed form or the presence of an AI-assistance disclosure.",
+  "calibration_summary": "Fresh searches found no result subsuming both quantitative rates for the entire registered family. [Sudakov–Tomon](https://arxiv.org/abs/1910.11048) establish the qualitative little-o bound in greater generality. [Conlon–Janzer–Lee](https://arxiv.org/abs/1903.10631) cover ordinary linear incidence graphs qualitatively. [Conlon–Lee](https://arxiv.org/abs/1807.05008) obtain stronger polynomial savings for r=2, and [Baek–Conlon–Lee](https://arxiv.org/abs/2501.00521) address special symmetric incidence graphs. The apparent contribution is the explicit uniformity-dependent improvement with growing conflict tolerance. Six independently retrieved journal benchmarks support the calibration. CPC's [Many Turán exponents via subdivisions](https://doi.org/10.1017/S0963548322000177) (2023) establishes exact exponent families and has a stronger headline. [Turán problems in pseudorandom graphs](https://doi.org/10.1017/S0963548324000142) (2024) provides a comparable embedding-method contribution with sharper exponent improvements. [A class of graphs of zero Turán density in a hypercube](https://doi.org/10.1017/S0963548324000063) (2024) resolves a narrower structural question. [Clique density vs blowups](https://doi.org/10.1017/S0963548325100333) (2026) presents broader quantitative results and constructions. European Journal of Combinatorics published [Rainbow Turán number of clique subdivisions](https://doi.org/10.1016/j.ejc.2022.103675) (2023) and [Rainbow clique subdivisions](https://doi.org/10.1016/j.ejc.2023.103868) (2024), both closely related in their treatment of constrained embeddings, with the latter obtaining a polylogarithmic average-degree threshold for variable-length subdivisions. L3 is defensible given the generality and selection argument. L4 would be optimistic without a polynomial saving or a substantially broader application. The supplied proof ends during Lemma 3, and local file access was blocked, so this is a scope and novelty assessment with incomplete proof verification. Parent-manuscript dissemination remains unresolved.",
+  "scope_audit": "The final theorem preserves every registered parameter, both saving regimes, isolated indices and the quantifier over all n≥3. The conflict-free strengthening concerns the same patterns. Neither saving constitutes a polynomial improvement in n, and no resolution of the parent conjecture or priority claim is asserted.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Check the final page for an accurate AI-assistance disclosure describing the assistance actually used. Add one if it is absent."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Confirm that the closing paragraph compares the total obstruction probability with the lower bound in Lemma 7 and enlarges C to cover the finitely many small values of n."
+    }
+  ],
   "id": "paper-conlon-lee-bipartite-power-saving-00ecf52630f2",
   "verify_scripts": [
     "audit_a_check.py",
@@ -174,5 +377,5 @@
     "check_moments.py"
   ],
   "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-conlon-lee-bipartite-power-saving-00ecf52630f2/VERIFICATION_DOSSIER.md",
-  "redteam_count": 2
+  "redteam_count": 14
 }

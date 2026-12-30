@@ -122,6 +122,111 @@
     "I confirmed the stated count of 11,767,053,970 direct comparisons. My independent rerun covered a sample of those comparisons and all extension comparisons. The workspace blocked access to the supplied verification files, so I could not inspect the implementation of outward rounding.",
     "The bibliography is internally consistent. External citation records were unavailable for this review. At sign-off, confirm the version-specific references to Mao–Shi–Zhu, Theorem 1.2, and Zheng, Theorem 1.1 and Table 1, which support the introduction’s historical and threshold claims."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the strict inequality over the full stated range. The finite extension tests cover unbounded r and n, the Fourier estimates include t=0 and the split at nt=2, and the certified tail bounds leave positive margins in both regimes. I reran all six supplied Python verifiers and rebuilt finite.cpp. All 11,767,053,970 coefficient checks and all extension tests passed. The new independent script verify/audit_a_check.py used a logarithmic-derivative recurrence to verify 211,767 positive determinants, including cases on both sides of the cutoffs. It also passed 405 exact tests of the one-factor Fourier bound and reproduced the sharpness determinants −181090 and −29106 at the stated indices and their reflections."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The mathematical argument is sound and appears genuinely novel. I independently reproduced all 11,767,053,970 main coefficient comparisons, all 15,246,177 extension comparisons, both sharpness determinants, and the analytic bounds. The coefficient checks used positive-sum recurrences with controlled floating-point error, and the Fourier bounds were independently checked with outward-rounded integer arithmetic. The supplied Section 5 was truncated and the original verification files were inaccessible, so this assessment relies on independent reproduction of the stated algorithms. I found no fatal mathematical gap or prior proof of the full finite-product theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jianxi Mao, Wenle Shi and Bao-xuan Zhu, “Proof of Almkvist's conjecture on the unimodality of partition polynomials.” This establishes unimodality for the finite products. https://arxiv.org/abs/2609.23779",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Qi-Yang Zheng, “Sharp quadratic and cubic Turan thresholds for regular partitions.” This addresses the infinite-product thresholds. https://arxiv.org/abs/2612.05761",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Mao, Shi and Zhu, Proof of Almkvist's conjecture on the unimodality of partition polynomials (2026)](https://arxiv.org/abs/2609.23779) establishes unimodality for the same finite products. Strict log-concavity is substantially stronger.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Zheng, Sharp quadratic and cubic Turán thresholds for regular partitions (2026), Theorem 1.1](https://arxiv.org/abs/2612.05761) establishes the common quadratic threshold 58 for regular partitions. This concerns the stabilized coefficients and does not settle the finite-product interior.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All 40,001 values of g enclosed\nVerified the number of individual checks 11767053970"
+    },
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Positive determinant checks: 211767\nBoth sharpness determinants and their reflections verified\nExact one-factor modulus checks: 405"
+    },
+    {
+      "claim": "python3 verify/bounds.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "21 [1.562530131, 0.8319422117199682, 0.8052351629746327, 0.9973286088102771]\n22 [1.56671129, 0.7971062286723218, 0.8256513018920426, 0.9778042280788556]\n23 [1.561017174, 0.7651798814979136, 0.8456507785593358, 0.982071163963599]\n24 [1.538746814, 0.764761758691591, 0.8652264396453324, 0.9754597957752577]\n25 [1.568806431, 0.7362008969142566, 0.8843881878504795, 0.9950828454832996]\n26 [1.546082248, 0.7463443514450705, 0.9034123688761903, 0.9723421699917538]\n27 [1.503217457, 0.7207101046316668, 0.9220245554940937, 0.9383634879519207]\n28 [1.527519161, 0.6961058912383029, 0.9403097327582685, 0.9114088104325072]\n29 [1.497844884, 0.673161430295154, 0.9583588530234103, 0.8804865967419291]\n30 [1.456238843, 0.6517100086529901, 0.9716668948334001, 0.8515369238771577]\n31 [1.420438748, 0.6317878487021558, 0.9565065066553423, 0.8244025526209404]\n32 [1.553279423, 0.6137201263407284, 0.9083920665578867, 0.9650475852401634]\n43 [1.286693946, 0.4796292525545486, 0.8336491258744795, 0.9304684352128201]\n62 [1.196941197, 0.33254561408137107, 0.8432204927078798, 0.9356605138733798]\n83 [1.024679425, 0.2743142391786943, 0.8087811968048413, 0.948742147431033]\n100 [0.801316557, 0.2061247459696087, 0.858340897"
+    },
+    {
+      "claim": "python3 verify/integrals.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "central 0.7822746428501753\nshort tail 11 17 0.703142317\nshort tail 12 21 0.677324528\nshort tail 15 25 0.581706962\nshort tail 20 27 0.47888268\nshort tail 23 28 0.445353161\nshort tail 36 30 0.369660468\nshort tail 40 32 0.370993829\nlong tail 0.6133686477077823"
+    },
+    {
+      "claim": "python3 verify/long.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "B 85.84888674\nphase 0.701740454683033\nmiddle 2 100 6 10.20253713 0.001229348\nmiddle 2 200 4 16.594452334 4.063e-06\nmiddle 2 300 2 8.985898924 0.020877997\nmiddle 3 100 4 12.091595466 0.000154987\nmiddle 3 150 2 8.322167055 0.0154739\nmiddle 5 100 2 8.428787849 0.00758508\nmiddle 9 60 2 6.311169663 0.037946026\nfar 2 100 5 0.323565424 0.000555854\nfar 2 150 2 0.248768101 2.8491e-05\nfar 3 100 2 0.311491287 0.001792926\nfar 9 60 2 0.505903284 0.000389415"
+    },
+    {
+      "claim": "python3 verify/outer.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "21 23 6 338770\n24 26 6 133554\n27 29 6 8346\n30 33 6 6082\n34 37 6 841\n38 41 6 149\n42 46 6 48\n47 51 6 5\n52 57 6 4\n58 63 6 2\n64 70 6 1\n71 78 6 1\n79 86 6 1\n87 95 6 1\n96 105 6 2\n106 116 6 13\n117 128 6 261\n129 141 6 100\n142 156 6 2\n157 172 6 2\n173 190 6 2\n191 210 6 3\n211 232 6 5\n233 256 6 7\n257 282 6 11\n283 311 6 16\n312 343 6 25\n344 378 6 39\n379 416 6 61\n417 458 6 90\n459 504 6 138\n505 555 6 211\n556 611 6 341\n612 673 6 509\n674 741 6 786\n742 816 6 1223"
+    },
+    {
+      "claim": "python3 verify/sharp.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "3 20 59 [42431, 47045, 52165] -181090\n3 58 57 [51449, 58338, 66150] -29106\nSmall product checks passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:28:14Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:53:48Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof supports Theorem 1.1 as stated. The tilt preserves the sign of the log-concavity determinant, and the Fourier bounds leave a strictly positive margin in both parameter regimes. I independently reproduced both sharpness examples, all 15,246,177 extension comparisons in Lemma 2.1, and 217,066 sampled direct comparisons using exact integers. I also reproduced the principal Fourier bounds numerically. The abstract and introduction describe the result accurately, and the AI disclosure identifies the drafting and computational assistance and assigns responsibility to the author.",
+  "calibration_summary": "Fresh searches found no prior proof of the complete finite-product theorem. [Mao–Shi–Zhu (2026)](https://arxiv.org/abs/2609.23779) establish unimodality for the same products. A [December 2026 preprint](https://www.alphaxiv.org/abs/2612.uniform-log-concavity-partition-inequalities) already claims the sharp uniform cutoff 58 for unrestricted regular partitions, covering the stabilized coefficients when j+1≤n. The substantive novelty is uniform strict log-concavity under simultaneous largest-part and multiplicity restrictions, including the sharp n=21 threshold. Six published benchmarks inform calibration. In Advances in Mathematics, [Ono–Pujahari–Rolen (2022)](https://doi.org/10.1016/j.aim.2022.108692) prove sharp plane-partition log-concavity and higher Turán inequalities, providing the closest benchmark with greater higher-order breadth. [Ji–Zang (2022)](https://doi.org/10.1016/j.aim.2021.108053) establish partition-crank unimodality, comparable in exactness and classical motivation. [Bridges–Bringmann (2023)](https://doi.org/10.1016/j.aim.2023.109074) develop broader asymptotic machinery. [Van Handel–Yan–Zeng (2024)](https://doi.org/10.1016/j.aim.2024.109892) classify log-concavity extremals using substantially deeper structural methods. [Bringmann–Lovejoy (2025)](https://doi.org/10.1016/j.aim.2025.110458) combine generating functions, asymptotics and congruences for odd unimodal sequences. In Graphs and Combinatorics, [Linear Recurrences for Non-Log-Concave Independence Polynomials of Trees (2026)](https://doi.org/10.1007/s00373-026-03054-4) provides a narrower coefficient-shape benchmark. The sharp two-parameter result merits an ambitious L3 submission, although its specialized estimates and enormous computational component create substantial editorial risk. The L1 backup is conservative and has weaker topical alignment.",
+  "scope_audit": "The stated theorem preserves every original quantifier, the full interval and both sharp constants. Independent exact computation confirms the determinants −181090 and −29106. The supplied excerpt ends during the Fourier tail estimates, and local file access was blocked. Consequently, this is a scope and novelty assessment, not certification of the complete proof or verification programs.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I confirmed the stated count of 11,767,053,970 direct comparisons. My independent rerun covered a sample of those comparisons and all extension comparisons. The workspace blocked access to the supplied verification files, so I could not inspect the implementation of outward rounding."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. External citation records were unavailable for this review. At sign-off, confirm the version-specific references to Mao–Shi–Zhu, Theorem 1.2, and Zheng, Theorem 1.1 and Table 1, which support the introduction’s historical and threshold claims."
+    }
+  ],
   "id": "almkvist-sharp-log-concavity",
   "verify_scripts": [
     "audit.py",

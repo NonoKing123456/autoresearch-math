@@ -95,6 +95,136 @@
     "For clarity in Proposition 2.1, one sentence could specify that the initial subsequence may be chosen to realize the original liminf before the compactness extraction.",
     "The external citation records were unavailable for independent verification. At sign-off, confirm the identifiers and theorem numbers for the 2026 Barbato–Salerno and Guerra–Machado–Ramos preprints. Both citations supply historical context, and the proof is self-contained."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the coefficient π²/(4π+8 log 2−π²) = 1.197485060676 for all bounded open sets of area π, with the same limit for smooth strictly convex domains. The compactness argument handles holes and escaping components: (18) controls the trace error after taking the sequence limit at fixed d, and the second bound in (23) rules out a vanishing normalized trace. The dual equality conditions, together with best-disk centering, determine the limiting profile up to rotation. Smooth recovery attains the coefficient, strictly below π²/8. The new verify/audit_a_check.py passed 2,500 radial interval tests, 126 subordination checks, and 15 domain tests. The existing check_main.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed coefficient, smooth strictly convex recovery, and limiting profile in measure. The localized energy identity, radial compactness argument, exclusion of a vanishing trace, sharp dual Fourier inequality, equality classification, and diagonal recovery all check out. The numerical coefficient independently evaluates to 1.197485060676142. Live literature searches found established quadratic stability estimates and related second-variation formulas, but no previous determination of this exact planar asymptotic coefficient or extremal profile. The arbitrary-domain compactness argument and sharp optimization constitute a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Brasco, De Philippis and Velichkov, Theorem 3.3 and Lemma 3.4, give local torsion stability and its second variation. https://arxiv.org/abs/1306.0392",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Barbato and Salerno, Theorem 1.2, gives local H^{1/2} stability for nearly spherical sets. https://arxiv.org/abs/2606.27031",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Guerra, Machado and Ramos, Theorem 1.2, gives a computable global Saint-Venant constant and explicitly leaves its numerical optimization open. https://arxiv.org/abs/2609.07772",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bianchini, Croce and Henrot, Theorem 2.13, determines the analogous planar perimeter asymptotic. https://arxiv.org/abs/1507.08189",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Littlewood, On Inequalities in the Theory of Functions, is the cited source for subordination. Section 6 independently proves the comparison and its required equality condition. https://doi.org/10.1112/plms/s2-23.1.481",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brasco, De Philippis and Velichkov, Faber–Krahn inequalities in sharp quantitative form](https://arxiv.org/abs/1306.0392). Theorem 3.3 and Lemma 3.4 establish local coercivity and the relevant second variation, without optimizing the asymptotic Fraenkel quotient.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Guerra, Machado and Ramos, On the effective sharp stability of the Faber–Krahn inequality](https://arxiv.org/abs/2609.07772). Theorem 1.2 provides a computable global Saint-Venant stability constant. The authors explicitly leave numerical optimization aside.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Barbato and Salerno, Local stability for a class of Saint-Venant type inequalities](https://arxiv.org/abs/2606.27031). Theorem 1.2 establishes local Sobolev stability for nearly spherical domains.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Cicalese and Leonardi, Best constants for the isoperimetric inequality in quantitative form](https://arxiv.org/abs/1101.0169). Establishes analogous asymptotic results for perimeter.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bianchini, Croce and Henrot, On the quantitative isoperimetric inequality in the plane](https://arxiv.org/abs/1507.08189). Theorem 2.13 concerns the planar perimeter deficit.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Littlewood, On Inequalities in the Theory of Functions](https://doi.org/10.1112/plms/s2-23.1.481). Classical subordination principle underlying the circle comparison in Section 6.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 11,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "2500 radial interval profiles, largest extra length / energy = 0.99999974\n126 radial subordination checks, R* = 5.246984295263\n15 disconnected/elliptical domains, including quadratic and linear escaping mass"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Sharp quotient 1.197485060676, ellipse 1.233700550136\nN= 1  linearized 1.233700308  1.233529997  1.233689977  1.233700142\nN= 3  linearized 1.206880695  1.206689638  1.206869258  1.206880356\nN= 7  linearized 1.199821435  1.199621434  1.199809103  1.199821005\nN=15  linearized 1.198062343  1.197861811  1.198049799  1.198061868\nDistant component checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:53:54Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:57:40Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T17:02:32Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the claimed constant for all bounded open planar sets of area π, realizes the same limit with smooth strictly convex domains, and identifies the first-order profile in measure for every choice of best disks. The compactness argument accounts for area far from the circle, and the dual circle inequality gives both the exact constant and the equality cases needed for rigidity. The numerical value and the strict comparison with ellipses check out. The abstract and introduction state the scope accurately and use appropriate scholarly language.",
+  "calibration_summary": "The supplied literature and benchmark lists were empty. Independent searches found no prior determination of this exact coefficient or limiting profile. [Brasco–De Philippis–Velichkov](https://arxiv.org/abs/1306.0392) establish quadratic stability, [Barbato–Salerno](https://arxiv.org/abs/2606.27031) establish local stability for nearly spherical sets, and [Guerra–Machado–Ramos](https://arxiv.org/abs/2609.07772) obtain computable global constants without numerical optimization. The present result makes a substantive advance through its exact asymptotic coefficient and rigidity. Five independently located journal benchmarks inform calibration. (1) [Bucur–Lamboley–Nahon–Prunier, CPAM](https://doi.org/10.1002/cpa.70021) obtain sharp stability exponents for the Dirichlet spectrum, with considerably broader spectral scope. (2) [Milman, CPAM](https://doi.org/10.1002/cpa.70020) resolves substantial regimes of difficult isoperimetric conjectures through a more general geometric framework. (3) [Frank–Larson, CPAM](https://doi.org/10.1002/cpa.70019) extend semiclassical inequalities and derive spectral optimization consequences across dimensions. (4) [König, JEMS](https://ems.press/journals/jems/articles/14298462) proves attainment of the optimal Sobolev stability constant, including fractional variants. The present explicit coefficient is especially attractive by comparison, although its dimensional scope is narrower. (5) [Cavalletti–Manini, JEMS](https://doi.org/10.4171/JEMS/1532) classify isoperimetric equality cases across substantially more general geometric settings. The direct compactness argument for arbitrary open sets and the exact holomorphic dual optimization justify an ambitious submission. Nevertheless, the manuscript has narrower reach than most of these benchmarks. Both recommended journals are stretches, selected because the supplied ladder excludes the natural unsaturated intermediate alternatives. JEMS provides a different publisher, not a safer acceptance probability. Literature priority remains provisional.",
+  "scope_audit": "The theorem resolves the original problem with exactly the requested normalization, coefficient and unrestricted class of bounded open planar sets. Smooth strictly convex recovery and the characterization of asymptotically extremizing sequences strengthen the original claim. The profile conclusion correctly specifies first-order convergence in symmetric difference, without claiming boundary regularity. No substantive proof gap was identified in the supplied note.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "For clarity in Proposition 2.1, one sentence could specify that the initial subsequence may be chosen to realize the original liminf before the compactness extraction."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The external citation records were unavailable for independent verification. At sign-off, confirm the identifiers and theorem numbers for the 2026 Barbato–Salerno and Guerra–Machado–Ramos preprints. Both citations supply historical context, and the proof is self-contained."
+    }
+  ],
   "id": "saint-venant-sharp-planar-asymptotics",
   "verify_scripts": [
     "audit_a_check.py",

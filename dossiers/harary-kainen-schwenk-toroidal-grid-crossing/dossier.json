@@ -69,6 +69,33 @@
     "An independent implementation of the distance formulas and finite inequalities reproduced all six totals and all eight residual tuples. As a second check, imposing the component bounds X ≥ 2(n−3) and Y ≥ 2(m−3) at the outset left 36 tuples after the interval tests, all on squares of side 3 through 7. The matrix tests eliminated all 36."
   ],
   "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The geometric steps withstand review. In Lemma 3, a duplicated charge would require two intervals of at most half the total weight to cover the circle and overlap at a positive-weight label. In Lemma 4, opposite mod-two sides separate the two parameter intervals even when a walk self-intersects, which justifies the simultaneous contractions. For m ≥ 21, the independent lower bound for Φ is 131231/147456 > 7/8. Across all 154 smaller dimension pairs, the audit reproduced exactly eight surviving tuples. Each requires at least four red components, contradicting the proved maximum of three. The cited 2026 result concerns 1-planar drawings. I could not independently inspect Gu’s reported single-square preprint."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The supplied proof passes my independent mathematical audit. I checked the deletion induction, complementary-component arguments, parity pairing, both endpoint-cut bounds, weighted allocation and its equality cases, six-cycle contractions, triple estimates, cyclic multiplicities, polynomial inequalities and residual exclusions. The arguments accommodate self-intersecting fundamental cycles and unrestricted edge-crossing multiplicities. Independent in-memory recomputation reproduced every coefficient table, the exact polynomial certificates, all 14,842 base-case planarizations, both allocation diagnostics and both finite calculations. Solving the interval inequalities directly for B at each R, without using either projection test for rejection, reproduced all 770,778 parameter choices, 132 interval survivors and exactly eight matrix survivors. The alternative calculation reproduced 178 intermediate survivors and the six final rectangles with P=0. I inspected the supplied Python program and independently implemented its numerical checks rather than executing the original Python block. Live literature searches found no earlier proof of the unrestricted theorem. [Felsner et al. (2026)](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.GD.2026.31) establish the restricted 1-planar result. [Glebsky–Salazar](https://www.ifisica.uaslp.mx/~gsalazar/RESEARCH/cmXcn.pdf) establish the sufficiently elongated regime, and [Adamsson–Richter](https://doi.org/10.1016/j.jctb.2003.05.001) establish earlier dimension and component results. The full resolution appears genuinely novel and comparable in significance to an L4 result. The remaining concerns concern attribution and bibliographic verification."
+    }
+  ],
+  "reductions_ruled_out": 0,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/top_audit_a.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Round 1, archived certificate\nPaired-exit configurations checked for Lemma 1: 23378\nSimple graphs checked for the triple bounds: 33864\nDimensions, pair counts, and matching survivors: 154 817675 8\nRatio [1, 3/2]: gap > 494 on 1598 rational boxes\nRatio [3/2, 2]: gap > 213 on 7134 rational boxes\nAll eight residual exclusions checked.\nRound 2, direct placements, wider pair ranges and the original budget filter\nDimensions, pair counts, and matching survivors: 154 817675 8\nBoth sets of weights give the same eight excluded tuples.\nLemma 3 charge uniqueness: 4072 contact patterns, 11712 exact-half placements.\nSection 8 rational Bernstein lower bound for Phi: 109/128\nLemma 4 simple-curve block orders with explicit K3,3 minors: 19683\nLemma 4 rectangle controls, admissible and separating counterexamples: 164 20\nAll-positive-weight placement pairs, feasible pairs, and exact partitions: 226317 130494 1001\nRefined rational Bernstein lower bound for Phi: 131231/147456\nMatching thresholds, graph/subset cases and sparse edge budgets: 2131008 1680\nPASS"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the ordinary crossing-number formula for all stated dimensions. On the cited record, settling the comparable-dimension cases with no restriction on crossings per edge merits publication in Advances in Mathematics. The introduction distinguishes the result from both the long-grid theorem and the 1-planar result, and it credits the earlier path and mesh arguments. The tone is measured. The AI declaration identifies the tool, credits the author with supplying the proof and initial program, and specifies the drafting and computational assistance. My novelty assessment is relative to the cited literature. I did not independently verify the two 2026 bibliographic records.",
+  "scope_audit": "Final proved statement: For every pair of integers 3 ≤ m ≤ n, the ordinary crossing number of the Cartesian product C_m □ C_n equals (m−2)n.",
   "id": "harary-kainen-schwenk-toroidal-grid-crossing",
   "verify_scripts": [
     "top_audit_a.py"

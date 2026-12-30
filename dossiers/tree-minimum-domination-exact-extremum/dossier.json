@@ -96,6 +96,106 @@
     "Before sign-off, inspect the complete PDF for the appendix listing and an AI-assistance disclosure that accurately describes the assistance used and the human authors’ verification.",
     "The abstract and introduction state the scope accurately and use appropriate scholarly language. The cited works are consistent with the topics attributed to them. The PPV theorem numbers are explicitly identified as preprint numbers."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both formulas for every k ≥ 8. The rooted reduction covers every tree, and the induction preserves the two coefficients 5^h − 3^h and 3^h for every cost split. The new independent script in verify/audit_a_check.py verified all 324,866 indexed closure cases by exact rational polygon clipping. A separate computation retaining unrestricted child configurations recovered M(17) = 397,186 and M(18) = 874,684 and agreed with both formulas through g = 30. It also confirmed that both formulas fail at k = 7. Both constructions attain the claimed counts. The cited papers support their attributed results, and the appendix matches the executed verifier."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both claimed formulas for every k ≥ 8. The rooted recurrences, cost-preserving reductions, cone monotonicity, separation argument, finite closure criterion, and two-scale induction are correct. Independent exact-integer verification reproduced all small-list sizes and all 18,596,860 closure comparisons with zero violations. The boundary values M(17) = 397186 and M(18) = 874684 also agree. Live literature searches found no prior proof or routine derivation of the exact bounds. The two-scale convex certificate constitutes a substantive contribution beyond the known exponential-rate bound."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11, prove the forest upper bound and give the stated earlier constructions. https://arxiv.org/pdf/2206.13182",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Rote (2019), Sections 6.2–6.4, develops the bilinear convex-hull method for inclusion-minimal dominating sets at fixed tree order. https://arxiv.org/pdf/1903.04517",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11](https://arxiv.org/pdf/2206.13182) establish the forest upper bound 5^(g/2), the same odd construction, and a weaker even construction. Neither exact upper bound follows directly.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Rote (2019), Sections 6.2–6.4](https://arxiv.org/pdf/1903.04517) develops the bilinear convex-hull method for inclusion-minimal dominating sets indexed by tree order. The present two-scale certificate addresses a distinct extremal problem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Alvarado, Dantas, Mohr and Rautenbach (2018)](https://arxiv.org/abs/1804.00158) establishes an earlier, weaker exponential upper bound for minimum dominating sets in forests.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dominion in trees (2026)](https://pisrt.org/psr-press/journals/odam/04-vol-9-2026-issue-2/dominion-in-trees-structural-forcing-fibonacci-growth-and-periodic-rigidity/) gives exact results for particular tree families without resolving the unrestricted extremum.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All finite inclusions passed rational polygon clipping: {'X': [7352, 106626], 'D': [5024, 96820], 'Z': [7342, 101702]}\nUnrestricted child configurations: {15: 80408, 16: 177858, 17: 397186, 18: 874684, 29: 6108298594, 30: 13438894636}\nBoth explicit trees verified at k = 1, 7, 8, 9, 17, 64, 257, 1024."
+    },
+    {
+      "claim": "python3 verify/check_counts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Rooted trees checked: 1205\nBoth branches and both constructions checked for 8 <= k <= 100."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "1 1 1 1 2\n2 2 2 1 4\n3 3 4 2 8\n4 3 7 4 18\n5 7 14 8 40\n6 12 20 8 84\n7 15 30 18 176\n8 15 36 18 372\n9 22 47 23 808\n10 26 54 21 1696\n11 33 78 35 3568\n12 19 76 18 7684\n13 22 54 15 17042\n14 9 63 11 36362\n15 5 31 10 80408\n16 5 30 10 177858\nX 7352 106626 2393538\nD 5024 96820 5854396\nZ 7342 101702 10348926"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:07:17Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:09:58Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:13:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The stated recurrence and certificate establish Theorem 1 for both parities. An independent integer calculation reproduced every entry in the small-cost table and all 18,596,860 comparisons in Lemma 5, with zero violations. The constructions attain the resulting upper bounds, and the values at k = 7 establish sharpness of the threshold. The supplied text ends mid-sentence in Lemma 6, so the manuscript’s closing proof text, appendix listing, and AI-assistance disclosure remain unverified.",
+  "calibration_summary": "Fresh searches found no prior proof of either exact maximum. [Petr, Portier and Versteegen (2024)](https://doi.org/10.1002/jgt.23107) establish the exponential upper bound, the odd construction and a weaker even construction. [Rote (2019)](https://arxiv.org/abs/1903.04517) supplies methodological precedent for convex certificates. [Allagan et al. (2026)](https://arxiv.org/abs/2601.03485) address selected tree families. Five journal benchmarks support the calibration. Mathematics of Computation published [Occupancy fraction counterexamples (2026)](https://doi.org/10.1090/mcom/4121), a comparable computational extremal investigation, [Few Hamiltonian cycles (2024)](https://doi.org/10.1090/mcom/3943), which resolves several structural questions, and [Counting realizations of rigid graphs (2024)](https://doi.org/10.1090/mcom/3886), which develops a broader counting framework. Information Processing Letters published [Maximum linear arrangement on trees (2024)](https://doi.org/10.1016/j.ipl.2023.106400), combining exact tree extremals with linear-time algorithms, and [Graph isolation and extremal graphs (2025)](https://doi.org/10.1016/j.ipl.2024.106521), combining extremal characterization with algorithmic results. The present theorem is a substantial exact refinement with a distinctive two-scale certificate. Its narrow application makes L3 ambitious. The AMS primary is defensible if the certificate is presented as a reproducible computational method. The Elsevier backup requires concise presentation and explicit algorithmic relevance. Both respect the saturation exclusions.",
+  "scope_audit": "The final theorem exactly matches both original formulas, including the threshold k ≥ 8. This covers every domination number g ≥ 17 without additional structural assumptions. The supplied proof is truncated during Lemma 2, and workspace access was blocked. I independently reproduced the finite certificate, checked its inductive extension and enumerated both extremal constructions.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Before sign-off, inspect the complete PDF for the appendix listing and an AI-assistance disclosure that accurately describes the assistance used and the human authors’ verification."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The abstract and introduction state the scope accurately and use appropriate scholarly language. The cited works are consistent with the topics attributed to them. The PPV theorem numbers are explicitly identified as preprint numbers."
+    }
+  ],
   "id": "tree-minimum-domination-exact-extremum",
   "verify_scripts": [
     "audit_a_check.py",

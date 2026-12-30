@@ -95,6 +95,124 @@
     "Delete the introduction’s sentence “Populations of identical reports have ratio one,” or identify this as a convention of the cited work. Under the manuscript’s definition, both costs vanish and these populations are excluded. The replication argument already assumes positive optimal cost.",
     "The bibliography is internally consistent. I could not independently verify the cited preprint versions or their theorem attributions. At sign-off, prioritize Jia’s Theorem 9.3 and its even-population median convention, since the interpretation of the large-population limit depends on that source."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the exact formula for every d ≥ 2, including the stated R₂ and R₃, the distinct-points supremum, and both dimension-gap bounds. The critical step in Proposition 4 holds: full row rank makes the proposed variation feasible, and a column missed by the unique smaller-argument row forces Q ≥ 1. Lemma 3 then gives a strictly negative second variation. For the reverse bound, rounding preserves the zero median, and convergence of the cost at the single comparison point f suffices. I replaced verify/audit_a_check.py with an independent script. Both verification scripts exited successfully. The new audit checked all balance vertices through dimension four on a simplex grid, 95,583 three-report populations against analytic optimal costs, and exact game certificates through order 32."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The supplied proof is mathematically rigorous. The decisive new step is Proposition 4, where support minimization, feasible variations and the strict curvature inequality force a common argument and hence a binary-game equilibrium. The reverse construction, odd-population rounding, distinct-point extension, low-dimensional evaluations and both dimension-gap estimates are valid. Independent literature searches found no prior proof of the fixed-dimensional formula or evidence that it is a routine consequence of existing results. The local file read was blocked, so the audit relied on the supplied proof and live literature searches."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Goel and Hann-Caruthers, Theorem 2, gives the exact fixed-odd-population planar ratio and hence R₂. https://arxiv.org/pdf/2007.00903v5#page=8",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gravin and Jia establish the sharp dimension-independent constant. Equations (5)–(7) contain the scalar relaxation and objective credited in the proof. https://arxiv.org/pdf/2502.08578v2#page=8",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chan, Lin and Wang, Section 5, identify exact guarantees for each fixed d ≥ 3 as open in their prediction model and explicitly describe the information lost by the mean constraint. https://arxiv.org/pdf/2609.12829#page=22",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jia, Theorem 9.3, identifies the large-population strategyproof optimum with the fixed-dimensional median supremum. The binary-game evaluation of that supremum is a separate contribution of the audited proof. https://arxiv.org/pdf/2609.19394v2#page=39",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Goel and Hann-Caruthers (2023), Theorem 2](https://arxiv.org/pdf/2007.00903#page=8) establishes the exact planar ratio for odd populations.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gravin and Jia (STOC 2025)](https://arxiv.org/pdf/2502.08578#page=8) establishes the dimension-independent bound and underlying scalar relaxation.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chan, Lin and Wang (2026), Section 5](https://arxiv.org/pdf/2609.12829#page=22) explicitly identifies exact fixed-dimensional guarantees and the loss of sign-pattern information as open issues.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) characterizes the large-population optimum through the median supremum without evaluating that supremum in each dimension.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hastings (2026), Theorem 3](https://arxiv.org/pdf/2606.12187#page=16) develops related dimension-independent guarantees for generalized social costs.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 9,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d=1: 1 balance vertices, largest required k=1.000000000000\nd=2: 2 balance vertices, largest required k=1.000000000000\nd=3: 6 balance vertices, largest required k=1.115355071650\nd=4: 42 balance vertices, largest required k=1.154700538379\nAll four independently located stationary pairs admit strict descent\n1500 tied, signed, and degenerate profiles pass the split-report bound\nd=2: checked 156 odd grid populations against the analytic optimum\nd=3: checked 3627 odd grid populations against the analytic optimum\nd=4: checked 91800 odd grid populations against the analytic optimum\nOdd identity-game profiles pass against independently minimized symmetric costs\nBoth rational game guarantees, odd rounding, and root bounds pass through order 32"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "9900 stationary pairs passed\n16 games in dimension 2, values 0 1/2 1\n512 games in dimension 3, values 0 1/3 1/2 2/3 1\nNonuniform game and odd profile passed\nGap factorization and rational approximations passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:45:21Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:48:26Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:49:17Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:53:36Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:12:17Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 and Corollary 2 are sound. Proposition 5 supplies the decisive fixed-dimensional step: a single column balance equation rules out the only unequal-payoff case left by the first-order conditions. The population construction proves sharpness, including the stated three-dimensional value, and the perturbation argument covers distinct reports. The abstract and introduction use scholarly language, and the AI disclosure identifies the assistance provided and assigns responsibility to the author.",
+  "calibration_summary": "Fresh searches found no prior exact binary-game formula. [Gravin and Jia (2025)](https://arxiv.org/abs/2502.08578) establish the dimension-independent bound and underlying scalar optimization. [Chan, Lin and Wang (2026)](https://arxiv.org/pdf/2609.12829#page=22) explicitly identify the unresolved dimension-dependent problem. [Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) establishes the broader mechanism-design significance of evaluating this supremum. Five journal benchmarks support the calibration. (1) [Goel and Hann-Caruthers, SCW 2023](https://doi.org/10.1007/s00355-022-01435-1) obtain exact planar finite-population results. The present dimensional characterization is a substantial extension, although it sacrifices fixed-population precision. (2) [Agrawal et al., MOR 2024](https://doi.org/10.1287/moor.2022.0225) obtain optimal prediction tradeoffs for two facility-location objectives. Their mechanism-design scope is broader, while the present geometric optimization is comparably substantive. (3) [Brandt et al., MOR 2025 online](https://doi.org/10.1287/moor.2024.0723) combine characterization, impossibility and constructive aggregation results. The present contribution is narrower but has an unusually clean exact characterization. (4) [Aradhye and Peters, SCW 2024](https://doi.org/10.1007/s00355-024-01523-4) establish multidimensional strategyproofness thresholds. The present result offers greater quantitative optimization depth. (5) [Brandt, Lederer and Romen, SCW 2024](https://doi.org/10.1007/s00355-024-01519-0) establish sharp probabilistic efficiency tradeoffs and uniqueness results. The proposed theorem is competitive in sharpness. MOR is a credible ambitious target because the curvature argument converts a continuous extremal problem into finite game values. SCW has exceptionally direct precedent. The principal editorial risk is that MOR may regard the result as a specialized refinement of Gravin–Jia, especially without an efficient method for evaluating V_d.",
+  "scope_audit": "The stated theorem resolves the original formula for every d ≥ 2, including the predicted R₃. Distinct populations and quantitative dimension-gap bounds are genuine extensions. The manuscript appropriately credits the existing planar and dimension-independent results. The supplied proof ends during Proposition 4, and local file access was blocked, so this is a scope and novelty assessment with partial proof verification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Delete the introduction’s sentence “Populations of identical reports have ratio one,” or identify this as a convention of the cited work. Under the manuscript’s definition, both costs vanish and these populations are excluded. The replication argument already assumes positive optimal cost."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. I could not independently verify the cited preprint versions or their theorem attributions. At sign-off, prioritize Jia’s Theorem 9.3 and its even-population median convention, since the interpretation of the large-population limit depends on that source."
+    }
+  ],
   "id": "coordinate-median-matrix-game-formula",
   "verify_scripts": [
     "audit_a_check.py",

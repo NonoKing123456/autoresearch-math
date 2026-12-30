@@ -89,6 +89,89 @@
   "minor_referee_comments": [
     "The bibliography is internally consistent. External records were unavailable for independent verification of the bibliographic metadata and the theorem and conjecture numbers cited from Balogh et al."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The operator identities, scalar estimates, and stability constants hold across all density ranges, including the cutoffs at 1/3 and 4/9. At density 1/2, the deficit controls min(D,E), so equality forces a clique or its complement. The labeled-count argument uses the normalization in the cited conjecture. The new independent verifier in verify/audit_a_check.py passed 932 rational block cases and 64 fixed-density cases covering cliques, complements, and perturbations. The supplied symbolic verifier also passed all identities and 1,526 finite cases."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed sharp inequality, complete equality characterization, and explicit linear L¹ stability. Independent exact polynomial coefficient checks verified identities (1), (3)–(5), both intermediate expansions in Lemma 2, and the scalar coefficient identities. The remaining inequalities, endpoint cases, measurable clique construction, and passage between graphons and labeled finite graphs are valid. Live literature searches found no prior proof or routine corollary covering this result. The contribution appears genuinely novel and resolves the ℓ=3 case of Conjecture 1."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Balogh, Lidický, Mubayi, Pfender and Volec, “Semi-Inducibility of some small graphs.” Definitions 1–2 specify the labeled normalization on page 2. Theorem 1.4 proves the four-edge case, and the paragraph preceding Conjecture 1 reports flag algebra evidence for the six-edge case on page 5. https://arxiv.org/pdf/2601.03433",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Balogh, Lidický, Mubayi, Pfender and Volec, Semi-Inducibility of some small graphs, arXiv:2601.03433](https://arxiv.org/pdf/2601.03433#page=5). Theorem 1.4 proves the four-edge case. Conjecture 1 explicitly includes the six-edge case, supported there by flag algebra experiments.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Yang and Zeng, Paths of Odd Order in Graphs with Given Edge Density, arXiv:2607.05422](https://arxiv.org/abs/2607.05422). Addresses ordinary monochromatic path counts, leaving the prescribed two-color pattern outside its scope.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen, Clemen and Noel, Maximizing Alternating Paths via Entropy, arXiv:2505.03903](https://arxiv.org/abs/2505.03903). Treats alternating color patterns, which differ from the consecutive three-red, three-blue pattern.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Deng, The semi-inducibility of the blue–blue–red path on four vertices, arXiv:2607.27911](https://arxiv.org/abs/2607.27911). Resolves a distinct three-edge problem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Passed 932 rational block cases and 64 fixed-density clique and perturbation cases in both colors."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All symbolic identities passed.\nPassed 1526 exact finite graphon checks, including 95 equalities."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:58:36Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:01:13Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:01:48Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:04:43Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated maximum, characterizes equality at every density, and establishes the claimed linear L¹ stability. Independent polynomial expansion confirms the identities in Lemmas 3.1 and 4.1. The scalar estimates cover both transition densities and the two extremizers at density 1/2. The finite counting argument preserves the labeled normalization, and the complementary-clique example proves the claimed order of the stability constant. The abstract and introduction accurately describe the contribution, and the acknowledgment explicitly discloses AI involvement in the proof, computational checks, and drafting.",
+  "calibration_summary": "Five verified journal benchmarks support this calibration. Combinatorial Theory published [Nie–Spiro, Sidorenko hypergraphs and random Turán numbers](https://doi.org/10.5070/C65465676), whose general transfer principle has substantially broader reach, and [Chau et al., On the maximum degree of induced subgraphs of the Kneser graph](https://doi.org/10.5070/C65165027), a broader parameterized extremal result. Graphs and Combinatorics published [Gerbner, Paths are Turán-good](https://doi.org/10.1007/s00373-023-02641-z), covering every path length, [Savery, Planar Graphs with the Maximum Number of Induced 4-Cycles or 5-Cycles](https://doi.org/10.1007/s00373-024-02773-w), giving exact finite extremizers, and [Xue–Liu–Kang, Stability of Generalized Turán Number for Linear Forests](https://doi.org/10.1007/s00373-024-02781-w), combining extremal counts with stability. The present paper earns an ambitious L3 submission through its complete density profile, explicit stability and analytic solution of a named conjecture case. Its principal weakness is that the polynomial certificate appears tailored to six edges, with no demonstrated extension to longer paths. The L1 backup is a strong topical fit. L4 is unjustified on current evidence.",
+  "scope_audit": "The theorem resolves the entire original problem, including both endpoint densities, all equality cases and color reversal. It additionally establishes explicit linear L¹ stability for each fixed positive density, with density-dependent constants. The claimed resolution of ℓ=3 agrees with [Balogh et al., Conjecture 1](https://arxiv.org/pdf/2601.03433#page=5). Fresh searches found no prior proof. Related results concern [alternating paths](https://arxiv.org/abs/2505.03903), [four-vertex stars](https://arxiv.org/abs/2606.23351) and [three-edge paths](https://arxiv.org/abs/2607.27911). The supplied proof ends mid-sentence and local file access was blocked, but the remaining stability argument is independently recoverable.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. External records were unavailable for independent verification of the bibliographic metadata and the theorem and conjecture numbers cited from Balogh et al."
+    }
+  ],
   "id": "symmetric-six-edge-path-semi-inducibility",
   "verify_scripts": [
     "audit_a_check.py",

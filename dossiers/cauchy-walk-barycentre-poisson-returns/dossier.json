@@ -98,6 +98,114 @@
     "Corollary 1.2 and Theorem 1.3. The limiting void rectangle has area 2z(1−ε), giving rate 4(1−ε)/π. For recurrence, the probability of a visit after each fixed cutoff tends to one as the rectangle width grows, which justifies the countable intersection."
   ],
   "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "For the positive normings specified in the note, the proof establishes the Poisson limit, the exponential minimum law, and the recurrence/escape dichotomy. The marked local estimate controls lattice and atomic increments. The thinning argument excludes close pairs pathwise, and conditioning after the earlier retention event gives uniform factorization for separated times. The discarded mass vanishes after the cutoff limits. The intensity is 2/π, giving minimum rate 4(1−ε)/π. I replaced verify/audit_a_check.py with independent checks of an atomic Cauchy mixture, exhaustive close-return paths, and an exact two-step marked density. All three verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous under the stated positive norming convention. The marked local limit estimate handles lattice and nonlattice distributions, the clock estimates establish the required uniformity, and the retained-weight construction correctly excludes close returns while preserving asymptotically all the intensity. The conditioning, factorial-moment induction, Bonferroni bounds and Laplace-functional argument are valid. The exponential minimum law and recurrence–transience dichotomy follow correctly. Independent literature searches found no prior proof or routine corollary establishing the claimed Poisson limit. The marked local estimate combined with the close-return exclusion constitutes a substantial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Grill (1988), On the average of a random walk. The integral test concerns simple random walks. https://doi.org/10.1016/0167-7152(88)90013-2",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Lo and Wade (2019), On the centre of mass of a random walk. Theorems 1.5–1.6 give the cited recurrence and transience results and leave the general criterion open. https://arxiv.org/pdf/1708.04470",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Hu, Wang and Dong (2025), Strong approximations in the almost sure central limit theorem and limit behavior of the center of mass. Their iterated-logarithm result assumes strong approximation. https://doi.org/10.1016/j.spa.2025.104570",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Basrak and Planinić, A note on vague convergence of measures. Section 4 supports the Laplace-functional criterion used in the proof. https://arxiv.org/pdf/1803.07024",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Grill (1988), On the average of a random walk](https://ideas.repec.org/a/eee/stapro/v6y1988i5p357-361.html). Establishes lower-envelope results for simple random walks.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Lo and Wade (2019), On the centre of mass of a random walk](https://arxiv.org/pdf/1708.04470). Theorems 1.5–1.6 cover integrable symmetric increments and certain lattice stable laws of index below one. The general recurrence criterion is explicitly identified as open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Pène, Saussol and Zweimüller (2013), Recurrence rates and hitting-time distributions for random walks on the line](https://arxiv.org/pdf/1003.5073). Studies shrinking-target hitting times for ordinary partial sums, including the Cauchy domain. Its results do not imply the barycentre Poisson limit.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hu, Wang and Dong (2025), Strong approximations in the almost sure central limit theorem and limit behavior of the center of mass](https://ideas.repec.org/a/eee/spapps/v182y2025ics0304414925000092.html). Establishes an iterated-logarithm law under strong approximation assumptions.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Basrak and Planinić, A note on vague convergence of measures](https://arxiv.org/pdf/1803.07024). Section 4 supports the Laplace-functional convergence criterion used in the proof.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 9,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Atomic mixture, n=1: maximum scaled local error 0.628807\nAtomic mixture, n=8: maximum scaled local error 0.525385\nAtomic mixture, n=48: maximum scaled local error 0.104641\nAtomic mixture, n=256: maximum scaled local error 0.00777755\nThinning, n=12: 41/625 safe continuations per prefix\nThinning, n=13: 41/625 safe continuations per prefix\nCauchy endpoint bands agree with the exact two-step marked density.\nAll independent checks passed."
+    },
+    {
+      "claim": "python3 verify/check_cutoff.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Cutoff, spatial scaling, rectangle inclusions and void bounds passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "v=0  limiting transform=1.27323953\n  n= 32  x=0 1.1275993+0.0000000j  x=sqrt(2) 1.1954791-0.0000000j  max error 0.14564\n  n=128  x=0 1.2472209+0.0000000j  x=sqrt(2) 1.2466518-0.0000000j  max error 0.026588\n  n=512  x=0 1.2740092+0.0000000j  x=sqrt(2) 1.2739710+0.0000000j  max error 0.00076964\nv=1.5  limiting transform=0.93531110\n  n= 32  x=0 0.8281593+0.0000000j  x=sqrt(2) 0.8715887+0.0982860j  max error 0.11714\n  n=128  x=0 0.9162245+0.0000000j  x=sqrt(2) 0.9153562+0.0263070j  max error 0.033019\n  n=512  x=0 0.9358885+0.0000000j  x=sqrt(2) 0.9358310+0.0067708j  max error 0.0067907\nv=4  limiting transform=0.43035202\n  n= 32  x=0 0.3634715+0.0000000j  x=sqrt(2) 0.3692838+0.1060524j  max error 0.12238\n  n=128  x=0 0.4168312+0.0000000j  x=sqrt(2) 0.4154779+0.0297631j  max error 0.033273\n  n=512  x=0 0.4294148+0.0000000j  x=sqrt(2) 0.4293255+0.0077312j  max error 0.007799\nAll checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:07:24Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:10:45Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:18:02Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:38:06Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the Poisson limit for every fixed target under the stated assumptions, including for lattice increments. The marked local limit gives intensity 2/π, and the short-gap argument controls the expected number of discarded visits. The exponential minimum law, recurrence–transience dichotomy, and logarithmic-tail example follow with the stated constants and thresholds. The abstract and introduction accurately describe the results in scholarly language. The supplied citations appear relevant and bibliographically plausible. The AI disclosure identifies Codex’s contributions and assigns responsibility to the author.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing this barycentre Poisson limit. [Lo and Wade (2019)](https://arxiv.org/abs/1708.04470) establish earlier recurrence and transience results, leaving the general classification open. [Pène, Saussol and Zweimüller (2013)](https://arxiv.org/abs/1003.5073) use the same reciprocal-norming clock for the ordinary walk, obtaining a different index-one hitting-time distribution. [Hu, Wang and Dong (2025)](https://doi.org/10.1016/j.spa.2025.104570) study iterated-logarithm behavior. Five independently retrieved venue benchmarks support calibration. In Mathematische Annalen, [Algom et al. (2025)](https://doi.org/10.1007/s00208-025-03233-3) establish all-order Poissonian correlations through a reusable Fourier estimate, while [Björklund and Byléhn (2026)](https://doi.org/10.1007/s00208-026-03349-0) develop substantially broader random-measure theory. Both exceed this manuscript in methodological breadth. In Statistics & Probability Letters, [Chenavier and Darwiche (2025)](https://doi.org/10.1016/j.spl.2025.110364) provide the closest comparison through dependent Poisson approximation, [De Monte and Papastathopoulos (2026)](https://doi.org/10.1016/j.spl.2026.110722) obtain Poisson limits for independent extremes, and [Sharipov (2026)](https://doi.org/10.1016/j.spl.2025.110521) establishes a strong law for dependent random scenery. The present theorem compares favorably with these three through its marked local limit and control of strongly dependent visits. Its natural assessment is L2, but the supplied ladder excludes all suitable L2 probability venues through saturation. Mathematische Annalen is an ambitious submission with substantial desk-rejection risk. The Elsevier backup requires compression to its [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors).",
+  "scope_audit": "The stated theorem preserves every original hypothesis, the full point-process convergence, its intensity, and the exponential minimum law. The recurrence/transience dichotomy is a genuine extension within the symmetric Cauchy domain. It does not claim to resolve the unrestricted recurrence classification. The supplied proof ends during Section 4, and local file access was blocked, so the complete written proof remains unverified.",
   "id": "cauchy-walk-barycentre-poisson-returns",
   "verify_scripts": [
     "audit_a_check.py",

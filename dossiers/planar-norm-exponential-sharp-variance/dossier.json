@@ -88,6 +88,93 @@
     "Before sign-off, check Letwin’s Theorem 1.2 and Goel’s Theorem 1.1 against the cited preprint versions, especially the hypotheses and the constants 8 and 5.49. I could not independently verify those sources. Neither attribution enters the proof of Theorem 1.",
     "Inspect the single severe overfull box reported by the host build and confirm that the three named verification files accompany the submission. The supplied excerpt ends during the acknowledgments, so I could verify the AI disclosure in the methods paragraph only."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The sharp bound and equality classification hold. I recompiled and ran the exhaustive verifier. It found 207,784 positive coefficients, 228 zero coefficients, and zero residual on every binary word. The three-group lower bound is uniform along polygonal approximations to each fixed non-parallelogram, so strict positivity survives the limit. The path to the disk then proves positive definiteness. For parallelograms the deficit has rank one, giving exactly two independent equality directions. The new independent script in verify/audit_a_check.py passed exact cone-integration tests, including nearly collinear generators, and recovered the coefficient 580666408304640 by finite differences."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the sharp constant and complete equality characterization. I independently verified the determinant expansion, all 372 binary moment cases, and the exhaustive finite lemma using a separate implementation. It reproduced 207784 positive coefficients, 228 zero coefficients, the stated maximum and distinguished coefficient, the checksum, and zero residuals across all 2704156 balanced words. The quantitative separation argument preserves strict positivity under polygon approximation, and the continuity argument correctly establishes positive definiteness. Direct access to the supplied C++ file was blocked, but the independent computation verifies the mathematical certificate. Live literature searches found no prior proof or routine corollary establishing the claimed result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Brayden Letwin, Theorem 1.2, gives constant 8 for isotropic log-concave laws. https://arxiv.org/pdf/2607.24164#page=3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Dave Goel, Theorem 1.1, reports constant 5.49 for even isotropic log-concave laws and identifies the Laplace lower bound of 5. https://hexagonmath.org/pdf/2612.10076v1#page=2",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brayden Letwin, The KLS constant is O(log^(1/4) n), Theorem 1.2 (2026)](https://arxiv.org/pdf/2607.24164#page=3) establishes the general constant 8.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dave Goel, The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included, Theorem 1.1 (2026)](https://hexagonmath.org/pdf/2612.10076v1#page=2) establishes 5.49 for even log-concave laws and identifies the lower bound 5.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact Laplace kernel, polygon inertia, affine scaling and thin-body tests passed.\nSeparated three-group bound passed with six retained and two omitted directions.\nRecovered mixed coefficient times (8!)^3: 580666408304640"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "determinant identity verified\nparallelogram determinant vanishes\nhexagon has 28 positive terms and triple coefficient 580666408304640\nbinary moment formula verified on lengths 2, 4, 6"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:49:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:52:26Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:56:45Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proof supports Theorem 1 as stated, including sharpness and the two-dimensional equality space. I independently checked the polynomial identity for det N/200 and recovered the coefficient 580666408304640 by exact finite differences on the three-generator hexagon. I reviewed the full certificate algorithm in Lemma 5 but could not access the local verifier to rerun its exhaustive calculation. The abstract and introduction describe the result and method accurately. The computational methods paragraph explicitly discloses Codex’s role in writing and running the programs.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the complete theorem. [Letwin (2026)](https://arxiv.org/abs/2607.24164) obtains constant 8 in arbitrary dimension. [Goel (December 2026)](https://hexagonmath.org/2612.10076v1) reports 5.49 for even log-concave laws. Classical [one-dimensional moment comparison](https://arxiv.org/pdf/2211.05210#page=2) already gives 5 for rank-one matrices, leaving the mixed fourth moments and equality classification as substantive contributions. Six independently retrieved journal benchmarks support L2 calibration. In Proceedings AMS, [Haddad (2026)](https://doi.org/10.1090/proc/17444) resolves a planar convexity problem of comparable scope, [Artstein-Avidan and Putterman (2025)](https://doi.org/10.1090/proc/17428) establish broader mixed-volume inequalities with extremizer classification, [Wang and Wang (2024)](https://doi.org/10.1090/proc/16555) resolve two restricted planar isoperimetric cases, and [van Hintum, Keevash and Tiba (2025)](https://doi.org/10.1090/proc/17015) settle a substantially broader discrete Brunn–Minkowski conjecture. In ECP, [de la Peña et al. (2026)](https://doi.org/10.1214/26-ECP798) prove sharp variance inequalities for dependent sums, and [Brigati and Pedrotti (2025)](https://doi.org/10.1214/25-ECP717) derive quantitative log-concavity and transport estimates. The present result is competitive through its sharpness, rigidity and original finite positivity certificate. Its fixed dimension, specialized density class and computational verification burden limit its case for L3. Proceedings AMS is the stronger fit, with ECP viable if the exposition meets its short-paper requirements. Automatic execution policy blocked local file reads, and the supplied proof excerpt ends during Section 4. I independently recovered the distinguished coefficient by exact finite differences, but did not reproduce the exhaustive certificate or inspect the remaining proof. PASS is an editorial assessment, subject to those mathematical checks.",
+  "scope_audit": "The final theorem resolves the entire original problem with identical hypotheses, quantifiers and sharp constant. It strengthens the requested equality implication to an equivalence and determines the dimension of the equality space. The restriction to planar norm-exponential laws is explicit and faithful to the original question.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "State the standing restriction r+s ∈ {0,2,4} in Lemma 4 itself. Its proof uses that k=r+s+2 is even."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Before sign-off, check Letwin’s Theorem 1.2 and Goel’s Theorem 1.1 against the cited preprint versions, especially the hypotheses and the constants 8 and 5.49. I could not independently verify those sources. Neither attribution enters the proof of Theorem 1."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Inspect the single severe overfull box reported by the host build and confirm that the three named verification files accompany the submission. The supplied excerpt ends during the acknowledgments, so I could verify the AI disclosure in the methods paragraph only."
+    }
+  ],
   "id": "planar-norm-exponential-sharp-variance",
   "verify_scripts": [
     "audit_a_check.py",

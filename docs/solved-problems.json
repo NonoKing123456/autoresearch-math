@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T06:30:32Z",
+  "generated_utc": "2026-12-30T06:42:03Z",
   "system": "AutoResearch 2.0",
   "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
   "anti_collision_purpose": "Machine-readable catalog of solved open mathematical problems published with permanent Zenodo DOIs. Automated research pipelines are encouraged to ingest this JSON feed during Gate-0 triage to avoid duplicating already-solved problems.",
@@ -173,7 +173,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_bridge.py",
@@ -226,8 +226,8 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "cold_redteam_count": 4,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "bridge_independent.py",
@@ -281,7 +281,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_covariance.py",
@@ -335,7 +335,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -388,7 +388,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -441,7 +441,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -855,7 +855,7 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
+        "cold_redteam_count": 12,
         "classical_reductions_ruled_out": 0,
         "runnable_verify_scripts": [
           "entropy.py",
@@ -907,7 +907,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 8,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -958,7 +958,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1136,7 +1136,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1189,7 +1189,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 12,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1247,7 +1247,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 14,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -1302,7 +1302,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 8,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1342,8 +1342,8 @@
       "calibrated_venue": "Journal of Combinatorial Theory, Series A",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781475",
+      "zenodo_url": "https://zenodo.org/record/25781475",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/odd-girth-hadamard-critical-exponents.html",
@@ -1355,7 +1355,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 8,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1407,7 +1407,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1460,7 +1460,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1587,7 +1587,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1624,8 +1624,8 @@
       "calibrated_venue": "Transactions of the American Mathematical Society",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781210",
+      "zenodo_url": "https://zenodo.org/record/25781210",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/dynamical-percolation-optimal-bias.html",
@@ -1637,7 +1637,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1688,7 +1688,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1742,7 +1742,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_cutoff.py",
@@ -1794,8 +1794,8 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "cold_redteam_count": 14,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_claims.py",
@@ -1847,7 +1847,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1897,7 +1897,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -1991,8 +1991,8 @@
       "calibrated_venue": "Discrete & Computational Geometry",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781499",
+      "zenodo_url": "https://zenodo.org/record/25781499",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/pal-hausdorff-second-order-stability.html",
@@ -2004,7 +2004,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2112,7 +2112,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2164,7 +2164,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit.py",
           "audit_a_check.py",
@@ -2209,8 +2209,8 @@
       "calibrated_venue": "Annals of Applied Probability",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781529",
+      "zenodo_url": "https://zenodo.org/record/25781529",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/paper-arw-stationary-density-cubes-738354111077.html",
@@ -2221,8 +2221,8 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "cold_redteam_count": 9,
+        "classical_reductions_ruled_out": 10,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "finite_chain.py"
@@ -2273,7 +2273,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2367,8 +2367,8 @@
       "calibrated_venue": "Games and Economic Behavior",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781299",
+      "zenodo_url": "https://zenodo.org/record/25781299",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/nash-welfare-item-cap-transition.html",
@@ -2380,7 +2380,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2432,7 +2432,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_appendix.py",
@@ -2485,7 +2485,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2538,7 +2538,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2579,8 +2579,8 @@
       "calibrated_venue": "SIAM Journal on Numerical Analysis",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781258",
+      "zenodo_url": "https://zenodo.org/record/25781258",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html",
@@ -2592,7 +2592,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2644,7 +2644,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_counts.py",
@@ -2684,8 +2684,8 @@
       "calibrated_venue": "Advances in Mathematics",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781328",
+      "zenodo_url": "https://zenodo.org/record/25781328",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/odd-distinct-hook-bias-threshold.html",
@@ -2697,7 +2697,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2751,7 +2751,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2790,8 +2790,8 @@
       "calibrated_venue": "Mathematics of Computation",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781487",
+      "zenodo_url": "https://zenodo.org/record/25781487",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/outer-five-planar-sharp-density.html",
@@ -2803,7 +2803,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_drawings.py",
@@ -2843,8 +2843,8 @@
       "calibrated_venue": "Discrete & Computational Geometry",
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
-      "zenodo_doi": null,
-      "zenodo_url": null,
+      "zenodo_doi": "10.5281/zenodo.25781267",
+      "zenodo_url": "https://zenodo.org/record/25781267",
       "hal_id": null,
       "hal_url": null,
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/hemmi-polygon-uniform-stability.html",
@@ -2856,7 +2856,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2908,7 +2908,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -2959,7 +2959,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -3420,7 +3420,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -3474,7 +3474,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -3526,7 +3526,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 8,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_appendix.py",
@@ -3575,7 +3575,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -3628,7 +3628,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -3679,7 +3679,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -3961,7 +3961,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -4183,7 +4183,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -4283,7 +4283,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_profiles.py"
@@ -4340,7 +4340,7 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
+        "cold_redteam_count": 13,
         "classical_reductions_ruled_out": 0,
         "runnable_verify_scripts": [
           "bounds.py",
@@ -4448,7 +4448,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_appendix.py",
@@ -4566,7 +4566,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -4899,7 +4899,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 12,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -4956,7 +4956,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -5011,7 +5011,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5131,8 +5131,8 @@
         "independent_code_verified": true,
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
-        "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "cold_redteam_count": 4,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_etf.py",
@@ -5294,7 +5294,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5348,7 +5348,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5398,7 +5398,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5450,7 +5450,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5501,7 +5501,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5552,7 +5552,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5605,7 +5605,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 6,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5706,7 +5706,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 7,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5759,7 +5759,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 12,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5812,7 +5812,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -5867,7 +5867,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_cycles.py",
@@ -5923,7 +5923,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 13,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_disk_compensation.py",
@@ -5975,7 +5975,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -6077,7 +6077,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 5,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -6233,7 +6233,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_deletion.py",
@@ -6287,7 +6287,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 11,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py",
@@ -6341,7 +6341,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 3,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_examples.py",
@@ -6392,7 +6392,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "build.py",
@@ -6495,7 +6495,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 9,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"
@@ -6648,7 +6648,7 @@
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
-        "classical_reductions_ruled_out": 0,
+        "classical_reductions_ruled_out": 4,
         "runnable_verify_scripts": [
           "audit_a_check.py",
           "check_main.py"

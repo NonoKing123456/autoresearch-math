@@ -131,11 +131,178 @@
     "At the start of the addition-operator subsection, state explicitly that each operator a_i uses the current reservation set F. This makes the change from F to F ∪ {x} in Proposition 9 easier to follow.",
     "Add the published Electronic Journal of Probability citation to the Levine–Liang entry, retaining the arXiv version for the theorem numbering used in the text."
   ],
+  "objections": [
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "The main proof risk was double counting in FINITE.md C.1, since each first-return path γ uses a different reserved input law ν_S. I checked the comparison on a single fixed exploration. For each γ, releasing its distinct ordinary intermediate sites and obtaining immediate sleeps gives ν≥p^|S|ν_S on every occupied pattern. Starting the path subkernel T_γ from ν_S gives ν_S T_γ=(2d)^(−|γ|)ν: revisits leave one active behind, and after return the fresh continuation has exactly the release law. Positivity transfers this bound to ν T_γ separately for each γ. The path events are disjoint under the original exploration, so their bounds sum to νK₁≥r_Aν. This also handles exterior sleepers because every temporary reserve starts active. The identities J=K₀+K₁J and νJ=ν then give β≤qν≤bα without dividing by a pattern probability. I also checked the downstream constants: the planar Fourier integral contributes 1/π, the determinant and normalization contribute μ−2μ+o(μ), and u=log(1−ε)<0 gives the correct closed lower tail. The thinning comparison bounds retained mass in the required direction, and the subcritical exit criterion applies to translated odd cubes. Both Python files were inspected as text only. They use rational arithmetic on finite domains; neither was executed or used as a certificate. I found no mathematical counterexample or direct coverage of the complete theorem. The revision is required by the omitted finite-volume precedent. Public author texts were accessible, but the attempted DataCite and Zenodo lookups did not verify archival chronology. [Rolla–Tournier, Proposition 3](https://arxiv.org/pdf/1507.04732v2) [KM, Proposition 3](https://arxiv.org/html/2512.00720v1)"
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (CONFIRMED)",
+      "confidence": "HIGH",
+      "objection": "**The reserved-site full-occupancy formula (A) follows directly from the unequal-rate formula in Theorem 2.3 of Negative dependence in activated random walk.** — Give each site of F sleep rate M and every other site rate λ. Theorem 2.3 gives the reciprocal full probability as the sum over D of M^(−|D∩F|) λ^(−|D∖F|)/det G[D]. At fixed V, run the reserved process, sampling uniform directions for excess jumps. It terminates almost surely. In the finite-rate process each singleton trial on F can be coupled to sleep with probability M/(1+M). Along any finite limiting history the probability of agreement tends to one. Immediate sleep and waiting at a reserve have the same occupied-set dynamics upon the next arrival. Taking M to infinity therefore gives exactly (A), with G still computed on V. [Theorem 2.3](https://jfrichey.github.io/pagedocs/ai/arw-negative-association.pdf) Clearance: "
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (CONFIRMED)",
+      "confidence": "HIGH",
+      "objection": "**The sharp planar upper bound on the fixation deficit follows from Kaufman–Meisel, §6.1, equation (14).** — Use the explicit two-term inequality before its fixed-radius asymptotic. Take r=floor(√λ/log λ). First-return renewal gives p_esc(r)=1/G_Br(0,0), and the planar killed Green asymptotic gives G_Br(0,0)∼(2/π)log r∼(log λ)/π. The volume error is O(1/(λ log²λ))=o(μ). This proves limsup (1−ρ_c)/μ≤1. For the reverse direction, KM's transient comparison (17) contains 1/p_esc for the unrestricted walk, which is infinite in the plane. [KM, equations (14) and (17)](https://arxiv.org/html/2512.00720v1) Clearance: "
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Derive both stationary tails by tilting Shmalo's reversible subset weights in Proposition 3.3.** — I checked the two-site killed planar walk with internal jump probability 1/4 and λ=2. A lone particle exits with probability 3/11. Conditioning on the first singleton trial and the first excess jump gives probability 153/1529 that both particles exit from the filled start. The normalized dual weight of the two-site set is 15/139. Thus the proposed tilt already has the wrong coefficient of degree two. [Shmalo, Proposition 3.3](https://raw.githubusercontent.com/yspennstate/critical-density-activated-random-walk-high-sleep-rate/29e59f6fd178defeb63a16abf18a6b4fdfbfb5d8/paper/main.tex) Clearance: Reversal identifies the no-exit probability. The explicit coefficient mismatch invalidates the proposed generating-function identity."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Apply fixed-graph negative association and a Chernoff bound to obtain the stationary clause of Theorem 3.** — Theorem 4.1 fixes the killed graph before choosing how large λ must be. Lemma 4.2 gives the single-site expansion t/G_V(x,x)+O_V(t²) at fixed V. Proposition 8.1 would give concentration about the actual mean under negative association. Theorem 3 needs one lower cutoff on λ followed by all sufficiently large cubes at that λ. In the plane the fixed-volume leading coefficient itself tends to zero as the distance to the boundary increases. [Theorem 4.1, Lemma 4.2 and Proposition 8.1](https://jfrichey.github.io/pagedocs/ai/arw-negative-association.pdf) Clearance: Neither the negative-association threshold nor the expansion error is controlled uniformly over expanding cubes. The mean needed for the Chernoff bound also requires identification on the scale μN."
+    },
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Classical Reduction Ruled Out (RULED_OUT)",
+      "confidence": "HIGH",
+      "objection": "**Combine Shmalo's fixed-rate cube density and exponential concentration theorems with a high-rate threshold estimate.** — Even granting the sharp center, substituting absolute tolerance η=εμ/2 gives an exponent c(d,λ,η)N. In the concentration proof §2.3, the collar condition requires a cell side L of order at least 1/η, and the final bound is 2exp(−k) for k disjoint cells. Since k≤N/L^d, that extracted exponent per site is O(μ^d). The preceding estimate uses a cell error q_L whose convergence is qualitative. [Cube limit, Theorem 1](https://raw.githubusercontent.com/yspennstate/density-hockey-stick-activated-random-walk-lattice-cubes/54b80d1ad2db3ea60ec690b9e2fd75dcbec5fa5a/density-hockey-stick-activated-random-walk-lattice-cubes.tex) [Concentration proof, §2.3](https://raw.githubusercontent.com/yspennstate/density-aggregate-shape-relaxation-activated-random-walk/283e1fcfd441f71c668bb4e404db900a7d307ccd/density-aggregate-shape-relaxation-activated-random-walk.tex) Clearance: The existing bound does not supply a positive lower bound for c(d,λ,εμ/2)/μ as λ increases."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "FINITE.md (C) could overcount returns if a different exploration were used for each path. One common exploration follows the excess through occupied sites to its first return, first hole or exit. Its first-return cylinders are disjoint. For each cylinder separately the input ν dominates p^|S| ν_S by immediate sleeps after releasing S. On ν_S the cylinder has probability (2d)^−ℓ, including repetitions, and leaves precisely the ordinary visited sites awake besides the reserved x. Unexposed tails therefore implement release of S, recovering ν. This resolves the measure inequality before summation. For (E), holding one resident aside after a return still leaves a legal frozen stabilization, so J=K0+K1J and αJ+β=ν; invariance gives β≤qν≤bα. I checked the telescoping Schur factors (including empty blocks), the planar integral coefficient 1/π, and both signs of log(1±ε) with λ fixed before the side limit. The forced exits use null replacements only for sleep instructions, hence the first-excess comparison preserves all original exit jumps. RT arXiv:1507.04732v2 Prop. 3 and §5 apply on odd cubes for iid Bernoulli; LS arXiv:2306.01698v2 Thm. 8 and KM Lemma 6 and Prop. 3 give the stated threshold convention and the infimum over inputs filling A, as needed. Both rational diagnostics prove_work/check_odds.py and verify/finite_chain.py were inspected and rerun successfully, reproducing 32 and 384 unfrozen checks at each rate. Neither is used for extrapolation."
+    },
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claims. In C.1, a prescribed first-return path restores exactly the released state even when it revisits an intermediate site. This gives the comparison for each outside pattern that the vacancy bound requires. In D, the moment estimate works for both signs of the tilt and gives a positive c_ε independent of d and λ. The side cutoff is taken at fixed λ, as the theorem requires. The planar Green integral gives the coefficient 1/π, and the two fixation comparisons yield 1−ρ_c ∼ π/(λ log λ) without an assumption at criticality. The new verify/audit_a_check.py passed exact rational checks on five finite domains, including 36 forced-path comparisons. The existing finite_chain.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The determinant identity, coordinatewise return comparison, stationary vacancy bound, exponential moment estimates, and both infinite-volume transfers withstand independent scrutiny. The successive limits and planar constant π are justified. Live literature searches found no prior proof of the claimed cube concentration or the sharp planar fixation asymptotic. Both appear to be substantial new contributions."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kaufman and Meisel, Theorem 2(ii), proves the transient threshold equivalent. Equation (14) also implies the sharp planar upper bound on 1−ρ_c. https://arxiv.org/pdf/2512.00720v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Levine and Liang, Theorem 1 and Lemma 6, establish the filled-start stationary sampler and uniqueness under uniform driving. https://arxiv.org/pdf/2110.14008v3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Negative dependence in activated random walk, Theorems 2.3 and 4.1 and Proposition 8.1, gives the full-occupancy atom and concentration under negative association. Its high-rate cutoff depends on the finite graph. https://jfrichey.github.io/pagedocs/ai/arw-negative-association.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Activated random walk: AI-generated results and proofs, Proposition 7.5 and Theorem 7.15, gives the deletion identity and one-site release formula. These overlap C.2. The coordinatewise return bound in C.1 supplies the additional estimate used here. https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Shmalo, Theorem 1.3(a), gives a volume-exponential near-full-occupancy bound with a rate-dependent vacancy window. Its statement does not give the two tails at relative tolerance ε and exponent c_ε μn^d. https://raw.githubusercontent.com/yspennstate/activated-random-walk-determinant-comparison/eaedb841cd7a5395f2f8ce2da8d41ec2323bd7c0/main.tex",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kaufman and Meisel, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2512.00720v1) establish the transient asymptotic and a one-sided planar order bound.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Levine and Liang, Theorem 1 and Lemma 6](https://arxiv.org/pdf/2110.14008v3) establish exact stationary sampling and uniqueness.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Junge, Kaufman and Meisel, Lemma 10](https://arxiv.org/pdf/2509.10616) establish the finite-set filling comparison underlying F.2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Forien, Lemma 7](https://arxiv.org/pdf/2502.02579) gives the one-dimensional antecedent of the thinning comparison in F.1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Johnson, Junge and Meisel](https://arxiv.org/abs/2609.31843) establish stationary density regularity on one-dimensional intervals.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d=2 sites=1 lambda=101/100 reserves=0 forced_path_coordinates=0\nd=2 sites=3 lambda=13/11 reserves=0 forced_path_coordinates=12\nd=2 sites=3 lambda=9/2 reserves=2 forced_path_coordinates=4\nd=3 sites=4 lambda=5/3 reserves=1 forced_path_coordinates=12\nd=3 sites=3 lambda=97 reserves=0 forced_path_coordinates=8\nAll exact checks passed, including 36 forced-path coordinates."
+    },
+    {
+      "claim": "python3 verify/finite_chain.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "sites=1 lambda=2 A=2 C=1 D=1 E=1 J=1 D0=1 E0=1 odds0=1/2 with_sleepers=0 mixed=False root=1/50\nsites=1 lambda=10 A=2 C=1 D=1 E=1 J=1 D0=1 E0=1 odds0=1/10 with_sleepers=0 mixed=False root=1/50\nsites=2 lambda=2 A=4 C=14 D=14 E=6 J=6 D0=8 E0=4 odds0=23/48 with_sleepers=2 mixed=False root=1/50\nsites=2 lambda=10 A=4 C=14 D=14 E=6 J=6 D0=8 E0=4 odds0=83/880 with_sleepers=2 mixed=False root=1/50\nsites=4 lambda=2 A=16 C=1920 D=1920 E=108 J=108 D0=384 E0=32 odds0=31/68 with_sleepers=592 mixed=False root=1/50\nsites=4 lambda=10 A=16 C=1920 D=1920 E=108 J=108 D0=384 E0=32 odds0=379/4340 with_sleepers=592 mixed=False root=1/50\nsites=3 lambda=2 A=8 C=168 D=168 E=27 J=27 D0=57 E0=12 odds0=11/24 with_sleepers=39 mixed=True root=2077/10000\nsites=3 lambda=10 A=8 C=168 D=168 E=27 J=27 D0=57 E0=12 odds0=39/440 with_sleepers=39 mixed=True root=217/5000\nALL CHECKS PASSED"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:29:02Z` — `prove` R3 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:33:23Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:36:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:43:57Z` — `prove` R3 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:07:56Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes both conclusions of Theorem 3 with the stated order of limits. The return comparison holds for each outside configuration, and the full-occupancy probability supplies the normalization needed for the lower vacancy tail. The threshold argument gives the matching planar lower bound on the deficit, while the introduction credits KM for the transient asymptotic and the planar upper bound. The four cited Shmalo revisions and both Richey-hosted notes were located. The abstract and introduction use scholarly language, and the AI disclosure explicitly covers proof development, computation, and drafting.",
+  "calibration_summary": "Fresh literature searches found no existing proof of the complete theorem. [Kaufman and Meisel, Theorem 2](https://arxiv.org/pdf/2512.00720) establish the transient asymptotic and only a one-sided planar bound of order 1/(λ log λ). [Johnson, Junge and Meisel](https://arxiv.org/abs/2609.31843) study stationary regularity on intervals, while [Junge, Kaufman and Meisel](https://arxiv.org/abs/2604.04747) obtain stationary scaling limits on complete graphs. Neither covers these cubes. Against the supplied benchmarks, [Bristiel and Salez](https://doi.org/10.1214/24-AAP2089) provide the closest precedent, with broader network generality but a different observable. [Baran](https://doi.org/10.1214/25-AAP2282) offers comparable model-specific depth through critical-dimensional random-walk estimates. [Gu, Mourrat and Nitzschner](https://doi.org/10.1214/25-AAP2286) develop more transferable quantitative fluctuation results. [Dello Schiavo, Portinale and Sau](https://doi.org/10.1214/23-AAP2007) establish a substantially broader collection of scaling limits. [Sun](https://doi.org/10.1214/23-AAP1977) proves a more general pathwise large-deviation theorem. The exact reciprocal-minor identity, conditional vacancy estimates and resolution of the planar asymptotic make L3 credible despite the narrower scope. L4 would be ambitious without a verified fixation argument or a broader structural application. The result does not establish the fixed-rate density conjecture.",
+  "scope_audit": "The stated theorem preserves the original dimensions, vacancy normalization, exponential tail scale and order of limits. The manuscript correctly credits the known transient-dimensional critical-density asymptotic. The genuinely new claims appear to be stationary concentration in every fixed dimension d≥2 and the sharp planar critical-density constant π. The original statement and proof excerpt are truncated, and workspace policy blocked access to the complete files. Consequently, the infinite-volume argument remains unverified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "At the start of the addition-operator subsection, state explicitly that each operator a_i uses the current reservation set F. This makes the change from F to F ∪ {x} in Proposition 9 easier to follow."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Add the published Electronic Journal of Probability citation to the Levine–Liang entry, retaining the arXiv version for the theorem numbering used in the text."
+    }
+  ],
   "id": "paper-arw-stationary-density-cubes-738354111077",
   "verify_scripts": [
     "audit_a_check.py",
     "finite_chain.py"
   ],
   "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-arw-stationary-density-cubes-738354111077/VERIFICATION_DOSSIER.md",
-  "redteam_count": 2
+  "redteam_count": 9
 }

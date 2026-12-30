@@ -101,6 +101,129 @@
   "minor_referee_comments": [
     "The bibliography is internally consistent. I could not independently verify the cited versions and result numbers against the source texts. At sign-off, check especially that Remark 9.5 of Bou-Rabee and Panagiotis concerns the terminal observables described in the introduction. The proofs are self-contained."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes eventual strict positivity and the claimed rate for every fixed p in (0, 1/2) and a > 0, including the transition point. Equation (8) accounts for overlapping candidate gaps and counts a shared boundary exactly once. Its signed correction has rate at least R_4(a), strictly greater than the shared-gap rate R_1(a) for each fixed a. In the lower bound, clearing the blocks leaves the tagged directions independent, and confinement during clearing costs only o(t^{1/3}) in the logarithm. The marginal constant and conditional gap concentration also follow. The new verify/audit_a_check.py passed 5,466 exact synchronous absorption equations and independently matched the two-step marginal and covariances at distances 1 through 9 through degree four in p. Both existing verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The mathematical argument is sound and the covariance result appears genuinely novel. I verified the history factorization, Catalan normalization, renewal error, confinement estimates, signed covariance decomposition, comparison induction and block-clearing construction. In particular, the negative contributions in (8) are correctly retained. The supplied text truncates after (14), and workspace restrictions prevented inspection of the original ending. I independently verified the remaining deductions. Since T/w²=o(h), the logarithm of (14) is −π²h/(2ℓ²)+o(h) per tag. Combining with (13) establishes Lemma 11. Optimization and continuity give the exact same-gap rate. At the finite minimizer ℓ₄ of F₄ over ℓ≥a, R₄(a)=F₁(ℓ₄)+3π²/ℓ₄²>R₁(a), proving eventual positivity and the covariance rate. The marginal result follows identically, and strict uniqueness of its minimizer combined with restricted estimate (6) gives exponential conditional concentration. No substantive mathematical gap was found."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Damron, Lyu and Sivakoff, Theorem 1.1, proves the one-dimensional marginal exponent 1/3 throughout the subcritical regime, with unspecified rate constants. https://arxiv.org/abs/2008.05072",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bou-Rabee and Panagiotis, Theorem 1.1 and Remark 9.5, give settling-time bounds and a correlation bound for local functions of the terminal odometer and vacancies. https://arxiv.org/abs/2609.02820",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Varin, Theorems 1.8 and 3.13, gives the Catalan gap law and transfers the terminal vacancy distribution to synchronous parking. The transfer concerns terminal holes rather than labeled survival histories. https://arxiv.org/abs/2401.13380",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Damron, Gravner, Junge, Lyu and Sivakoff, Theorem 2.2 and Lemma 4.9, establish the parking and vacancy probabilities and the mass-transport identity used in Lemma 3. https://arxiv.org/abs/1710.10529",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Przykucki, Roberts and Scott, Theorem 1.6 and its proof, give the car-removal comparison underlying Lemma 9. https://arxiv.org/abs/1907.09437",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Damron, Lyu and Sivakoff, Stretched exponential decay for subcritical parking times on Z^d, Theorem 1.1](https://arxiv.org/pdf/2008.05072#page=2) establishes the marginal stretched-exponential exponent with unspecified constants.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Varin, The golf model on Z/nZ and on Z, Theorem 1.8](https://arxiv.org/pdf/2401.13380#page=9) establishes the Catalan block distribution, and [Theorem 3.13](https://arxiv.org/pdf/2401.13380#page=51) transfers the terminal vacancy law to synchronous parking. These results do not determine labeled survival histories.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bou-Rabee and Panagiotis, Sharpness and critical scaling of parking, Theorem 9.3 and Remarks 9.4–9.5](https://arxiv.org/pdf/2609.02820#page=30) provide a range-based upper bound with penalty I_p/3 and terminal-configuration correlation bounds. Neither yields the claimed sharp survival covariance.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Przykucki, Roberts and Scott, Parking on the integers, Theorem 1.6](https://arxiv.org/pdf/1907.09437#page=4) provides the underlying car-removal comparison principle.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Damron et al., Parking on transitive unimodular graphs, Lemma 4.9](https://arxiv.org/pdf/1710.10529#page=15) supplies the established mass-transport identity.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Checked 5466 synchronous absorption equations exactly.\nTwo-step marginal and covariances at distances 1 through 9 agree through p^4."
+    },
+    {
+      "claim": "python3 verify/check_covariance.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "One-step covariance matched through p^5 at d=1,...,10.\nAll offset signs contributed. Nonzero terms cancelled exactly at d=5."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "length 0: C_0=1, bracket width 0\nlength 2: C_1=1, bracket width 0\nlength 4: C_2=2, bracket width 4.87e-29\nlength 6: C_3=5, bracket width 9.56e-12\nlength 8: C_4=14, bracket width 6.81e-06\np=1/100: renewal recursion and tail bound through 64 passed\np=1/4: renewal recursion and tail bound through 64 passed\np=49/100: renewal recursion and tail bound through 64 passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:43:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:46:46Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:55:14Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:16:00Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs establish both theorems for every fixed p in (0, 1/2) and a > 0. The decisive step is the exact centering over distinct gaps in Proposition 9. Its error has rate at least R_4(a), strictly above the common-gap rate R_1(a), which yields eventual positivity even when the squared marginal exceeds the common-gap probability. The marginal rate and conditional concentration also follow as stated. The abstract and introduction describe the results accurately, use a scholarly tone, and the acknowledgments disclose the AI contribution.",
+  "calibration_summary": "Fresh searches found no prior proof of the stated covariance theorem. [Damron–Lyu–Sivakoff](https://arxiv.org/abs/2008.05072) establish the marginal stretched-exponential exponent. [Bou-Rabee–Panagiotis](https://arxiv.org/pdf/2609.02820) establish broader survival bounds and terminal configuration mixing. [Varin](https://arxiv.org/pdf/2401.13380) establishes the terminal gap distribution. None supplies the signed cancellation needed here. Among recent benchmarks, PTRF's [Dissipative particle systems on expanders](https://link.springer.com/article/10.1007/s00440-025-01383-8) develops substantially broader comparison methods, [Phase transition for the late points of random walk](https://link.springer.com/article/10.1007/s00440-026-01490-0) establishes a stronger configuration-level transition, and [A spatially-dependent fragmentation process](https://link.springer.com/article/10.1007/s00440-024-01325-w) develops a more extensive pathwise variational theory. The present paper is narrower than all three. Its covariance cancellation appears more substantial than the focused results in Statistics & Probability Letters on [coalescing-particle absorption](https://ideas.repec.org/a/eee/stapro/v227y2026ics0167715225001683.html), [branching-process survival](https://ideas.repec.org/a/eee/stapro/v224y2025ics016771522500080x.html) and [heavy-tailed extrema](https://ideas.repec.org/a/eee/stapro/v238y2026ics0167715226002154.html). The closest benchmark is Yu's [sharp N-point correlation asymptotics](https://ideas.repec.org/a/eee/spapps/v195y2026ics0304414926000293.html) in Stochastic Processes and their Applications. That journal remains the natural target but is absent from the supplied ladder. The unsaturated ladder leaves no convincing intermediate probability venue. PTRF is an ambitious submission with high rejection risk. The Elsevier backup requires substantial compression to its [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors).",
+  "scope_audit": "The stated theorem preserves every original quantifier, the synchronous dynamics, eventual strict positivity, the exact covariance rate and its transition point. The marginal survival constant and conditional gap concentration are genuine additions. The supplied proof stops during Section 4, and workspace access was blocked. This PASS concerns scope and apparent novelty, with the remaining proof requiring verification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. I could not independently verify the cited versions and result numbers against the source texts. At sign-off, check especially that Remark 9.5 of Bou-Rabee and Panagiotis concerns the terminal observables described in the introduction. The proofs are self-contained."
+    }
+  ],
   "id": "subcritical-parking-survival-covariance",
   "verify_scripts": [
     "audit_a_check.py",

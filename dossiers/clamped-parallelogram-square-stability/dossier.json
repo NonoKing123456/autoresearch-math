@@ -94,6 +94,104 @@
     "Provide the remainder of the compiled revision for sign-off, including the verifier and end matter. Confirm that the disclosure identifies the actual AI contributions and accurately states what the human authors have verified.",
     "Independently confirm the title, authors, arXiv identifier 2612.22194, and cited introductory passage for the recent KLS preprint. This citation concerns the historical framing and is independent of the proof."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the inequality with c = 8 for every unit-area parallelogram. Both supplied verifiers passed. The independent script verify/audit_a_check.py certified all 63 Fourier lower bounds with an extra 1/1000 at every node, using a different tail cutoff and exact rational Schur complements. It also checked interpolation on all 42 closed cells. The local estimate retains a positive shear coefficient of at least 36, and the slicing estimate covers the elongation threshold and every larger side length. Square uniqueness and both claimed growth orders follow."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed constant 8. The slicing estimates, affine reduction, Fourier constraints, matrix rounding, interpolation, spectral gaps and local perturbation argument all check out. An independent exact-integer implementation verified all 1,575 leading principal minors at 63 nodes and coverage by 42 cells. Independent rational calculations confirmed the beam inequalities and polynomial integrals. The supplied Python verifier was inspected but could not be executed directly due to environment restrictions. The literature search supports genuine novelty, with even rectangle optimality described as open in December 2026."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Buoso and Freitas, “Extremal eigenvalues of the Dirichlet biharmonic operator on rectangles,” Theorem A bounds the aspect ratio of a minimizing rectangle by 1.066459. https://arxiv.org/abs/1908.06483",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Krejčiřík, Lotoreichik and Sannipoli, “The square is the optimal Dirac rectangle,” explicitly identify square optimality for the clamped plate on rectangles as open in their introduction. https://arxiv.org/html/2612.22194v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Siudeja, “Generalized tight p-frames and spectral bounds for Laplace-like operators,” proves related affine upper bounds for spectral functionals. https://arxiv.org/abs/1409.7409",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Buoso and Freitas, Extremal eigenvalues of the Dirichlet biharmonic operator on rectangles (2020)](https://arxiv.org/pdf/1908.06483). Theorem A confines minimizing rectangles to aspect ratio at most 1.066459. The discussion following Theorem 3.4 explicitly leaves square optimality unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Krejčiřík, Lotoreichik and Sannipoli, The square is the optimal Dirac rectangle (December 2026)](https://arxiv.org/pdf/2612.22194). The introduction identifies the clamped biharmonic rectangle problem as still open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Siudeja, Generalized tight p-frames and spectral bounds for Laplace-like operators](https://arxiv.org/pdf/1409.7409). Theorem 1.2 provides affine upper bounds encompassing the manuscript's complementary upper estimate. It does not establish the proposed lower stability inequality.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All 63 Fourier targets passed with 1/1000 extra margin.\nInterpolation passed on all 42 closed cells. Local shear margin: 36."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Passed 42 cells and 63 nodes including the origin."
+    },
+    {
+      "claim": "python3 verify/check_scalars.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All scalar checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:34:55Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1.1 is mathematically supported. I checked the analytic argument and independently verified Proposition 3.1 at the origin and all 62 mesh vertices using exact integer arithmetic. The uniqueness, quadratic stability, and fourth-order growth claims follow with the stated scope. The abstract and introduction use appropriate scholarly language. The supplied source ends mid-equation in Section 5, and workspace reads were blocked, so the manuscript’s own verifier and AI-assistance disclosure remain unreviewed.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the stated inequality. The closest direct predecessor, [Buoso and Freitas](https://arxiv.org/abs/1908.06483), confines an optimal rectangle to aspect ratio at most 1.066459 and explicitly leaves square optimality unresolved. The proposed result solves that problem, includes shear, and supplies quantitative stability. [Siudeja](https://arxiv.org/pdf/1409.7409) explicitly identifies limitations of tight-frame estimates for square plates. Six recent journal benchmarks support L2 calibration. (1) [Ghanta, Junge and Morin, JST 2024](https://doi.org/10.4171/JST/482) prove quantitative magnetic isoperimetry on a broader domain class. The present result has a comparably meaningful remainder but narrower geometry. (2) [Filonov et al., JST 2024](https://doi.org/10.4171/JST/506) resolve a specific spectral conjecture on the disk, a close comparison in ambition. (3) [Dietze, Kachmar and Lotoreichik, JST 2024](https://doi.org/10.4171/JST/534) establish geometric extremality and local stability with broader applications. (4) [Chen and Mao, JST 2025](https://doi.org/10.4171/JST/564) obtain several spectral isoperimetric inequalities in a more general geometric setting. (5) [Mangoubi and Rosenblatt, JST 2026](https://doi.org/10.4171/JST/588) establish a specialized clamped-plate multiplicity theorem, demonstrating strong topical fit. (6) [Jin et al., Potential Analysis 2024](https://doi.org/10.1007/s11118-024-10122-y) establish universal clamped-plate eigenvalue inequalities, supporting the backup venue. The explicit resolution of a genuine optimization problem merits specialist publication. The restricted two-parameter family and problem-specific certificate make L3 an ambitious stretch. These benchmarks were independently retrieved because both supplied search lists were empty. The recommended journals have different publishers, EMS and Springer.",
+  "scope_audit": "The final theorem retains every unit-area parallelogram and the exact requested deficit, strengthening the existential constant to c=8. Uniqueness and quadratic stability follow. Fourth-order growth is consistent with the affine trial-function upper bound. No sharpness of the constant is claimed. I independently reproduced the integer certificate, including all 1,575 positive leading principal minors. The supplied excerpt ends during Section 5.1, and workspace access was blocked, so the complete local proof and appendix remain unaudited.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Provide the remainder of the compiled revision for sign-off, including the verifier and end matter. Confirm that the disclosure identifies the actual AI contributions and accurately states what the human authors have verified."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Independently confirm the title, authors, arXiv identifier 2612.22194, and cited introductory passage for the recent KLS preprint. This citation concerns the historical framing and is independent of the proof."
+    }
+  ],
   "id": "clamped-parallelogram-square-stability",
   "verify_scripts": [
     "audit_a_check.py",

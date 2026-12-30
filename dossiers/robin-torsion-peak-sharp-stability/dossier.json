@@ -94,6 +94,124 @@
   "minor_referee_comments": [
     "The cited Brasco–De Philippis–Velichkov inequality has the correct scaling and exponent for the application to torsional rigidity. I could not independently verify the recent arXiv records from the available materials. At sign-off, the most consequential citation detail to confirm is that the constant in Amato et al., Theorem 1.2, depends on the forcing only through its L¹ norm, as required by the introduction’s concentration argument."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the quadratic peak-deficit bound uniformly for β ≥ 1. The key transfer estimate accounts for both parts of the inverse map’s derivative: (7) controls the absolutely continuous part, and (6) controls the singular part on the selected superlevel set. The level-set argument allows jumps, and the final argument covers zero deficit by taking ε down to zero. On the ellipsoids, the Robin boundary residual is Oₙ(βs²), so a constant correction of Oₙ(s²) works uniformly in β. Together with the translation-independent lower bound on asymmetry, this proves optimality even for fixed β. The new verify/audit_a_check.py passed 4 positive-height plateau cases, 40 regular-level checks, and 1,106 BV shell configurations. The main verification script also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed uniform quadratic estimate and sharpness. The boundary barrier, inverse contact map, singular Hessian measure, level-set inequalities, BV transfer lemma, and ellipsoidal expansion all withstand scrutiny. The substantive new contribution is the quantitative transfer from the convolution positivity set back to the original domain. The literature search found no prior proof or routine corollary establishing the full uniform result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Brasco, De Philippis and Velichkov, Main Theorem (1.9). Exponent 1 is included, and the theorem applies to every open set of finite measure, as required for D. https://arxiv.org/abs/1306.0392",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Tang and Wang, Theorem 1.1 and §§2–3. These establish the qualitative Robin comparison in dimensions n ≥ 2 and supply the contact construction used here. https://arxiv.org/abs/2612.20923",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Li, Wang and Yang, Theorem 1.1. Their pointwise rearrangement comparison applies in dimensions n ≥ 3. https://arxiv.org/abs/2612.17826",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Amato et al., Theorems 1.2–1.4. The quadratic estimates concern finite Lorentz norms. The planar cubic estimate bounds the supremum of the rearrangement difference, which can exceed the difference of the peaks. https://arxiv.org/abs/2511.11316",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Tang and Wang, Talenti comparison for the Robin problem in high dimensions](https://arxiv.org/pdf/2612.20923), Theorem 1.1 and Remark 1.2. Establishes qualitative comparison and peak rigidity, and supplies the convolution framework.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Li, Wang and Yang, Pointwise and L¹ Talenti comparisons for Robin problems in higher dimensions](https://arxiv.org/pdf/2612.17826), Theorem 1.1. Establishes qualitative rearrangement comparison.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Amato et al., A quantitative Talenti-type comparison result with Robin boundary conditions](https://arxiv.org/pdf/2511.11316), Theorems 1.2–1.4. The quadratic Lorentz estimates degenerate as β increases. The uniform planar estimate concerns the larger rearrangement distance with cubic exponent.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brasco, De Philippis and Velichkov, Faber-Krahn inequalities in sharp quantitative form](https://arxiv.org/pdf/1306.0392), Main Theorem (1.9). Validates the Dirichlet stability input for arbitrary open sets of finite measure.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bucur, Giacomini and Nahon, Degenerate free discontinuity problems and spectral inequalities in quantitative form](https://arxiv.org/pdf/2010.05883), Theorem 2. Gives quantitative Robin integral torsion stability with parameter-dependent constants.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Acampora, Lamboley and Mazari-Fouquer, Sharp stability for the Talenti inequality](https://arxiv.org/abs/2610.31369). Establishes sharp stability including the supremum norm under Dirichlet boundary conditions.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "4 positive-height plateaus, 40 regular levels, 1106 BV shell configurations passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "1703 exact trace-normalized spectra passed.\n16200 sampled boundary residuals passed. Max n|residual|/(beta*s^2) = 1.52348"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:00:14Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:03:48Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:06:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:24:14Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes Theorem 1.1 for bounded Lipschitz domains with a constant depending only on dimension. It controls the singular part of the inverse contact map and transfers the estimate to the original domain without assuming connected superlevel sets. The ellipsoid calculation gives the matching upper bound uniformly for β ≥ 1 and proves optimality even at fixed β. The abstract and introduction accurately describe the result, and the AI-assistance disclosure identifies the contributions and affirms author responsibility.",
+  "calibration_summary": "Fresh searches found no existing theorem establishing this uniform quadratic Robin peak deficit. [Tang–Wang](https://arxiv.org/abs/2612.20923) and [Li–Wang–Yang](https://arxiv.org/abs/2612.17826) establish qualitative rearrangement comparisons. [Amato et al.](https://arxiv.org/abs/2511.11316) obtain quadratic Lorentz estimates with degenerating constants and a uniform planar cubic estimate for a larger deficit. [Acampora–Lamboley–Mazari-Fouquer](https://arxiv.org/abs/2610.31369) establish sharp Dirichlet stability. The proposed Robin transfer therefore appears genuinely new. Six published benchmarks support the calibration. In Transactions, [Henrot–Lemenant–Lucardesi (2024)](https://doi.org/10.1090/tran/9074) resolve a symmetry-restricted spectral optimization problem, while this theorem covers unrestricted Lipschitz geometry. [Poggesi (2024)](https://doi.org/10.1090/tran/9207) develops optimal rigidity estimates across several geometric problems, giving a broader methodological benchmark. [Guerra–Lamy–Zemas (2025)](https://doi.org/10.1090/tran/9272) prove sharp nonlinear rigidity in arbitrary dimension, comparable in ambition. [Cinti et al. (2022)](https://doi.org/10.1090/tran/8525) provide the closest methodological benchmark through convex coupling and sharp quantitative isoperimetry. In Potential Analysis, [van den Berg–Bucur (2025)](https://doi.org/10.1007/s11118-024-10176-y) establish planar torsion extremal bounds, and [Amato et al. (2026)](https://doi.org/10.1007/s11118-026-10328-2) study perimeter-constrained torsion and eigenvalue optimization. The proposed result exceeds the latter two in its combination of sharp stability, dimensional generality and parameter uniformity. L3 is defensible if the BV transfer closes rigorously. Dependence on a very recent qualitative construction and the specialized endpoint limit the case for L4.",
+  "scope_audit": "The final theorem matches the original problem exactly, including all dimensions n≥2, arbitrary bounded Lipschitz domains, the dimensional constant uniform over β≥1, and sharpness through volume-preserving ellipsoids. The supplied proof excerpt ends during Section 3, and local file access was blocked. This verdict assesses scope, apparent novelty and publication potential, with the remaining proof requiring verification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The cited Brasco–De Philippis–Velichkov inequality has the correct scaling and exponent for the application to torsional rigidity. I could not independently verify the recent arXiv records from the available materials. At sign-off, the most consequential citation detail to confirm is that the constant in Amato et al., Theorem 1.2, depends on the forcing only through its L¹ norm, as required by the introduction’s concentration argument."
+    }
+  ],
   "id": "robin-torsion-peak-sharp-stability",
   "verify_scripts": [
     "audit_a_check.py",

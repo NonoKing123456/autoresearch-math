@@ -89,6 +89,100 @@
     "I could not independently verify the two December 2026 preprints. Before sign-off, check Abdul-Hadi’s Theorems 1.2 and 1.3 and Naitik’s Theorem 1 and Lemma 10 against the cited versions. In particular, confirm that Naitik’s theorem covers all simple graphs as stated in the introduction. The manuscript proves its own coloring corollary independently.",
     "In the sentence about Abdul-Hadi, specify which quantity decays and with respect to which parameter. This would make the comparison with the exact per-vertex factor in the following paragraph precise."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The block reduction preserves parity and weights, the local cycle bounds cover every vertex type, and the geometric tails converge through t=1/3. The strict comparison for every connected component other than Q and D gives the claimed equality cases. Exact rational arithmetic confirms the unique switch in 0.22736773172 < t_* < 0.22736773173. The new independent script verify/audit_a_check.py passed full-interval checks for all 24 eligible bipartition-preserving isomorphism classes through 14 vertices and 10 additional block graphs. It also checked cycle charges at 3,126 marked roots. The supplied verifier passed independently on rerun."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed inequality, unique crossover, and complete equality characterization. Independent exact-arithmetic checks confirmed every endpoint bound, polynomial identity, and crossover bracket. Independent enumeration also confirmed the local six-cycle bounds and internal path counts. The block reduction correctly handles parallel weak edges and all-block components. Live literature searches found closely related stability results but no previous proof or routine implication of this sharp excluded-biclique transition. The contribution appears genuinely novel and nontrivial."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Davies, Jenssen, Perkins and Roberts, “Tight bounds on the coefficients of partition functions via stability,” Proposition 23. Establishes a stability gap relative to K_{3,3}. https://arxiv.org/abs/1704.07784",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Abdul-Hadi, “Antiferromagnetic Biclique Maximization for Cubic Graphs,” Theorems 1.2–1.3. Controls the optimal stability rate up to constant factors. https://hexagonmath.org/pdf/2612.08238v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "“Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star,” Theorems 1–2. Gives unrestricted biclique extremality and a quantitative penalty at the endpoint. https://www.alphaxiv.org/abs/2612.two-edge-colorings-monochromatic-star",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Davies, Jenssen, Perkins and Roberts, [Extremes of the internal energy of the Potts model on cubic graphs](https://arxiv.org/abs/1610.08496). Establishes unrestricted cubic extremality for K_{3,3}.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Davies, Jenssen, Perkins and Roberts, [Tight bounds on the coefficients of partition functions via stability](https://arxiv.org/pdf/1704.07784), Proposition 23. Establishes a positive stability gap without determining the sharp excluded-component maximizer.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Abdul-Hadi, [Antiferromagnetic Biclique Maximization for Cubic Graphs](https://hexagonmath.org/pdf/2612.08238v1), Theorems 1.2–1.3, December 2026. Gives quantitative stability up to absolute constant factors. Its explicit bound specializes to a leading logarithmic coefficient of 168/115 for the even-subgraph model, substantially weaker than the claimed sharp coefficient of 5/6.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Eligible classes by bipartition size (side-preserving isomorphisms): [(4, 1), (5, 2), (6, 6), (7, 15)]\nFull-interval strict bounds passed for 10 further block graphs.\nDirect ordinary and weak cycle charges passed at 3126 marked roots.\nEquality candidates and the unique crossover bracket passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Crossover polynomial, bracket, logarithm and local bounds passed.\nCube, block, block rings and five mixed graphs passed.\nRadius-three patterns checked: 25102\n  (2, 0, 'no triple') patterns 168 max six-cycles 5\n  (2, 1, 'no triple') patterns 14 max six-cycles 4\n  (2, 2, 'no triple') patterns 2 max six-cycles 2\n  (3, 0, 'no triple') patterns 22245 max six-cycles 12\n  (3, 1, 'no triple') patterns 2376 max six-cycles 10\n  (3, 2, 'no triple') patterns 264 max six-cycles 9\n  (3, 3, 'no triple') patterns 4 max six-cycles 6\n  (3, 3, 'twin') patterns 29 max six-cycles 6"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:34:22Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:53:50Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 is sound as stated. The block reduction preserves the even-subgraph weights, Proposition 4 gives a strict bound for every remaining connected competitor, and multiplication over components yields the claimed equality cases. I independently enumerated the even sets of Q and D and verified the crossover polynomial and both signs in the stated enclosure. Corollary 2 follows with the stated constant 450. The abstract and introduction accurately describe the result, and the AI-assistance disclosure identifies the work performed and reserves sign-off for the human author.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing this excluded-component extremum or its crossover. [Davies et al.](https://arxiv.org/abs/1610.08496) establish the unrestricted cubic Potts extremum. Their [stability result, Proposition 23](https://arxiv.org/pdf/1704.07784) gives a positive deficit from K3,3 but does not identify the sharp replacement maximizers. Six published benchmarks support L2 calibration. [Horak and Kim (2022)](https://doi.org/10.1002/jgt.22759) characterize the cubic perfect-matching maximizer, the closest structural comparison. [Sharp lower bounds for maximum matchings (2024)](https://doi.org/10.1002/jgt.23080) treats a broader family of bipartite counting constraints. [Dorbec and Henning (2026)](https://doi.org/10.1002/jgt.70138) obtain sharp cubic domination results under cycle exclusions. [Cambie and Wagner (2024)](https://doi.org/10.37236/12789) likewise exploit structural exclusions to obtain meaningful enumeration bounds. [Bandekar et al. (2025)](https://doi.org/10.37236/13517) solve extremal arborescence problems across several graph families. [Linz, Lu and Wang (2025)](https://doi.org/10.37236/13410) classify spectral extremizers under biclique-minor exclusions. The present theorem has a particularly attractive parameter-dependent change of extremizer and exact equality cases. Its restriction to one degree, one excluded component and a limited temperature interval, together with a specialized local counting argument, makes L2 more realistic than L3. The recommended journals have different publishers, Wiley and the Electronic Journal of Combinatorics.",
+  "scope_audit": "The final theorem covers the entire original graph class and parameter interval. Requiring a nonempty graph merely makes the normalization well-defined. The rigorous crossover enclosure and complete equality classification strengthen the original formulation. I independently verified the crossover enclosure and uniqueness. Workspace access was blocked and the supplied proof ends during Lemma 3, so this is an editorial assessment, not a complete proof certification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently verify the two December 2026 preprints. Before sign-off, check Abdul-Hadi’s Theorems 1.2 and 1.3 and Naitik’s Theorem 1 and Lemma 10 against the cited versions. In particular, confirm that Naitik’s theorem covers all simple graphs as stated in the introduction. The manuscript proves its own coloring corollary independently."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the sentence about Abdul-Hadi, specify which quantity decays and with respect to which parameter. This would make the comparison with the exact per-vertex factor in the following paragraph precise."
+    }
+  ],
   "id": "cubic-ising-excluded-biclique-transition",
   "verify_scripts": [
     "audit_a_check.py",

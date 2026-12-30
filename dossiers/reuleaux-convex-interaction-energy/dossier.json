@@ -88,6 +88,87 @@
     "Supply the final pages for author sign-off. The most important passage to confirm is the transfer of the quantitative area bound from the comparison body to K.",
     "The 2026 Bogosel and Gasparyan preprint identifiers and the pinpoint citations to Bogosel remain independently unverified. The manuscript supplies its own proof of the angular comparison."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the inequality and its equality case for every 0<t≤1. The cap reduction covers every constant-width body, and strict increase with inradius rules out equality for every body noncongruent to R, including the disk. The boundary differentiation, endpoint limits, and positive-mixture argument hold, including for all Riesz exponents 0<s<2. Both verification scripts passed. Given the independently checked speed estimates (5), the new verify/audit_a_check.py certifies (L(t)−M(t))/t³ > 0.001838232 over the entire scale range using rational bounds. It also passed 12,000 angular concavity checks and independent chord-energy comparisons."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed theorem. The geometric reduction, angular concavity, boundary differentiation, uniform speed estimates, and potential comparisons all check out. Independent exact rational arithmetic confirms the tight comparison at t=3/4, with positive margin 184479/448000000. The endpoint arguments, equality characterization, and Stieltjes mixture representation are valid. The substantive new contribution is strict energy monotonicity along the equilateral cap family for every cutoff scale. Live literature searches found no prior proof of this full result or a routine deduction from existing theorems."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Beniamin Bogosel, Shape optimization under minimal width and constant width constraints. Theorem 6.6 proves angular minimization at fixed inradius. Corollary 6.11 proves global minimization for sufficiently small positive Riesz exponents. The present proof supplies the strict inradius comparison for every hinge scale. https://arxiv.org/abs/2610.36382",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Manvel Gasparyan, An Explicit Formula for the Covariogram of the Reuleaux Triangle. This computes the reference body's covariogram and chord-length distributions. https://arxiv.org/abs/2612.15596",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Beniamin Bogosel, [Shape optimization under minimal width and constant width constraints](https://arxiv.org/pdf/2610.36382), equations (6.5)–(6.7), Theorem 6.6 and Corollary 6.11. Establishes the cap velocity, area monotonicity, fixed-inradius angular comparison and global minimization for sufficiently small positive Riesz exponents. These contributions are correctly acknowledged.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Manvel Gasparyan, [An Explicit Formula for the Covariogram of the Reuleaux Triangle](https://arxiv.org/abs/2612.15596). Derives the reference body's covariogram and chord-length distributions without establishing the claimed extremal comparison.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Given (5), certified (L-M)/t^3 above 0.001838232 for all 0<t<=1.\n12,000 point-pair concavity checks passed.\nChord energies passed at 12 scales for the triangle, pentagon, nonagon and disk. Maximum refinement change: 1.42e-05"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact inequalities passed.\nMean shift bound: 10/1029\nAt T=3/4, lower and upper bounds: 146373/1000000 4185/28672\nSample maxima of N/P, area*N/P, mean shift: 0.7462108796906929 0.5259077304400555 0.008787815664679288\nSample minimum normalized margin on [1/4,1]: 0.003251716290589072"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:01:53Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:04:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:08:20Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The estimates in the supplied text imply the quantitative hinge-kernel theorem, its equality case, and the stated extension to convex profiles. I found no mathematical error. The review copy ends mid-sentence in Proposition 4.2, so I could independently check the remaining deductions but could not verify their presentation in the compiled manuscript. The abstract and introduction describe the contribution accurately, and the AI-assistance disclosure identifies the role of AI in developing the proof.",
+  "calibration_summary": "Fresh searches found no prior proof of the complete theorem. [Bogosel (2026), Theorem 6.6 and Corollary 6.11](https://arxiv.org/pdf/2610.36382) establishes the fixed-inradius angular comparison and global minimization for sufficiently small Riesz exponents. The substantive advance here is strict monotonicity in the inradius uniformly over all hinge kernels. Five published benchmarks support the calibration. (1) [Hynd, On Extreme Constant Width Bodies in R³, DCG (2026)](https://doi.org/10.1007/s00454-025-00779-6) proves structural extremality for two important families and has greater geometric breadth. (2) [Bogosel, Volume Computation for Meissner Polyhedra and Applications, DCG (2026)](https://doi.org/10.1007/s00454-024-00688-0) develops an explicit reduction of a major three-dimensional problem, whereas this manuscript completes a related planar optimization problem. (3) [Arman, Bondarenko and Prymak, Convex Bodies of Constant Width with Exponential Illumination Number, DCG (2025)](https://doi.org/10.1007/s00454-024-00647-9) answers an established question with broader dimensional implications. (4) [Myroshnychenko et al., Stability of Simplex Slicing, DCG (2026)](https://doi.org/10.1007/s00454-025-00758-x) obtains a dimension-free stability theorem, a stronger methodological benchmark. (5) [Wang and Wang, A Note on the Convex Body Isoperimetric Conjecture in the Plane, Proceedings AMS (2024)](https://doi.org/10.1090/proc/16555) resolves two restricted cases of a planar extremal conjecture. The present complete kernel-family result compares favorably with that short-paper benchmark. DCG is a credible specialist L3 target, although substantial dependence on Bogosel's recent reduction limits the editorial upside. A concise version fits Proceedings AMS.",
+  "scope_audit": "The final theorem retains every original quantifier, including strict equality characterization at each fixed scale. The convex-kernel corollary correctly excludes the zero kernel from uniqueness and includes every Riesz exponent 0<s<2. The supplied proof truncates at Section 4, and workspace access was blocked. I independently checked that the displayed estimates suffice to complete the monotonicity argument, although I could not audit the missing manuscript text.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Supply the final pages for author sign-off. The most important passage to confirm is the transfer of the quantitative area bound from the comparison body to K."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The 2026 Bogosel and Gasparyan preprint identifiers and the pinpoint citations to Bogosel remain independently unverified. The manuscript supplies its own proof of the angular comparison."
+    }
+  ],
   "id": "reuleaux-convex-interaction-energy",
   "verify_scripts": [
     "audit_a_check.py",

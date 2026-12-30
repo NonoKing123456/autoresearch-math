@@ -88,6 +88,99 @@
     "Include the complete ending in the sign-off copy so the author can check both regimes of Proposition 1 and confirm that the disclosure accurately describes how AI assisted the work.",
     "In the introduction, change “the worst examples successively use” to “our matching examples successively use.” Theorem 1 identifies the maximizing integer and exhibits examples attaining the limit. A characterization of all asymptotically extremal instances would be a stronger claim."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The sharp limit and the stated transition points follow. At a transition, the scalar bound remains valid when its derivative vanishes, and exactly the two adjacent integer indices maximize the formula. In Lemma 2, starting the exchange at the last path vertex in D leaves every donor outside the suffix. Their combined product factor is at least 1/2, which suffices for the contradiction. The upper bound is uniform over all finite goods sets and all Nash maximizers. The lower bound needs only the exhibited allocation to be a maximizer, so welfare ties cause no gap. Both scripts passed. The new verify/audit_a_check.py checked 546 scalar cases, 135 exact four-agent Nash maximizers, and 48 construction rounding cases."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed sharp asymptotic formula, including every transition point. The scalar optimization in Lemma 1, the discounted bundle-exchange argument in Lemma 2, the uniform error estimates, and the matching constructions all check out. Positivity, endpoint cases, finite termination, Nash-product ties, and arbitrary finite numbers of goods are handled correctly. Live literature searches identified related foundational results but no previous proof or routine corollary yielding this formula. The discounted exchange argument and discrete extremal-share optimization constitute a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bei, Lu, Manurangsi and Suksompong, The Price of Fairness for Indivisible Goods. Lemma 5.1 proves the welfare floor of one, and Theorem 5.2 gives linear-order prices for unrestricted indivisible goods. https://arxiv.org/abs/1905.04910",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bertsimas, Farias and Trichakis, The Price of Fairness. Their proportional-fairness result concerns convex utility sets. Neither cited result establishes the singleton-cap transition. https://doi.org/10.1287/opre.1100.0865",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bei, Lu, Manurangsi and Suksompong, [The Price of Fairness for Indivisible Goods](https://arxiv.org/pdf/1905.04910), Lemma 5.1 and Theorem 5.2. Establishes the welfare floor S≥1 and the uncapped Θ(n) strong price of MNW.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Caragiannis et al., [The Unreasonable Fairness of Maximum Nash Welfare](https://www.cs.toronto.edu/~nisarg/teaching/2556s19/papers/mnw.pdf), Theorem 3.2 and Section 4. Provides precedent for single-good Nash-product comparisons.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Caragiannis, Gravin and Huang, [Envy-Freeness Up to Any Item with High Nash Welfare](https://arxiv.org/abs/1902.04319), Definitions 1–2 and Section 6. Studies small-item assumptions and Nash-welfare guarantees for EFX under a different scaling and objective.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Tight Bounds for the Price of Fairness](https://arxiv.org/abs/2311.18339). Studies proportional fairness over convex utility sets, whose assumptions do not generally hold for indivisible allocations.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Scalar ratio checks: 546\nExact four-agent market checks: {'winners': 135, 'discounts': 14, 'tied_credits': 6, 'tied_welfares': 24}\nConstruction rounding checks: 48"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Scalar partition optima checked on 72 grids, including 12 transitions.\nChecked 118784 personal-good assignments for b=1,...,5.\nChecked 134 Nash maximizers, 132 with nonempty T."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:19:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 proves the stated coefficient and all transition points for arbitrary finite sets of goods. The upper bound applies to every Nash maximizer, and the matching instances give every maximizer the same utility vector, which establishes the tie-breaking claim. The abstract and introduction use appropriate scholarly language, and the five references appear consistent with the results attributed to them. The supplied text ends mid-sentence in Proposition 1, and workspace access was blocked, so the end of that proof and the AI-assistance disclosure remain unverified.",
+  "calibration_summary": "Fresh searches found no prior proof of the capped asymptotic formula. The closest predecessor, [Bei et al. (2021)](https://arxiv.org/abs/1905.04910), establishes Θ(n) for unrestricted MNW and its strong price. The present theorem obtains a genuinely sharper parameter-dependent result with infinitely many transitions. Five recent journal benchmarks support the calibration. In Games and Economic Behavior, [Igarashi and Meunier (2026)](https://doi.org/10.1016/j.geb.2026.06.013) establish constrained fair-allocation existence and algorithms using a new KKM argument, [Garg, Tao and Végh (2026)](https://doi.org/10.1016/j.geb.2026.03.004) derive tight equilibrium–Nash welfare guarantees for broad utility classes, and [Goko et al. (2024)](https://doi.org/10.1016/j.geb.2023.12.006) combine truthfulness, efficiency and bounded subsidies. These papers have broader economic or algorithmic implications, although the present sharp transition theorem is competitive in extremal precision. In Social Choice and Welfare, [Montanari et al. (2025)](https://doi.org/10.1007/s00355-025-01599-6) develop weighted fairness guarantees for submodular valuations, while [Brandl, Suksompong and Teh (2026)](https://doi.org/10.1007/s00355-026-01685-3) characterize Nash welfare rules on binary domains. The present contribution is competitive with these specialist benchmarks. L3 is an ambitious submission because the economic motivation for the critical cap requires development. L2 is the strongest natural fit. The novelty search provides reasonable evidence of originality without establishing absolute priority.",
+  "scope_audit": "The theorem resolves the original conjecture in full, preserving every fixed c>0, arbitrary finite goods, positive attainable Nash product, and worst-case tie-breaking among Nash maximizers. The transition points are correct. The supplied proof ends mid-sentence, but its construction immediately gives W≥bpd and bpd/√n→bc, completing the lower bound. No substantive mathematical gap was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Include the complete ending in the sign-off copy so the author can check both regimes of Proposition 1 and confirm that the disclosure accurately describes how AI assisted the work."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the introduction, change “the worst examples successively use” to “our matching examples successively use.” Theorem 1 identifies the maximizing integer and exhibits examples attaining the limit. A characterization of all asymptotically extremal instances would be a stronger claim."
+    }
+  ],
   "id": "nash-welfare-item-cap-transition",
   "verify_scripts": [
     "audit_a_check.py",

@@ -99,6 +99,119 @@
     "Verify the Romman preprint against Zenodo record 25175547, including the fixed-positive-proportions hypothesis attributed to it. I could not independently confirm that citation. The mathematical proof of Corollary 6 is self-contained.",
     "Inspect the severe overfull box reported by the host build and confirm that every digit and inequality is visible in the PDF."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The finite-chain reduction, infinite-spine maximum, uniqueness, limiting ratio, and decimal enclosure all hold. The rounding construction proves the lower bound for every sufficiently large leaf count. The Bellman estimate stays strict as the ratio approaches one, and telescoping forces equality at every step of a maximizing sequence. All three scripts passed. The new independent verify/audit_a_check.py reproduced all 62 Bernstein coefficients' bounds, tested unrestricted tree recursions on 37 grids through 251 leaves, and certified an enclosure loss below 7.560 × 10⁻²⁹."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the full claimed theorem. The counting identity, finite-chain reduction, asymptotic construction, Bellman contraction, derivative estimates, strong concavity, uniqueness, limiting ratio and numerical enclosure all check out. Independent exact rational calculations verified all 62 Bernstein coefficients, the polynomial identities and both numerical floors in (15). The literature search found earlier bounds but no proof of the claimed result or theorem making it a routine corollary. The infinite-spine characterization and uniqueness argument constitute a substantial novel contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Czabarka, Székely and Wagner (2017), Question 1 poses the inducibility problem for this tree. https://arxiv.org/pdf/1601.07149#page=5",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Dossou-Olory and Wagner (2019), Theorem 1 and Figure 6 give the stated bounds and four-branch construction. https://dmtcs.episciences.org/articles/5804",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Brosch and Puges (published online 2025), Table 3 gives the upper bound 0.2471566. https://arxiv.org/pdf/2404.12838#page=18",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Ali Romman (November 26, 2026), Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅. The root-rotation argument excludes each fixed positive four-branch construction and leaves the value of I(A₅) open. https://doi.org/10.5281/zenodo.25175547",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Czabarka, Székely and Wagner (2017), Question 1](https://arxiv.org/pdf/1601.07149#page=5) explicitly poses the inducibility problem for this five-leaf tree.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dossou-Olory and Wagner (2019), Theorem 1 and Figure 6](https://dmtcs.episciences.org/articles/5804) establishes earlier bounds and the four-branch construction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brosch and Puges (2025), Section 5.1.3 and Table 3](https://arxiv.org/pdf/2404.12838#page=18) reports the improved upper bound 0.2471566 and identifies the exact inducibility as unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "62 exact Bernstein coefficients, outer slopes and boundary exclusions passed.\nExact-count and relaxed tree recursions passed on 37 grids through 251 leaves.\nBoth decimal endpoints passed. Uniform loss <= 7.559365298e-29 (rounded)."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Q_r coefficient range 11556061509933600/502953395023667 46800/1351\nQ(a,v) coefficient range 60/1351 385201588560479/6466543650304290\nE_rr coefficient range -9120/193 -1770020058366321946/62869174377958375\nE_rv coefficient range -5523453/2930270 232542522/183141875\nE_vv coefficient range -409119711/20327536000 5303841513/1588088750000\nW'' coefficient range -115/14 -3656357787509960/3520673765165669\nK coefficient range 1531216/153125 18\nq coefficient range 1757210495220479/502953395023667 6270/1351\n3q+vq' coefficient range 676873846495180/71850485003381 18810/1351\nfloor(10^27 B) = 247155027605782346639433549\nfloor(10^20 D) = 87\nAll exact checks passed."
+    },
+    {
+      "claim": "python3 verify/check_trees.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "5 leaves, 3 shapes, maximum count 1\n6 leaves, 6 shapes, maximum count 3\n7 leaves, 11 shapes, maximum count 9\n8 leaves, 23 shapes, maximum count 22\n9 leaves, 46 shapes, maximum count 46\n10 leaves, 98 shapes, maximum count 84\n11 leaves, 207 shapes, maximum count 150"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:54:14Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:58:55Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:03:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The tree reduction, Bellman argument, uniqueness proof and limiting ratio are sound. I reproduced all 62 Bernstein coefficients in Lemma 3 and their reported extrema. I also checked the residual bound in Lemma 7 and independently confirmed the decimal enclosure using a 26-step rational chain with certified error below 8 × 10⁻³⁷. The supplied review copy ends during the proof of Lemma 7, so the manuscript’s own numerical certificate and AI-assistance disclosure still require inspection. The abstract and introduction accurately describe the results and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior proof of the final theorem. It resolves [Czabarka, Székely and Wagner's 2017 Question 1](https://arxiv.org/pdf/1601.07149#page=5), substantially advancing the bounds of [Dossou-Olory and Wagner (2019)](https://dmtcs.episciences.org/articles/5804). Five independently sourced journal benchmarks support the calibration. (1) [Hu et al., JCTB (2024)](https://doi.org/10.1016/j.jctb.2024.04.001) determine inducibility for a broad family of oriented stars. The present result has narrower coverage but an unusually intricate optimizer. (2) [Yuster, JCTB (2026)](https://doi.org/10.1016/j.jctb.2025.11.006) establishes structural results covering multiple graph families and forbidden-host problems, substantially exceeding this paper's breadth. (3) [The feasible region of induced graphs, JCTB (2023)](https://www.sciencedirect.com/science/article/pii/S0095895622000880) develops a general density framework with several applications. The present theorem is more specialized. (4) [Brosch and Puges, Mathematical Programming (2025)](https://doi.org/10.1007/s10107-025-02305-1) develop tree flag algebras and obtain the 0.2471566 upper bound. This manuscript solves their outstanding five-leaf case exactly, although their methodology has wider applicability. (5) [Brosch and Polak, Mathematical Programming (2024)](https://doi.org/10.1007/s10107-023-02028-1) introduce a computationally effective relaxation for crossing-number bounds. The present work achieves stronger exactness on its particular problem but demonstrates less methodological generality. JCTB is an ambitious, defensible submission based on the infinite extremal structure and resolution of a named open problem. Mathematical Programming is a conditional backup if the Bellman certification method receives adequate emphasis. Both choices carry substantial editorial risk under the saturation exclusions.",
+  "scope_audit": "The final theorem resolves every original requirement and strengthens the result with uniform ratio bounds and a certified interval of width 10⁻²⁵. Uniqueness is correctly confined to the maximizing sequence. No claim of uniqueness of all extremal tree limits or irrationality is made. The supplied proof ends during Lemma 3, and local file access was blocked. I independently verified all nine polynomial bounds and reproduced the numerical enclosure using exact arithmetic and a 27-step truncation.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Supply the closing pages for sign-off so the author can check the printed rational parameters and confirm that the disclosure accurately describes the AI assistance used."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Verify the Romman preprint against Zenodo record 25175547, including the fixed-positive-proportions hypothesis attributed to it. I could not independently confirm that citation. The mathematical proof of Corollary 6 is self-contained."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Inspect the severe overfull box reported by the host build and confirm that every digit and inequality is visible in the PDF."
+    }
+  ],
   "id": "five-leaf-inducibility-infinite-spine",
   "verify_scripts": [
     "audit_a_check.py",

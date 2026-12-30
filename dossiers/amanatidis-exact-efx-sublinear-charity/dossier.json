@@ -111,6 +111,148 @@
     "Clarify the provenance of the range m ≤ 2n in the introduction. If it was previously published, cite the result. If it is a specialization derived here, say so. Section 4 already supplies the derivation.",
     "In the abstract, replace “approach n” with “can be (1−o(1))n.” Lemma 5.1 with t = 0 proves convergence of the ratio k/n to one, while the additive gap grows with q."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed bounds hold for utility-preserving extensions, including C(n,m)=U throughout m≤4⌊2n/3⌋+2. The matching argument retains valid substitutions when a path closes early, and the lower-bound constructions force the stated charity even when every originally assigned good may move. Padding preserves the obstruction for zero-valued goods. The limit follows from 0≤S−C≤2+6√n. All four supplied scripts passed. New independent checks in verify/audit_a_check.py covered all 9,774 distinct EFX starting utility vectors across 876 profiles and ruled out every allocation with fewer than four transfers throughout the appendix’s real interval 11<p<13. The unrestricted sublinear-charity question remains open."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed extension theorem is mathematically sound and appears genuinely novel. The matching argument, equality exclusion, both lower-bound constructions, padding, and interpolation check out, including zero valuations and boundary cases. Independent exhaustive verification also confirms Proposition 5, whose supplied proof was truncated. The result establishes a substantial obstruction to utility-preserving EFX extensions. It leaves the original unrestricted sublinear-charity problem unresolved, as explicitly acknowledged."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Amanatidis et al., §2, Definition 4 and Open Problem 4, pp. 2, 4 and 9. The published question allows the starting utilities to fall. https://doi.org/10.1016/j.artint.2023.103965",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chaudhury, Garg and Mehlhorn, §5, Theorem 21. Their three-agent, seven-good example establishes the first positive obstruction C(3,7)=1 when combined with the known upper bound. https://arxiv.org/abs/2002.05119",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chaudhury, Kavitha, Mehlhorn and Sgouritsa, §2, Theorem 8. This establishes the source-count bound used in §2.1. https://arxiv.org/abs/1907.04596",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Berger, Cohen, Feldman and Fiat, Lemmas 3.5 and 4.2, Corollary 3.6 and Theorems 3.16 and 4.1. These cover the champion-cycle machinery, parallel Hamiltonian cycles and the n−2 upper bound. https://arxiv.org/abs/2102.10654",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Mahara, Lemma 12, gives the distinct-label path improvement cited in §2.1. https://arxiv.org/abs/2107.09901",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Ghosal et al., Theorem 1, bounds charity by the number of valuation types. The cited works leave the sharp goods-dependent bound and its matching constructions unaccounted for. https://arxiv.org/abs/2301.10632",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chaudhury, Garg and Mehlhorn, Theorem 21](https://arxiv.org/pdf/2002.05119) establishes the three-agent, seven-good obstruction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chaudhury et al., Theorem 8](https://arxiv.org/pdf/1907.04596) establishes the classical bounded-charity framework.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Berger et al., Theorem 4.1 and Lemma 4.2](https://arxiv.org/pdf/2102.10654) establish the n−2 upper bound and parallel Hamiltonian cycle framework.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Mahara, Lemma 12](https://arxiv.org/pdf/2107.09901) develops related Pareto-improvement arguments.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Pareto-preserving EFX completion for additive goods](https://itsdavis.com/solved-conjectures/results/efx-additive-goods/) establishes completion under additional structural hypotheses. The literature search found no equivalent general extremal theorem or routine derivation of the claimed bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 11,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All EFX starting floors checked: 9774 utility vectors in 876 profiles\nAppendix open interval verified exactly against 17890 allocations with at most three transfers\n2 roots: 1 loopless systems, 1 rainbow-free\n3 roots: 64 loopless systems, 2 rainbow-free\n4 roots: 531441 loopless systems, 6 rainbow-free\nq=4, t=0: floors and EFX feasible, assigning any pool good infeasible\nq=4, t=1: floors and EFX feasible, assigning any pool good infeasible"
+    },
+    {
+      "claim": "python3 verify/check_cycles.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exhaustive graphs through three roots: 6631\n5000 seeded graphs passed, cases exercised: ['ordinary', 'permutation', 'prescribed', 'shared', 'truncated']"
+    },
+    {
+      "claim": "python3 verify/check_isolated.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Sharp range and padding verified through n=600\n517 cyclic patterns checked, 15 exact searches passed"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Parameter bounds passed through n=400 and m=4n+2\n72 sparse and 30 mixed instances passed both allocation checks\nExhaustive floor-preserving search passed on six sparse instances\nMinimum transfers in four-agent test {12: 4, 15: 1}"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:34:42Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:40:12Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:44:38Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:58:00Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:19:39Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1.1 is supported by the proofs. The upper bound applies to every partial EFX start, and the lower-bound constructions admit complete EFX allocations once the utility floors are removed. The manuscript therefore keeps its result distinct from the unrestricted open problem. The zero-value cases, integer rounding, and asymptotic corollary check out. The tone is scholarly and the AI-assistance disclosure is explicit. The citations appear consistent with their stated uses, although I did not independently verify the preprint theorem numbers.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing the stated two-parameter extremal bounds. [Berger et al.](https://arxiv.org/pdf/2102.10654) already establish the n−2 upper bound and parallel-cycle machinery. [Chaudhury, Garg and Mehlhorn, JACM 2024](https://doi.org/10.1145/3616009) establish the three-agent obstruction and settle complete EFX for three agents, a substantially broader breakthrough. [Mahara, Discrete Applied Mathematics 2023](https://doi.org/10.1016/j.dam.2023.06.035) obtains complete EFX through Pareto improvements for two valuation types. [Kobayashi and Mahara, SIDMA 2025](https://doi.org/10.1137/24M1631407) prove constructive universal PROPavg existence. [Manurangsi and Suksompong, SIDMA 2026](https://doi.org/10.1137/25M180161X) establish asymptotically sharp random-instance fairness guarantees. [Montanari et al., Social Choice and Welfare 2025](https://doi.org/10.1007/s00355-025-01599-6) develop weighted fairness guarantees for submodular valuations. [Tao et al., Theoretical Computer Science 2025](https://doi.org/10.1016/j.tcs.2025.115248) establish EFX and Pareto-optimality results for binary chores. The manuscript's exact sparse range, matching argument and asymptotically sharp worst-case bounds plausibly meet L2 standards. Its restricted objective limits broader impact. [Li, December 2026](https://hexagonmath.org/pdf/2612.11073v1) studies utility-preserving extension by universally small goods under different assumptions. The supplied proof ends during Lemma 3 and workspace access was blocked, so the remaining lower-bound proofs could not be independently assessed. This is an editorial scope and novelty pass, conditional on their correctness.",
+  "scope_audit": "The original problem permits arbitrary EFX allocations. The theorem imposes individual utility floors inherited from an arbitrary starting partial EFX allocation. This changes the extremal problem substantially. The manuscript explicitly acknowledges that unrestricted sublinear charity and the O(√n) target for m≤2n remain unresolved. Its lower-bound witnesses admit complete EFX without utility floors. The contribution is an independently meaningful quantitative limitation on Pareto-preserving extension methods.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Clarify the provenance of the range m ≤ 2n in the introduction. If it was previously published, cite the result. If it is a specialization derived here, say so. Section 4 already supplies the derivation."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the abstract, replace “approach n” with “can be (1−o(1))n.” Lemma 5.1 with t = 0 proves convergence of the ratio k/n to one, while the additive gap grows with q."
+    }
+  ],
   "id": "amanatidis-exact-efx-sublinear-charity",
   "verify_scripts": [
     "audit_a_check.py",

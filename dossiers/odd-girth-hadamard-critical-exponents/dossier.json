@@ -93,6 +93,111 @@
   "minor_referee_comments": [
     "The main proof is self-contained. I could not independently verify the bibliographic records for the 2026 Bouthat–Guillot preprint and the GKR corrigendum. At sign-off, confirm the identifiers and the theorem numbering in the cited versions."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both bounds and the two-term asymptotic follow. For each fixed sufficiently large D, the upper certificate applies uniformly to every graph above the stated odd-girth cutoff. For the lower bound, the covers preserve the spectral bound and both neighbor counts at every lift, so the same exponent fails at every requested girth. I verified the constants in (5) and (11), including the positive coefficient 5B + B log 2 − 4. Both host scripts reproduced their reported results. The new independent verify/audit_a_check.py passed 63 row-budget cases, 1,040 edge pairs covering all ten endpoint-type combinations, and eight witness-crossing checks."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The finite-tree averaging, uniform vertex and edge estimates, weighted signing argument, and girth-raising construction all withstand scrutiny. The supplied excerpt ends mid-sentence after (11), and workspace policy blocked access to the complete file. Nevertheless, (11) gives (5B+B log 2−4)/L+o(1/L)>0, establishing the required failure for every prescribed girth. Both bounds and the claimed two-term expansion follow. Live literature searches found no prior proof or routine derivation of this asymptotic."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Guillot, Khare and Rajaratnam, Theorem 4.10, establishes critical exponent one for connected bipartite graphs on at least three vertices. https://arxiv.org/pdf/1504.04069#page=16",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bouthat and Guillot, Theorem 4.1, Proposition 4.3 and Lemma 4.4, establish the unrestricted triangle-free supremum, the two-layer witness and the power-two upper bound. These results leave the fixed-degree, large-odd-girth rate open. https://arxiv.org/pdf/2612.09089#page=26",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Marcus, Spielman and Srivastava establish the one-sided signing method. Lemma 2 proves the weighted multigraph estimate used here. https://arxiv.org/abs/1304.4132",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Csikvári, Lemma 4.4, attributes girth growth by iterated two-lifts to Linial. Lemma 3 supplies the simultaneous weighted spectral bound. https://arxiv.org/pdf/1406.0766#page=26",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bouthat and Guillot, Theorem 4.1, Proposition 4.3 and Lemma 4.4](https://arxiv.org/pdf/2612.09089#page=26) establish the unrestricted triangle-free supremum and supply the two-layer witness underlying the construction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Guillot, Khare and Rajaratnam, Theorem 4.10](https://arxiv.org/pdf/1504.04069#page=16) establish the bipartite critical exponent.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Marcus, Spielman and Srivastava, Theorem 5.3](https://arxiv.org/pdf/1304.4132#page=8) establish the underlying one-sided signing theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Csikvári, Lemma 4.4, attributed to Linial](https://arxiv.org/pdf/1406.0766#page=26) establishes girth growth through iterated two-lifts.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "63 compressed row budgets and 1040 edge pairs passed (all 10 type pairs)\nWitness crossing bracketed for eight rounded integer and fractional degree bounds"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Scalar envelope, active allocations and powered eigenvalue passed\nInactive grid and small deficits passed, largest grid bound 0.9999991000\nFinite message inequalities passed on stars, paths and even cycles\nLoop, parallel-edge and two-sheet quadratic form checks passed (1296 cases)"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:32:15Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:34:29Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:35:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:38:55Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:55:12Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The two bounds in Theorem 1.1 follow with the stated constants and the correct order of limits. The upper bound uses only large odd girth, and the lower construction gives a counterexample to positivity at the claimed power for every prescribed ordinary girth. Expanding the two denominators gives the stated coefficient of the log-log term. The abstract and introduction accurately describe the proofs, and the AI disclosure identifies the assistance while leaving human review pending.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing either the stated two-term asymptotic or its explicit sandwich. [Bouthat and Guillot (2026)](https://arxiv.org/abs/2612.09089) establish the unrestricted triangle-free supremum of two. Their result leaves the fixed-degree, diverging-odd-girth regime unresolved. The manuscript should also cite the [2026 corrigendum](https://doi.org/10.1016/j.jcta.2026.106222) to the foundational bipartite result. Six recent published benchmarks support the calibration. In JCTA, [Chen, van Dam and Bu (2024)](https://doi.org/10.1016/j.jcta.2024.105909) connect signed spectra and parity-closed walks, a comparable methodological intersection. [Zhai, Fang and Lin (2026)](https://doi.org/10.1016/j.jcta.2026.106164) establish substantially broader spectral extremal structure for excluded minors. [Hu, Zhou and Bu (2026)](https://doi.org/10.1016/j.jcta.2026.106201) extend Hoffman-type inequalities across graphs and hypergraphs, with wider applications. In SIDMA, [Balogh et al. (2023)](https://doi.org/10.1137/22M150767X) resolve a triangle-free spectral conjecture, providing a particularly close benchmark. [Liu (2024)](https://doi.org/10.1137/22M1508807) resolves two spectral extremal conjectures using graph limits, with stronger established problem recognition. [Babecki, Steinerberger and Thomas (2025)](https://doi.org/10.1137/23M1610069) develop a geometric framework for spectral sparsification, comparable in its combination of graph theory and positive semidefinite constraints. The strongest selling point here is the matching second-order term derived through a uniform local certificate and weighted covers. The principal weakness is the narrow audience for a newly formulated extremal invariant. JCTA is a credible ambitious submission, supported by its publication of the foundational [Critical exponents of graphs](https://www.sciencedirect.com/science/article/pii/S0097316515001405). SIDMA is the safer specialist destination. L4 is insufficiently justified.",
+  "scope_audit": "The stated theorem solves the original problem in full. Both denominator bounds yield the requested coefficients and remainder by expansion. The degree bound remains fixed while odd girth tends to infinity, preserving the essential quantifier order. No additional graph restrictions appear in the statement. The supplied proof ends during Lemma 2, and workspace policy blocked access to the complete file. This is a scope and novelty assessment, with the lower-bound construction still requiring independent verification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The main proof is self-contained. I could not independently verify the bibliographic records for the 2026 Bouthat–Guillot preprint and the GKR corrigendum. At sign-off, confirm the identifiers and the theorem numbering in the cited versions."
+    }
+  ],
   "id": "odd-girth-hadamard-critical-exponents",
   "verify_scripts": [
     "audit_a_check.py",

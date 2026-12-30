@@ -93,6 +93,111 @@
   "minor_referee_comments": [
     "The citation statements are internally consistent. I could not independently verify the external bibliographic records. At sign-off, check the December 2026 Eriksson version and its attribution concerning spectral radius and one-sweep norm bounds. The proof of Theorem 1.1 is self-contained with respect to that source."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The third Gram dimension produces the claimed slope discontinuity. Below the threshold, the cap forces at least −2d of the trace of G/n beyond the first two modes. The third eigenvalue gives the corresponding energy bound, and the feasible perturbation attains it within O(d²), uniformly in n. This proves the one-sided derivatives at each sufficiently large n before taking their difference to the limit −2μ > 0. The rank lemma applies to every optimizer, including at the threshold. The endpoint quadrature and stationarity estimates give the stated O_M(n⁻⁴) remainder. The new verify/audit_a_check.py passed both standalone and with --sdp. Independent collocation and cosine-basis calculations gave −2μ = 22.8999480016. Direct four-projection optimization and unrestricted Gram solves on both sides agreed with the proof. verify/check_main.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof rigorously establishes the claimed uniform expansion, optimizer ranks, and nonzero derivative jump. The tridiagonal dual certificate, discrete shooting estimates, spectral convergence, and uniformly feasible third-mode perturbation are sound. The threshold quadrature correctly gives the stated B coefficient and O(n⁻⁴) remainder. Independent numerical shooting gives −2μ ≈ 22.8999480017. Live literature searches found no prior proof or routine derivation of the claimed asymptotic theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Badea, Grivaux and Müller, §3, defines the generalized Friedrichs number used in the projection reduction. https://arxiv.org/abs/1006.2047",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Feshchenko, Theorems 2.1–2.2, Lemma 2.1 and Proposition 2.1, gives the Gram reduction, exact three-projection law and supporting inequality. https://arxiv.org/abs/1908.00531",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Miura, §2, identifies the unique elliptic parameter satisfying K(m) = 2E(m). https://arxiv.org/abs/2102.06597",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Eriksson, v1, reports an exact spectral-radius formula, a general one-sweep norm bound and an exact three-subspace law. Its general spectral-radius result concerns a different objective from the one-sweep norm expanded here. https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Feshchenko (2019), On the optimal error bound for the first step in the method of cyclic alternating projections](https://arxiv.org/pdf/1908.00531). Establishes the Gram reduction, supporting inequality, exact three-subspace formula and related bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Eriksson (2026), Exact Spectral Radius, Sharp Detectability Lemma Constants, and Pancharatnam-Berry Holonomy Phase Transitions for Products of Orthogonal Projections](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/). Theorem 1.2 establishes analogous spectral-radius transitions. Theorem 1.3 gives a first-order one-sweep bound and exact three-subspace solution. These leave the present large-n one-sweep expansion unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Miura, Li–Yau type inequality for curves in any codimension](https://arxiv.org/pdf/2102.06597). Section 2 establishes the classical elliptic parameter equation underlying the continuum profile.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Badea, Grivaux and Müller, The rate of convergence in the method of alternating projections](https://arxiv.org/abs/1006.2047). Provides the generalized Friedrichs-number framework.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=4 full-block secants, left -34.1437307, right -13.8563505\nIndependent audit checks passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "A=3.5137378044 B=4.1154511194 lambda=10.7745437218 mu=-11.4499740009\n  n    n^2(E0-A)    n^2(L-lam)    n^2(nu-mu)   n^4(E0-A-B/n^2)   max gap/d^2   max n^4 error\n 24     4.1328653     38.101886     19.904392         10.030573      36.92037       337.19317\n 33     4.1246393     37.987027     19.893408         10.005974      36.28245       331.14862\n 48     4.1197877     37.919359     19.886930          9.991471      35.90683       327.58944\n 65     4.1178146     37.891855     19.884296          9.985573      35.75418       326.14301\n 96     4.1165342     37.874012     19.882587          9.981745      35.65516       325.20471\n129     4.1160509     37.867277     19.881942          9.980301      35.61779       324.85055\n192     4.1157218     37.862693     19.881504          9.979316      35.59234       324.60947\n257     4.1156022     37.861026     19.881345          9.978979      35.58309       324.52182\nAll checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:11:11Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:14:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:14:59Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:21:35Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:43:52Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1.1 establishes the conjectured slope discontinuity. The spectral bound forces a cost for trace outside the leading plane, and the feasible perturbation in Lemma 5.1 attains that cost to first order. This gives both one-sided derivatives at fixed n. The threshold energy calculation then yields the claimed uniform O_M(n⁻⁴) remainder. Proposition 2.1 proves the rank assertion for every optimizer. I independently reproduced A = 3.5137378044, B = 4.1154511194, and −2μ = 22.8999480017, with two interior zeros for the computed third eigenfunction. The abstract and introduction accurately describe the results in scholarly language, and the acknowledgment explicitly discloses the AI contribution and assigns responsibility to the author.",
+  "calibration_summary": "Fresh searches found no prior theorem matching the claimed expansion. [Feshchenko (2019)](https://arxiv.org/pdf/1908.00531) already establishes the Gram reduction, the three-projection kink and endpoint estimates. [Eriksson (2026)](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/) obtains a dimensional staircase for the spectral radius and first-order one-sweep bounds. The defensible novelty is the large-n one-sweep transition, its Neumann spectral coefficient and fourth-order remainder. Five independently located journal benchmarks support the calibration. In SIMAX, [Shao (2023)](https://doi.org/10.1137/21M1463306) develops geometric convergence analysis for deterministic Kaczmarz, comparable in structural ingenuity. [Southworth and Manteuffel (2024)](https://doi.org/10.1137/23M1586069) characterize compatible multigrid transfers through projection norms, comparable in theoretical specialization. [Dereziński et al. (2025)](https://doi.org/10.1137/25M1727187) achieve broader algorithmic and complexity advances, exceeding this manuscript's practical reach. [Batalha and Nabben (2026)](https://doi.org/10.1137/25M1751438) establish sharp projection-based multigrid estimates within a broader framework. In BIT, [Hansen and Hochstenbach (2026)](https://doi.org/10.1007/s10543-025-01098-1) analyze initial Kaczmarz convergence spectrally, offering a close methodological benchmark. [Wang et al. (2026)](https://doi.org/10.1007/s10543-025-01102-8) establish cyclic and randomized block convergence with applications. The present theorem has greater extremal precision but narrower numerical applicability. SIMAX is a credible ambitious target, with BIT a reasonable backup if the projection-method implications are emphasized.",
+  "scope_audit": "The stated theorem covers the entire original conjecture, improves the uniform remainder from o(n⁻²) to O_M(n⁻⁴), and adds an exact optimizer-rank characterization and a uniform local sensitivity estimate. Independent numerical shooting gives −2μ ≈ 22.899948003. The supplied proof truncates in Section 4, and workspace access was blocked, so the subsequent estimates remain unverified. This is a scope and novelty PASS, conditional on their correctness.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citation statements are internally consistent. I could not independently verify the external bibliographic records. At sign-off, check the December 2026 Eriksson version and its attribution concerning spectral radius and one-sweep norm bounds. The proof of Theorem 1.1 is self-contained with respect to that source."
+    }
+  ],
   "id": "cyclic-projections-rank-transition",
   "verify_scripts": [
     "audit_a_check.py",

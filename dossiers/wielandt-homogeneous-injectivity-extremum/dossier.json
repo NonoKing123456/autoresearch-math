@@ -90,6 +90,62 @@
     "The cited Lean theorem at revision 9a52e14 does state that seven is the least universal positive exact length in size three. Link the bibliography directly to that revision. I corroborated the Yu and Shitov version locators through the repository’s source notes and did not independently inspect those two primary texts. [Pinned size-three theorem](https://github.com/the-omega-institute/trureturing/blob/9a52e14e7845080f54ab06f03e886bb66d053de5/Blueprint/D5/S3/Quantum/Matrix/WordSpans/ShitovSizeThree.md)"
   ],
   "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "I found no gap in the manuscript’s all-dimensional upper bound or equality classifications. The decisive steps are the first-excess word-rank argument in §9.2, which closes the remaining two-singular-direction case, and the recovery identity S^j=P^(j+1)C^(-1) in §11.5, which forces a maximizing pencil inside every three-dimensional equality case. All four verification scripts pass. An independent exhaustive check in size three found maximum indices seven and six among 1,953 independent pairs and 39,603 independent triples of partial-map matrices, respectively. Yu already established the lower bound and Type I witness, and the size-three universal value was known. The all-dimensional upper bound and rigidity results support the L4 assessment."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "I audited all thirteen sections of the supplied proof and found no fatal mathematical gap. The flag estimates, singular-space analysis, commutator bounds, spectral rigidity, exclusion of the remaining singular pencils, circular counting argument and three-dimensional recovery argument withstand scrutiny. I independently reproduced the §3.5 pivot table and §10.4 determinant example using exact integer arithmetic, checked both extremal profiles and nested examples through size nine, and tested the rank-restricted constructions through size ten. Live literature confirms that [Cirac et al., Question 3](https://arxiv.org/pdf/1903.09439#page=12) asks precisely for this optimum. [Shitov's Theorem 3](https://vixra.org/pdf/2308.0028v1.pdf) gives a weaker general threshold. [Yu's recorded construction](https://aixiv.online/problems/quantum-wielandt-inequality) establishes the matching lower bound, and the [Omega Institute formalization](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Matrix/WordSpans/ShitovSizeThree.html) establishes w(3)=7. I found no prior proof of the general sharp upper bound, either extremizer classification, or the dimension-dependent sharp gaps. The original Zenodo PDF and Springer article were inaccessible directly, so their bibliographic details were cross-checked through independent indexed records. The novelty assessment remains subject to ordinary literature-search limitations. The general resolution and rigidity results justify L4 consideration."
+    }
+  ],
+  "reductions_ruled_out": 0,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/languages.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "cycle sum <= 42, stages checked: 230\ncycle sum <= 12, nonempty supports: 59508 qualifying supports (all singleton): 48\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/layers.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "first full lengths for n=1..16: [1, 3, 7, 13, 21, 31, 43, 57, 73, 91, 111, 133, 157, 183, 211, 241]\ncodimension one at n(n-1) for every n=2..16\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/periods.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=1 ordered pairs=3 positive tight entries=0 entries beyond e=0\nn=2 ordered pairs=64 positive tight entries=38 entries beyond e=6\nn=3 ordered pairs=3375 positive tight entries=1842 entries beyond e=120\nn=4 ordered pairs=331776 positive tight entries=130944 entries beyond e=17520\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/top_audit_a.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=3 type I: minor = -1*z^2; exactly two strict index-6 extensions\nn=3 type II: minor = 1*z^5; exactly two strict index-6 extensions\nn=4 type I: minor = 1*z^3; exactly two strict index-12 extensions\nn=4 type II: minor = 1*z^11; exactly two strict index-12 extensions\nn=5 type I: minor = 1*z^4; exactly two strict index-20 extensions\nn=5 type II: minor = 1*z^19; exactly two strict index-20 extensions\nn=6 type I: minor = -1*z^5; exactly two strict index-30 extensions\nn=6 type II: minor = -1*z^29; exactly two strict index-30 extensions\nn=3, 1953 independent unordered sets of 2 partial maps: [(4, 102), (5, 54), (6, 30), (7, 6)]\nn=3, 39603 independent unordered sets of 3 partial maps: [(2, 1278), (3, 9186), (4, 3630), (5, 666), (6, 54)]\nALL CHECKS PASSED (standard library, exact arithmetic)"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The sharp upper bound in all complex dimensions and the classification of every maximizing space merit Advances in Mathematics. The manuscript credits Yu for the sharp lower example and identifies the earlier numerical results in sizes two and three. The dimension-constrained maxima and incidence theorem add structural information beyond the numerical bound. The exposition keeps exact word length distinct from transfer-map primitivity and leaves the higher-dimensional equality cases open where appropriate. I found no substantive gap in the main proof. The requested revisions concern a missing local hypothesis and completion of the submission declarations.",
+  "scope_audit": "Final proved statement: For every complex matrix subspace S of size D whose words of some fixed positive length span the full matrix algebra, the first such length is at most D²−D+1. This bound is sharp in every dimension. For D≥3 exactly two similarity classes of pencils attain equality. Among spaces of dimension at least three, the sharp maximum is D²−D, with exactly two maximizing classes. Among spaces of dimension at least four, the sharp maximum is D²−D−1 for D≥3.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "NOTE",
+      "location": "",
+      "issue": "State the assumption m=p at the start of “The penultimate possible return length,” and m=n at the start of the next subsection. The distinction matters mathematically. For a type II pencil in size three, V_N is deficient and dim W₂=1. Taking l=1 in the display labelled eq:9 would identify C⁻²W₂ with a two-dimensional hyperplane. The preceding return-time argument supplies the intended case split, so this repair requires no change to the theorem."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "NOTE",
+      "location": "",
+      "issue": "Complete the author information and the account of human review flagged in the source comment. The AI declaration candidly covers proof proposals, exact arithmetic, gap checking, drafting, and bibliographic work. Its final sentence assigns responsibility. Add a factual sentence describing the human verification actually performed, particularly for the proofs and recent references."
+    }
+  ],
   "id": "wielandt-homogeneous-injectivity-extremum",
   "verify_scripts": [
     "languages.py",

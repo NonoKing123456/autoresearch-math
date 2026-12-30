@@ -89,6 +89,100 @@
     "In the definition of C_m, writing “every singleton and every designated pair G_i” would make the range of S unambiguous.",
     "The abstract of Varshney’s cited v2 confirms the logarithmic discrepancy result for binary combs. I did not independently verify the Section 5 locator for the bounded-depth question."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes 5/4 + 2·10⁻⁹ < C* ≤ 4/3, refuting C* = 5/4. The exact value remains unresolved. The tradeoff A+B ≥ 5/2 and the sharp individual bound of 3/2 under exact pair quota also hold. The lower-bound construction fixes all rational shares before the schedule selects a branch, so the adaptive choices and the limit in ε are valid. The upper-bound argument covers simultaneous rounding transitions, s=0, equality at the increment threshold, and triples with inactive members. The supplied script reproduced its reported results. The new independent script verify/audit_a_check.py passed, certifying b_(2^24) ≥ 264302343377/250000000000 and checking all eight branches of a three-pair construction, 10,724 rounding cells, 11,025 scheduling systems, and 100 periodic feasibility cases."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both theorems are mathematically sound. The adaptive rounding game, rational realization through nested intervals and simultaneous residues, and coordinated triple-rounding construction withstand independent scrutiny. The numerical strict inequality is correct. Independent finite checks of 1,000 ordered rate triples also found no violation of Lemma 4. The literature search found related results but no previous proof or routine derivation of the claimed bounds. The contribution appears genuinely novel. The exact universal constant remains unresolved, as the proof explicitly acknowledges."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Schmidt-Kraepelin, Suksompong and Wijaya, “On multi-level apportionment” (2026), establish simultaneous quota feasibility at each fixed house size. https://doi.org/10.1007/s11238-025-10106-3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Varshney, “House-monotone multi-level apportionment has logarithmic quota discrepancy” (2026), proves bounds for deep comb hierarchies and explicitly raises the bounded-depth question in Section 5. https://arxiv.org/abs/2608.02559",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Berthé et al., “A dynamical view of Tijdeman’s solution of the chairman assignment problem” (2024), treat single-level letter discrepancy. https://doi.org/10.2140/cnt.2024.13.377",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Schmidt-Kraepelin, Suksompong and Wijaya, [On Multi-Level Apportionment](https://arxiv.org/abs/2511.10000), Section 5. Establishes the hierarchical framework and poses simultaneous quota and house monotonicity as an open question.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Varshney, [House-monotone multi-level apportionment has logarithmic quota discrepancy](https://arxiv.org/abs/2608.02559), Theorems 2–3 and Remark 3. Establishes logarithmic discrepancy for nested comb hierarchies and explicitly leaves bounded-depth questions open. Its construction does not establish the paired bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Angel, Holroyd, Martin and Propp, [Discrete Low-Discrepancy Sequences](https://arxiv.org/abs/0910.1077), Theorem 2. Provides classical earliest-deadline scheduling precedent relevant to Lemma 3 and the elementary quota upper bound.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Certified rational lower bound on b_(2^24): 264302343377/250000000000\nDistinct adaptive branches extracted: 8\nTriple event and open cells checked: 10724\nScheduling interval systems checked against all words: 11025\nPeriodic feasibility checks on actual seat recipients: 100"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Game leaves checked: 836\nAll 512 ordered triples passed\nScheduling instances passed: 255"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:18:23Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:39:48Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs establish the stated bounds for positive rational shares. Lemma 5 fixes a single instance before the schedule determines any replies, which justifies using the adaptive game to refute C* = 5/4. Theorem 2 establishes sharpness under pair quota by matching a construction with a universal lower bound. The manuscript explicitly leaves the exact value of C* open. The abstract and introduction are scholarly, and the bibliographic records support the cited works.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing these paired discrepancy bounds. The closest works are [On multi-level apportionment](https://link.springer.com/article/10.1007/s11238-025-10106-3), establishing hierarchical quota results, and Varshney's [2026 discrepancy preprint](https://arxiv.org/abs/2608.02559), establishing logarithmic discrepancy on growing-depth combs. Neither establishes the claimed depth-two constants. Six journal benchmarks support the calibration. In Social Choice and Welfare, [Proportionality in multiple dimensions to design electoral systems](https://link.springer.com/article/10.1007/s00355-025-01623-9) has greater institutional breadth, [Dynamic proportional rankings](https://link.springer.com/article/10.1007/s00355-023-01498-8) combines sequential guarantees with experiments, [Individual representation in approval-based committee voting](https://link.springer.com/article/10.1007/s00355-024-01563-w) provides comparable approximation and impossibility results, [Approval-based voting with mixed goods](https://link.springer.com/article/10.1007/s00355-024-01511-8) establishes comparable tight proportionality bounds, and [Proportional representation in matching markets](https://link.springer.com/article/10.1007/s00355-023-01453-7) offers broader algorithmic guarantees. In Information Processing Letters, [A note on the method of equal shares](https://www.sciencedirect.com/science/article/pii/S0020019025000201) demonstrates a viable format for focused voting-theory results. The adaptive rounding construction and its rational realization provide credible L2 mathematical substance. The unresolved optimum, enormous lower-bound instance, and absence of an established published 5/4 conjecture limit the case for L3. The backup requires a concise algorithmically oriented presentation.",
+  "scope_audit": "The original problem requested the exact universal constant. The theorem leaves that value unresolved but explicitly disproves the proposed 5/4 equality, improves the upper bound to 4/3, and establishes a sharp 3/2 result under exact pair quota. The original instance class and quantifiers are preserved. The narrower achievement is substantial and honestly disclosed. The supplied proof ends during Lemma 4, and workspace access was blocked, so the complete 4/3 argument remains unverified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the definition of C_m, writing “every singleton and every designated pair G_i” would make the range of S unambiguous."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The abstract of Varshney’s cited v2 confirms the logarithmic discrepancy result for binary combs. I did not independently verify the Section 5 locator for the bounded-depth question."
+    }
+  ],
   "id": "paired-apportionment-sharp-quota-error",
   "verify_scripts": [
     "audit_a_check.py",

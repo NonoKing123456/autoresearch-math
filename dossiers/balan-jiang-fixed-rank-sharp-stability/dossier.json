@@ -94,6 +94,130 @@
   "minor_referee_comments": [
     "The lower construction contains a modest sharpening. Retaining τ in the minimum and L¹ estimates gives an error of order L^(−r)/log L. Discretizing at that same scale improves the logarithmic power in the lower bound from 2 to 2−1/r. The stated bound is valid as written."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claims for every rank from 3 through 11. The strict rank gap forces every sufficiently near-optimal dual optimizer to be positive definite. The cosine-transform inversion estimate then gives the upper stability bound. For the lower bound, the random-axis construction retains positive energy after the exceptional event is discarded, and the finite approximation preserves full rank and the transport lower bound for every sufficiently small ε. Both verification scripts passed. The new verify/audit_a_check.py checked 36 exact primal–dual certificates, 27 exact matrix contractions, 100 spherical harmonic identities, and three direct signed-kernel transforms."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claimed conclusions rigorously. I independently verified the duality argument, all ten rank gaps by exact rational arithmetic, the near-equality estimates, the Gaussian kernel identities and endpoint bounds, the inverse-transform estimate, the probabilistic lower construction, and the finite-matrix approximation. The smallest certified rank gap exceeds 0.034016. The constants are uniform in matrix order. Live literature searches found related factorization and cosine-transform results but no prior proof or routine derivation of the claimed theorem. The rank-sensitive dual estimate and matching stability construction constitute substantial contributions."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Balan and Jiang, Corollary 2.5 and Section 3, give an order-dependent bound and measure-program duality. https://arxiv.org/abs/2409.20372",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bandeira, Mixon and Steinerberger, Theorem 1, gives a lower bound of order √n with rank allowed to vary. https://arxiv.org/abs/2405.06154",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Defant et al., equation (5), record Rutovitz’s formula for the same numerical constant in the Euclidean projection problem. https://arxiv.org/abs/2405.12123",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Rubin gives inversion formulas for spherical cosine transforms. https://arxiv.org/abs/2005.03607",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gardner, Kiderlen and Milanfar, Proposition 9.2, gives a bounded-Lipschitz stability estimate with exponent strictly below 2/(r(r+4)) from spherical L² data. https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Balan and Jiang, Corollary 2.5 and Section 3](https://arxiv.org/pdf/2409.20372) establish an order-dependent upper bound and measure duality.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bandeira, Mixon and Steinerberger, Theorem 1](https://arxiv.org/pdf/2405.06154) establish a square-root lower bound with varying rank.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Defant et al., equation (5)](https://arxiv.org/pdf/2405.12123#page=3) record the identical numerical constant for Euclidean projection constants.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gardner, Kiderlen and Milanfar, Proposition 9.2](https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36) establish a related stability estimate using spherical L² data.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Intersection and proximity of processes of flats, proof of Theorem 3.3](https://arxiv.org/pdf/1406.3999#page=10) derives bounded-Lipschitz control from uniform cosine-transform data, with different hypotheses and exponents.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Recent Balan–Jiang growth bounds](https://itsdavis.com/solved-conjectures/results/balan-jiang-factorization/) concern dependence on matrix order and do not establish the fixed-rank theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 11,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "36 exact primal/dual certificates, largest factorization ratio 108/83\n27 exact semidefinite contraction checks including equality and ill-conditioning\n100 centered S^3 harmonic checks, max normalized residual 5.34e-13\n3 direct signed-sum transforms on S^3, max residual / (L M_L) 3.44e-11"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Certified gap lower bounds in thousandths [273, 226, 197, 177, 162, 149, 131, 105, 72, 34]\nr= 3   max absolute residual=5.25e-16   L Var(g)=[5.7751, 2.9277, 2.6385]\nr= 4   max absolute residual=9.69e-16   L Var(g)=[12.6141, 5.2373, 4.6259]\nr= 5   max absolute residual=9.16e-16   L Var(g)=[24.5945, 8.0438, 6.9521]\nr= 6   max absolute residual=8.33e-16   L Var(g)=[45.9647, 11.3401, 9.5778]\nr= 7   max absolute residual=4.87e-15   L Var(g)=[85.1648, 15.135, 12.4758]\nr= 8   max absolute residual=6.73e-15   L Var(g)=[159.3299, 19.4489, 15.6258]\nr= 9   max absolute residual=5.55e-15   L Var(g)=[304.0879, 24.3122, 19.0123]\nr=10   max absolute residual=7.55e-15   L Var(g)=[595.2478, 29.7657, 22.6227]\nr=11   max absolute residual=1.22e-14   L Var(g)=[1197.7841, 35.8606, 26.4468]"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:45:06Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:51:35Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:56:36Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the sharp supremum and the logarithmic stability exponent for every stated rank. The lower construction gives a finite matrix of rank exactly r for every sufficiently small deficit, which establishes the required quantifier in Theorem 1. The separate inverse estimate in Theorem 2 holds for all r ≥ 3. The abstract and introduction accurately describe these results and use an appropriate scholarly tone. The supplied citations appear consistent with their uses, though I did not independently verify the version-specific citation details.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing either the stated sharp fixed-rank constant or its Wasserstein stability exponent. [Balan–Jiang](https://arxiv.org/abs/2409.20372) retain dependence on matrix order, while [Bandeira–Mixon–Steinerberger](https://doi.org/10.1016/j.acha.2024.101696) establish a growing-rank lower bound. [Kiderlen (2026)](https://arxiv.org/abs/2605.13449) proves related orientation-measure stability under different geometric hypotheses with a weaker exponent. The manuscript should discuss this recent result. Five published venue benchmarks were independently located. In IEEE Transactions on Information Theory, [Xia–Zhou (2026)](https://doi.org/10.1109/TIT.2025.3633042) establish an optimal ReLU condition number and asymptotic sharpness, closely matching the extremal structure here. [Dym et al. (2026)](https://doi.org/10.1109/TIT.2026.3679460) establish quantitative embedding bounds with more explicit signal-processing relevance. [New Solutions to Delsarte’s Dual Linear Programs (2025)](https://ieeexplore.ieee.org/document/10713918) develops dual bounds across association schemes with broader coding applications. In Journal of Computational and Applied Mathematics, [Construction of Mercedes-Benz frames via QR factorization (2024)](https://doi.org/10.1016/j.cam.2023.115429) provides a constructive frame result, and [New upper bounds for the q-numerical radii of 2×2 operator matrices (2025)](https://doi.org/10.1016/j.cam.2025.116618) develops operator inequalities. The submitted theorem has greater analytical depth than these latter benchmarks. L3 is defensible on mathematical substance, although the primary venue requires a persuasive information-theoretic motivation. Both recommendations respect the saturation exclusions and use different publishers. This assessment is based on the supplied proof and independent literature searches, without executing the local verification scripts.",
+  "scope_audit": "The theorem answers both original questions for every prescribed rank 3–11, with arbitrary finite matrix order and the specified geodesic Wasserstein metric. The logarithmic loss leaves the exact two-sided modulus unresolved but establishes the requested exponent. The rank cutoff is genuine for the proposed argument. The final spectral gap exceeds 0.034 at rank 11 and becomes negative at rank 12.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The lower construction contains a modest sharpening. Retaining τ in the minimum and L¹ estimates gives an error of order L^(−r)/log L. Discretizing at that same scale improves the logarithmic power in the lower bound from 2 to 2−1/r. The stated bound is valid as written."
+    }
+  ],
   "id": "balan-jiang-fixed-rank-sharp-stability",
   "verify_scripts": [
     "audit_a_check.py",

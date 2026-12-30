@@ -89,6 +89,101 @@
     "Confirm that the compiled ending of Proposition 7 takes the limit for fixed ρ<1 and then sends ρ to 1. The displayed construction already proves the required lower bound. The excerpt ends before the AI-assistance disclosure, so its presence and wording remain unverified. Confirm that it accurately describes the assistance used.",
     "The citation statements are internally consistent. Verify the Pang and Zhang records against the publisher entries, and check that Theorem 2 of the cited Pang preprint gives the stated exponents, dimension, and index."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The unrestricted limit is +∞. The real 3×3 construction at j=3 already gives R^(-1/24)F(R) ≥ cR^(1/104) for every sufficiently large R. The constants in (1) are uniform in j, so taking the supremum also gives F(R) = Θ(R^(1/18)). At j=2, the subsequence upper bound and the construction valid for every sufficiently large R establish the finite positive limit in (8). Both verification scripts passed, including the new independent verify/audit_a_check.py, which checks the j=3 lower bound in exact arithmetic and evaluates the original restricted quotient at 240-digit precision."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed extended-real limit of +∞. The spectral-gap upper bound and matching construction give uniform two-sided estimates in j, justifying F(R) = Θ(R^{1/18}). The independent real 3×3 construction at j=3 correctly yields Θ(R^{2/39}). Both directions of the compact variational characterization in equation (8) are valid, establishing a finite positive restricted limit at j=2. The literature search confirms the cited counterexamples and found no prior proof or routine corollary establishing these sharp growth rates or the restricted variational formula. The contribution appears genuinely novel and nontrivial."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Minghua Lin, Conjecture 5.1 (2024). Pang reproduces the conjecture, and the substitution in the proof gives the stated factor (27/2)^(1/3). https://doi.org/10.1016/j.laa.2024.05.021",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Zhekai Pang, Theorem 2. The theorem gives a fixed real 3×3 counterexample at j=2 with exponents (3/2, 6, 6). https://arxiv.org/pdf/2607.11866#page=4",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Teng Zhang (2026). The zbMATH review confirms three-factor positive results and counterexamples. The accessible review omits the precise hypotheses and example exponents, so I could not independently confirm those two bibliographic details. The growth proof is self-contained. https://zbmath.org/08267207",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Minghua Lin (2024), [On some extensions of the Hua determinant inequality and a question of Poon](https://doi.org/10.1016/j.laa.2024.05.021), Conjecture 5.1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Zhekai Pang (2026), [Counterexamples to a multivariable matrix Young conjecture](https://arxiv.org/pdf/2607.11866#page=4), Theorem 2. Establishes a fixed counterexample for precisely the exponents considered here.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Teng Zhang (2026), [Three-factor positive results and counterexamples for a conjectured Young-type inequality](https://doi.org/10.1016/j.laa.2026.07.014). Establishes special positive cases and counterexamples for different exponents.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "PASS: exact gap exponents and least-singular-value certificates\nOptional high-precision tests need mpmath."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "PASS: exact growth exponents and real 3 by 3 lower bound\nNumPy unavailable. Optional floating-point checks skipped."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:58:47Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:02:02Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:04:09Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proofs support the stated conclusions. The comparison constants in Theorem 1 are uniform in the index, which justifies taking the supremum in Corollary 2 and gives F(R) ≍ R^{1/18}. For real 3×3 matrices, the normalized ratio diverges at j=3 and has the stated finite positive variational limit at j=2. The abstract and introduction describe these results accurately and use an appropriate scholarly tone. Two checks remain before sign-off because the supplied excerpt ends mid-display and the bibliography could not be independently authenticated.",
+  "calibration_summary": "Fresh searches found no prior publication establishing the uniform exponent hierarchy, unrestricted 1/18 growth law, or restricted variational constant. Six journal benchmarks support the calibration. (1) [Lin, LAA 698 (2024), 181–188](https://doi.org/10.1016/j.laa.2024.05.021) formulates the underlying conjecture. (2) [Pang, Linear and Multilinear Algebra 74 (2026)](https://doi.org/10.1080/03081087.2026.2765527) gives a fixed counterexample with exactly the same exponents and index. The present quantitative classification substantially exceeds that result. (3) [T. Zhang, LAA 750 (2026), 284–295](https://doi.org/10.1016/j.laa.2026.07.014) establishes positive exponent regimes and additional counterexamples. Its broader parameter coverage balances the present paper's deeper asymptotic analysis. (4) [Y. Zhang and Y. Yang, LAA 755, 281–314](https://doi.org/10.1016/j.laa.2026.11.003) use eigenvalue asymptotics to locate log-majorization failures across exponent regimes, providing a comparable methodological benchmark with broader structural coverage. (5) [A new proof of Lee's conjecture, LAA 725 (2025), 355–358](https://doi.org/10.1016/j.laa.2025.07.017) provides an elementary alternative proof of a known sharp inequality. The present contribution has greater theorem-level novelty. (6) [Inequalities for products of singular values of matrices, Linear and Multilinear Algebra 72 (2024)](https://doi.org/10.1080/03081087.2023.2172379) develops general singular-product bounds, whereas this manuscript obtains matching extremal growth rates for individual indices. LAA is the strongest realistic first target. The specialized exponent triple and limited demonstrated applicability make L3 ambitious. Lead with the uniform exponent hierarchy and identify the counterexample literature explicitly.",
+  "scope_audit": "The theorem retains every original quantifier and resolves the proposed normalization by proving divergence to +∞. It also distinguishes the real 3×3 restrictions at j=2 and j=3. The uniform fixed-index exponent formula substantially strengthens the original objective. The manuscript correctly distinguishes sharp growth orders from exact leading constants. The supplied proof cuts off during Section 5, and local file access was blocked, so the complete proof of equation (8) remains independently unverified. Sections 1–4 already establish the main divergence and the failure of the proposed restriction.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Confirm that the compiled ending of Proposition 7 takes the limit for fixed ρ<1 and then sends ρ to 1. The displayed construction already proves the required lower bound. The excerpt ends before the AI-assistance disclosure, so its presence and wording remain unverified. Confirm that it accurately describes the assistance used."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citation statements are internally consistent. Verify the Pang and Zhang records against the publisher entries, and check that Theorem 2 of the cited Pang preprint gives the stated exponents, dimension, and index."
+    }
+  ],
   "id": "lin-young-sharp-spectral-growth",
   "verify_scripts": [
     "audit_a_check.py",

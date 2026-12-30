@@ -98,12 +98,24 @@ def render_dossier_html(dossier: dict | None) -> str:
     if not dossier:
         return ""
     esc = html.escape
+    def linkify(s: str) -> str:
+        out = esc(str(s or ""))
+        return re.sub(
+            r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+            r'<a href="\2" target="_blank" rel="noopener">\1</a>',
+            out,
+        )
     pills = [
         f'<span class="dossier-pill pass">Code Verify: {esc(dossier.get("verify_verdict") or "PASS")}</span>',
         f'<span class="dossier-pill pass">Cold Red-Teams: {int(dossier.get("redteam_count") or 0)}</span>',
-        f'<span class="dossier-pill">Classical Reductions Checked: {int(dossier.get("reductions_ruled_out") or 0)}</span>',
-        f'<span class="dossier-pill">Runnable Scripts: {len(dossier.get("verify_scripts") or [])}</span>',
     ]
+    n_red = int(dossier.get("reductions_ruled_out") or 0)
+    if n_red > 0:
+        pills.append(f'<span class="dossier-pill">Prior Work &amp; Reductions Checked: {n_red}</span>')
+    n_steps = len(dossier.get("human_reading_map") or [])
+    if n_steps > 0:
+        pills.append(f'<span class="dossier-pill">Key Steps Audited: {n_steps}</span>')
+    pills.append(f'<span class="dossier-pill">Runnable Scripts: {len(dossier.get("verify_scripts") or [])}</span>')
     if dossier.get("referee_recommendation"):
         pills.append(f'<span class="dossier-pill">Mock Referee: {esc(dossier["referee_recommendation"])}</span>')
 
@@ -113,7 +125,7 @@ def render_dossier_html(dossier: dict | None) -> str:
         cards.append(
             f'<div class="dossier-card">'
             f'<h4>{esc(obj.get("source",""))} — {esc(obj.get("verdict","PASS"))}{conf}</h4>'
-            f'<p>{esc(obj.get("objection",""))}</p>'
+            f'<p>{linkify(obj.get("objection",""))}</p>'
             f'</div>'
         )
 
@@ -125,7 +137,7 @@ def render_dossier_html(dossier: dict | None) -> str:
             ev = f'<br><em>Test / Counterexample:</em> {esc(r["evidence"])}' if r.get("evidence") else ""
             clr = f'<br><em>Clearance:</em> {esc(r["clearance"])}' if r.get("clearance") else ""
             items.append(
-                f'<li><strong>[{esc(r.get("disposition","CHECKED"))}] {esc(r.get("candidate",""))}</strong>'
+                f'<li><strong>[{esc(r.get("disposition","CHECKED"))}] {linkify(r.get("candidate",""))}</strong>'
                 f' <span class="mono">({esc(r.get("source",""))})</span>{ev}{clr}</li>'
             )
         blocks.append(
@@ -143,16 +155,22 @@ def render_dossier_html(dossier: dict | None) -> str:
             f'<a href="{REPO_URL}/blob/main/dossiers/{esc(dossier["id"])}/verify/{esc(sc)}" target="_blank" rel="noopener">verify/{esc(sc)}</a>'
             for sc in v_scripts
         )
-        check_items = "".join(
-            f'<li><strong class="mono">[{esc(c.get("result","PASS"))}]</strong> {esc(c.get("claim",""))}'
-            + (f' — {esc(c["detail"])}' if c.get("detail") else "")
-            + "</li>"
-            for c in v_checks
-        )
+        check_items = []
+        for c in v_checks:
+            det = (c.get("detail") or "").strip()
+            if "\n" in det:
+                det_html = f'<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">{esc(det)}</pre>'
+            elif det:
+                det_html = f' — {esc(det)}'
+            else:
+                det_html = ""
+            check_items.append(
+                f'<li><strong class="mono">[{esc(c.get("result","PASS"))}]</strong> {esc(c.get("claim",""))}{det_html}</li>'
+            )
         body = (
             (f'<p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">{esc(v_method)}</p>' if v_method else "")
-            + (f'<div class="dossier-scripts" style="padding:0 18px">{script_links}</div>' if script_links else "")
-            + (f'<ul class="dossier-list">{check_items}</ul>' if check_items else "")
+            + (f'<div class="dossier-scripts" style="padding:10px 18px 4px">{script_links}</div>' if script_links else "")
+            + (f'<ul class="dossier-list">{"".join(check_items)}</ul>' if check_items else "")
         )
         blocks.append(
             f'<details class="dossier-details" open>'
@@ -161,11 +179,31 @@ def render_dossier_html(dossier: dict | None) -> str:
             f'</details>'
         )
 
+    hmap = dossier.get("human_reading_map") or []
+    if hmap:
+        h_items = "".join(f'<li>{esc(str(step))}</li>' for step in hmap)
+        blocks.append(
+            f'<details class="dossier-details" open>'
+            f'<summary>Key Non-Trivial Proof Steps Audited ({len(hmap)} steps)</summary>'
+            f'<ol class="dossier-list">{h_items}</ol>'
+            f'</details>'
+        )
+
+    revs = dossier.get("revisions_triggered") or []
+    if revs:
+        r_items = "".join(f'<li class="mono" style="font-size:0.8rem">{esc(str(rv))}</li>' for rv in revs)
+        blocks.append(
+            f'<details class="dossier-details">'
+            f'<summary>Adversarial Audit &amp; Revision Trail ({len(revs)} events)</summary>'
+            f'<ul class="dossier-list">{r_items}</ul>'
+            f'</details>'
+        )
+
     notes = []
     if dossier.get("referee_summary"):
-        notes.append(f'<li><strong>Mock Referee ({esc(dossier.get("referee_recommendation",""))}):</strong> {esc(dossier["referee_summary"])}</li>')
+        notes.append(f'<li><strong>Mock Referee ({esc(dossier.get("referee_recommendation",""))}):</strong> {linkify(dossier["referee_summary"])}</li>')
     if dossier.get("calibration_summary"):
-        notes.append(f'<li><strong>Venue Calibration Benchmark:</strong> {esc(dossier["calibration_summary"])}</li>')
+        notes.append(f'<li><strong>Venue Calibration Benchmark:</strong> {linkify(dossier["calibration_summary"])}</li>')
     if dossier.get("scope_audit"):
         notes.append(f'<li><strong>Scope Integrity Check:</strong> {esc(dossier["scope_audit"])}</li>')
     for gap in dossier.get("verify_coverage_gaps") or []:

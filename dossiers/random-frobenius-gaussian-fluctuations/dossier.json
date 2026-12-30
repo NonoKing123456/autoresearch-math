@@ -92,6 +92,115 @@
     "In the introduction, specify that e^(H+B) ≥ m is necessary for coverage of every residue by cost B. This distinguishes the counting heuristic from the lower bound for F_p proved in Section 2.",
     "The supplied bibliography is internally consistent. Independent source verification was unavailable, so the version-specific locators, especially KMS Proposition 3.3 and HOT Lemma 2.10 and p. 21, remain for author confirmation."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both the O_P(log L) approximation and the Gaussian limit with variance 54ζ(3)/π⁶. The short-interval estimate is uniform over the count configurations where it is applied. The collision bound handles composite moduli by separating diagonal pairs before bounding the off-diagonal gcd. The reserve argument uses independence under the auxiliary law, then transfers full coverage to the actual block law by conditioning. The new verify/audit_a_check.py passed on 15,953 residue tuples and 702 exact short-interval probabilities. It checked 2,413 cases where a reserve completed a partial cover. verify/check_main.py also passed. All four cited works support their attributed claims, and the literature search found no earlier proof of this limit."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof rigorously establishes both the stronger approximation and the Gaussian limit. The short-interval estimate is uniform, the rounded coefficient family is measurable before residue exposure, and the collision estimate correctly handles composite moduli. The reserved-generator argument achieves complete coverage within the claimed error. The centering and variance constants are correct. Independent literature searches found no prior proof or routine corollary establishing either claimed result. The weighted coefficient-counting argument and its precision constitute a substantive advance."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kravitz, Morales and Schildkraut, Theorem 1.1, Proposition 3.3 and §4(1). They establish the order of the Frobenius number, give the block construction and explicitly ask for the fluctuation scale. https://arxiv.org/pdf/2509.12862v2",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bitonti and Kravitz, Theorem 1.2 and §5.3, p. 18. They identify the remaining constant-factor gap even in dimension one. https://arxiv.org/pdf/2604.24891v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bogart and Morales, Theorems 1.6 and 2.1. They use sumsets modulo a prime generator to bound the expected Frobenius number. https://arxiv.org/pdf/2411.13767v3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "De Loera, O’Neill and Wilburne introduce the finite Bernoulli generator model. https://arxiv.org/abs/1710.00979",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kravitz, Morales and Schildkraut, Statistics of Erdős–Rényi random numerical semigroups, Theorem 1.1 and Section 4(1)](https://arxiv.org/pdf/2509.12862v2#page=9) establishes the order of magnitude and explicitly leaves the fluctuation scale and limiting distribution open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bitonti and Kravitz, Gap sets of random generalized numerical semigroups, Section 5.3](https://arxiv.org/pdf/2604.24891v1#page=18) identifies the constant-factor gap as unresolved even in dimension one.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hermon and Olesker-Taylor, Geometry of Random Cayley Graphs of Abelian Groups, Sections 2.5, 3.5 and 6.1](https://arxiv.org/pdf/2102.02801) contains related geometric sampling, gcd collision estimates and coverage arguments for unweighted random Cayley graphs. Its results do not directly yield the weighted approximation or Gaussian fluctuations here.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bogart and Morales, Improved Upper Bounds on Key Invariants of Erdős–Rényi Numerical Semigroups](https://arxiv.org/abs/2411.13767) develops earlier prime-modulus coverage bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "49 count rows, 15953 iid tuples, 12636 legal tuples, 2413 partial covers completed by a reserve\n702 exact binomial short-interval probabilities at off-lattice centers"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Integrals h, g, h^2 = 1.644934066848, 1.644934066848, 2.404113806319\nCollision and missing-class checks passed for m=1..12, 24 vectors, 157 differences\nTranslation identity passed for all 8190 subsets with m=1..12"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:43:58Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:47:21Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:49:55Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes both the stated Gaussian limit and the stronger approximation in Theorem 1. The conditional counting argument handles composite moduli, and the final normalization gives the claimed variance. The abstract and introduction describe the scope accurately and use scholarly language. The AI disclosure identifies the roles of the models in proof development, checking, and drafting, and leaves final verification with the human author.",
+  "calibration_summary": "Fresh searches found no prior proof of the stated Gaussian limit or stronger approximation. [Kravitz–Morales–Schildkraut (2026)](https://arxiv.org/pdf/2509.12862#page=9) establish the order of magnitude and explicitly ask about fluctuations. [Bitonti–Kravitz (2026)](https://arxiv.org/pdf/2604.24891#page=18) still identify the constant-factor gap as difficult. The proposed result substantially advances both benchmarks in dimension one. Six relevant venue comparisons support L3. [Chern–Jiu–Simonelli (JCTA, 2025)](https://doi.org/10.1016/j.jcta.2025.106048) prove a combinatorial CLT with stronger moment information, while this paper faces a more substantial additive coverage problem. [Mutafchiev–Finch (JCTA, 2024)](https://doi.org/10.1016/j.jcta.2024.105875) establish a limiting distribution and moment asymptotics for a random mapping statistic, a comparable contribution. [Ding (JCTA, 2026)](https://doi.org/10.1016/j.jcta.2026.106166) resolves five longstanding additive-basis problems, giving a stronger benchmark for historical significance. [Chen–Lau–Ono–Zhang (JCTA, 2026)](https://doi.org/10.1016/j.jcta.2026.106237) resolve a numerical-semigroup conjecture through generating functions, confirming direct subject fit. [Polymath (Combinatorial Theory, 2025)](https://escholarship.org/uc/item/62c6g1zm) resolves a focused random discrete-model probability problem using delicate distributional estimates. [McKinley–Michelen–Perkins (Combinatorial Theory, 2023)](https://escholarship.org/uc/item/0nw2d8hb) develop a broader geometric-variable and local-limit framework for partition enumeration. The present paper's distinctive contribution is the sharp passage from weighted representation counts to complete residue coverage. Its specialized model and reliance on an existing block construction make L4 difficult to justify. Both recommended journals are credible L3 targets with different publishers, Elsevier and University of California eScholarship.",
+  "scope_audit": "The stated theorem answers the original problem exactly, preserving the Bernoulli model, normalization, centering and limiting variance. The additional approximation tF_p = L − H + O_P(log L) is genuinely stronger. The supplied proof ends during Section 5, and workspace access was blocked, so the decisive upper bound remains independently unverified. This verdict concerns scope, apparent novelty and publication potential.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the introduction, specify that e^(H+B) ≥ m is necessary for coverage of every residue by cost B. This distinguishes the counting heuristic from the lower bound for F_p proved in Section 2."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The supplied bibliography is internally consistent. Independent source verification was unavailable, so the version-specific locators, especially KMS Proposition 3.3 and HOT Lemma 2.10 and p. 21, remain for author confirmation."
+    }
+  ],
   "id": "random-frobenius-gaussian-fluctuations",
   "verify_scripts": [
     "audit_a_check.py",

@@ -88,6 +88,82 @@
   "minor_referee_comments": [
     "The bibliographic records are corroborated, and Krizanc’s arXiv announcement confirms the fair-bit results quoted in the introduction. At sign-off, check the exact theorem numbers and the wording of Section 5, Open Problem 1, against v1. The announcement does not contain those details."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The conjectured formula holds for every 1/2 ≤ p < 1, and the geometric pair in Section 2 attains the infimum. The excursion reduction preserves or improves every first-visit cost. In the lower bound, record-high prefixes contain every selected weight change even when matched indices move backward. The boundary terms stay bounded, while the strict margin grows with the number of events. Both verification scripts passed. The new verify/audit_a_check.py independently recovered both coefficient minima by exact interpolation, checked 16,807 polygonal paths and 1,467 record prefixes, and verified first visits and right limits at the fair bias and at biases approaching one."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the claimed sharp ratio and attainment for every prescribed bias. The trajectory reduction, treatment of ties, logarithmic inequality, interval selection, compensation for nonmonotone matched indices, and uniform finite-prefix bounds are sound. I independently reproduced both polynomial certificates using exact integer arithmetic, obtaining the stated degrees, initial zero counts, and minimum coefficients. Live literature searches found no prior proof of the biased case. The unequal-weight lower bound constitutes a substantial original contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Danny Krizanc, A Time-randomness Trade-off for Search on a Line, arXiv:2612.17040v1. Theorems 3.1–3.2 establish the fair-coin optimum. Definition 2.2 allows an additive constant, Lemma 3.3 uses the merged turn lists, and Section 5, open problem 1, explicitly asks about a single biased coin. https://arxiv.org/pdf/2612.17040v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Danny Krizanc, [A Time-randomness Trade-off for Search on a Line](https://arxiv.org/pdf/2612.17040), arXiv:2612.17040v1 (2026), Theorems 3.1–3.2 and Section 5, open problem 1. Establishes the fair-coin case and explicitly leaves the biased-coin problem open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "AFTD, [Optimal biased competitive ratio symmetry](https://rainwangphy.github.io/aftd-platform/d/op_3492_optimal_ratio_symmetry/), December 2026. Establishes only symmetry under exchanging the probabilities.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Konstantinos Georgiou and Jesse Lucier, [Weighted group search on a line and implications to the priority evacuation problem](https://www.sciencedirect.com/science/article/abs/pii/S0304397522005953). Studies related weighted objectives with communication between searchers, which changes the admissible strategies.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Interpolated degree 28, order 2, minimum 393884330772775989961728000\nInterpolated degree 34, order 1, minimum 1044626027025558348763279310016000\nExcursion reduction checked on 16807 polygonal paths\nExact biased and fair first-visit costs and right limits passed\nRecord-prefix tests: {'ties': 1261, 'backward steps': 1582, 'record prefixes': 1467, 'adjacent selections': 352}"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "order, degree, first, min positive, last, degree of denominator: 2 28 6075000000000000000000000000 393884330772775989961728000 393884330772775989961728000 24\norder, degree, first, min positive, last, degree of denominator: 1 34 5695312500000000000000000000000000 1044626027025558348763279310016000 1044626027025558348763279310016000 30\nOdd-step paths tested: 262144\nScalar and peak checks passed at 10000 parameter values."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:40:38Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:43:00Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:43:16Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:46:43Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1 proves the conjectured ratio for arbitrary continuous trajectory pairs and gives an explicit pair attaining it. The lower bound handles tied radii, backward steps in the matched indices, and unequal turn counts. Independent exact-integer recomputation reproduced both coefficient tables in the proof of Lemma 9, including the reported minimum coefficients. Corollary 2 follows from the formula. The abstract and introduction state the contribution accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the prescribed-bias formula. [Krizanc (2026), Section 5](https://arxiv.org/pdf/2612.17040#page=14) explicitly leaves the biased-coin case open. The weighted lower bound constitutes a substantial advance over his uniform-probability argument. Six independently retrieved journal benchmarks inform calibration. [Online Euclidean Spanners (2025)](https://doi.org/10.1145/3681790) establishes tight one-dimensional bounds and higher-dimensional extensions. [Near-optimal Algorithms for Stochastic Online Bin Packing (2025)](https://doi.org/10.1145/3728642) settles multiple stochastic regimes. [Online Coalition Formation under Random Arrival or Coalition Dissolution (2026)](https://doi.org/10.1145/3758324) develops competitive guarantees across two models. [Online Metric Algorithms with Untrusted Predictions (2023)](https://doi.org/10.1145/3582689) offers a considerably broader framework. [Pinning Down the Strong Wilber-1 Bound for Binary Search Trees (2023)](https://theoryofcomputing.org/articles/v019a008/) combines lower-bound separation with new algorithms. [Nearly Optimal Bounds for Sample-Based Testing and Learning of k-Monotone Functions (2026)](https://theoryofcomputing.org/articles/v022a008/) establishes nearly matching bounds across several settings. The submitted result compares favorably in exactness and proof originality but has substantially narrower applicability. Its natural strength is specialist L2, with a credible stretch to L3. The saturation exclusions remove the natural L2 algorithmic outlets. Both recommended venues are therefore ambitious, and the backup is a different-publisher alternative rather than a safer acceptance prospect. I independently reproduced both integer coefficient certificate rows using exact arithmetic. Workspace restrictions prevented execution of the supplied verification scripts.",
+  "scope_audit": "The theorem resolves the original conjecture exactly for every prescribed bias, retains arbitrary continuous deterministic trajectories, and additionally proves attainment. The excursion reduction preserves first-visit costs in the required direction. The distinction between strict competitive ratios and additive-constant formulations is correctly addressed. No material scope restriction or overclaim was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliographic records are corroborated, and Krizanc’s arXiv announcement confirms the fair-bit results quoted in the introduction. At sign-off, check the exact theorem numbers and the wording of Section 5, Open Problem 1, against v1. The announcement does not contain those details."
+    }
+  ],
   "id": "biased-coin-linear-search-sharp-ratio",
   "verify_scripts": [
     "audit_a_check.py",

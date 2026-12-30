@@ -89,6 +89,94 @@
     "Supply the remainder of Lemma 6 and the closing proof of Theorem 1 for sign-off. The decisive reverse-inclusion calculation is that the segment from the deepest point to the base endpoint of sign σ has depth t(x−a−σh)/(x(1−σp)) at the corresponding comparison vertex. Since x−a=at/3+o(t), h=o(t), and p=o(1), this depth is t²/3+o(t²), as required.",
     "Move the Fodor–Sagmeister preprint into refs.bib for consistency. The Pál and Lucardesi–Zucco citations have matching bibliography entries. I could not independently verify the preprint identifier and theorem attribution."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both sharp coefficients and feasibility for every sufficiently small positive ε. The cap estimate applies to every choice of deepest point, including a flat bottom. Taking the lower limit at fixed tilt before sending the tilt to one is valid. For the matching kites, inequalities (19)–(20) force every minimizing rotation to have angle O(t²), so optimizing over rigid motions preserves the quadratic coefficient. Continuity then realizes each prescribed distance without requiring monotonicity. The new verify/audit_a_check.py passed 24,321 exact cap configurations, including 1,457 positive-gain equality cases. Its high-precision kite calculation recovered the normalized coefficient 64/9. Both supplied verification scripts also passed when rerun."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both sharp coefficients and feasibility for every sufficiently small positive distance. The concentration argument, tilted-width cap estimate, second-order Hausdorff comparison, and optimization over rigid motions all check out. The sequential lower-bound argument correctly handles asymptotic uniformity and passage to the infimum. Independent literature searches found no prior proof or routine corollary yielding this expansion. The sharp local coefficient and quadratic correction constitute a substantial novel contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality, J. Geom. Anal. 35, article 102 (2025). Theorem 1.2 and Remark 1.4 give 1/(25√5) as a nonoptimal Hausdorff coefficient. Section 6 proves sharpness of the exponent. https://doi.org/10.1007/s12220-025-01931-7",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026). Theorem 1.2 and Section 5 establish the optimal Hausdorff stability order for r-ball convex bodies. https://arxiv.org/abs/2606.02882",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality (2025)](https://doi.org/10.1007/s12220-025-01931-7). Theorem 1.2 and Remark 1.4 establish linear stability with an explicitly nonoptimal constant. Section 6 establishes exponent sharpness.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026)](https://arxiv.org/abs/2606.02882). Theorem 1.2 establishes optimal stability order without determining the claimed sharp coefficients.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Ftouhi, Lucardesi and Saracco, A reverse isoperimetric inequality for the Cheeger constant under width constraint](https://arxiv.org/abs/2504.18848). Theorem 3.4 concerns a different deficit and invokes the earlier quantitative Pál inequality.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "24321 exact cap configurations passed; 1457 positive-gain equalities.\nz=1e-02: aligned normalized coefficient 7.1332555068512483987686\nz=1e-04: aligned normalized coefficient 7.1113296597441506933815\nz=1e-08: aligned normalized coefficient 7.1111111329629632641975\nz=1e-16: aligned normalized coefficient 7.1111111111111113296296\nz=1e-24: aligned normalized coefficient 7.1111111111111111111111\nz=1e-32: aligned normalized coefficient 7.1111111111111111111111"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Normal cone projection checks passed.\n5000 caps passed, including flat bottoms and endpoint limits.\n t        (D-t/3)/t^2    (rho-t/2)/t^2    (D-2rho/3)/rho^2\n 0.0200      1.6480136      -0.1744759        7.1568708\n 0.0100      1.6574634      -0.1700972        7.1318884\n 0.0050      1.6620970      -0.1683175        7.1211868\n 0.0020      1.6648466      -0.1674371        7.1154132\n 0.0010      1.6657579      -0.1670082        7.1131379\n 0.0005      1.6662126      -0.1667861        7.1119857\n 0.0002      1.6664851      -0.1666989        7.1114193\n 0.0001      1.6665759      -0.1666937        7.1112941"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:21:44Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:25:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:28:52Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The kite construction establishes feasibility at every sufficiently small positive distance. The concentration and tilted-width estimates support the sharp lower bound. The supplied text ends mid-sentence in Lemma 6, and I could not inspect the compiled ending. I independently checked that the stated estimates close the proof of Theorem 1. The requested revision is to supply the complete review copy. The abstract and introduction describe the result accurately, and the AI disclosure explicitly credits assistance with both proof development and drafting.",
+  "calibration_summary": "Fresh literature searches found no prior determination of either sharp coefficient. [Lucardesi and Zucco (2025)](https://doi.org/10.1007/s12220-025-01931-7) establish the sharp linear exponent with a nonoptimal constant. [Fodor and Sagmeister (2026)](https://arxiv.org/abs/2606.02882) establish optimal stability orders for ball convex bodies. Neither supplies the proposed expansion. Five independently retrieved journal benchmarks support the calibration. In Discrete & Computational Geometry, [Stability of Simplex Slicing](https://doi.org/10.1007/s00454-025-00758-x) has substantially greater dimensional breadth, while the present theorem offers finer asymptotic precision. [A Stability Version of the Jones Opaque Set Inequality](https://doi.org/10.1007/s00454-026-00835-9) is a particularly close precedent for a focused planar stability result. [Averkov and Soprunov's Bézout-type inequality for zonoids](https://doi.org/10.1007/s00454-025-00745-2) offers broader methodological connections, whereas this manuscript determines genuinely new extremal quantities. In Proceedings of the American Mathematical Society, [Planar radial mean bodies are convex](https://doi.org/10.1090/proc/17444) demonstrates the viability of a self-contained planar convexity theorem, and [A note on the convex body isoperimetric conjecture in the plane](https://doi.org/10.1090/proc/16555) provides a close precedent for local extremal analysis. The sharp leading coefficient, quadratic correction and matching construction justify a realistic L3 submission. The restricted dimensional scope and uncertain applicability of the method elsewhere limit the case for L4. The AMS backup is appropriate if the manuscript fits its short-paper format.",
+  "scope_audit": "The stated theorem answers the original problem exactly, retaining all planar convex bodies, minimum width one, optimization over rigid motions, and the prescribed-distance constraint. It establishes both requested coefficients and adds small-distance feasibility. The distinction between local asymptotics and the optimal global stability constant is explicit and appropriate. The supplied proof excerpt ends during Lemma 2, and workspace policy prevented access to the complete file. This verdict assesses scope, apparent novelty and publication potential, without certifying the entire proof.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Supply the remainder of Lemma 6 and the closing proof of Theorem 1 for sign-off. The decisive reverse-inclusion calculation is that the segment from the deepest point to the base endpoint of sign σ has depth t(x−a−σh)/(x(1−σp)) at the corresponding comparison vertex. Since x−a=at/3+o(t), h=o(t), and p=o(1), this depth is t²/3+o(t²), as required."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Move the Fodor–Sagmeister preprint into refs.bib for consistency. The Pál and Lucardesi–Zucco citations have matching bibliography entries. I could not independently verify the preprint identifier and theorem attribution."
+    }
+  ],
   "id": "pal-hausdorff-second-order-stability",
   "verify_scripts": [
     "audit_a_check.py",

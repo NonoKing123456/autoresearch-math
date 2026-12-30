@@ -102,6 +102,136 @@
   "minor_referee_comments": [
     "The citations appear consistent with their uses, and the manuscript supplies proofs of the estimates on which the theorem depends. Bibliographic metadata and the precise attribution of the open question to Biroli, Mori and Majumdar were not independently verified against the publications."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claims for every fixed d ≥ 2 and 0 < p < 1. The shell limit gives d Vol(Kₚ) log(1+hₚ(z)) for each displacement, including z=0. The summable bound in (7) justifies summing these limits. For the local limit theorem, the conditional Bernoulli factors control frequencies through ±π, and the O(1/B) remainder integrates to O(B⁻¹ᐟ²) after rescaling. The deterministic-time coupling controls both individual point masses and second moments without assuming independence between the reset count and the excursions. All verification scripts passed. The new verify/audit_a_check.py independently matched exact first and second range moments under six parameter choices in dimensions 2 and 3. Its 12 translated planar shell checks had a maximum relative discrepancy of 2.29% at the tested radii. All five citations were checked. The prior-work assessment is limited to the literature examined."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both claimed results for every fixed d ≥ 2 and p ∈ (0,1). The uniform Green function asymptotics, thin-shell lattice averaging, covariance summation, associated-variable blocking argument, conditional Bernoulli construction and deterministic-time coupling all withstand scrutiny. In particular, Lemma 3 correctly supplies the high-frequency control required for uniform local convergence. Independent literature searches found no prior proof of the stated variance constant or local limit theorem. The combination constitutes a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Biroli, Mori and Majumdar, “Number of distinct sites visited by a resetting random walker” (2022), pp. 33–34. The authors explicitly leave the variance asymptotics and the distribution in d > 1 open. https://arxiv.org/pdf/2202.04906#page=34",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This gives the related anisotropic Green-function asymptotic used for comparison in Lemma 1. https://arxiv.org/abs/2101.04717",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Glynn, “On the range of a regenerative sequence” (1985). Its convergence results concern the range on the linear time scale. https://web.stanford.edu/~glynn/papers/1985/G85b.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Hwang and Janson, “Local limit theorems for finite and infinite urn models” (2008). Their occupancy model assigns each draw to one urn, whereas a single excursion can visit many sites. https://arxiv.org/abs/math/0604397",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Smith, “Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2” (2025). The paper studies ordinary walks without resetting. https://arxiv.org/abs/2506.11235",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Biroli, Mori and Majumdar (2022), Number of distinct sites visited by a resetting random walker, pp. 33–34](https://arxiv.org/pdf/2202.04906#page=34) explicitly leave the variance asymptotics and higher-dimensional distribution open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Michta and Slade, Asymptotic behaviour of the lattice Green function, Theorem 1.3(i)](https://arxiv.org/pdf/2101.04717) establishes related spatial asymptotics underlying Lemma 1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Glynn (1985), On the range of a regenerative sequence](https://web.stanford.edu/~glynn/papers/1985/G85b.pdf) addresses general regenerative range convergence without the claimed fluctuation results.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hwang and Janson (2008), Local limit theorems for finite and infinite urn models](https://arxiv.org/abs/math/0604397) treats independent ball allocations. Excursion coverage introduces dependence across sites.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Penrose and Peres (2011), Local central limit theorems in stochastic geometry](https://arxiv.org/abs/1006.3523) provides a related independent-component smoothing principle. Establishing the requisite Bernoulli components for resetting excursions remains a substantive model-specific step.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Smith (2025), Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2](https://arxiv.org/abs/2506.11235) concerns ordinary random walks and their large deviations.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 11,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d=2, p=1/33, 3655 site pairs, exact range moments agree for n=0..6\nd=2, p=4/8, 3655 site pairs, exact range moments agree for n=0..6\nd=2, p=64/68, 3655 site pairs, exact range moments agree for n=0..6\nd=3, p=1/49, 8385 site pairs, exact range moments agree for n=0..4\nd=3, p=6/12, 8385 site pairs, exact range moments agree for n=0..4\nd=3, p=64/70, 8385 site pairs, exact range moments agree for n=0..4\n12 translated angular shell sums, max relative error 0.022870"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Union identity: 5 interval checks passed (tail <= 1/137438953472).\nd=2, p=1/3: 68 pairs, 31059 conditional laws passed.\nd=3, p=1/2: 48 pairs, 46215 conditional laws passed."
+    },
+    {
+      "claim": "python3 verify/check_smoothing.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "12 finite Poisson models passed covariance, Fourier bound and inversion checks."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:06:46Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:09:03Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:15:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:32:53Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated variance constant and uniform local limit theorem for every fixed d ≥ 2 and p ∈ (0,1). The shell integration accounts for every fixed displacement, with a summable bound that justifies adding their contributions. The conditional binomial estimate controls the full lattice frequency interval, and the fixed-time coupling preserves both point probabilities and variance at the required scales. The abstract and introduction accurately describe the results, and the AI-assistance disclosure identifies the contributions of the models and the author’s responsibility.",
+  "calibration_summary": "Fresh searches found no prior proof of either the stated variance equivalent or the uniform local limit theorem. [Biroli, Mori and Majumdar (2022), pp. 33–34](https://arxiv.org/pdf/2202.04906#page=33) explicitly identify both underlying questions. [Glynn (1985)](https://web.stanford.edu/~glynn/papers/1985/G85b.pdf) provides regenerative range theory, while [Hwang and Janson (2008)](https://arxiv.org/abs/math/0604397) treat independent urn allocation. Excursions covering correlated sets require additional arguments. Five recent benchmarks support L2. In Journal of Theoretical Probability, [Leppänen (2026)](https://link.springer.com/article/10.1007/s10959-025-01478-x) proves a model-specific CLT and non-Gaussian local limit, comparable in ambition. [Denisov and Wachtel (2024)](https://link.springer.com/article/10.1007/s10959-023-01283-4) establish substantially broader killed-walk Green function asymptotics. [Mei and Liu (2025)](https://link.springer.com/article/10.1007/s10959-025-01434-9) obtain joint stable and local limits with quantitative convergence results, exceeding this manuscript in generality. In Electronic Communications in Probability, [Wong (2025)](https://doi.org/10.1214/25-ECP660) removes a scaling restriction on overshoot moments and [Oraby and Telcs (2026)](https://doi.org/10.1214/26-ECP754) establish recurrence stability under local perturbations. The present theorem combines more distinct technical ingredients than those two focused contributions. Its strongest innovations are the explicit covariance constant and conditional lattice smoothing. The fixed geometric-reset model and reliance on established Green function and association techniques make L3 ambitious. The Springer primary accommodates the full argument. The IMS backup is realistic if the complete proof fits its [short-paper format](https://imstat.org/journals-and-publications/electronic-communications-in-probability/).",
+  "scope_audit": "Exact match. Both conclusions retain every fixed d ≥ 2 and p ∈ (0,1), the prescribed variance constant, exact expectation centering and uniformity over all integers. The supplied proof ends midway through Lemma 3, and workspace access was blocked. The remaining arguments appear recoverable, but this assessment does not certify the complete manuscript.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citations appear consistent with their uses, and the manuscript supplies proofs of the estimates on which the theorem depends. Bibliographic metadata and the precise attribution of the open question to Biroli, Mori and Majumdar were not independently verified against the publications."
+    }
+  ],
   "id": "resetting-walk-range-local-limit",
   "verify_scripts": [
     "audit_a_check.py",

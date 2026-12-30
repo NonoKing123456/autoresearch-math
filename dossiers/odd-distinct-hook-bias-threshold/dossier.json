@@ -90,6 +90,101 @@
     "Supply the final pages for review of the independent fixed-h proof and the AI-assistance disclosure. Neither is visible in the excerpt. Theorem 1.1 already derives fixed-h finiteness from the cited eventual-bias result.",
     "The three bibliography entries are consistent with their uses in the text. I could not independently verify the publication metadata or the theorem and remark numbers. In particular, check that CDH Remark 1.3 uses the same threshold convention when reporting the estimate 0.6h²."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes finiteness for every fixed h ≥ 2 and the claimed quadratic asymptotic. The conditioning error in Lemma 3 remains O(√t) after summing over disjoint active-block events. The contraction in (13) then keeps this error uniform as th tends to zero. This justifies the decisive upper bound simultaneously for every n ≥ (C+ε)h². The new independent verifier matched exact diagram counts through n=44 and checked both densities by fixed-size sampling at n=1600 and 6400. The supplied verification scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes a genuinely nontrivial strengthening of the known fixed-hook results. The Fourier smoothing estimates, conditioning argument, deletion bijections, block-position concentration, contracting recurrence, and uniform summation are valid. Crucially, the error bounds remain sufficient as th tends to zero, excluding all later reversals. The density integrals and cubic crossing calculation are correct, yielding C = 0.759405200461271… . Live literature searches found no prior proof of the quadratic threshold or equivalent uniform density limits."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Ballantine, Burson, Craig, Folsom, and Wen, §7.1, explicitly raise the growing-hook question. https://arxiv.org/pdf/2303.16512#page=33",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Craig, Dawsey, and Han, Theorems 1.2 and 1.4–1.6, establish the fixed-hook results. Remark 1.3 describes 0.6h² as a computational estimate. https://arxiv.org/pdf/2311.15013#page=3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Eunmi Kim treats hook lengths 1, 2, and 3 for ℓ-regular and ℓ-distinct partitions. https://arxiv.org/abs/2501.10916",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Ballantine, Burson, Craig, Folsom and Wen, Hook length biases and general linear partition inequalities, Section 7.1](https://arxiv.org/pdf/2303.16512#page=33) explicitly discusses the unresolved growing-hook regime.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Craig, Dawsey and Han, Inequalities and asymptotics for hook numbers in restricted partitions, Theorems 1.2 and 1.4–1.6, Remark 1.3](https://arxiv.org/pdf/2311.15013#page=3) establishes fixed-hook finiteness and the iterated limiting ratio, with only a computational estimate of 0.6h² for the threshold.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kim, Inequalities and asymptotics for hook lengths in ℓ-regular partitions and ℓ-distinct partitions](https://arxiv.org/abs/2501.10916) treats fixed small hook lengths and supplies no growing-hook threshold.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact counts agree for both models at every n <= 44, including h > n.\nCrossing gives C = 0.759405200461271.\nn=1600, hooks=(6, 20, 46, 80), 2800 uniform ranks, max density discrepancy 0.01222.\nn=6400, hooks=(8, 40, 92, 160), 2800 uniform ranks, max density discrepancy 0.00755."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Fixed-hook ratios checked through h=128, iterated limit=1.2618595071.\nrho=0.3532099641993, C=0.7594052004613\nBoth integrals and bias signs checked at seven points.\nDeletion identities and direct cell counts checked for n,h <= 24.\nh=30, last reversal through n=1500 at 664\nh=40, last reversal through n=1500 at 1200\nh=42, last reversal through n=1500 at 1325"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:04:37Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:07:35Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:11:14Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The material available for review supports Theorems 1.1 and 1.2. The contraction estimate gives the uniformity at h/√n → 0 needed to control every n above the proposed threshold. I independently checked both profile integrals, the sign change, and the numerical constant. The abstract and introduction describe the scope accurately and use appropriate scholarly language. Full sign-off remains pending because the supplied source ends during the distinct-parts integral and the workspace file read was blocked.",
+  "calibration_summary": "Fresh searches found no existing proof of the sharp quadratic threshold. [Ballantine et al. (2023)](https://arxiv.org/pdf/2303.16512#page=33) explicitly discuss growing hook lengths. [Craig, Dawsey and Han (2026)](https://arxiv.org/pdf/2311.15013#page=3) establish fixed-h asymptotics and report only a computational estimate of 0.6h². The simultaneous limits represent a substantive advance. Five recent candidate-journal benchmarks inform calibration. (1) [Tyler, Advances (2026)](https://doi.org/10.1016/j.aim.2026.110805) proves uniform t-core asymptotics across all parameter ranges and resolves Stanton's conjecture, a substantially broader achievement. (2) [Yakubovich, Advances (2024)](https://doi.org/10.1016/j.aim.2024.109908) develops a general partition-growth construction with wider probabilistic applications. (3) [Nazaroglu, Pandey and Singh, Advances (2025)](https://doi.org/10.1016/j.aim.2025.110565) treats an extensive family of quasimodular series. (4) [Bridges et al., Mathematische Annalen (2024)](https://doi.org/10.1007/s00208-024-02807-x) establishes general infinite-product asymptotics with representation-theoretic applications. (5) [Bringmann, Kaszian and van Ittersum, Mathematische Annalen (2026)](https://doi.org/10.1007/s00208-026-03497-3) develops structural results for algebras of partition statistics. The present paper has a compelling sharp constant and an elegant conditioning argument, but narrower demonstrated applicability. Its natural strength is upper L2 to borderline L3. Both selected journals are ambitious because the frozen exclusions remove the most suitable specialist venues. Advances has the strongest direct precedent. Mathematische Annalen is an alternative from a different publisher with similarly high editorial risk.",
+  "scope_audit": "The final theorem retains every original quantifier, the strict inequality defining the last reversal, and the prescribed constant. It strengthens the target with uniform two-parameter density limits. The manuscript correctly attributes fixed-h finiteness to prior work. Independent calculation confirms C = 0.7594052004612711. The supplied proof ends during Lemma 4, and workspace access was blocked, so this is an editorial assessment rather than full proof certification.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Supply the final pages for review of the independent fixed-h proof and the AI-assistance disclosure. Neither is visible in the excerpt. Theorem 1.1 already derives fixed-h finiteness from the cited eventual-bias result."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The three bibliography entries are consistent with their uses in the text. I could not independently verify the publication metadata or the theorem and remark numbers. In particular, check that CDH Remark 1.3 uses the same threshold convention when reporting the estimate 0.6h²."
+    }
+  ],
   "id": "odd-distinct-hook-bias-threshold",
   "verify_scripts": [
     "audit_a_check.py",

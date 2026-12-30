@@ -89,6 +89,95 @@
     "Supply the final pages for sign-off and confirm that they include an accurate account of the AI assistance used. The review copy stops at “Write a=d(o,v)”.",
     "The bibliography identifies both Schubr preprints by edition. I could not independently verify the cited texts. Check Theorem 7.6 in edition 27 and Theorems 13.1 and 18.1 in edition 5, especially the assertion that Theorem 18.1 uses precisely the same admissible class."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes strict inequality at every positive time for every tree other than the equal broom. When d<H, the second branch supplies a measure with a positive lower bound near each positive time, and convolution through the common stem preserves that bound. When d=H, equality in the path-length bound forces exactly n disjoint arms of length H beyond the stem. This covers a zero-length stem, tied branch heights, and unused leaf allowance. The new verify/audit_a_check.py independently computed six exact heat-content moments per tree and passed 46 equality cases and 768 strict cases, including all 4,608 Gram determinant checks. I also reproduced the original 588 time comparisons and 1,932 exact merger checks. The cited theorems have the stated scopes."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed strict comparison at every positive time. The transform closure, semigroup arguments, flux identities, Taylor remainders, merging inequality and induction all check out, including unused leaves, zero-length stems and the equality case. The finite-broom merging inequality supplies a genuinely nontrivial positivity argument beyond the known resolvent comparison. Live literature searches and inspection of both cited preprints revealed no existing proof or routine corollary establishing the full theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Scott Schubr, Sharp length–inradius bounds and heat-content stability on compact metric graphs, edition 27. Lemmas 7.3–7.5 give the root-response and common-stem precedent. Theorem 7.6 gives the unrestricted heat-content supremum. https://research.luminaryoddities.org/LO-2026-0163/v/27",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Scott Schubr, Extremal torsion, resolvents and heat content on metric graphs with bounded edges, leaves and cycles, edition 5. Theorem 18.1 gives the exact finite-leaf resolvent optimizer. Theorem 13.1 gives a heat-content deficit as the complexity cap tends to infinity. Neither establishes the claimed pointwise finite-leaf comparison. https://research.luminaryoddities.org/LO-2026-0639/v/5",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, Extremal torsion, resolvents and heat content on metric graphs with bounded edges, leaves and cycles, edition 5, Theorems 13.1 and 18.1](https://research.luminaryoddities.org/LO-2026-0639/v/5/files/extremal_torsion_resolvents_heat_content_metric_graphs_bounded_edges_leaves_cycles_ed5.pdf) establishes the asymptotic heat deficit and exact finite-leaf resolvent optimization.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, Sharp length–inradius bounds and heat-content stability on compact metric graphs, edition 27, Lemmas 7.3–7.5 and Theorem 7.6](https://research.luminaryoddities.org/LO-2026-0163/v/27/files/sharp_length_inradius_bounds_heat_content_stability_compact_metric_graphs_ed27.pdf) establishes the unrestricted heat envelope and common-stem comparison.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bifulco and Täufer, Faber–Krahn inequality for the heat content on quantum graphs via random walk expansion](https://arxiv.org/abs/2501.09693) addresses the length-only interval comparison at extremal times.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact heat moments: 46 equality and 768 strict tree/allowance cases passed, including 4608 positive Gram determinants."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "exp(k) = 101/100: 966 exact comparisons passed\nexp(k) = 2: 966 exact comparisons passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:04:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:07:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:08:18Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:11:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The mathematical argument supports Theorem 1.1, including rigidity at a single positive time. The decisive step is Lemma 4.2, where the interval from a second branch gives strict positivity at every positive time. The supplied text ends midway through the induction in Section 5. The preceding results suffice to complete it as described below, but I could not inspect the compiled ending or its AI-assistance disclosure. The abstract and introduction state the scope accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no existing proof of the exact fixed-leaf heat-content theorem. Schubr's [length–inradius preprint](https://research.luminaryoddities.org/LO-2026-0163), Theorem 7.6, establishes the unrestricted supremum. His [bounded-complexity preprint](https://research.luminaryoddities.org/LO-2026-0639), Theorems 13.1 and 18.1, establishes asymptotic heat deficits and the exact resolvent optimizer. Neither implies the claimed pointwise comparison. The positive-measure merging argument is a substantive advance. Six published benchmarks support L2 calibration. (1) [Bifulco–Täufer, EJP 2025](https://doi.org/10.1214/25-EJP1414) establishes extremal-time heat comparisons on broader graph classes. The present theorem achieves all-time comparison under stronger geometric constraints. (2) [Kirilov, JST 2026](https://ems.press/journals/jst/articles/14300007) provides a focused spectral characterization on metric trees, comparable in specialization. (3) [Hofmann–Kennedy–Serio, JST 2023](https://ems.press/journals/jst/articles/12474483) develops substantially broader spectral optimization theory for unbounded metric graphs. (4) [Hua–Yadin, JST 2024](https://ems.press/journals/jst/articles/14297966) establishes universal eigenvalue inequalities across several graph families, with broader methodological reach. (5) [Camilli, Potential Analysis 2025](https://link.springer.com/article/10.1007/s11118-025-10192-6) proves heat-equation inequalities on metric stars, supporting the suitability of a focused graph-diffusion paper. (6) [Palmer–Sarrion-Pedralva, Potential Analysis](https://link.springer.com/article/10.1007/s11118-022-10058-1) establishes exit-time moment and eigenvalue comparisons on geodesic balls, providing a related potential-theoretic benchmark. The result merits specialist consideration, but its dependence on Schubr's recent framework and its single constrained extremal problem weaken the case for L3. The primary and backup publishers are EMS Press and Springer, respectively.",
+  "scope_audit": "The final theorem exactly matches the original problem, including the full parameter range, at most n nonroot leaves, zero-length stems, every positive time and rigidity from equality at a single time. No scope reduction or overclaim is apparent. The supplied proof excerpt ends during Lemma 2 and local file access was blocked. I independently checked the central merging mechanism from the displayed identities, but this assessment does not certify the complete manuscript.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Supply the final pages for sign-off and confirm that they include an accurate account of the AI assistance used. The review copy stops at “Write a=d(o,v)”."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography identifies both Schubr preprints by edition. I could not independently verify the cited texts. Check Theorem 7.6 in edition 27 and Theorems 13.1 and 18.1 in edition 5, especially the assertion that Theorem 18.1 uses precisely the same admissible class."
+    }
+  ],
   "id": "metric-tree-heat-content-equal-broom",
   "verify_scripts": [
     "audit_a_check.py",

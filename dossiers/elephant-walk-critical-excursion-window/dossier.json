@@ -99,6 +99,127 @@
     "The host build reports one severe overfull box. Inspect the affected line in the PDF and adjust the break before sign-off.",
     "The cited results are consistent with their uses in the text. I could not independently verify the two 2026 arXiv records. Check their identifiers and titles, and confirm the references to Theorems 1.4 and 1.9 of Iba and Tokumitsu."
   ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both conclusions hold for the stated Markov walk. The reverse boundary estimate controls the discarded paths, and log-concavity controls the inverse-square weight at small split heights. The parity lattice contributes the factor of two in the return constant. Tightness of both path segments covers the endpoints, and the argument along every convergent parameter sequence proves local uniformity. The new verify/audit_a_check.py independently reproduced the weighted excursion mass at every split height for nine rational parameters and six even horizons. All three scripts passed. The cited results were verified directly. The broader literature search was inconclusive."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous for the stated Markov model. I independently checked both transforms, reverse boundary control, stopped-process convergence, lattice log-concavity, local profile estimates, parity normalization, conditional tightness, bridge identification and compact-parameter uniformity. The return constant is correct. Section 8 also correctly establishes why the Markov assumption matters. The literature search found related survival and Bessel-limit results, but no existing proof or routine corollary covering the exact-return asymptotic and conditioned excursion limit throughout the critical window. The backward transform and combination of two lattice profiles constitute a substantive contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Fang, Theorem 1.2, gives the critical first-return survival tail. Its leading asymptotic alone does not determine individual return probabilities. https://arxiv.org/abs/2406.02399",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Iba and Tokumitsu, Theorems 1.4 and 1.9, give the forward transform and its fixed-critical Bessel limit under avoidance of zero. The present theorem conditions on an exact return time and varies the parameter with N. https://arxiv.org/abs/2607.28728",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Pitman and Yor, §7.1, printed p. 47, following equation (92), identify the normalized Brownian excursion with the three-dimensional Bessel bridge from zero to zero. https://arxiv.org/abs/1802.09679",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Fang, How often does a critical elephant random walk return to origin, Theorem 1.2](https://arxiv.org/pdf/2406.02399) establishes the critical survival tail. That asymptotic alone does not justify taking discrete differences.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Iba and Tokumitsu, Elephant Random Walk Conditioned to Avoid Zero, Theorems 1.4 and 1.9](https://arxiv.org/pdf/2607.28728) establish the forward transform and fixed-parameter Bessel scaling limit under indefinite avoidance conditioning.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bertoin, Counting the zeros of an elephant random walk](https://arxiv.org/pdf/2105.09569) establishes related first-return tail estimates in the diffusive regime.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Caravenna and Chaumont, An invariance principle for random walk bridges conditioned to stay positive, Hypothesis 2.1 and Theorem 2.4](https://arxiv.org/pdf/1204.6148) require independent identically distributed increments, excluding this elephant walk.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Murahara and Tokumitsu, Optimal Rates in Local and Central Limit Theorems for the Elephant Random Walk](https://arxiv.org/pdf/2610.35019) study unrestricted endpoint probabilities for fixed parameters. Their results do not directly supply the killed-path profiles required here.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Pitman and Yor, A guide to Brownian motion and related stochastic processes, §7.1](https://arxiv.org/pdf/1802.09679) confirms the standard excursion and three-dimensional Bessel bridge identity used in Section 7.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 9,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Signed reflection agrees at every split height for 9 parameters and six horizons.\nBoth square-increment moments agree exactly, including active sites near the reverse boundary.\nAll 800 randomized affine log-concavity checks passed."
+    },
+    {
+      "claim": "python3 verify/check_bridge.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Both bridge weightings, total mass and mixed fourth moments passed.\nGrid identities and interpolation bounds passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "a=2/5: all exact checks passed\na=1/2: all exact checks passed\na=3/5: all exact checks passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:41:04Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:44:48Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:55:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1.1 is sound for the stated Markov walk. The parity factor and the normalization of the two transformed chains give the claimed return constant. The path proof establishes tightness at both endpoints and identifies the full excursion law. The compact-uniform conclusions follow from the sequential argument. Section 8 correctly resolves the ambiguity in the original problem by showing that adjacent two-time laws alone do not determine the return constant. The abstract and introduction accurately describe the results in scholarly language.",
+  "calibration_summary": "Fresh searches found no prior proof of the combined theorem. [Bertoin (2022)](https://doi.org/10.1090/tran/8622) studies diffusive zeros and return tails. [Fang (2024)](https://doi.org/10.1214/24-ECP636) establishes the critical survival tail, which cannot simply be differenced to establish this local asymptotic. [Iba and Tokumitsu (2026)](https://arxiv.org/abs/2607.28728) obtain the forward conditioned Bessel limit at fixed parameters. [Murahara and Tokumitsu (2026)](https://arxiv.org/abs/2610.35019) obtain unrestricted local expansions. [Trinas (2026)](https://arxiv.org/abs/2611.01279) treats superdiffusive last returns. The new contribution is the two-sided critical-window analysis under exact first-return conditioning. Five candidate-journal benchmarks inform calibration. In Annals of Probability, [Qin (2025)](https://doi.org/10.1214/24-AOP1728) resolves a broader multidimensional recurrence problem, [Disertori, Merkl and Rolles (2025)](https://doi.org/10.1214/24-AOP1739) establish transience through substantial reinforced-process machinery, and [Kosenko (2026)](https://doi.org/10.1214/25-AOP1773) connects sharp passage estimates to singularity of hitting measures. [Cygan et al. (accepted 2026)](https://research.manchester.ac.uk/en/publications/stable-random-walks-in-cones/) provide an especially relevant comparison through harmonic functions, exit tails and conditional functional convergence across a broader class. In Applied Mathematics Letters, [Zhu and Feng (2024)](https://doi.org/10.1016/j.aml.2024.109064) study survival-conditioned diffusion laws and [Wei, Wang and Nane (2025)](https://doi.org/10.1016/j.aml.2025.109573) develop a probabilistic representation for general switching diffusions. This manuscript has a compelling exact result and an elegant proof, but its demonstrated generality falls below the typical L4 benchmark. My intrinsic assessment is strong L2 to borderline L3. The supplied unsaturated ladder contains no suitable specialist journal at those levels. The IMS primary is therefore a high-risk stretch, and the Elsevier backup is viable only after substantial compression to its [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). Neither is an ideal submission target under the imposed restrictions.",
+  "scope_audit": "The full asymptotic constant, critical window, conditional functional limit and compact-parameter uniformity are preserved. The sole qualification is the explicit Markov assumption. This is conventional for the elephant walk but logically stronger than prescribing adjacent conditional distributions alone. Section 8 honestly resolves that ambiguity with a counterexample changing the return constant by a factor of 172/175.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The host build reports one severe overfull box. Inspect the affected line in the PDF and adjust the break before sign-off."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The cited results are consistent with their uses in the text. I could not independently verify the two 2026 arXiv records. Check their identifiers and titles, and confirm the references to Theorems 1.4 and 1.9 of Iba and Tokumitsu."
+    }
+  ],
   "id": "elephant-walk-critical-excursion-window",
   "verify_scripts": [
     "audit_a_check.py",
