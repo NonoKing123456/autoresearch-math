@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Extremal sets for rainbow sum-free colorings with four to seven colors — AutoResearch</title>
-  <meta name="description" content="The rainbow Erd\H{o}s--Rothschild problem for Schur triples asks which subsets of $[n]=\{1,\ldots,n\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\le r\le7$ and all sufficiently large $n$. For $n">
+  <meta name="description" content="The rainbow Erdős–Rothschild problem for Schur triples asks which subsets of $[n]=\{1,\ldots,n\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\le r\le7$ and all sufficiently large $n$. For $n=2N$ ">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/rainbow-schur-small-r.html">
   <meta name="citation_title" content="Extremal sets for rainbow sum-free colorings with four to seven colors">
@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,7 +63,7 @@
     "solved open problem"
   ],
   "about": "Combinatorics & Graph Theory",
-  "abstract": "The rainbow Erd\\H{o}s--Rothschild problem for Schur triples asks which subsets of $[n]=\\{1,\\ldots,n\\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\\le r\\le7$ and all sufficiently large $n$. For $n=2N$ it is $[N-1,n]$, with $g(n,r)=r^N(3-2/r)^2$. For $n=2N+1$ and $5\\le r\\le7$ it is $[N,n]$, with $g(n,r)=r^{N+1}(3-2/r)$. For odd $n$ and $r=4$ it is $[n]$, with maximum $g([n],4)$, the number of admissible four-colorings of the full interval. This proves the sufficiently-large-$n$ form of a conjecture of Cheng, Jing, Li, Wang and Zhou. Their stability theorem reduces the problem to a few configurations. Near the upper interval, two matchings of Schur constraints form paths. A path counting bound gives geometric decay and reduces the sharp comparison and its equality cases to exact finite enumeration.",
+  "abstract": "The rainbow Erdős–Rothschild problem for Schur triples asks which subsets of $[n]=\\{1,\\ldots,n\\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\\le r\\le7$ and all sufficiently large $n$. For $n=2N$ it is $[N-1,n]$, with $g(n,r)=r^N(3-2/r)^2$. For $n=2N+1$ and $5\\le r\\le7$ it is $[N,n]$, with $g(n,r)=r^{N+1}(3-2/r)$. For odd $n$ and $r=4$ it is $[n]$, with maximum $g([n],4)$, the number of admissible four-colorings of the full interval. This proves the sufficiently-large-$n$ form of a conjecture of Cheng, Jing, Li, Wang and Zhou. Their stability theorem reduces the problem to a few configurations. Near the upper interval, two matchings of Schur constraints form paths. A path counting bound gives geometric decay and reduces the sharp comparison and its equality cases to exact finite enumeration.",
   "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
   "citation": [
     "https://doi.org/10.1016/j.disc.2007.08.071",
@@ -75,7 +76,8 @@
     "https://doi.org/10.1137/16M1098139",
     "https://doi.org/10.37236/8824",
     "https://doi.org/10.4064/aa8522-6-2017"
-  ]
+  ],
+  "isBasedOn": "doi:10.1016/j.jcta.2023.105769"
 }
   </script>
 </head>
@@ -84,55 +86,58 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Combinatorics &amp; Graph Theory</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25" data-zh="已解公开问题 · 已发布预印本 · 2026-11-25">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
     <h1 class="paper-h1">Extremal sets for rainbow sum-free colorings with four to seven colors</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/24520300" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24520300)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/24520300" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24520300)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24520300）">Read Full PDF on Zenodo (10.5281/zenodo.24520300)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
-      <p class="paper-abstract">The rainbow Erd\H{o}s--Rothschild problem for Schur triples asks which subsets of $[n]=\{1,\ldots,n\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\le r\le7$ and all sufficiently large $n$. For $n=2N$ it is $[N-1,n]$, with $g(n,r)=r^N(3-2/r)^2$. For $n=2N+1$ and $5\le r\le7$ it is $[N,n]$, with $g(n,r)=r^{N+1}(3-2/r)$. For odd $n$ and $r=4$ it is $[n]$, with maximum $g([n],4)$, the number of admissible four-colorings of the full interval. This proves the sufficiently-large-$n$ form of a conjecture of Cheng, Jing, Li, Wang and Zhou. Their stability theorem reduces the problem to a few configurations. Near the upper interval, two matchings of Schur constraints form paths. A path counting bound gives geometric decay and reduces the sharp comparison and its equality cases to exact finite enumeration.</p>
-      
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">The rainbow Erdős–Rothschild problem for Schur triples asks which subsets of $[n]=\{1,\ldots,n\}$ admit the most $r$-colorings in which no solution to $x+y=z$ has three distinct colors. We determine the unique maximizer for $4\le r\le7$ and all sufficiently large $n$. For $n=2N$ it is $[N-1,n]$, with $g(n,r)=r^N(3-2/r)^2$. For $n=2N+1$ and $5\le r\le7$ it is $[N,n]$, with $g(n,r)=r^{N+1}(3-2/r)$. For odd $n$ and $r=4$ it is $[n]$, with maximum $g([n],4)$, the number of admissible four-colorings of the full interval. This proves the sufficiently-large-$n$ form of a conjecture of Cheng, Jing, Li, Wang and Zhou. Their stability theorem reduces the problem to a few configurations. Near the upper interval, two matchings of Schur constraints form paths. A path counting bound gives geometric decay and reduces the sharp comparison and its equality cases to exact finite enumeration.</p>
+      <div class="meta-block"><h3 data-en="Source Problem Provenance" data-zh="原问题出处">Source Problem Provenance</h3><p>doi:10.1016/j.jcta.2023.105769</p></div>
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>European Journal of Combinatorics</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24520300</strong></div>
-        <div><span>MSC 2020</span><strong>—</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 10 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>European Journal of Combinatorics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24520300</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 10 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 10 篇文献">1 cold audit · 1 script · 10 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 3</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 3" data-zh="先例与归约核查：3 项">Prior Work Checked: 3</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The finite certificate would be insufficient if the two matchings formed a cycle or if a Schur triple could involve a vertex outside the two windows. For m&gt;n/3, every matching edge goes from below 2m to above 2m. An alternating walk shifts its lower endpoint by a fixed nonzero signed amount b−m every two steps, so a cycle cannot close. Every restricted triple has both summand offsets in [0,L] and sum offset in [1,L], with L=n−2m&lt;m. All other vertices are free, so deleting their holes contributes exactly through the normalization. Both scripts reproduced all 38 parameter cases, 154 hole patterns, and seven equality cases using integer and rational arithmetic. A separate enumeration using literal color labels reproduced both n=14 counts.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (3)</summary><ul class="dossier-list"><li><strong>[CHECKED] The dense four-color branch follows directly from the published estimate. For even n the dense upper bound is (6+o(1))2^n, below the interval&#x27;s (25/4)2^n. For odd n a proper dense subset has at most (3+o(1))2^n colorings, while two-color maps alone give [n] at least 6·2^n−8. <a href="https://arxiv.org/html/2005.14384v2#S1.SS3" target="_blank" rel="noopener">Cheng et al., Theorem 1.5</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] I found no classical shortcut to the full classification. The published one-vertex argument gives an excess multiplier (3r−2)^2/r^3 greater than one for all four target values of r. The standard operator-norm bound supplies decay once the two matchings are proved to form paths. The exact maxima and uniqueness still require the finite comparisons. <a href="https://arxiv.org/html/2005.14384v2#S5" target="_blank" rel="noopener">Cheng et al., Proposition 5.1 and §5</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] Disproving the printed even-n formula alone is elementary. At n=4 the two triples share vertices 1 and 3. Conditioning on whether their colors agree gives g([4],r)=r^3+4r(r−1), which exceeds the printed (3r−2)^2 by (r−1)(r−2)^2. The n=14 example separately shows a strict loss for the proposed interval even when that interval&#x27;s two triples share only one vertex. <a href="https://arxiv.org/html/2005.14384v2#S6" target="_blank" rel="noopener">Cheng et al., Conjecture 6.1</a></strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Integer enumeration of labelled colorings on restricted Schur triples generated from actual subsets. The checker propagates color constraints in vertex-degree order and counts the remaining independent vertices by a product. Fraction arithmetic certifies the scalar inequalities and both infinite tails beyond a fixed search rectangle. Each surviving hole pattern is realized on an integer interval, and the offset description shows that translating the two windows preserves its normalized count.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/verify/independent_check.py" target="_blank" rel="noopener">verify/independent_check.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The coloring counter agrees with exhaustive enumeration of all labelled maps on the test domain.</li><li><strong class="mono">[PASS]</strong> Theorem 1 gives the exact two coloring counts and their strict ordering.</li><li><strong class="mono">[PASS]</strong> The scalar bounds hold exactly, and the cutoffs exclude all excesses and hole counts beyond the search rectangle.</li><li><strong class="mono">[PASS]</strong> Every surviving hole placement satisfies its target bound. Equality occurs exactly at the seven stated interval cases, and the odd four-color maximum among survivors is 83/32.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Concise extremal combinatorics research paper. It proves the sufficiently-large-n version of all three parts of Cheng et al.’s Conjecture 6.1, including uniqueness for every r from 4 through 7, and gives an n=14, r=4 counterexample to the printed even-n statement. The threshold is existential. The published dense-set bound and stability theorem supply the global reduction. The new step uses two matchings and a path-counting bound to reduce the remaining comparison to 38 parameter cases and 154 hole patterns. The cold red team passed the result, and the supplied certificate reproduced those checks and the counterexample on rerun. <a href="https://arxiv.org/html/2005.14384v2#S6" target="_blank" rel="noopener">Source conjecture</a>.</li><li><strong>Verification Boundary:</strong> The verification takes the cited dense-set bound and stability theorem (Theorems 1.5 and 1.8) in the form stated in PROOF_NOTE.md. Their original statements and proofs were outside the supplied inputs.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (3)" data-zh="已核查先例与经典归约（3 项）">Prior Work &amp; Classical Reductions Checked (3)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The dense four-color branch follows directly from the published estimate. For even n the dense upper bound is (6+o(1))2^n, below the interval&#x27;s (25/4)2^n. For odd n a proper dense subset has at most (3+o(1))2^n colorings, while two-color maps alone give [n] at least 6·2^n−8. <a href="https://arxiv.org/html/2005.14384v2#S1.SS3" target="_blank" rel="noopener">Cheng et al., Theorem 1.5</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> I found no classical shortcut to the full classification. The published one-vertex argument gives an excess multiplier (3r−2)^2/r^3 greater than one for all four target values of r. The standard operator-norm bound supplies decay once the two matchings are proved to form paths. The exact maxima and uniqueness still require the finite comparisons. <a href="https://arxiv.org/html/2005.14384v2#S5" target="_blank" rel="noopener">Cheng et al., Proposition 5.1 and §5</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> Disproving the printed even-n formula alone is elementary. At n=4 the two triples share vertices 1 and 3. Conditioning on whether their colors agree gives g([4],r)=r^3+4r(r−1), which exceeds the printed (3r−2)^2 by (r−1)(r−2)^2. The n=14 example separately shows a strict loss for the proposed interval even when that interval&#x27;s two triples share only one vertex. <a href="https://arxiv.org/html/2005.14384v2#S6" target="_blank" rel="noopener">Cheng et al., Conjecture 6.1</a> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 4 checks)" data-zh="独立计算与符号验算（1 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Integer enumeration of labelled colorings on restricted Schur triples generated from actual subsets. The checker propagates color constraints in vertex-degree order and counts the remaining independent vertices by a product. Fraction arithmetic certifies the scalar inequalities and both infinite tails beyond a fixed search rectangle. Each surviving hole pattern is realized on an integer interval, and the offset description shows that translating the two windows preserves its normalized count.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/verify/independent_check.py" target="_blank" rel="noopener">verify/independent_check.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The coloring counter agrees with exhaustive enumeration of all labelled maps on the test domain.</li><li><strong class="mono">[PASS]</strong> Theorem 1 gives the exact two coloring counts and their strict ordering.</li><li><strong class="mono">[PASS]</strong> The scalar bounds hold exactly, and the cutoffs exclude all excesses and hole counts beyond the search rectangle.</li><li><strong class="mono">[PASS]</strong> Every surviving hole placement satisfies its target bound. Equality occurs exactly at the seven stated interval cases, and the odd four-color maximum among survivors is 83/32.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (2)" data-zh="模拟审稿意见、范围核查与注意事项（2 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Concise extremal combinatorics research paper. It proves the sufficiently-large-n version of all three parts of Cheng et al.’s Conjecture 6.1, including uniqueness for every r from 4 through 7, and gives an n=14, r=4 counterexample to the printed even-n statement. The threshold is existential. The published dense-set bound and stability theorem supply the global reduction. The new step uses two matchings and a path-counting bound to reduce the remaining comparison to 38 parameter cases and 154 hole patterns. The cold red team passed the result, and the supplied certificate reproduced those checks and the counterexample on rerun. <a href="https://arxiv.org/html/2005.14384v2#S6" target="_blank" rel="noopener">Source conjecture</a>.</li><li><strong>Verification Boundary:</strong> The verification takes the cited dense-set bound and stability theorem (Theorems 1.5 and 1.8) in the form stated in PROOF_NOTE.md. Their original statements and proofs were outside the supplied inputs.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_rainbow_schur_small_r,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_rainbow_schur_small_r,
   author = {Fang, Yiheng},
   title = {{Extremal sets for rainbow sum-free colorings with four to seven colors}},
   year = {2026},
@@ -142,14 +147,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (10)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/j.disc.2007.08.071" target="_blank" rel="noopener">10.1016/j.disc.2007.08.071</a></li><li><a href="https://doi.org/10.1016/j.ejc.2022.103547" target="_blank" rel="noopener">10.1016/j.ejc.2022.103547</a></li><li><a href="https://doi.org/10.1016/j.endm.2015.06.066" target="_blank" rel="noopener">10.1016/j.endm.2015.06.066</a></li><li><a href="https://doi.org/10.1016/j.jcta.2023.105769" target="_blank" rel="noopener">10.1016/j.jcta.2023.105769</a></li><li><a href="https://doi.org/10.1017/S0305004116001031" target="_blank" rel="noopener">10.1017/S0305004116001031</a></li><li><a href="https://doi.org/10.1093/imrn/rnw077" target="_blank" rel="noopener">10.1093/imrn/rnw077</a></li><li><a href="https://doi.org/10.1112/S0024610704005563" target="_blank" rel="noopener">10.1112/S0024610704005563</a></li><li><a href="https://doi.org/10.1137/16M1098139" target="_blank" rel="noopener">10.1137/16M1098139</a></li><li><a href="https://doi.org/10.37236/8824" target="_blank" rel="noopener">10.37236/8824</a></li><li><a href="https://doi.org/10.4064/aa8522-6-2017" target="_blank" rel="noopener">10.4064/aa8522-6-2017</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (10)" data-zh="引用文献 DOI（10 篇）">Cited Literature DOIs (10)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/j.disc.2007.08.071" target="_blank" rel="noopener">10.1016/j.disc.2007.08.071</a></li><li><a href="https://doi.org/10.1016/j.ejc.2022.103547" target="_blank" rel="noopener">10.1016/j.ejc.2022.103547</a></li><li><a href="https://doi.org/10.1016/j.endm.2015.06.066" target="_blank" rel="noopener">10.1016/j.endm.2015.06.066</a></li><li><a href="https://doi.org/10.1016/j.jcta.2023.105769" target="_blank" rel="noopener">10.1016/j.jcta.2023.105769</a></li><li><a href="https://doi.org/10.1017/S0305004116001031" target="_blank" rel="noopener">10.1017/S0305004116001031</a></li><li><a href="https://doi.org/10.1093/imrn/rnw077" target="_blank" rel="noopener">10.1093/imrn/rnw077</a></li><li><a href="https://doi.org/10.1112/S0024610704005563" target="_blank" rel="noopener">10.1112/S0024610704005563</a></li><li><a href="https://doi.org/10.1137/16M1098139" target="_blank" rel="noopener">10.1137/16M1098139</a></li><li><a href="https://doi.org/10.37236/8824" target="_blank" rel="noopener">10.37236/8824</a></li><li><a href="https://doi.org/10.4064/aa8522-6-2017" target="_blank" rel="noopener">10.4064/aa8522-6-2017</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -160,8 +165,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

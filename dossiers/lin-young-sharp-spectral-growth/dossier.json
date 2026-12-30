@@ -106,27 +106,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Minghua Lin, Conjecture 5.1 (2024). Pang reproduces the conjecture, and the substitution in the proof gives the stated factor (27/2)^(1/3). https://doi.org/10.1016/j.laa.2024.05.021",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Zhekai Pang, Theorem 2. The theorem gives a fixed real 3×3 counterexample at j=2 with exponents (3/2, 6, 6). https://arxiv.org/pdf/2607.11866#page=4",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Teng Zhang (2026). The zbMATH review confirms three-factor positive results and counterexamples. The accessible review omits the precise hypotheses and example exponents, so I could not independently confirm those two bibliographic details. The growth proof is self-contained. https://zbmath.org/08267207",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Minghua Lin (2024), [On some extensions of the Hua determinant inequality and a question of Poon](https://doi.org/10.1016/j.laa.2024.05.021), Conjecture 5.1.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -141,13 +120,20 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Teng Zhang (2026). The zbMATH review confirms three-factor positive results and counterexamples. The accessible review omits the precise hypotheses and example exponents, so I could not independently confirm those two bibliographic details. The growth proof is self-contained. https://zbmath.org/08267207",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Teng Zhang (2026), [Three-factor positive results and counterexamples for a conjectured Young-type inequality](https://doi.org/10.1016/j.laa.2026.07.014). Establishes special positive cases and counterexamples for different exponents.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 6,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

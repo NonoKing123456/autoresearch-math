@@ -108,7 +108,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Yushu Zheng, Theorems 1.1–1.2. Theorem 1.2 proves that permanent leadership probability tends to zero as p decreases to zero. It leaves the decay rate open. https://arxiv.org/pdf/2606.01881",
+      "candidate": "[Zheng (2026), Theorems 1.1–1.2](https://arxiv.org/pdf/2606.01881) establishes positivity, monotonicity, continuity and vanishing at zero, without the sharp asymptotic.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -122,20 +122,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Zheng (2026), Theorems 1.1–1.2](https://arxiv.org/pdf/2606.01881) establishes positivity, monotonicity, continuity and vanishing at zero, without the sharp asymptotic.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Baur and Bertoin (2017), Theorem 4](https://arxiv.org/pdf/1603.06564) establishes high-mutation extreme-size and Poisson exceedance results at a single observation size. These results do not resolve permanent leadership or its Brownian correction.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 4,
+  "reductions_ruled_out": 3,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

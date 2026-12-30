@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,7 +76,8 @@
     "https://doi.org/10.1016/j.jmaa.2022.126098",
     "https://doi.org/10.1090/coll/023",
     "https://doi.org/10.1093/imrn/rnaf281"
-  ]
+  ],
+  "isBasedOn": "doi:10.1093/imrn/rnaf281"
 }
   </script>
 </head>
@@ -84,55 +86,59 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Analysis &amp; Special Functions</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25" data-zh="已解公开问题 · 已发布预印本 · 2026-11-25">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
     <h1 class="paper-h1">Nonmonotonicity of Jacobi-weighted Chebyshev norms</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/24520155" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24520155)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/24520155" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24520155)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24520155）">Read Full PDF on Zenodo (10.5281/zenodo.24520155)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
       <p class="paper-abstract">The normalized Chebyshev norms for a Jacobi weight have a known large-degree limit. We prove that with one exponent on either side of one half the norms can rise strictly through the first five degrees and then fall below the fifth norm. This occurs throughout the strip $a=1/2-\varepsilon$, $b=1/2+\varepsilon-\eta\varepsilon^2/\log 2$ with $0&lt;\varepsilon\le 10^{-16}$ and $221/100\le\eta\le111/50$, and in its reflection. For all sufficiently large degrees the norm is strictly below the fifth. A separate rational box with center $(55/91,1/10)$ and coordinate radius $10^{-10}$ gives $W_1&lt;W_2&gt;W_3$ and refutes an earlier proposed decreasing cutoff. In the strip, the first-order height variation cancels. We compute the quadratic coefficient by trigonometric interpolation and bound the cubic remainder uniformly. Alternating samples and exact rational bounds certify the finite-degree comparisons, and Bernstein&#x27;s limit gives the later drop.</p>
-      
+      <div class="meta-block"><h3 data-en="Source Problem Provenance" data-zh="原问题出处">Source Problem Provenance</h3><p>doi:10.1093/imrn/rnaf281</p></div>
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Submitted</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>Proceedings of the American Mathematical Society</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24520155</strong></div>
-        <div><span>MSC 2020</span><strong>Primary 41A50. Secondary 41A17, 33C45</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 11 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Submitted" data-zh="已解决 · 已投稿">SOLVED · Submitted</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Proceedings of the American Mathematical Society</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24520155</strong></div>
+        <div><span data-en="MSC 2020" data-zh="MSC 2020 分类">MSC 2020</span><strong>Primary 41A50. Secondary 41A17, 33C45</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 11 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 11 篇文献">1 cold audit · 1 script · 11 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 2</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 2" data-zh="先例与归约核查：2 项">Prior Work Checked: 2</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The quantitative claim depends on resolving second-order differences uniformly as ε tends to zero. The stationary polynomial has degree m, so the m disjoint sign-changing brackets exhaust its roots. Alternating displaced samples give the matching lower bound. The resulting error in each consecutive difference is at most 4×10⁻⁶ ε², below the smallest certified quadratic margin ε²/6000. The supplied Fraction certificate passed, and an independent exact integration recurrence reproduced all four coefficient inequalities and the bound on B₆. The floating-point sweep supplies no proof evidence.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (2)</summary><ul class="dossier-list"><li><strong>[CHECKED] Bernstein’s limit gives the tail conclusion directly. Once W₅ &gt; L and Wₙ → L, take δ = (W₅ − L)/2 and choose M ≥ 6 so that |Wₙ − L| &lt; δ for every n ≥ M. Since W₁ &lt; W₂ and W_M &lt; W₅, the sequence has both a strict rise and a strict fall. The classical limit leaves the finite-degree signs to be proved. <a href="https://doi.org/10.1093/imrn/rnaf281" target="_blank" rel="noopener">Christiansen–Rubin, Theorem 1.4</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] The qualitative local result reduces to classical alternation and the implicit function theorem. Impose equal signed heights and stationarity at the m extrema of sin(mθ). At ε = 0, the height equations have an invertible block formed by the constant and discrete cosine columns, and the stationarity equations have diagonal node derivative −m². Differentiating twice gives the quadratic coefficient as the mean of k − h²/2 + D²/(2m²). The explicit radius 10⁻¹⁶ still requires a quantitative remainder bound and certified signs.</strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Exact rational interval arithmetic certified all five quadratic margins by two independent routes: polynomial interpolation from the weighted norm and midpoint quadrature from the defining integral. Exact arithmetic verified the remainder budget and strict signs throughout the strip. The proof in verify/DERIVATION.md establishes limsup W_n ≤ L by polynomial approximation, which gives the eventual strict drop because W_5 &gt; L.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/verify/check_substrip.py" target="_blank" rel="noopener">verify/check_substrip.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Direct interpolation certifies all four cross-differences below 441/200 and B_6 above 89/40.</li><li><strong class="mono">[PASS]</strong> Rational quadrature independently certifies the same five inequalities from the integral definition of B_m.</li><li><strong class="mono">[PASS]</strong> The two-sided norm expansion has a uniform remainder below 2·10^10 ε^3.</li><li><strong class="mono">[PASS]</strong> The mixed endpoint conditions hold, and all four successive norm gaps and W_5 − L are strictly positive throughout the stated strip.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (1)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> A short approximation-theory paper on two distinct failures of monotonicity for Jacobi-weighted Chebyshev norms. The audited theorem gives W₁ &lt; W₂ &lt; W₃ &lt; W₄ &lt; W₅ and Wₙ &lt; W₅ for all sufficiently large n on an explicit mixed-exponent strip with 0 &lt; ε ≤ 10⁻¹⁶, and on its reflection. The proof contribution is the second-order coefficient calculation and the uniform error bound that makes the strict signs certifiable. The qualitative perturbation uses classical alternation and the implicit function theorem. Bernstein’s limit supplies the tail. 预计 L2（Proceedings of the American Mathematical Society）/ 备选 L2（Journal of Approximation Theory，按与 Proceedings 最接近的档位映射）</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (2)" data-zh="已核查先例与经典归约（2 项）">Prior Work &amp; Classical Reductions Checked (2)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Bernstein’s limit gives the tail conclusion directly. Once W₅ &gt; L and Wₙ → L, take δ = (W₅ − L)/2 and choose M ≥ 6 so that |Wₙ − L| &lt; δ for every n ≥ M. Since W₁ &lt; W₂ and W_M &lt; W₅, the sequence has both a strict rise and a strict fall. The classical limit leaves the finite-degree signs to be proved. <a href="https://doi.org/10.1093/imrn/rnaf281" target="_blank" rel="noopener">Christiansen–Rubin, Theorem 1.4</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> The qualitative local result reduces to classical alternation and the implicit function theorem. Impose equal signed heights and stationarity at the m extrema of sin(mθ). At ε = 0, the height equations have an invertible block formed by the constant and discrete cosine columns, and the stationarity equations have diagonal node derivative −m². Differentiating twice gives the quadratic coefficient as the mean of k − h²/2 + D²/(2m²). The explicit radius 10⁻¹⁶ still requires a quantitative remainder bound and certified signs. <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 4 checks)" data-zh="独立计算与符号验算（1 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Exact rational interval arithmetic certified all five quadratic margins by two independent routes: polynomial interpolation from the weighted norm and midpoint quadrature from the defining integral. Exact arithmetic verified the remainder budget and strict signs throughout the strip. The proof in verify/DERIVATION.md establishes limsup W_n ≤ L by polynomial approximation, which gives the eventual strict drop because W_5 &gt; L.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/verify/check_substrip.py" target="_blank" rel="noopener">verify/check_substrip.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Direct interpolation certifies all four cross-differences below 441/200 and B_6 above 89/40.</li><li><strong class="mono">[PASS]</strong> Rational quadrature independently certifies the same five inequalities from the integral definition of B_m.</li><li><strong class="mono">[PASS]</strong> The two-sided norm expansion has a uniform remainder below 2·10^10 ε^3.</li><li><strong class="mono">[PASS]</strong> The mixed endpoint conditions hold, and all four successive norm gaps and W_5 − L are strictly positive throughout the stated strip.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (1)" data-zh="模拟审稿意见、范围核查与注意事项（1 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (1)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> A short approximation-theory paper on two distinct failures of monotonicity for Jacobi-weighted Chebyshev norms. The audited theorem gives W₁ &lt; W₂ &lt; W₃ &lt; W₄ &lt; W₅ and Wₙ &lt; W₅ for all sufficiently large n on an explicit mixed-exponent strip with 0 &lt; ε ≤ 10⁻¹⁶, and on its reflection. The proof contribution is the second-order coefficient calculation and the uniform error bound that makes the strict signs certifiable. The qualitative perturbation uses classical alternation and the implicit function theorem. Bernstein’s limit supplies the tail. 预计 L2（Proceedings of the American Mathematical Society）/ 备选 L2（Journal of Approximation Theory，按与 Proceedings 最接近的档位映射）</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/jacobi-widom-monotonicity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_jacobi_widom_monotonicity,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_jacobi_widom_monotonicity,
   author = {Fang, Yiheng},
   title = {{Nonmonotonicity of Jacobi-weighted Chebyshev norms}},
   year = {2026},
@@ -142,14 +148,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (10)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-1-4613-0201-8_7" target="_blank" rel="noopener">10.1007/978-1-4613-0201-8_7</a></li><li><a href="https://doi.org/10.1007/978-3-662-03329-6" target="_blank" rel="noopener">10.1007/978-3-662-03329-6</a></li><li><a href="https://doi.org/10.1007/s00222-016-0689-x" target="_blank" rel="noopener">10.1007/s00222-016-0689-x</a></li><li><a href="https://doi.org/10.1007/s00365-025-09717-4" target="_blank" rel="noopener">10.1007/s00365-025-09717-4</a></li><li><a href="https://doi.org/10.1007/s11118-013-9357-6" target="_blank" rel="noopener">10.1007/s11118-013-9357-6</a></li><li><a href="https://doi.org/10.1007/s11139-021-00500-0" target="_blank" rel="noopener">10.1007/s11139-021-00500-0</a></li><li><a href="https://doi.org/10.1016/0001-8708(69)90005-X" target="_blank" rel="noopener">10.1016/0001-8708(69)90005-X</a></li><li><a href="https://doi.org/10.1016/j.jmaa.2022.126098" target="_blank" rel="noopener">10.1016/j.jmaa.2022.126098</a></li><li><a href="https://doi.org/10.1090/coll/023" target="_blank" rel="noopener">10.1090/coll/023</a></li><li><a href="https://doi.org/10.1093/imrn/rnaf281" target="_blank" rel="noopener">10.1093/imrn/rnaf281</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (10)" data-zh="引用文献 DOI（10 篇）">Cited Literature DOIs (10)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-1-4613-0201-8_7" target="_blank" rel="noopener">10.1007/978-1-4613-0201-8_7</a></li><li><a href="https://doi.org/10.1007/978-3-662-03329-6" target="_blank" rel="noopener">10.1007/978-3-662-03329-6</a></li><li><a href="https://doi.org/10.1007/s00222-016-0689-x" target="_blank" rel="noopener">10.1007/s00222-016-0689-x</a></li><li><a href="https://doi.org/10.1007/s00365-025-09717-4" target="_blank" rel="noopener">10.1007/s00365-025-09717-4</a></li><li><a href="https://doi.org/10.1007/s11118-013-9357-6" target="_blank" rel="noopener">10.1007/s11118-013-9357-6</a></li><li><a href="https://doi.org/10.1007/s11139-021-00500-0" target="_blank" rel="noopener">10.1007/s11139-021-00500-0</a></li><li><a href="https://doi.org/10.1016/0001-8708(69)90005-X" target="_blank" rel="noopener">10.1016/0001-8708(69)90005-X</a></li><li><a href="https://doi.org/10.1016/j.jmaa.2022.126098" target="_blank" rel="noopener">10.1016/j.jmaa.2022.126098</a></li><li><a href="https://doi.org/10.1090/coll/023" target="_blank" rel="noopener">10.1090/coll/023</a></li><li><a href="https://doi.org/10.1093/imrn/rnaf281" target="_blank" rel="noopener">10.1093/imrn/rnaf281</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -160,8 +166,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

@@ -119,7 +119,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Firman, Gutowski, Kryven, Okada and Wolff, Lemmas 6 and 7, establish related bounded-piercing triangulation results. https://arxiv.org/pdf/2408.04264",
+      "candidate": "[Firman et al., Bounding the Treewidth of Outer k-Planar Graphs via Triangulations, Lemmas 6–7](https://arxiv.org/pdf/2408.04264) establishes related bounded-piercing triangulation results.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -140,20 +140,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Firman et al., Bounding the Treewidth of Outer k-Planar Graphs via Triangulations, Lemmas 6–7](https://arxiv.org/pdf/2408.04264) establishes related bounded-piercing triangulation results.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Pfister, On the maximum number of edges of outer k-planar graphs](https://arxiv.org/abs/2505.24490) gives general density bounds without resolving the sharp k=5 case.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 6,
+  "reductions_ruled_out": 5,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

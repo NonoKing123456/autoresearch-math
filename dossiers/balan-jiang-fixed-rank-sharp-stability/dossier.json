@@ -139,7 +139,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Gardner, Kiderlen and Milanfar, Proposition 9.2, gives a bounded-Lipschitz stability estimate with exponent strictly below 2/(r(r+4)) from spherical L² data. https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36",
+      "candidate": "[Gardner, Kiderlen and Milanfar, Proposition 9.2](https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36) establish a related stability estimate using spherical L² data.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -167,13 +167,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Gardner, Kiderlen and Milanfar, Proposition 9.2](https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36) establish a related stability estimate using spherical L² data.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Intersection and proximity of processes of flats, proof of Theorem 3.3](https://arxiv.org/pdf/1406.3999#page=10) derives bounded-Lipschitz control from uniform cosine-transform data, with different hypotheses and exponents.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -187,7 +180,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 11,
+  "reductions_ruled_out": 10,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

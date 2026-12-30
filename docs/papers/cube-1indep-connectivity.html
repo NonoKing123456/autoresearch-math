@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,7 +64,7 @@
     "solved open problem"
   ],
   "about": "Probability & Statistics",
-  "abstract": "Connectivity probabilities on small cubes provide quantitative input for dependent percolation in high dimensions. We study bond laws on the three-dimensional cube for which edge states on vertex-disjoint sets are independent. When every edge has open probability at least $0.5828$, $0.5829$, or $0.5830$, respectively, we prove connectivity probabilities of at least $0.04906$, $0.04919$, or $0.04930$. The first bound lowers the known upper bounds for both the hypercube giant-component threshold and the limiting lattice percolation threshold from $0.5847$ to $0.5828$. For laws whose closed edges always form a cut, we determine when independent vertex signs, with edges open on agreement, minimize connectivity. With edge marginals at least $p$, the signs law is the unique minimizer for $p>(1+\\tan^2(\\pi/16))/2$, attaining $\\theta^8+(1-\\theta)^8$ for $\\theta=(1+\\sqrt{2p-1})/2$. Above one half through the cutoff, a complemented Red--Blue law gives strictly smaller connectivity. The numerical bounds use exact rational certificates for linear relaxations of moment products. The sharp cutoff follows from factorization of spin moments along vertex-disjoint paths and nonnegativity of the resulting signing probabilities.",
+  "abstract": "Connectivity probabilities on small cubes provide quantitative input for dependent percolation in high dimensions. We study bond laws on the three-dimensional cube for which edge states on vertex-disjoint sets are independent. When every edge has open probability at least $0.5828$, $0.5829$, or $0.5830$, respectively, we prove connectivity probabilities of at least $0.04906$, $0.04919$, or $0.04930$. The first bound lowers the known upper bounds for both the hypercube giant-component threshold and the limiting lattice percolation threshold from $0.5847$ to $0.5828$. For laws whose closed edges always form a cut, we determine when independent vertex signs, with edges open on agreement, minimize connectivity. With edge marginals at least $p$, the signs law is the unique minimizer for $p>(1+\\tan^2(\\pi/16))/2$, attaining $\\theta^8+(1-\\theta)^8$ for $\\theta=(1+\\sqrt{2p-1})/2$. Above one half through the cutoff, a complemented Red–Blue law gives strictly smaller connectivity. The numerical bounds use exact rational certificates for linear relaxations of moment products. The sharp cutoff follows from factorization of spin moments along vertex-disjoint paths and nonnegativity of the resulting signing probabilities.",
   "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
   "citation": [
     "https://doi.org/10.1002/rsa.20064",
@@ -73,7 +74,8 @@
     "https://doi.org/10.1017/S0963548311000538",
     "https://doi.org/10.1214/25-EJP1341",
     "https://doi.org/10.1214/aop/1024404279"
-  ]
+  ],
+  "isBasedOn": "doi:10.1214/25-EJP1341"
 }
   </script>
 </head>
@@ -82,55 +84,59 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Probability &amp; Statistics</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-26</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Probability &amp; Statistics">Probability &amp; Statistics</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-26" data-zh="已解公开问题 · 已发布预印本 · 2026-11-26">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-26</p>
     <h1 class="paper-h1">Connectivity in 1-independent bond percolation on the three-dimensional cube</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/24548165" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24548165)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/24548165" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24548165)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24548165）">Read Full PDF on Zenodo (10.5281/zenodo.24548165)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
-      <p class="paper-abstract">Connectivity probabilities on small cubes provide quantitative input for dependent percolation in high dimensions. We study bond laws on the three-dimensional cube for which edge states on vertex-disjoint sets are independent. When every edge has open probability at least $0.5828$, $0.5829$, or $0.5830$, respectively, we prove connectivity probabilities of at least $0.04906$, $0.04919$, or $0.04930$. The first bound lowers the known upper bounds for both the hypercube giant-component threshold and the limiting lattice percolation threshold from $0.5847$ to $0.5828$. For laws whose closed edges always form a cut, we determine when independent vertex signs, with edges open on agreement, minimize connectivity. With edge marginals at least $p$, the signs law is the unique minimizer for $p&gt;(1+\tan^2(\pi/16))/2$, attaining $\theta^8+(1-\theta)^8$ for $\theta=(1+\sqrt{2p-1})/2$. Above one half through the cutoff, a complemented Red--Blue law gives strictly smaller connectivity. The numerical bounds use exact rational certificates for linear relaxations of moment products. The sharp cutoff follows from factorization of spin moments along vertex-disjoint paths and nonnegativity of the resulting signing probabilities.</p>
-      
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Connectivity probabilities on small cubes provide quantitative input for dependent percolation in high dimensions. We study bond laws on the three-dimensional cube for which edge states on vertex-disjoint sets are independent. When every edge has open probability at least $0.5828$, $0.5829$, or $0.5830$, respectively, we prove connectivity probabilities of at least $0.04906$, $0.04919$, or $0.04930$. The first bound lowers the known upper bounds for both the hypercube giant-component threshold and the limiting lattice percolation threshold from $0.5847$ to $0.5828$. For laws whose closed edges always form a cut, we determine when independent vertex signs, with edges open on agreement, minimize connectivity. With edge marginals at least $p$, the signs law is the unique minimizer for $p&gt;(1+\tan^2(\pi/16))/2$, attaining $\theta^8+(1-\theta)^8$ for $\theta=(1+\sqrt{2p-1})/2$. Above one half through the cutoff, a complemented Red–Blue law gives strictly smaller connectivity. The numerical bounds use exact rational certificates for linear relaxations of moment products. The sharp cutoff follows from factorization of spin moments along vertex-disjoint paths and nonnegativity of the resulting signing probabilities.</p>
+      <div class="meta-block"><h3 data-en="Source Problem Provenance" data-zh="原问题出处">Source Problem Provenance</h3><p>doi:10.1214/25-EJP1341</p></div>
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Submitted</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>Journal of Theoretical Probability</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24548165</strong></div>
-        <div><span>MSC 2020</span><strong>60K35, 82B43, 05C80</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 7 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Submitted" data-zh="已解决 · 已投稿">SOLVED · Submitted</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Theoretical Probability</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24548165</strong></div>
+        <div><span data-en="MSC 2020" data-zh="MSC 2020 分类">MSC 2020</span><strong>60K35, 82B43, 05C80</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 7 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 7 篇文献">1 cold audit · 1 script · 7 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 3</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 3" data-zh="先例与归约核查：3 项">Prior Work Checked: 3</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The sharp conclusion depends on a support restriction with no available reduction from unrestricted laws. At p = 0.5828, the unrestricted certificate gives 0.04906 while the signs value is about 0.06003. The numerical and structural results therefore leave unrestricted signs optimality undecided. Both supplied verifiers completed successfully. The stored certificates passed all 33 interval checks using exact arithmetic, and the independent checker regenerated multipliers and verified them with exact residual corrections.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (3)</summary><ul class="dossier-list"><li><strong>[CHECKED] The two asymptotic bounds are direct corollaries of published renormalization theorems. Set k = 3, p = 1457/2500, and P = 2453/50000. With a = 16181/10000, exact arithmetic gives P − a(1−p)^4 = 15217155313019/390625000000000000 &gt; 0 and (2a−1)^2 − 5 = 14761/25000000 &gt; 0. Since 2a−1 &gt; 0, the required strict inequality follows. The finite Q3 bound supplies the new input. <a href="https://arxiv.org/html/2206.12335v2#S1" target="_blank" rel="noopener">Theorems 1.7 and 1.9</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] Theorem 1 adds standard McCormick envelopes and interval splitting to the published LP. I independently thinned the exact primal witness from p = 0.583 to p = 0.5828 and checked all equalities of the published LP. Its connectivity is below 0.043951, so that LP alone cannot certify the claimed 0.04906 floor. <a href="https://arxiv.org/html/2206.12335v2#S3.SS1" target="_blank" rel="noopener">Published Q3 LP</a>, <a href="https://doi.org/10.1007/BF01580665" target="_blank" rel="noopener">McCormick&#x27;s original paper</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] The existence of a disjoint-path pairing for every even vertex set has a short direct proof. List the selected vertices around the Hamiltonian cycle 0, 1, 3, 2, 6, 7, 5, 4, 0 and pair successive selected vertices in order. The connecting arcs are vertex-disjoint. This removes that enumeration from Theorem 2. The prescribed four-vertex comparisons and the positivity argument for the complex factorization still carry the cutoff result. I found no classical reduction for either finite theorem in full.</strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Reconstructed the cube and its moment constraints from the definitions. SciPy proposed dual multipliers, and integer arithmetic certified every interval bound by checking the residual on all 2,112 orbit columns. Exhaustive routing and exact polynomial arithmetic checked the finite claims in Theorem 2. The sharp minimization result applies to cut-supported laws.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/verify/check.py" target="_blank" rel="noopener">verify/check.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Theorem 1 holds at all three stated values of p. The 33 cases cover the full path-moment ranges.</li><li><strong class="mono">[PASS]</strong> Every disjoint-path pairing required by the spin-moment argument in Theorem 2 exists.</li><li><strong class="mono">[PASS]</strong> Theorem 2&#x27;s cutoff construction has nonnegative normalized masses through the cutoff, common edge marginal p, 1-independence, and strictly lower connectivity than the signs law for p &gt; 1/2 through the cutoff.</li><li><strong class="mono">[PASS]</strong> The p=1457/2500 connectivity floor satisfies the strict numerical threshold invoked in the corollary.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (3)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Compact specialist probability paper. The sharp cutoff and unique signs-law minimizer for cut-supported laws on Q3 supply the main structural result. Three exact connectivity bounds for unrestricted 1-independent laws supply a separate contribution, lowering two published high-dimensional threshold bounds from 0.5847 to 0.5828. The unrestricted signs conjecture remains open. 预计 L2（Journal of Theoretical Probability）/ 备选 L2（Electronic Journal of Probability）</li><li><strong>Verification Boundary:</strong> The corollary&#x27;s published renormalization hypotheses and prior 0.5847 bounds were taken as cited premises. Their source statements and proofs were outside the permitted input.</li><li><strong>Caveat [MINOR] (PROOF_NOTE.md, §2, corollary):</strong> The pointer to §5 for the published 0.5847 bounds is incorrect. The lattice bound is Theorem 2 in the Oxford author copy, and the giant-component bound follows from Theorem 7 and Lemma 6 in §1. [Oxford author copy](https://people.maths.ox.ac.uk/scott/Papers/1independent.pdf#page=3)</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (3)" data-zh="已核查先例与经典归约（3 项）">Prior Work &amp; Classical Reductions Checked (3)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The two asymptotic bounds are direct corollaries of published renormalization theorems. Set k = 3, p = 1457/2500, and P = 2453/50000. With a = 16181/10000, exact arithmetic gives P − a(1−p)^4 = 15217155313019/390625000000000000 &gt; 0 and (2a−1)^2 − 5 = 14761/25000000 &gt; 0. Since 2a−1 &gt; 0, the required strict inequality follows. The finite Q3 bound supplies the new input. <a href="https://arxiv.org/html/2206.12335v2#S1" target="_blank" rel="noopener">Theorems 1.7 and 1.9</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> Theorem 1 adds standard McCormick envelopes and interval splitting to the published LP. I independently thinned the exact primal witness from p = 0.583 to p = 0.5828 and checked all equalities of the published LP. Its connectivity is below 0.043951, so that LP alone cannot certify the claimed 0.04906 floor. <a href="https://arxiv.org/html/2206.12335v2#S3.SS1" target="_blank" rel="noopener">Published Q3 LP</a>, <a href="https://doi.org/10.1007/BF01580665" target="_blank" rel="noopener">McCormick&#x27;s original paper</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> The existence of a disjoint-path pairing for every even vertex set has a short direct proof. List the selected vertices around the Hamiltonian cycle 0, 1, 3, 2, 6, 7, 5, 4, 0 and pair successive selected vertices in order. The connecting arcs are vertex-disjoint. This removes that enumeration from Theorem 2. The prescribed four-vertex comparisons and the positivity argument for the complex factorization still carry the cutoff result. I found no classical reduction for either finite theorem in full. <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 4 checks)" data-zh="独立计算与符号验算（1 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Reconstructed the cube and its moment constraints from the definitions. SciPy proposed dual multipliers, and integer arithmetic certified every interval bound by checking the residual on all 2,112 orbit columns. Exhaustive routing and exact polynomial arithmetic checked the finite claims in Theorem 2. The sharp minimization result applies to cut-supported laws.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/verify/check.py" target="_blank" rel="noopener">verify/check.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Theorem 1 holds at all three stated values of p. The 33 cases cover the full path-moment ranges.</li><li><strong class="mono">[PASS]</strong> Every disjoint-path pairing required by the spin-moment argument in Theorem 2 exists.</li><li><strong class="mono">[PASS]</strong> Theorem 2&#x27;s cutoff construction has nonnegative normalized masses through the cutoff, common edge marginal p, 1-independence, and strictly lower connectivity than the signs law for p &gt; 1/2 through the cutoff.</li><li><strong class="mono">[PASS]</strong> The p=1457/2500 connectivity floor satisfies the strict numerical threshold invoked in the corollary.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (3)" data-zh="模拟审稿意见、范围核查与注意事项（3 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (3)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Compact specialist probability paper. The sharp cutoff and unique signs-law minimizer for cut-supported laws on Q3 supply the main structural result. Three exact connectivity bounds for unrestricted 1-independent laws supply a separate contribution, lowering two published high-dimensional threshold bounds from 0.5847 to 0.5828. The unrestricted signs conjecture remains open. 预计 L2（Journal of Theoretical Probability）/ 备选 L2（Electronic Journal of Probability）</li><li><strong>Verification Boundary:</strong> The corollary&#x27;s published renormalization hypotheses and prior 0.5847 bounds were taken as cited premises. Their source statements and proofs were outside the permitted input.</li><li><strong>Caveat [MINOR] (PROOF_NOTE.md, §2, corollary):</strong> The pointer to §5 for the published 0.5847 bounds is incorrect. The lattice bound is Theorem 2 in the Oxford author copy, and the giant-component bound follows from Theorem 7 and Lemma 6 in §1. <a href="https://people.maths.ox.ac.uk/scott/Papers/1independent.pdf#page=3" target="_blank" rel="noopener">Oxford author copy</a></li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cube-1indep-connectivity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_cube_1indep_connectivity,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_cube_1indep_connectivity,
   author = {Fang, Yiheng},
   title = {{Connectivity in 1-independent bond percolation on the three-dimensional cube}},
   year = {2026},
@@ -140,14 +146,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (7)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/rsa.20064" target="_blank" rel="noopener">10.1002/rsa.20064</a></li><li><a href="https://doi.org/10.1002/rsa.20972" target="_blank" rel="noopener">10.1002/rsa.20972</a></li><li><a href="https://doi.org/10.1007/BF01580665" target="_blank" rel="noopener">10.1007/BF01580665</a></li><li><a href="https://doi.org/10.1017/CBO9781139167383" target="_blank" rel="noopener">10.1017/CBO9781139167383</a></li><li><a href="https://doi.org/10.1017/S0963548311000538" target="_blank" rel="noopener">10.1017/S0963548311000538</a></li><li><a href="https://doi.org/10.1214/25-EJP1341" target="_blank" rel="noopener">10.1214/25-EJP1341</a></li><li><a href="https://doi.org/10.1214/aop/1024404279" target="_blank" rel="noopener">10.1214/aop/1024404279</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (7)" data-zh="引用文献 DOI（7 篇）">Cited Literature DOIs (7)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/rsa.20064" target="_blank" rel="noopener">10.1002/rsa.20064</a></li><li><a href="https://doi.org/10.1002/rsa.20972" target="_blank" rel="noopener">10.1002/rsa.20972</a></li><li><a href="https://doi.org/10.1007/BF01580665" target="_blank" rel="noopener">10.1007/BF01580665</a></li><li><a href="https://doi.org/10.1017/CBO9781139167383" target="_blank" rel="noopener">10.1017/CBO9781139167383</a></li><li><a href="https://doi.org/10.1017/S0963548311000538" target="_blank" rel="noopener">10.1017/S0963548311000538</a></li><li><a href="https://doi.org/10.1214/25-EJP1341" target="_blank" rel="noopener">10.1214/25-EJP1341</a></li><li><a href="https://doi.org/10.1214/aop/1024404279" target="_blank" rel="noopener">10.1214/aop/1024404279</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -158,8 +164,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

@@ -139,7 +139,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Casazza, Fickus, Heinecke, Wang and Zhou give the spectral tetris construction used in Lemma 6. https://arxiv.org/abs/1108.4061",
+      "candidate": "[Spectral Tetris Fusion Frame Constructions (2011)](https://arxiv.org/abs/1108.4061) supplies the construction technique used in Lemma 6.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -171,16 +171,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Spectral Tetris Fusion Frame Constructions (2011)](https://arxiv.org/abs/1108.4061) supplies the construction technique used in Lemma 6.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 10,
+  "reductions_ruled_out": 9,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

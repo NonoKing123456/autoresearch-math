@@ -10,7 +10,7 @@
   "redteam_count": 1,
   "reductions_ruled_out": 2,
   "verify_verdict": "PASS",
-  "verify_method": "Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/D:/WorkSpace/Research/verify/VERIFICATION.md).",
+  "verify_method": "Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/verify/VERIFICATION.md).",
   "verify_independence": "Read only PROOF_NOTE.md as source input. No author code, certificates, or adjacency lists were opened, imported, or copied.",
   "verify_coverage_gaps": [
     "Global completeness of the obstruction list uses the published total of 49 stated in the proof note. The independent enumeration established minimality and distinctness for all 49 classes through order six. The published global count was taken as a premise."

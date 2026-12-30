@@ -122,7 +122,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Lo and Wade (2019), On the centre of mass of a random walk. Theorems 1.5–1.6 give the cited recurrence and transience results and leave the general criterion open. https://arxiv.org/pdf/1708.04470",
+      "candidate": "[Lo and Wade (2019), On the centre of mass of a random walk](https://arxiv.org/pdf/1708.04470). Theorems 1.5–1.6 cover integrable symmetric increments and certain lattice stable laws of index below one. The general recurrence criterion is explicitly identified as open.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -136,7 +136,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Basrak and Planinić, A note on vague convergence of measures. Section 4 supports the Laplace-functional criterion used in the proof. https://arxiv.org/pdf/1803.07024",
+      "candidate": "[Basrak and Planinić, A note on vague convergence of measures](https://arxiv.org/pdf/1803.07024). Section 4 supports the Laplace-functional convergence criterion used in the proof.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -144,13 +144,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Grill (1988), On the average of a random walk](https://ideas.repec.org/a/eee/stapro/v6y1988i5p357-361.html). Establishes lower-envelope results for simple random walks.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Lo and Wade (2019), On the centre of mass of a random walk](https://arxiv.org/pdf/1708.04470). Theorems 1.5–1.6 cover integrable symmetric increments and certain lattice stable laws of index below one. The general recurrence criterion is explicitly identified as open.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -168,16 +161,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Basrak and Planinić, A note on vague convergence of measures](https://arxiv.org/pdf/1803.07024). Section 4 supports the Laplace-functional convergence criterion used in the proof.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 7,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

@@ -128,28 +128,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Lippner and Ortiz San Miguel, Appendix A, Proposition A.1 and p. 16. They identify H as their best degree-five construction and explicitly leave its optimality open. https://arxiv.org/pdf/2601.20988#page=16",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Davey, Hurley, de Joannis de Verclos, Kang and Volec, Theorem 1.5. Their sharp bound of 12|V(G)| assumes triangle-freeness, which excludes H. https://arxiv.org/pdf/2607.12461#page=2",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Lippner and Ortiz San Miguel, Maximizing subgraph counts in regular graphs (2026), Appendix A](https://arxiv.org/pdf/2601.20988#page=16) explicitly leave degree five unresolved and identify H as their best construction.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Cambie, de Joannis de Verclos and Kang, Regular Turán numbers and some Gan–Loh–Sudakov-type problems, Question 24 and Proposition 25](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22857) address the broader problem and a different parameter range.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -160,9 +139,16 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Cambie, de Joannis de Verclos and Kang, Regular Turán numbers and some Gan–Loh–Sudakov-type problems, Question 24 and Proposition 25](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22857) address the broader problem and a different parameter range.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 6,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

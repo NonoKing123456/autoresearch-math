@@ -190,14 +190,14 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Kaufman and Meisel, Theorem 2(ii), proves the transient threshold equivalent. Equation (14) also implies the sharp planar upper bound on 1−ρ_c. https://arxiv.org/pdf/2512.00720v1",
+      "candidate": "[Kaufman and Meisel, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2512.00720v1) establish the transient asymptotic and a one-sided planar order bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Levine and Liang, Theorem 1 and Lemma 6, establish the filled-start stationary sampler and uniqueness under uniform driving. https://arxiv.org/pdf/2110.14008v3",
+      "candidate": "[Levine and Liang, Theorem 1 and Lemma 6](https://arxiv.org/pdf/2110.14008v3) establish exact stationary sampling and uniqueness.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -225,20 +225,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Kaufman and Meisel, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2512.00720v1) establish the transient asymptotic and a one-sided planar order bound.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Levine and Liang, Theorem 1 and Lemma 6](https://arxiv.org/pdf/2110.14008v3) establish exact stationary sampling and uniqueness.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Junge, Kaufman and Meisel, Lemma 10](https://arxiv.org/pdf/2509.10616) establish the finite-set filling comparison underlying F.2.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -259,7 +245,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 10,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -304,5 +290,5 @@
     "finite_chain.py"
   ],
   "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-arw-stationary-density-cubes-738354111077/VERIFICATION_DOSSIER.md",
-  "redteam_count": 9
+  "redteam_count": 4
 }

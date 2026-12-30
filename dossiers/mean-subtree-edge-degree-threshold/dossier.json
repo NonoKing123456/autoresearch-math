@@ -109,7 +109,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Cameron and Mol established counterexamples to unrestricted edge monotonicity. https://arxiv.org/abs/1911.05794",
+      "candidate": "[Cameron and Mol, On the Mean Subtree Order of Graphs Under Edge Addition](https://arxiv.org/abs/1911.05794) establishes unrestricted counterexamples.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -131,13 +131,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Schubr, edition 5, Theorem 4 and Remark 4.10, give the closest prior gain estimate. Its error has the same order as its leading term for complement degree proportional to n, leaving the sharp threshold open. https://research.luminaryoddities.org/LO-2026-0204/v/5/files/cameron_mol_edge_addition_conjecture_complete_bipartite_near_complete_graphs_ed5.pdf",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Cameron and Mol, On the Mean Subtree Order of Graphs Under Edge Addition](https://arxiv.org/abs/1911.05794) establishes unrestricted counterexamples.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -171,7 +164,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

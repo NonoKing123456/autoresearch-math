@@ -12,7 +12,47 @@
   const paperUsd = (p) => usd(p.uncached_tokens, p.cached_tokens, p.output_tokens);
   const costStd = usd(UE.standard.median_uncached, UE.standard.median_cached, UE.standard.median_output);
   const costHigh = usd(UE.high.median_uncached, UE.high.median_cached, UE.high.median_output);
-  const hrs = (min) => (min >= 60 ? (min / 60).toFixed(1) + " h" : Math.round(min) + " min");
+  const hrs = (min, isZh) => {
+    if (min == null) return "";
+    if (isZh) return min >= 60 ? (min / 60).toFixed(1) + " 小时" : Math.round(min) + " 分钟";
+    return min >= 60 ? (min / 60).toFixed(1) + " h" : Math.round(min) + " min";
+  };
+  const pl = (n, s, p) => `${n} ${n === 1 ? s : p || s + "s"}`;
+
+  const ROLE_LABELS = {
+    en: {
+      scout_high: "Literature triage & scoping",
+      speedtest: "1-hour feasibility check",
+      prove: "Proof derivation",
+      weigh: "Result weight assessment",
+      verify: "Independent code verification",
+      redteam: "Cold red-team #1",
+      redteam2: "Cross-model red-team #2",
+      calibrate: "Journal benchmark calibration",
+      referee: "Pre-draft mock referee",
+      draft: "LaTeX manuscript drafting",
+      referee_draft: "Post-draft mock referee",
+    },
+    zh: {
+      scout_high: "高阶选题与文献查重",
+      speedtest: "1 小时可行性速测",
+      prove: "核心证明推导",
+      weigh: "分量评估",
+      verify: "独立代码验算",
+      redteam: "冷红队一审",
+      redteam2: "异构模型冷审二审",
+      calibrate: "真论文定级校准",
+      referee: "稿前模拟审稿",
+      draft: "LaTeX 论文成稿",
+      referee_draft: "稿后模拟终审",
+    },
+  };
+  const REF_ZH = {
+    ACCEPT: "建议接收",
+    MINOR_REVISION: "小修",
+    MAJOR_REVISION: "大修（见注）",
+    REVISED_AND_SUBMITTED: "修订后已投稿",
+  };
 
   const F = Object.fromEntries(DATA.funnel.map((f) => [f.stage, f.count]));
   const ROLE = Object.fromEntries(DATA.role_stats.map((r) => [r.role, r]));
@@ -28,7 +68,7 @@
     {
       id: "harary-kainen-schwenk-toroidal-grid-crossing",
       badge_en: "L4 · TOP-TIER SPRINT · ACCEPT",
-      badge_zh: "L4 · 高刊冲刺 · ACCEPT",
+      badge_zh: "L4 · 高刊冲刺 · 审稿建议接收",
       en: "Resolves the 1973 Harary–Kainen–Schwenk conjecture: proves the crossing number of every toroidal grid $C_m \\times C_n$ ($3 \\le m \\le n$) is exactly $(m-2)n$.",
       zh: "解决 1973 年 Harary–Kainen–Schwenk 公开猜想：证明任意环面网格图 $C_m \\times C_n$（$3 \\le m \\le n$）的平面交叉数精确等于 $(m-2)n$。",
     },
@@ -46,7 +86,7 @@
     {
       id: "saint-venant-sharp-planar-asymptotics",
       badge_en: "L4 · CPAM · ACCEPT",
-      badge_zh: "L4 · CPAM · ACCEPT",
+      badge_zh: "L4 · CPAM · 审稿建议接收",
       en: "Determines the sharp asymptotic quadratic constant $\\pi^2 / (4\\pi + 8\\log 2 - \\pi^2)$ in the planar Saint-Venant torsional rigidity inequality near the disk—strictly below the ellipse value $\\pi^2/8$.",
       zh: "精确求出平面 Saint-Venant 扭转刚度不等式在圆盘邻域的最优二次稳定系数 $\\pi^2 / (4\\pi + 8\\log 2 - \\pi^2)$，严格小于椭圆值 $\\pi^2/8$。",
     },
@@ -59,33 +99,35 @@
     },
     {
       id: "matthews-sumner-claw-free-hamiltonicity",
-      badge_en: "TOP-TIER SPRINT · AUDIT B: L4",
-      badge_zh: "高刊冲刺 · 盲审 B 评 L4",
+      badge_en: "L3 CALIBRATED · AUDIT B: L4",
+      badge_zh: "L3 校准 · 独立盲审 B 评 L4",
       en: "Establishes Catlin's Conjecture 4: proves the Petersen graph is the unique connected reduced graph of minimum degree $\\ge 3$ and two-tree shortfall $3$, certified across all $153{,}090$ finite cases.",
       zh: "无限制证明 Catlin 猜想 4（Petersen 图是最小度 $\\ge 3$ 且双树短缺度为 $3$ 的唯一连通约化图），全部 $153{,}090$ 个有限情形经独立代码复现验证。",
     },
     {
       id: "schatten-hlawka-sharp-defects",
-      badge_en: "TOP-TIER SPRINT · AUDIT B: L4",
-      badge_zh: "高刊冲刺 · 盲审 B 评 L4",
+      badge_en: "L3 CALIBRATED · AUDIT B: L4",
+      badge_zh: "L3 校准 · 独立盲审 B 评 L4",
       en: "Determines the exact large-$p$ Schatten-norm Hlawka constant $C_p^{[2]}$ for complex two-column matrices to all orders, classifies all extremizers, and proves the sharp stability spectrum.",
       zh: "精确确定大 $p$ 情形复双列矩阵 Schatten 范数 Hlawka 不等式的最优常数 $C_p^{[2]}$ 及其全阶展开，完整刻画极值阵并给出尖锐稳定谱。",
     },
   ];
 
   const EXTRA_FLAGSHIPS = [
-    { id: "alternating-ising-cutoff-profile", label: "Ising Cutoff Profile (L4 · Ann. Probab.)" },
-    { id: "elephant-walk-critical-excursion-window", label: "Elephant Random Walk (L4 · Ann. Probab.)" },
-    { id: "subcritical-parking-survival-covariance", label: "Parking Survival Covariance (L4 · PTRF)" },
-    { id: "five-leaf-inducibility-infinite-spine", label: "Five-Leaf Tree Inducibility (L4 · JCTB)" },
-    { id: "peres-stationary-planar-poisson-matching", label: "Planar Poisson Matching (Top-Tier · AAP)" },
-    { id: "weighted-rademacher-spectral-norm", label: "Weighted Rademacher Norm (Submitted · Trans. AMS)" },
-    { id: "uniform-auction-lottery-optimality", label: "Uniform Auction Optimality (Submitted · MOR)" },
-    { id: "small-smoothness-cubature", label: "Small-Smoothness Cubature (Submitted · SINUM)" },
+    { id: "alternating-ising-cutoff-profile", en: "Ising Cutoff Profile (L4 · Ann. Probab.)", zh: "Ising 环交替初态截断轮廓（L4 · Ann. Probab.）" },
+    { id: "elephant-walk-critical-excursion-window", en: "Elephant Random Walk (L4 · Ann. Probab.)", zh: "临界窗口大象随机游走（L4 · Ann. Probab.）" },
+    { id: "subcritical-parking-survival-covariance", en: "Parking Survival Covariance (L4 · PTRF)", zh: "直线停车空间协方差（L4 · PTRF）" },
+    { id: "five-leaf-inducibility-infinite-spine", en: "Five-Leaf Tree Inducibility (L4 · JCTB)", zh: "五叶二叉树精确诱导率（L4 · JCTB）" },
+    { id: "peres-stationary-planar-poisson-matching", en: "Planar Poisson Matching (L3 · AAP / Audit B: L4)", zh: "平面平稳 Poisson 匹配（L3 · AAP / 盲审 B 评 L4）" },
+    { id: "weighted-rademacher-spectral-norm", en: "Weighted Rademacher Norm (Submitted · Trans. AMS)", zh: "加权 Rademacher 谱范数（已投 Trans. AMS）" },
+    { id: "uniform-auction-lottery-optimality", en: "Uniform Auction Optimality (Submitted · MOR)", zh: "均匀估值拍卖收益最优（已投 MOR）" },
+    { id: "small-smoothness-cubature", en: "Small-Smoothness Cubature (Submitted · SINUM)", zh: "小混合光滑度数值积分（已投 SINUM）" },
   ];
 
   const T = {
     en: {
+      page_title: "AutoResearch — Yiheng Fang",
+      search_aria: "Search papers",
       nav_results: "Results",
       nav_how: "How it works",
       cta_papers: "Browse the papers",
@@ -101,15 +143,15 @@
         [totalScripts, `runnable verify scripts across ${PAPERS.length} dossiers`],
       ],
       feat_title: "Flagship breakthroughs",
-      feat_note: "Headline L4 and Top-Tier Sprint results—each backed by dual-model isolated cold audits, ruled-out classical reductions, and runnable verification code.",
+      feat_note: "Headline L4 and Top-Tier Sprint results—each backed by dual-model isolated cold audits, prior-work checks, and runnable verification code.",
       feat_more_lbl: "More L4 & under-review highlights:",
       view_all_l4: "Filter all L4 papers →",
       submitted_to: "Submitted to",
       target: "Target:",
       work: (p) =>
         p.wave === 2
-          ? `${p.audit_stats ? p.audit_stats.redteams : 2} cold audits · ${p.audit_stats ? p.audit_stats.scripts : 0} verify scripts · ${p.bib_count} refs`
-          : `${p.runs} model runs · ${hrs(p.worker_minutes)} · about $${paperUsd(p).toFixed(0)}`,
+          ? `${pl(p.audit_stats ? p.audit_stats.redteams : 2, "cold audit")} · ${pl(p.audit_stats ? p.audit_stats.scripts : 0, "verify script")} · ${pl(p.bib_count, "ref")}`
+          : `${p.runs} model runs · ${hrs(p.worker_minutes, false)} · about $${paperUsd(p).toFixed(0)}`,
       how_title: "How it works",
       how_note: "Each step has to pass before the next one starts. The bars below show the Wave-1 (n=100) audited funnel.",
       steps: [
@@ -121,7 +163,7 @@
       ],
       passed: "passed",
       runs_lbl: "runs",
-      after_steps: `Across Wave 1 (AutoResearch 2.0) and Wave 2 (Slim + Top-Tier Sprint), <b>${PAPERS.length}</b> L2+ / archived preprints (<b>${tierCount("L4")} L4 · ${tierCount("L3")} L3 · ${tierCount("L2")} L2</b>) are openly indexed here with public verification dossiers, and <b>${nSub}</b> went to distinct journals.`,
+      after_steps: `Across Wave 1 (AutoResearch 2.0) and Wave 2 (Slim + Top-Tier Sprint), <b>${PAPERS.length}</b> unique preprints (<b>${tierCount("L4")} L4 · ${tierCount("L3")} L3 · ${tierCount("L2")} L2 · ${tierCount("L1")} L1</b>) are openly indexed here with public audit dossiers, and <b>${nSub}</b> went to distinct journals.`,
       papers_title: "Papers",
       search: "Search",
       spread: `Tier is the level of the calibrated journal: L4 apex flagship, L3 subfield flagship, L2 solid specialist, L1 broad-scope. ${nVenues} journals in all.`,
@@ -132,26 +174,35 @@
       empty: "No papers match.",
       facts: (p) =>
         p.wave === 2
-          ? `Wave 2 (${p.track === "toptier" ? "Top-Tier Sprint" : "Slim"}) · ${p.bib_count} references · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo DOI queued"}`
-          : `${p.runs} model runs · ${hrs(p.worker_minutes)} of compute · about $${paperUsd(p).toFixed(2)} · ${p.bib_count} references${p.msc ? " · MSC " + p.msc : ""}`,
+          ? `Wave 2 (${p.track === "toptier" ? "Top-Tier Sprint" : "Slim"}) · ${pl(p.bib_count, "reference")} · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo upload queued"}`
+          : `${p.runs} model runs · ${hrs(p.worker_minutes, false)} of compute · about $${paperUsd(p).toFixed(2)} · ${pl(p.bib_count, "reference")}${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "Paper page & BibTeX",
       audit_dossier: "Audit dossier & code",
       zenodo_queued: "Zenodo (uploading…)",
-      audit_line: (a) =>
-        `Audit record: ${a.redteams} cold red-team${a.redteams > 1 ? "s" : ""} · ${a.reductions} classical reduction${a.reductions === 1 ? "" : "s"} ruled out · ${a.scripts} runnable script${a.scripts === 1 ? "" : "s"}${a.referee ? " · Referee: " + a.referee : ""}`,
+      right_doi: "DOI ✓",
+      right_queued: "Queued",
+      audit_line: (a) => {
+        const parts = [pl(a.redteams, "cold audit")];
+        if (a.reductions > 0) parts.push(`${pl(a.reductions, "prior-work / reduction check")}`);
+        parts.push(pl(a.scripts, "runnable script"));
+        if (a.referee) parts.push(`Referee: ${a.referee.replace(/_/g, " ")}`);
+        return `Audit record: ${parts.join(" · ")}`;
+      },
       copy: "Copy citation",
       copied: "Copied",
-      has_code: "Includes verification code.",
-      cost_title: "What it took",
-      cost_body: `Everything above ran in <b>${OV.calendar_days} active days</b>: ${OV.total_worker_runs.toLocaleString("en-US")} model runs, about ${Math.round(OV.total_worker_hours)} worker-hours, up to ${OV.max_parallel_workers} at once. At typical frontier API prices, a standard paper costs about <b>$${costStd.toFixed(0)}</b> and a hard one about <b>$${costHigh.toFixed(0)}</b> (medians).`,
-      daily_cap: "Model runs per day",
-      cost_more: "Per-role numbers",
+      cost_title: "What it took (Wave 1 audited ledger)",
+      cost_body: `Wave 1 (100 tracked projects → 49 published Zenodo preprints, 2026-11-19 to 2026-11-27) ran in <b>${OV.calendar_days} active days</b>: ${OV.total_worker_runs.toLocaleString("en-US")} total model invocations (1,924 core pipeline runs shown below plus 179 auxiliary/triage checks), about ${Math.round(OV.total_worker_hours)} worker-hours, up to ${OV.max_parallel_workers} in parallel. At typical frontier API prices, a standard paper costs about <b>$${costStd.toFixed(0)}</b> and a hard one about <b>$${costHigh.toFixed(0)}</b> (medians).`,
+      daily_cap: "Wave-1 model runs per day",
+      cost_more: "Per-role numbers (1,924 core runs)",
       th: ["Role", "Runs", "Success", "Avg. min", "Total hrs"],
+      foot_author: "Yiheng Fang · New York University",
       foot_code: "Code (MIT)",
-      foot_ai: "Every paper here was produced with AI assistance and says so. Machine-readable list for other pipelines:",
+      foot_ai: "Every paper here was produced with AI assistance and documented transparently. Machine-readable list for other pipelines:",
       lang_btn: "中文",
     },
     zh: {
+      page_title: "AutoResearch — 方奕恒（纽约大学）",
+      search_aria: "搜索论文",
       nav_results: "成果",
       nav_how: "工作方式",
       cta_papers: "浏览论文",
@@ -164,10 +215,10 @@
       stats: [
         [PAPERS.length, `篇公开预印本（${nDoi} 篇已有 Zenodo DOI）`],
         [tierCount("L4"), `篇 L4 顶刊级突破 · ${tierCount("L3")} 篇 L3`],
-        [totalScripts, `份可运行验算脚本（覆盖全部 ${PAPERS.length} 份拷打档案）`],
+        [totalScripts, `份可运行验算脚本（覆盖全部 ${PAPERS.length} 份审验档案）`],
       ],
       feat_title: "重磅核心成果",
-      feat_note: "最重量级的 L4 与高刊冲刺代表作——每篇均附独立双模型冷审记录、已排除经典归约清单与可运行验算代码。",
+      feat_note: "最重量级的 L4 与高刊冲刺代表作——每篇均附独立双模型冷审记录、先例核查清单与可运行验算代码。",
       feat_more_lbl: "更多 L4 与在审代表作：",
       view_all_l4: "筛选全部 L4 论文 →",
       submitted_to: "已投",
@@ -175,7 +226,7 @@
       work: (p) =>
         p.wave === 2
           ? `${p.audit_stats ? p.audit_stats.redteams : 2} 轮独立冷审 · ${p.audit_stats ? p.audit_stats.scripts : 0} 份验算脚本 · ${p.bib_count} 篇文献`
-          : `${p.runs} 次模型调用 · ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(0)}`,
+          : `${p.runs} 次模型调用 · ${hrs(p.worker_minutes, true)} · 约 $${paperUsd(p).toFixed(0)}`,
       how_title: "工作方式",
       how_note: "每一步通过了才能进下一步。下方进度条展示第一批（100 题）的实测漏斗。",
       steps: [
@@ -187,7 +238,7 @@
       ],
       passed: "通过",
       runs_lbl: "次调用",
-      after_steps: `两轮流水线合计已公开 <b>${PAPERS.length}</b> 篇预印本（<b>${tierCount("L4")} 篇 L4 · ${tierCount("L3")} 篇 L3 · ${tierCount("L2")} 篇 L2</b>），全部配齐可复现拷打档案与代码，其中 <b>${nSub}</b> 篇已投给不同期刊。`,
+      after_steps: `两轮流水线合计已公开 <b>${PAPERS.length}</b> 篇去重预印本（<b>${tierCount("L4")} 篇 L4 · ${tierCount("L3")} 篇 L3 · ${tierCount("L2")} 篇 L2 · ${tierCount("L1")} 篇 L1</b>），全部配齐可复现审验档案与代码，其中 <b>${nSub}</b> 篇已投给不同期刊。`,
       papers_title: "论文",
       search: "搜索",
       spread: `等级指目标期刊档次：L4 顶级综合/方向顶刊，L3 方向旗舰刊，L2 扎实专业刊，L1 综合刊。共涉及 ${nVenues} 本期刊。`,
@@ -198,23 +249,30 @@
       empty: "没有匹配的论文。",
       facts: (p) =>
         p.wave === 2
-          ? `第二批（${p.track === "toptier" ? "高刊冲刺线" : "Slim 精简线"}） · ${p.bib_count} 篇参考文献 · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo 自动挂载排队中"}`
-          : `${p.runs} 次模型调用 · 算力 ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(2)} · ${p.bib_count} 篇参考文献${p.msc ? " · MSC " + p.msc : ""}`,
+          ? `第二批（${p.track === "toptier" ? "高刊冲刺线" : "Slim 精简线"}）· ${p.bib_count} 篇参考文献 · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo 自动挂载排队中"}`
+          : `${p.runs} 次模型调用 · 算力 ${hrs(p.worker_minutes, true)} · 约 $${paperUsd(p).toFixed(2)} · ${p.bib_count} 篇参考文献${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "论文页与 BibTeX",
-      audit_dossier: "拷打档案与验算代码",
+      audit_dossier: "审验档案与代码",
       zenodo_queued: "Zenodo（自动上传中…）",
-      audit_line: (a) =>
-        `实证审验：${a.redteams} 轮独立冷红队 · 排除 ${a.reductions} 项经典归约 · ${a.scripts} 份可运行验算脚本${a.referee ? " · 模拟审稿：" + a.referee : ""}`,
+      right_doi: "已获 DOI",
+      right_queued: "排队上传",
+      audit_line: (a) => {
+        const parts = [`${a.redteams} 轮独立冷审`];
+        if (a.reductions > 0) parts.push(`核查 ${a.reductions} 项先例与归约`);
+        parts.push(`${a.scripts} 份可运行验算脚本`);
+        if (a.referee) parts.push(`模拟审稿：${REF_ZH[a.referee] || a.referee}`);
+        return `实证审验：${parts.join(" · ")}`;
+      },
       copy: "复制引用",
       copied: "已复制",
-      has_code: "附验证代码。",
-      cost_title: "花了多少",
-      cost_body: `以上全部在 <b>${OV.calendar_days} 个工作日</b>内完成：${OV.total_worker_runs.toLocaleString("en-US")} 次模型调用，约 ${Math.round(OV.total_worker_hours)} 机时，最多 ${OV.max_parallel_workers} 路并行。按常见前沿模型 API 价格折算，一篇普通论文约 <b>$${costStd.toFixed(0)}</b>，一篇难题论文约 <b>$${costHigh.toFixed(0)}</b>（中位数）。`,
-      daily_cap: "每日模型调用次数",
-      cost_more: "各角色明细",
+      cost_title: "算力账单（第一批实测统计）",
+      cost_body: `第一批（2026-11-19 至 2026-11-27，立项 100 题 → 发布 49 篇 Zenodo 预印本）共耗时 <b>${OV.calendar_days} 个活跃日</b>：总计 ${OV.total_worker_runs.toLocaleString("en-US")} 次模型调用（含下表 1,924 次主流程调用与 179 次辅助/分诊检查），约 ${Math.round(OV.total_worker_hours)} 机时，最高 ${OV.max_parallel_workers} 路并行。按常见前沿模型 API 价格折算，一篇普通论文约 <b>$${costStd.toFixed(0)}</b>，一篇难题论文约 <b>$${costHigh.toFixed(0)}</b>（中位数）。`,
+      daily_cap: "第一批每日模型调用次数",
+      cost_more: "各角色明细（1,924 次主流程调用）",
       th: ["角色", "调用", "成功率", "平均分钟", "总机时"],
+      foot_author: "方奕恒（Yiheng Fang）· 纽约大学（New York University）",
       foot_code: "代码（MIT）",
-      foot_ai: "这里每篇论文都在 AI 辅助下完成，并在文中注明。供其他流程读取的机器可读列表：",
+      foot_ai: "本库论文均在 AI 辅助下完成并透明记录审验过程。供其他流程读取的机器可读列表：",
       lang_btn: "EN",
     },
   };
@@ -257,10 +315,19 @@
       window.renderMathInElement(el, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
           { left: "$", right: "$", display: false },
           { left: "\\(", right: "\\)", display: false },
         ],
-        macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+        macros: {
+          "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+          "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+          "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+          "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+          "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+          "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+          "\\fl": "\\lfloor #1 \\rfloor",
+        },
         throwOnError: false,
       });
     } catch (_) {}
@@ -269,12 +336,14 @@
   function renderStatic() {
     const L = t();
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = L.page_title;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const v = L[el.dataset.i18n];
       if (typeof v === "string") el.textContent = v;
     });
     $("lang").textContent = L.lang_btn;
     $("q").placeholder = L.search;
+    $("q").setAttribute("aria-label", L.search_aria);
     $("cost-body").innerHTML = L.cost_body;
     $("after-steps").innerHTML = L.after_steps;
 
@@ -308,7 +377,7 @@
     $("featured").innerHTML = FEATURED.map((f) => renderFeatCard(f, false)).join("");
     $("feat-more-bar").innerHTML =
       `<div><strong>${esc(L.feat_more_lbl)}</strong> <span class="feat-more-links">${EXTRA_FLAGSHIPS.map(
-        (x) => `<a href="papers/${esc(x.id)}.html">${esc(x.label)}</a>`
+        (x) => `<a href="papers/${esc(x.id)}.html">${esc(x[lang])}</a>`
       ).join(" · ")}</span></div>` +
       `<button type="button" class="chip on" id="jump-l4">${esc(L.view_all_l4)}</button>`;
     const jumpL4 = $("jump-l4");
@@ -316,7 +385,10 @@
       jumpL4.addEventListener("click", () => {
         filter = "L4";
         field = "ALL";
-        showAll = true;
+        query = "";
+        openId = null;
+        $("q").value = "";
+        showAll = false;
         renderChips();
         renderList();
         $("papers").scrollIntoView({ behavior: "smooth" });
@@ -367,7 +439,7 @@
     $("role-table").innerHTML =
       `<div class="tbl-scroll"><table><thead><tr>${L.th.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
       DATA.role_stats
-        .map((r) => `<tr><td>${esc(r.role)}</td><td>${r.runs}</td><td>${r.ok_rate}%</td><td>${r.avg_minutes}</td><td>${r.total_hours}</td></tr>`)
+        .map((r) => `<tr><td>${esc((ROLE_LABELS[lang] && ROLE_LABELS[lang][r.role]) || r.role)}</td><td>${r.runs}</td><td>${r.ok_rate}%</td><td>${r.avg_minutes}</td><td>${r.total_hours}</td></tr>`)
         .join("") +
       `</tbody></table></div>`;
   }
@@ -390,6 +462,7 @@
       b.addEventListener("click", () => {
         filter = b.dataset.k;
         openId = null;
+        showAll = false;
         renderChips();
         renderList();
       })
@@ -407,6 +480,7 @@
       b.addEventListener("click", () => {
         field = b.dataset.f;
         openId = null;
+        showAll = false;
         renderChips();
         renderList();
       })
@@ -414,8 +488,8 @@
   }
 
   function citation(p) {
-    const url = p.doi ? `https://doi.org/${p.doi}` : `https://nonoking123456.github.io/autoresearch-math/papers/${p.id}.html`;
-    return `Yiheng Fang (${(p.published_date || "2026").slice(0, 4)}). ${p.title}. Zenodo. ${url}`;
+    if (p.doi) return `Yiheng Fang (${(p.published_date || "2026").slice(0, 4)}). ${p.title}. Zenodo. https://doi.org/${p.doi}`;
+    return `Yiheng Fang (${(p.published_date || "2026").slice(0, 4)}). ${p.title}. AutoResearch Open Preprint. https://nonoking123456.github.io/autoresearch-math/papers/${p.id}.html`;
   }
 
   function renderList() {
@@ -448,7 +522,7 @@
               : `<span class="p-facts">${esc(L.zenodo_queued)}</span>`;
             const detail = open
               ? `<div class="p-detail">
-                  <p>${esc(p.abstract)}${p.has_code ? " " + esc(L.has_code) : ""}</p>
+                  <p>${esc(p.abstract)}</p>
                   ${p.audit_stats ? `<p class="p-facts">${esc(L.audit_line(p.audit_stats))}</p>` : ""}
                   <p class="p-facts">${esc(L.facts(p))}</p>
                   <div class="p-links">
@@ -460,7 +534,7 @@
                   </div>
                 </div>`
               : "";
-            const rightTag = p.wave === 2 ? (p.doi ? "DOI ✓" : "Zenodo…") : hrs(p.worker_minutes);
+            const rightTag = p.wave === 2 ? (p.doi ? L.right_doi : L.right_queued) : hrs(p.worker_minutes, lang === "zh");
             return `<li class="paper">
                 <button type="button" class="paper-btn" data-id="${esc(p.id)}" aria-expanded="${open}">
                   <span class="p-title">${esc(p.title)}</span>

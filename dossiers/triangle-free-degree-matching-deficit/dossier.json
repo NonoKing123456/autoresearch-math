@@ -106,27 +106,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Ahanjideh, Ekim and Yıldız state the intermediate formula as Conjecture 6.1 and the arbitrary-m formula as Conjecture 6.4. https://arxiv.org/pdf/2207.02271",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Banak, Ekim and Taşkın give the intermediate construction on pp. 12–13. Proposition 4.1 verifies its edge count and states extremality conditionally. https://arxiv.org/pdf/2304.01729",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "The separate formal result reported for Conjecture 6.5 concerns the odd-degree value of Z(d). https://www.trureturing.org/research/ahanjideh-ekim-yildiz-2022-z-of-d-conjecture-6-5/",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Ahanjideh, Ekim and Yıldız, Maximum size of a triangle-free graph with bounded maximum degree and matching number](https://arxiv.org/pdf/2207.02271), especially Conjectures 6.1, 6.4 and 6.5.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -154,7 +133,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 7,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

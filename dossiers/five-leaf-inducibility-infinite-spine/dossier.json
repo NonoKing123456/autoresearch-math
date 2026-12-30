@@ -116,34 +116,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Czabarka, Székely and Wagner (2017), Question 1 poses the inducibility problem for this tree. https://arxiv.org/pdf/1601.07149#page=5",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Dossou-Olory and Wagner (2019), Theorem 1 and Figure 6 give the stated bounds and four-branch construction. https://dmtcs.episciences.org/articles/5804",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Brosch and Puges (published online 2025), Table 3 gives the upper bound 0.2471566. https://arxiv.org/pdf/2404.12838#page=18",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Ali Romman (November 26, 2026), Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅. The root-rotation argument excludes each fixed positive four-branch construction and leaves the value of I(A₅) open. https://doi.org/10.5281/zenodo.25175547",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Czabarka, Székely and Wagner (2017), Question 1](https://arxiv.org/pdf/1601.07149#page=5) explicitly poses the inducibility problem for this five-leaf tree.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -162,9 +134,16 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Ali Romman (November 26, 2026), Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅. The root-rotation argument excludes each fixed positive four-branch construction and leaves the value of I(A₅) open. https://doi.org/10.5281/zenodo.25175547",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 7,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

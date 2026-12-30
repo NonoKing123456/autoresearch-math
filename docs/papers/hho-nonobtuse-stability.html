@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hybrid high-order stability on nonobtuse triangles for degrees 0 &lt;= p &lt;= 8 — AutoResearch</title>
+  <title>Hybrid high-order stability on nonobtuse triangles for degrees $0 \le p \le 8$ — AutoResearch</title>
   <meta name="description" content="A local stability constant controls the choice of stabilization in a hybrid high-order method for lower bounds on Dirichlet Laplace eigenvalues. Carstensen, Gräßle, and Tran conjectured that this constant is at most $\sqrt{2}$ on every nonobtuse triangle. We prove the bound for a">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/hho-nonobtuse-stability.html">
-  <meta name="citation_title" content="Hybrid high-order stability on nonobtuse triangles for degrees 0 &lt;= p &lt;= 8">
+  <meta name="citation_title" content="Hybrid high-order stability on nonobtuse triangles for degrees $0 \le p \le 8$">
   <meta name="citation_author" content="Fang, Yiheng">
   <meta name="citation_author_institution" content="New York University">
   <meta name="citation_author_orcid" content="0009-0002-0607-1355">
@@ -17,7 +17,7 @@
   <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/hho-nonobtuse-stability.html">
   <meta name="citation_public_url" content="https://zenodo.org/records/24519844">
   <meta name="citation_keywords" content="Hybrid high-order method, eigenvalue lower bounds, Galerkin projection, nonobtuse triangles, computer-assisted proof; AI-driven mathematical research; AutoResearch">
-  <meta name="DC.title" content="Hybrid high-order stability on nonobtuse triangles for degrees 0 &lt;= p &lt;= 8">
+  <meta name="DC.title" content="Hybrid high-order stability on nonobtuse triangles for degrees $0 \le p \le 8$">
   <meta name="DC.creator" content="Yiheng Fang">
   <meta name="DC.date" content="2026-11-25">
   <meta name="DC.identifier" content="doi:10.5281/zenodo.24519844">
@@ -25,15 +25,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Hybrid high-order stability on nonobtuse triangles for degrees 0 <= p <= 8",
-  "name": "Hybrid high-order stability on nonobtuse triangles for degrees 0 <= p <= 8",
+  "headline": "Hybrid high-order stability on nonobtuse triangles for degrees $0 \\le p \\le 8$",
+  "name": "Hybrid high-order stability on nonobtuse triangles for degrees $0 \\le p \\le 8$",
   "author": {
     "@type": "Person",
     "name": "Yiheng Fang",
@@ -80,7 +81,8 @@
     "https://doi.org/10.1137/120878446",
     "https://doi.org/10.1515/cmam-2014-0018",
     "https://doi.org/10.4171/ZAA/1170"
-  ]
+  ],
+  "isBasedOn": "doi:10.1007/s00211-024-01407-w"
 }
   </script>
 </head>
@@ -89,59 +91,63 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Numerical Analysis</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
-    <h1 class="paper-h1">Hybrid high-order stability on nonobtuse triangles for degrees 0 &lt;= p &lt;= 8</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Numerical Analysis">Numerical Analysis</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25" data-zh="已解公开问题 · 已发布预印本 · 2026-11-25">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
+    <h1 class="paper-h1">Hybrid high-order stability on nonobtuse triangles for degrees $0 \le p \le 8$</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/records/24519844" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24519844)</a>
+      <a class="action-link primary" href="https://zenodo.org/records/24519844" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24519844)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24519844）">Read Full PDF on Zenodo (10.5281/zenodo.24519844)</a>
       <a class="action-link" href="https://hal.science/hal-05881699" target="_blank" rel="noopener">HAL: hal-05881699</a>
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
       <p class="paper-abstract">A local stability constant controls the choice of stabilization in a hybrid high-order method for lower bounds on Dirichlet Laplace eigenvalues. Carstensen, Gräßle, and Tran conjectured that this constant is at most $\sqrt{2}$ on every nonobtuse triangle. We prove the bound for all integer degrees $0\le p\le 8$, including right triangles and triangles with arbitrarily small positive altitude relative to diameter. The conjecture remains open for degrees $p\ge9$. A projection argument identifies the exact constant with a quotient of a polynomial lifting energy and a Dirichlet energy. At degree one the squared constant is at most $5/3$ on every triangle, with equality precisely for equilateral triangles. For thin triangles, a slice-wise primitive and a piecewise linear cutoff reduce the estimate to two matrix inequalities per degree. On the remaining shape region, fixed trial fields on rational subtriangles allow certified vertex inequalities to extend by concavity to every shape. The bound supplies a single stabilization choice and an explicit mesh threshold for the eigenvalue guarantee at all nine degrees.</p>
-      
+      <div class="meta-block"><h3 data-en="Source Problem Provenance" data-zh="原问题出处">Source Problem Provenance</h3><p>doi:10.1007/s00211-024-01407-w</p></div>
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Submitted</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>BIT Numerical Mathematics</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24519844</strong></div>
-        <div><span>MSC 2020</span><strong>65N12, 65N25, 65N30</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 13 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Submitted" data-zh="已解决 · 已投稿">SOLVED · Submitted</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>BIT Numerical Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24519844</strong></div>
+        <div><span data-en="MSC 2020" data-zh="MSC 2020 分类">MSC 2020</span><strong>65N12, 65N25, 65N30</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 13 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 13 篇文献">1 cold audit · 1 script · 13 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 3</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 3" data-zh="先例与归约核查：3 项">Prior Work Checked: 3</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The continuum claim would fail if the accepted leaves left a gap or if the trial fields changed between vertices of a leaf. Each band is partitioned by a diagonal and then by exact midpoint splits, giving disjoint leaf interiors and coverage of all shared edges. Every band floor lies strictly below its thin ceiling. Each leaf uses one frozen dyadic pair in the metric coordinates of its concavity argument. Both verifiers certify a rational lower form at all three vertices using entrywise error bounds, diagonal padding, and exact fraction-free elimination. The prover reproduced 3,338 leaves and exited successfully. The independent run certified 2,981 leaves and all 16 thin endpoint forms and also exited successfully.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (3)</summary><ul class="dossier-list"><li><strong>[CHECKED] The identity C_p = m_p follows in a few lines from CGT&#x27;s Helmholtz decomposition. For unit q in Q, write q = g + Curl b with g in K. The squared norm of the projection onto K is 1 − ||curl q||²_{H⁻¹}. By adjointness this gives the same squared projection norm from K onto Q. The smallest squared denominator for a unit gradient defect is therefore min_{q in Q, ||q|| = 1} ||curl q||²_{H⁻¹} = m_p⁻². <a href="https://doi.org/10.1007/s00211-024-01407-w" target="_blank" rel="noopener">CGT, Theorem 2.3</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] At p = 1, for constant physical load 1, the minimum affine lift has energy |T|³/(3Σℓ_i²). The cubic barycentric trial gives Dirichlet torsional rigidity at least |T|³/(5Σℓ_i²). Dividing gives 5/3, and equality requires the cubic&#x27;s Laplacian to be constant, which forces an equilateral triangle. The cubic torsion lower bound already appears in the literature. <a href="https://doi.org/10.1016/j.ijengsci.2026.104643" target="_blank" rel="noopener">Ditommaso and Ponzo, 2026</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] I found no classical reduction supplying √2 for every nonobtuse shape and degrees 2 through 8. Established polynomial liftings provide stability bounds without the required numerical constant uniformly down to arbitrarily thin triangles. <a href="https://arxiv.org/abs/0808.2614" target="_blank" rel="noopener">Costabel and McIntosh</a></strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 3 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Independently verified the local stability theorem, including the bound C_p(T) ≤ √2 for every nonobtuse triangle and every degree from 0 through 8. I checked the projection and Piola reductions algebraically, assembled exact rational moments, and certified the matrix signs with integer interval bounds and fraction-free elimination. I regenerated the regular-triangle cover and used concavity in the coordinates (1/c, a/c) to extend the vertex checks to entire cells. Floating-point solves supplied trial coefficients. A preliminary enclosure was too wide to certify one degree-eight cell. Increasing the integer precision by nine bits resolved that cell, and the full rerun passed.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/verify/verify.py" target="_blank" rel="noopener">verify/verify.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The degree-zero identity and the sharp degree-one bound C_1(T)^2 ≤ 5/3, with equality exactly for equilateral triangles.</li><li><strong class="mono">[PASS]</strong> The thin-triangle inequality holds for all loads at both metric endpoints in each of the eight degrees. Monotonicity and convexity extend these checks to the full thin region.</li><li><strong class="mono">[PASS]</strong> Every regular-triangle band is covered by certified cells, every accepted cell passes all three exact vertex tests, and each cover overlaps its thin region strictly.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (6)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Focused computer-assisted numerical analysis paper. The main theorem proves the √2 bound uniformly over every nondegenerate nonobtuse triangle for 0 ≤ p ≤ 8, including arbitrarily thin triangles. The thin-triangle argument and the certified cover of the remaining shape region supply enough new work for a compact specialist paper. The projection identity follows by a short argument from CGT, and the sharp degree-one bound uses a classical torsion trial. The independent verifier and cold red team passed the local theorem. The independent verification report leaves the eigenvalue corollary outside its audit.
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (3)" data-zh="已核查先例与经典归约（3 项）">Prior Work &amp; Classical Reductions Checked (3)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The identity C_p = m_p follows in a few lines from CGT&#x27;s Helmholtz decomposition. For unit q in Q, write q = g + Curl b with g in K. The squared norm of the projection onto K is 1 − ||curl q||²_{H⁻¹}. By adjointness this gives the same squared projection norm from K onto Q. The smallest squared denominator for a unit gradient defect is therefore min_{q in Q, ||q|| = 1} ||curl q||²_{H⁻¹} = m_p⁻². <a href="https://doi.org/10.1007/s00211-024-01407-w" target="_blank" rel="noopener">CGT, Theorem 2.3</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> At p = 1, for constant physical load 1, the minimum affine lift has energy |T|³/(3Σℓ_i²). The cubic barycentric trial gives Dirichlet torsional rigidity at least |T|³/(5Σℓ_i²). Dividing gives 5/3, and equality requires the cubic&#x27;s Laplacian to be constant, which forces an equilateral triangle. The cubic torsion lower bound already appears in the literature. <a href="https://doi.org/10.1016/j.ijengsci.2026.104643" target="_blank" rel="noopener">Ditommaso and Ponzo, 2026</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> I found no classical reduction supplying √2 for every nonobtuse shape and degrees 2 through 8. Established polynomial liftings provide stability bounds without the required numerical constant uniformly down to arbitrarily thin triangles. <a href="https://arxiv.org/abs/0808.2614" target="_blank" rel="noopener">Costabel and McIntosh</a> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 3 checks)" data-zh="独立计算与符号验算（1 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 3 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Independently verified the local stability theorem, including the bound C_p(T) ≤ √2 for every nonobtuse triangle and every degree from 0 through 8. I checked the projection and Piola reductions algebraically, assembled exact rational moments, and certified the matrix signs with integer interval bounds and fraction-free elimination. I regenerated the regular-triangle cover and used concavity in the coordinates (1/c, a/c) to extend the vertex checks to entire cells. Floating-point solves supplied trial coefficients. A preliminary enclosure was too wide to certify one degree-eight cell. Increasing the integer precision by nine bits resolved that cell, and the full rerun passed.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/verify/verify.py" target="_blank" rel="noopener">verify/verify.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The degree-zero identity and the sharp degree-one bound C_1(T)^2 ≤ 5/3, with equality exactly for equilateral triangles.</li><li><strong class="mono">[PASS]</strong> The thin-triangle inequality holds for all loads at both metric endpoints in each of the eight degrees. Monotonicity and convexity extend these checks to the full thin region.</li><li><strong class="mono">[PASS]</strong> Every regular-triangle band is covered by certified cells, every accepted cell passes all three exact vertex tests, and each cover overlaps its thin region strictly.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (6)" data-zh="模拟审稿意见、范围核查与注意事项（6 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (6)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Focused computer-assisted numerical analysis paper. The main theorem proves the √2 bound uniformly over every nondegenerate nonobtuse triangle for 0 ≤ p ≤ 8, including arbitrarily thin triangles. The thin-triangle argument and the certified cover of the remaining shape region supply enough new work for a compact specialist paper. The projection identity follows by a short argument from CGT, and the sharp degree-one bound uses a classical torsion trial. The independent verifier and cold red team passed the local theorem. The independent verification report leaves the eigenvalue corollary outside its audit.
 
 预计 L2（BIT Numerical Mathematics）/ 备选 L2（Electronic Transactions on Numerical Analysis）。ETNA is a credible fallback for a paper centered on reproducible certification. Its adaptive space-time FEM and spectral preconditioning benchmarks have broader algorithmic scope. Its singular-value bounds, quadrature error bounds, and Gauss-type quadrature papers offer closer precedents for a focused computational result with explicit bounds or a reproducible procedure. <a href="https://doi.org/10.1553/etna_vol65s387" target="_blank" rel="noopener">Space-time FEM</a>, <a href="https://doi.org/10.1553/etna_vol60s169" target="_blank" rel="noopener">spectral preconditioning</a>, <a href="https://doi.org/10.1553/etna_vol65s500" target="_blank" rel="noopener">singular-value bounds</a>, <a href="https://doi.org/10.1553/etna_vol65s308" target="_blank" rel="noopener">quadrature error bounds</a>, <a href="https://doi.org/10.1553/etna_vol61s121" target="_blank" rel="noopener">Gauss-type quadrature</a>.</li><li><strong>Verification Boundary:</strong> The separate HHO eigenvalue corollary was not independently verified against the full hypotheses of the cited CGT theorem and diameter Poincaré result. The supplied proof note was the only research input.</li><li><strong>Verification Boundary:</strong> The author implementation’s leaf counts and rounding bounds were not reproduced. The independent cover supplied its own counts and rounding bounds.</li><li><strong>Caveat [MINOR] (Title and abstract):</strong> State the degree cutoff explicitly. The certified result covers every nondegenerate nonobtuse triangle for 0 ≤ p ≤ 8. CGT Conjecture 2.5 quantifies over every nonnegative degree.</li><li><strong>Caveat [MINOR] (Projection identity and sharp degree-one estimate):</strong> Credit CGT for the Helmholtz argument and the numerical observation C_p = m_p. Present the reverse inequality as a short projection argument and identify the 5/3 estimate as an affine minimum-energy calculation combined with the standard cubic torsion trial.</li><li><strong>Caveat [MINOR] (PROOF_NOTE.md §4, fixed-point arithmetic):</strong> Make the overflow argument explicit. The signed high digit has magnitude at most 2^17, so the highest convolution group after its 19-bit shift is bounded by 256 × 2^34 × 2^19 = 2^61. The other groups and all partial sums fit in signed 64 bits.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/hho-nonobtuse-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_hho_nonobtuse_stability,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_hho_nonobtuse_stability,
   author = {Fang, Yiheng},
-  title = {{Hybrid high-order stability on nonobtuse triangles for degrees 0 &lt;= p &lt;= 8}},
+  title = {{Hybrid high-order stability on nonobtuse triangles for degrees $0 \le p \le 8$}},
   year = {2026},
   publisher = {Zenodo},
   doi = {10.5281/zenodo.24519844},
@@ -149,14 +155,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (13)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-030-37203-3" target="_blank" rel="noopener">10.1007/978-3-030-37203-3</a></li><li><a href="https://doi.org/10.1007/BF00252910" target="_blank" rel="noopener">10.1007/BF00252910</a></li><li><a href="https://doi.org/10.1007/s00211-018-0984-0" target="_blank" rel="noopener">10.1007/s00211-018-0984-0</a></li><li><a href="https://doi.org/10.1007/s00211-021-01228-1" target="_blank" rel="noopener">10.1007/s00211-021-01228-1</a></li><li><a href="https://doi.org/10.1007/s00211-024-01407-w" target="_blank" rel="noopener">10.1007/s00211-024-01407-w</a></li><li><a href="https://doi.org/10.1016/j.amc.2015.03.048" target="_blank" rel="noopener">10.1016/j.amc.2015.03.048</a></li><li><a href="https://doi.org/10.1016/j.cma.2014.09.009" target="_blank" rel="noopener">10.1016/j.cma.2014.09.009</a></li><li><a href="https://doi.org/10.1016/j.cma.2024.117477" target="_blank" rel="noopener">10.1016/j.cma.2024.117477</a></li><li><a href="https://doi.org/10.1016/j.ijengsci.2026.104643" target="_blank" rel="noopener">10.1016/j.ijengsci.2026.104643</a></li><li><a href="https://doi.org/10.1090/S0025-5718-2014-02833-0" target="_blank" rel="noopener">10.1090/S0025-5718-2014-02833-0</a></li><li><a href="https://doi.org/10.1137/120878446" target="_blank" rel="noopener">10.1137/120878446</a></li><li><a href="https://doi.org/10.1515/cmam-2014-0018" target="_blank" rel="noopener">10.1515/cmam-2014-0018</a></li><li><a href="https://doi.org/10.4171/ZAA/1170" target="_blank" rel="noopener">10.4171/ZAA/1170</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (13)" data-zh="引用文献 DOI（13 篇）">Cited Literature DOIs (13)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-030-37203-3" target="_blank" rel="noopener">10.1007/978-3-030-37203-3</a></li><li><a href="https://doi.org/10.1007/BF00252910" target="_blank" rel="noopener">10.1007/BF00252910</a></li><li><a href="https://doi.org/10.1007/s00211-018-0984-0" target="_blank" rel="noopener">10.1007/s00211-018-0984-0</a></li><li><a href="https://doi.org/10.1007/s00211-021-01228-1" target="_blank" rel="noopener">10.1007/s00211-021-01228-1</a></li><li><a href="https://doi.org/10.1007/s00211-024-01407-w" target="_blank" rel="noopener">10.1007/s00211-024-01407-w</a></li><li><a href="https://doi.org/10.1016/j.amc.2015.03.048" target="_blank" rel="noopener">10.1016/j.amc.2015.03.048</a></li><li><a href="https://doi.org/10.1016/j.cma.2014.09.009" target="_blank" rel="noopener">10.1016/j.cma.2014.09.009</a></li><li><a href="https://doi.org/10.1016/j.cma.2024.117477" target="_blank" rel="noopener">10.1016/j.cma.2024.117477</a></li><li><a href="https://doi.org/10.1016/j.ijengsci.2026.104643" target="_blank" rel="noopener">10.1016/j.ijengsci.2026.104643</a></li><li><a href="https://doi.org/10.1090/S0025-5718-2014-02833-0" target="_blank" rel="noopener">10.1090/S0025-5718-2014-02833-0</a></li><li><a href="https://doi.org/10.1137/120878446" target="_blank" rel="noopener">10.1137/120878446</a></li><li><a href="https://doi.org/10.1515/cmam-2014-0018" target="_blank" rel="noopener">10.1515/cmam-2014-0018</a></li><li><a href="https://doi.org/10.4171/ZAA/1170" target="_blank" rel="noopener">10.4171/ZAA/1170</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -167,8 +173,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

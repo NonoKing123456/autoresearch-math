@@ -109,7 +109,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Leah Epstein, “On bin packing with clustering and bin packing with delays,” Sections 2.1–2.2. Epstein explicitly suggests continuing the lower-bound construction at 1/7 and 1/42. The paper gives a lower bound of approximately 1.9355858244424 and an upper bound of 581/300, leaving the equality open. https://arxiv.org/pdf/1908.06727",
+      "candidate": "[Epstein, On Bin Packing with Clustering and Bin Packing with Delays, 2021](https://arxiv.org/pdf/1908.06727) established bounds of 1.93558 and 1.93667. Section 2.1 anticipates further reciprocal-cluster constructions but leaves their details undeveloped and does not establish the matching upper bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -120,16 +120,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Epstein, On Bin Packing with Clustering and Bin Packing with Delays, 2021](https://arxiv.org/pdf/1908.06727) established bounds of 1.93558 and 1.93667. Section 2.1 anticipates further reciprocal-cluster constructions but leaves their details undeveloped and does not establish the matching upper bound.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 3,
+  "reductions_ruled_out": 2,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

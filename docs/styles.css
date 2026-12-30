@@ -1010,11 +1010,50 @@ h3 {
   line-height: 1.7;
   columns: 2;
   column-gap: 24px;
+  overflow-wrap: anywhere;
 }
+.paper-nav { display: flex !important; align-items: center; gap: 18px; flex-wrap: nowrap; }
+.lang-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.lang-btn:hover { background: var(--ink); color: var(--paper); }
+.tier-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
+}
+.tier-pill.L4 { background: #8A5A00; border-color: #8A5A00; color: #fff; }
+.tier-pill.L3 { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tier-pill.L2 { background: #E5ECF3; border-color: var(--slate); color: var(--slate); }
+.bib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.bib-head h3 { margin: 0; }
+.copy-bib-btn {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  cursor: pointer;
+}
+.copy-bib-btn:hover { background: var(--ink); color: var(--paper); }
+#audit-dossier { scroll-margin-top: 76px; }
 @media (max-width: 760px) {
   .paper-page { padding: 24px 16px 40px; }
   .meta-grid { grid-template-columns: 1fr; }
   .doi-list { columns: 1; }
+  .paper-nav { gap: 10px; font-size: 0.82rem; }
+  .paper-nav .hide-sm { display: none; }
+  .brand-meta { display: none; }
 }
 
 /* Verification & Adversarial Audit Dossier */

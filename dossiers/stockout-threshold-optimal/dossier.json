@@ -10,7 +10,7 @@
   "redteam_count": 1,
   "reductions_ruled_out": 2,
   "verify_verdict": "PASS",
-  "verify_method": "Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/D:/WorkSpace/Research/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.",
+  "verify_method": "Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.",
   "verify_independence": "I used only the supplied report as project input. I wrote the verifier and derivation independently and did not open, import, or copy any author scripts or certificates.",
   "verify_coverage_gaps": [],
   "verify_checks": [

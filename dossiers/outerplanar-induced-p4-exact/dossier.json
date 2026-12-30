@@ -112,20 +112,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Wang, Győri, Tompkins and Zhao, Theorem 1.2, gives the asymptotic upper bound n²/2 + O(n log n) for induced P₄ counts. https://arxiv.org/pdf/2604.11525#page=2",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Győri, Paulos and Xiao, Theorem 3, gives the exact maximum 2n² − 7n + 2 for ordinary P₄ subgraphs when n ≥ 8. https://arxiv.org/pdf/2110.06921#page=3",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Wang, Győri, Tompkins and Zhao, [The number of induced paths in outerplanar graphs](https://arxiv.org/pdf/2604.11525#page=2), Theorem 1.2 (2026). Establishes the asymptotic upper bound n²/2 + O(n log n).",
       "disposition": "CHECKED",
       "evidence": "",
@@ -139,7 +125,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 4,
+  "reductions_ruled_out": 2,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

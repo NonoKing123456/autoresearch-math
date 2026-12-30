@@ -110,28 +110,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Guillot, Khare and Rajaratnam, Theorem 4.10, establishes critical exponent one for connected bipartite graphs on at least three vertices. https://arxiv.org/pdf/1504.04069#page=16",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Bouthat and Guillot, Theorem 4.1, Proposition 4.3 and Lemma 4.4, establish the unrestricted triangle-free supremum, the two-layer witness and the power-two upper bound. These results leave the fixed-degree, large-odd-girth rate open. https://arxiv.org/pdf/2612.09089#page=26",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Marcus, Spielman and Srivastava establish the one-sided signing method. Lemma 2 proves the weighted multigraph estimate used here. https://arxiv.org/abs/1304.4132",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Csikvári, Lemma 4.4, attributes girth growth by iterated two-lifts to Linial. Lemma 3 supplies the simultaneous weighted spectral bound. https://arxiv.org/pdf/1406.0766#page=26",
+      "candidate": "[Guillot, Khare and Rajaratnam, Theorem 4.10](https://arxiv.org/pdf/1504.04069#page=16) establish the bipartite critical exponent.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -145,14 +124,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Guillot, Khare and Rajaratnam, Theorem 4.10](https://arxiv.org/pdf/1504.04069#page=16) establish the bipartite critical exponent.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Marcus, Spielman and Srivastava, Theorem 5.3](https://arxiv.org/pdf/1304.4132#page=8) establish the underlying one-sided signing theorem.",
+      "candidate": "Marcus, Spielman and Srivastava establish the one-sided signing method. Lemma 2 proves the weighted multigraph estimate used here. https://arxiv.org/abs/1304.4132",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -163,9 +135,16 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Marcus, Spielman and Srivastava, Theorem 5.3](https://arxiv.org/pdf/1304.4132#page=8) establish the underlying one-sided signing theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 8,
+  "reductions_ruled_out": 5,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

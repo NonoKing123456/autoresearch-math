@@ -110,13 +110,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Higuita-Diaz, López and Roldán-Correa (2026), §5.5, explicitly identifies stochastic dominance on ladders as open. https://arxiv.org/html/2611.14718v3#S5.SS5",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Higuita-Diaz, López and Roldán-Correa (2026), [Random Sequential Adsorption versus the Uniform Ensemble of Jammed Configurations: Stochastic Dominance on Graphs](https://arxiv.org/html/2611.14718v3#S5.SS5), §5.5. Explicitly identifies stochastic dominance on ladders as open for general n.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -137,7 +130,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 5,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

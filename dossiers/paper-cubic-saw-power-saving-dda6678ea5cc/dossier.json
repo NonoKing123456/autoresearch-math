@@ -142,14 +142,14 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Duminil-Copin and Hammond, Lemma 2.2 and Theorem 2.5, establish critical normalization and infinite mean atom length. https://arxiv.org/pdf/1205.0401",
+      "candidate": "[Duminil-Copin and Hammond, Self-avoiding walk is sub-ballistic](https://arxiv.org/pdf/1205.0401), Lemma 2.2 and Theorem 2.5. Critical normalization and infinite mean irreducible bridge length.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Arıkök, Panagiotis, Pischke and Powell, Theorems 1.4–1.5, give the O(1/log log N) bridge average and a truncated first-moment bound. https://arxiv.org/pdf/2610.40520",
+      "candidate": "[Arikök, Panagiotis, Pischke and Powell, Quantitative sub-ballisticity of self-avoiding walk on Zᵈ](https://arxiv.org/pdf/2610.40520), Theorems 1.4–1.5. Iterated-logarithmic bridge-average bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -163,21 +163,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Krachun and Panagiotis prove polynomial decay for critical bridge mass indexed by height on the hexagonal lattice. https://arxiv.org/abs/2310.17299",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Duminil-Copin and Hammond, Self-avoiding walk is sub-ballistic](https://arxiv.org/pdf/1205.0401), Lemma 2.2 and Theorem 2.5. Critical normalization and infinite mean irreducible bridge length.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Arikök, Panagiotis, Pischke and Powell, Quantitative sub-ballisticity of self-avoiding walk on Zᵈ](https://arxiv.org/pdf/2610.40520), Theorems 1.4–1.5. Iterated-logarithmic bridge-average bound.",
+      "candidate": "[Krachun and Panagiotis, Quantitative sub-ballisticity of self-avoiding walk on the hexagonal lattice](https://arxiv.org/abs/2310.17299). Polynomial bridge-height decay on a different lattice.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -195,16 +181,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Krachun and Panagiotis, Quantitative sub-ballisticity of self-avoiding walk on the hexagonal lattice](https://arxiv.org/abs/2310.17299). Polynomial bridge-height decay on a different lattice.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

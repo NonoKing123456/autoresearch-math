@@ -126,14 +126,14 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Chan, Lin and Wang, Section 5, identify exact guarantees for each fixed d ≥ 3 as open in their prediction model and explicitly describe the information lost by the mean constraint. https://arxiv.org/pdf/2609.12829#page=22",
+      "candidate": "[Chan, Lin and Wang (2026), Section 5](https://arxiv.org/pdf/2609.12829#page=22) explicitly identifies exact fixed-dimensional guarantees and the loss of sign-pattern information as open issues.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Jia, Theorem 9.3, identifies the large-population strategyproof optimum with the fixed-dimensional median supremum. The binary-game evaluation of that supremum is a separate contribution of the audited proof. https://arxiv.org/pdf/2609.19394v2#page=39",
+      "candidate": "[Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) characterizes the large-population optimum through the median supremum without evaluating that supremum in each dimension.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -154,27 +154,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Chan, Lin and Wang (2026), Section 5](https://arxiv.org/pdf/2609.12829#page=22) explicitly identifies exact fixed-dimensional guarantees and the loss of sign-pattern information as open issues.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) characterizes the large-population optimum through the median supremum without evaluating that supremum in each dimension.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Hastings (2026), Theorem 3](https://arxiv.org/pdf/2606.12187#page=16) develops related dimension-independent guarantees for generalized social costs.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 7,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

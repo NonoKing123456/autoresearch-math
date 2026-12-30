@@ -112,7 +112,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Manvel Gasparyan, An Explicit Formula for the Covariogram of the Reuleaux Triangle. This computes the reference body's covariogram and chord-length distributions. https://arxiv.org/abs/2612.15596",
+      "candidate": "Manvel Gasparyan, [An Explicit Formula for the Covariogram of the Reuleaux Triangle](https://arxiv.org/abs/2612.15596). Derives the reference body's covariogram and chord-length distributions without establishing the claimed extremal comparison.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -123,16 +123,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Manvel Gasparyan, [An Explicit Formula for the Covariogram of the Reuleaux Triangle](https://arxiv.org/abs/2612.15596). Derives the reference body's covariogram and chord-length distributions without establishing the claimed extremal comparison.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 4,
+  "reductions_ruled_out": 3,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

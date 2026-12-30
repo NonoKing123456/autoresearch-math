@@ -120,13 +120,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "The Fang (2026) citation in SPEC.md remains unverified because the linked source returned HTTP 403. The proof uses no result from that citation.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Braun, Buttkus and Kesselheim (2021), [Asymptotically Optimal Welfare of Posted Pricing for Multiple Items with MHR Distributions](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2021.22). Theorem 7 covers identical items with an asymptotic welfare guarantee. It leaves the exact finite-horizon extremizer unresolved.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -149,6 +142,13 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Kong and Murthy (2026), [Multiunit I.I.D. Prophet Inequalities via Extreme Value Asymptotics](https://arxiv.org/abs/2602.18756). Characterizes large-horizon performance using extreme-value indices.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "The Fang (2026) citation in SPEC.md remains unverified because the linked source returned HTTP 403. The proof uses no result from that citation.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""

@@ -109,28 +109,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Björck (1956) established the classical uniqueness and equilibrium conditions. The proof also derives the required optimality criterion independently. Bibliographic details were checked against Crossref and the attribution against Finch. https://doi.org/10.1007/BF02589412",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Larcher, Schmid and Wolf (2000), Example 1. Finch §6 explicitly attributes the full-support conjecture to this example. The DOI record was verified, but the original full text was unavailable for direct inspection. https://doi.org/10.1023/A:1006773702255",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Finch (2026), §§4.2–4.4, 7 and Appendix A.2, reports numerical gaps and potential dips, derives the local density equation, and leaves rigorous certification open. https://arxiv.org/pdf/2612.01755",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Finch (2026), When Positivity Matters II: Reuleaux Triangle](https://arxiv.org/pdf/2612.01755), §§4.2–4.4 and 7. Numerical discovery of the gaps and potential dips, with rigorous certification and endpoint behavior left open.",
+      "candidate": "[Björck (1956), Distributions of Positive Mass, Which Maximize a Certain Generalized Energy Integral](https://doi.org/10.1007/BF02589412). Classical uniqueness and equilibrium theory.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -144,7 +123,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Björck (1956), Distributions of Positive Mass, Which Maximize a Certain Generalized Energy Integral](https://doi.org/10.1007/BF02589412). Classical uniqueness and equilibrium theory.",
+      "candidate": "[Finch (2026), When Positivity Matters II: Reuleaux Triangle](https://arxiv.org/pdf/2612.01755), §§4.2–4.4 and 7. Numerical discovery of the gaps and potential dips, with rigorous certification and endpoint behavior left open.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -157,7 +136,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 7,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

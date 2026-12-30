@@ -117,7 +117,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Šebek, Parking triangles on a continuous ladder (2025), computes the triangular jamming density. https://doi.org/10.1016/j.amc.2025.129431",
+      "candidate": "[Šebek (2025), Parking triangles on a continuous ladder](https://doi.org/10.1016/j.amc.2025.129431) establishes the triangular parking constant.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -139,13 +139,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Kramer-Bang and Šebek (2026), Generalised Random Parking for Trapeziums on a Strip](https://arxiv.org/pdf/2609.02491) establishes fixed-geometry moment asymptotics and explicitly leaves asymptotic normality open on page 4.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Šebek (2025), Parking triangles on a continuous ladder](https://doi.org/10.1016/j.amc.2025.129431) establishes the triangular parking constant.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -179,7 +172,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

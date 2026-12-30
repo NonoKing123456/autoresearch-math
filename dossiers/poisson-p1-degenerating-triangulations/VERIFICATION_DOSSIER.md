@@ -22,7 +22,7 @@ The vulnerable step is the sum over paths meeting one square. Summing a separate
 - **[CHECKED] The necessary free-patch bound follows by cutting off a quadratic, restricting its global best fit and dropping the nonnegative within-triangle variance. The disk corollary also has a short proof: subtract the affine polynomial with matching mean and mean gradient on each buffer disk, apply Poincaré twice, cut off the residual, and interpolate on the background. Neither argument supplies the converse in Theorem 1.** (Cold Red-Team #2)
 
 ## 3. Independent Computational & Symbolic Verification
-Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/D:/WorkSpace/Research/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)
+Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)
 
 Runnable standalone scripts bundled in [`./verify/`](./verify/):
 - `python3 verify/check_meshes.py`

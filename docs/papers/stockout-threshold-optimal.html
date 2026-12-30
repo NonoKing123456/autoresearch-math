@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,7 +64,7 @@
     "solved open problem"
   ],
   "about": "Operations Research & Optimization",
-  "abstract": "An online allocator with $k$ units can set a single acceptance threshold to achieve a prescribed probability of exhausting inventory. We determine the worst-case reward of this rule when $n\\ge k$ independent, possibly heterogeneous values arrive in uniformly random order. For any stockout target $s\\in(0,1)$, the exact infimum of the ratio to expected offline reward is the smaller of two coefficients: expected inventory utilization under $n$-trial binomial demand, and the acceptance probability of a qualifying arrival facing $(n-1)$-trial binomial demand. The binomial laws use $k$-tail probability $s$, and the acceptance coefficient is one when $n=k$. Choosing $s=\\Pr(\\Pois(k)\\ge k)$ guarantees $1-e^{-k}k^k/k!$, the best worst-case guarantee among static thresholds over varying horizons. The proof uses an equal-tail stochastic comparison to control utilization and acceptance separately. Constant values and a rare high value establish sharpness at a fixed horizon.",
+  "abstract": "An online allocator with $k$ units can set a single acceptance threshold to achieve a prescribed probability of exhausting inventory. We determine the worst-case reward of this rule when $n\\ge k$ independent, possibly heterogeneous values arrive in uniformly random order. For any stockout target $s\\in(0,1)$, the exact infimum of the ratio to expected offline reward is the smaller of two coefficients: expected inventory utilization under $n$-trial binomial demand, and the acceptance probability of a qualifying arrival facing $(n-1)$-trial binomial demand. The binomial laws use $k$-tail probability $s$, and the acceptance coefficient is one when $n=k$. Choosing $s=\\Pr(\\operatorname{Pois}(k)\\ge k)$ guarantees $1-e^{-k}k^k/k!$, the best worst-case guarantee among static thresholds over varying horizons. The proof uses an equal-tail stochastic comparison to control utilization and acceptance separately. Constant values and a rare high value establish sharpness at a fixed horizon.",
   "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
   "citation": [
     "https://doi.org/10.1007/978-3-662-48350-3_42",
@@ -87,50 +88,50 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Operations Research &amp; Optimization</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Operations Research &amp; Optimization">Operations Research &amp; Optimization</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25" data-zh="已解公开问题 · 已发布预印本 · 2026-11-25">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
     <h1 class="paper-h1">Stockout-calibrated static thresholds with minimax optimality over varying horizons</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/24520966" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24520966)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/24520966" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24520966)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24520966）">Read Full PDF on Zenodo (10.5281/zenodo.24520966)</a>
       <a class="action-link" href="https://hal.science/hal-05881729" target="_blank" rel="noopener">HAL: hal-05881729</a>
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
-      <p class="paper-abstract">An online allocator with $k$ units can set a single acceptance threshold to achieve a prescribed probability of exhausting inventory. We determine the worst-case reward of this rule when $n\ge k$ independent, possibly heterogeneous values arrive in uniformly random order. For any stockout target $s\in(0,1)$, the exact infimum of the ratio to expected offline reward is the smaller of two coefficients: expected inventory utilization under $n$-trial binomial demand, and the acceptance probability of a qualifying arrival facing $(n-1)$-trial binomial demand. The binomial laws use $k$-tail probability $s$, and the acceptance coefficient is one when $n=k$. Choosing $s=\Pr(\Pois(k)\ge k)$ guarantees $1-e^{-k}k^k/k!$, the best worst-case guarantee among static thresholds over varying horizons. The proof uses an equal-tail stochastic comparison to control utilization and acceptance separately. Constant values and a rare high value establish sharpness at a fixed horizon.</p>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">An online allocator with $k$ units can set a single acceptance threshold to achieve a prescribed probability of exhausting inventory. We determine the worst-case reward of this rule when $n\ge k$ independent, possibly heterogeneous values arrive in uniformly random order. For any stockout target $s\in(0,1)$, the exact infimum of the ratio to expected offline reward is the smaller of two coefficients: expected inventory utilization under $n$-trial binomial demand, and the acceptance probability of a qualifying arrival facing $(n-1)$-trial binomial demand. The binomial laws use $k$-tail probability $s$, and the acceptance coefficient is one when $n=k$. Choosing $s=\Pr(\operatorname{Pois}(k)\ge k)$ guarantees $1-e^{-k}k^k/k!$, the best worst-case guarantee among static thresholds over varying horizons. The proof uses an equal-tail stochastic comparison to control utilization and acceptance separately. Constant values and a rare high value establish sharpness at a fixed horizon.</p>
       
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Submitted</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>Operations Research Letters</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24520966</strong></div>
-        <div><span>MSC 2020</span><strong>—</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 13 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Submitted" data-zh="已解决 · 已投稿">SOLVED · Submitted</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Operations Research Letters</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24520966</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 13 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 13 篇文献">1 cold audit · 1 script · 13 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 2</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 2" data-zh="先例与归约核查：2 项">Prior Work Checked: 2</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The title can be read as claiming instancewise or fixed-n optimality among all static thresholds. At n=k with every value equal to 1, calibration forces t=1 and ρ=s_k^(1/k)&lt;1, giving that same reward ratio. A threshold t=0 attains ratio 1 on this instance, and accepting everyone attains ratio 1 on every instance with n=k. The stated theorem survives because its optimality is minimax over variable n.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (2)</summary><ul class="dossier-list"><li><strong>[CHECKED] The main guarantee follows in eight steps from Newton&#x27;s inequalities, single crossing, and the existing payoff decomposition.
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (2)" data-zh="已核查先例与经典归约（2 项）">Prior Work &amp; Classical Reductions Checked (2)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The main guarantee follows in eight steps from Newton&#x27;s inequalities, single crossing, and the existing payoff decomposition.
 1. Newton gives relative log-concavity of D with respect to Z=Pois(k), including Bernoulli parameters 0 and 1 by continuity of the coefficients.
 2. The indices where P(D=j)≥P(Z=j) form an interval.
 3. Equal tail mass makes the sum of the mass differences zero on each side of k, so the interval intersects both sides.
@@ -138,12 +139,15 @@
 5. U_k increases below k and is constant above it. A_k is constant below k and decreases above it. Hence both expectations for D are at least their Poisson counterparts.
 6. The Poisson shift identity makes both reference expectations equal to 1−P(Z=k)=γ_k.
 7. Monotonicity gives E[A_k(D_{-i})]≥E[A_k(D)].
-8. The payoff decomposition gives E[ALG]≥γ_k(kt+Σ_i E[(V_i−t)_+])≥γ_k E[OPT]. <a href="https://arxiv.org/pdf/1010.2043" target="_blank" rel="noopener">Yu, relative log-concavity</a> · <a href="https://arxiv.org/pdf/2108.12893v2" target="_blank" rel="noopener">Arnosti–Ma, Lemma 1 and Appendix A</a></strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] The finite-n lower bound uses the same argument with a binomial reference. For the acceptance term, couple D_{-i} to a larger Bernoulli sum by increasing its parameters continuously until its tail reaches s, then apply the upper-block order. The matching rare-value construction supplies the additional sharpness argument. No numerical certificate is invoked. An independent rational-arithmetic check found no prefix-sign violation in 2,290 equal-tail binomial comparisons, including 1,794 with deterministic Bernoulli parameters.</strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/D:/WorkSpace/Research/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/verify/verify_stockout.py" target="_blank" rel="noopener">verify/verify_stockout.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Normalized Bernoulli mass is log-concave, and matching the stockout tail gives the two conditional stochastic orders and payoff comparisons.</li><li><strong class="mono">[PASS]</strong> Independent tie breaking and uniform arrival order give the stated online payoff identity, stockout probability, and offline upper bound.</li><li><strong class="mono">[PASS]</strong> Both Poisson payoff coefficients equal gamma_k. At fixed arrival count the calibrated worst-case ratio strictly improves for k &gt;= 2 and equals gamma_1 for k = 1. The Poisson slope identities support sharpness over varying arrival counts.</li><li><strong class="mono">[PASS]</strong> The all-unit and rare-spike instances give the two matching upper bounds for the fixed-arrival-count infimum.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> A short theoretical note in online selection. For independent, potentially heterogeneous values in uniformly random order, it proves that the Poisson-tail stockout rule attains the known static-threshold minimax guarantee when the horizon can vary. Its strongest new result is the exact fixed-horizon worst-case ratio for every prescribed stockout probability. The cold red team passed the result with a minor proof correction. 预计 L2（Operations Research Letters）/ 备选 L1（Information Processing Letters）</li><li><strong>Caveat [MINOR] (REPORT.md §3, conditioning before equation (1)):</strong> Conditioning on B_i=1 is undefined when applicant i has zero qualification probability. Condition on the full realized qualification vector and write the acceptance probability as B_i A_k(D_{-i}). This identity handles deterministic Bernoulli parameters and gives equation (1) because B_i(V_i−t)_+=(V_i−t)_+.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+8. The payoff decomposition gives E[ALG]≥γ_k(kt+Σ_i E[(V_i−t)_+])≥γ_k E[OPT]. <a href="https://arxiv.org/pdf/1010.2043" target="_blank" rel="noopener">Yu, relative log-concavity</a> · <a href="https://arxiv.org/pdf/2108.12893v2" target="_blank" rel="noopener">Arnosti–Ma, Lemma 1 and Appendix A</a> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> The finite-n lower bound uses the same argument with a binomial reference. For the acceptance term, couple D_{-i} to a larger Bernoulli sum by increasing its parameters continuously until its tail reaches s, then apply the upper-block order. The matching rare-value construction supplies the additional sharpness argument. No numerical certificate is invoked. An independent rational-arithmetic check found no prefix-sign violation in 2,290 equal-tail binomial comparisons, including 1,794 with deterministic Bernoulli parameters. <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 4 checks)" data-zh="独立计算与符号验算（1 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/verify/verify_stockout.py" target="_blank" rel="noopener">verify/verify_stockout.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Normalized Bernoulli mass is log-concave, and matching the stockout tail gives the two conditional stochastic orders and payoff comparisons.</li><li><strong class="mono">[PASS]</strong> Independent tie breaking and uniform arrival order give the stated online payoff identity, stockout probability, and offline upper bound.</li><li><strong class="mono">[PASS]</strong> Both Poisson payoff coefficients equal gamma_k. At fixed arrival count the calibrated worst-case ratio strictly improves for k &gt;= 2 and equals gamma_1 for k = 1. The Poisson slope identities support sharpness over varying arrival counts.</li><li><strong class="mono">[PASS]</strong> The all-unit and rare-spike instances give the two matching upper bounds for the fixed-arrival-count infimum.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (2)" data-zh="模拟审稿意见、范围核查与注意事项（2 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> A short theoretical note in online selection. For independent, potentially heterogeneous values in uniformly random order, it proves that the Poisson-tail stockout rule attains the known static-threshold minimax guarantee when the horizon can vary. Its strongest new result is the exact fixed-horizon worst-case ratio for every prescribed stockout probability. The cold red team passed the result with a minor proof correction. 预计 L2（Operations Research Letters）/ 备选 L1（Information Processing Letters）</li><li><strong>Caveat [MINOR] (REPORT.md §3, conditioning before equation (1)):</strong> Conditioning on B_i=1 is undefined when applicant i has zero qualification probability. Condition on the full realized qualification vector and write the acceptance probability as B_i A_k(D_{-i}). This identity handles deterministic Bernoulli parameters and gives equation (1) because B_i(V_i−t)_+=(V_i−t)_+.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/stockout-threshold-optimal/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_stockout_threshold_optimal,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_stockout_threshold_optimal,
   author = {Fang, Yiheng},
   title = {{Stockout-calibrated static thresholds with minimax optimality over varying horizons}},
   year = {2026},
@@ -153,14 +157,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (12)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-662-48350-3_42" target="_blank" rel="noopener">10.1007/978-3-662-48350-3_42</a></li><li><a href="https://doi.org/10.1007/s10107-020-01544-8" target="_blank" rel="noopener">10.1007/s10107-020-01544-8</a></li><li><a href="https://doi.org/10.1016/j.geb.2014.11.002" target="_blank" rel="noopener">10.1016/j.geb.2014.11.002</a></li><li><a href="https://doi.org/10.1090/S0002-9904-1977-14378-4" target="_blank" rel="noopener">10.1090/S0002-9904-1977-14378-4</a></li><li><a href="https://doi.org/10.1109/FOCS.2011.90" target="_blank" rel="noopener">10.1109/FOCS.2011.90</a></li><li><a href="https://doi.org/10.1137/19M1264047" target="_blank" rel="noopener">10.1137/19M1264047</a></li><li><a href="https://doi.org/10.1145/3144722.3144725" target="_blank" rel="noopener">10.1145/3144722.3144725</a></li><li><a href="https://doi.org/10.1214/aop/1176993150" target="_blank" rel="noopener">10.1214/aop/1176993150</a></li><li><a href="https://doi.org/10.1287/opre.2022.2419" target="_blank" rel="noopener">10.1287/opre.2022.2419</a></li><li><a href="https://doi.org/10.1287/opre.2023.0031" target="_blank" rel="noopener">10.1287/opre.2023.0031</a></li><li><a href="https://doi.org/10.3150/09-BEJ216" target="_blank" rel="noopener">10.3150/09-BEJ216</a></li><li><a href="https://doi.org/10.4230/LIPIcs.ESA.2026.110" target="_blank" rel="noopener">10.4230/LIPIcs.ESA.2026.110</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (12)" data-zh="引用文献 DOI（12 篇）">Cited Literature DOIs (12)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-662-48350-3_42" target="_blank" rel="noopener">10.1007/978-3-662-48350-3_42</a></li><li><a href="https://doi.org/10.1007/s10107-020-01544-8" target="_blank" rel="noopener">10.1007/s10107-020-01544-8</a></li><li><a href="https://doi.org/10.1016/j.geb.2014.11.002" target="_blank" rel="noopener">10.1016/j.geb.2014.11.002</a></li><li><a href="https://doi.org/10.1090/S0002-9904-1977-14378-4" target="_blank" rel="noopener">10.1090/S0002-9904-1977-14378-4</a></li><li><a href="https://doi.org/10.1109/FOCS.2011.90" target="_blank" rel="noopener">10.1109/FOCS.2011.90</a></li><li><a href="https://doi.org/10.1137/19M1264047" target="_blank" rel="noopener">10.1137/19M1264047</a></li><li><a href="https://doi.org/10.1145/3144722.3144725" target="_blank" rel="noopener">10.1145/3144722.3144725</a></li><li><a href="https://doi.org/10.1214/aop/1176993150" target="_blank" rel="noopener">10.1214/aop/1176993150</a></li><li><a href="https://doi.org/10.1287/opre.2022.2419" target="_blank" rel="noopener">10.1287/opre.2022.2419</a></li><li><a href="https://doi.org/10.1287/opre.2023.0031" target="_blank" rel="noopener">10.1287/opre.2023.0031</a></li><li><a href="https://doi.org/10.3150/09-BEJ216" target="_blank" rel="noopener">10.3150/09-BEJ216</a></li><li><a href="https://doi.org/10.4230/LIPIcs.ESA.2026.110" target="_blank" rel="noopener">10.4230/LIPIcs.ESA.2026.110</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -171,8 +175,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

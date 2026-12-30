@@ -138,35 +138,14 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Fallon and Iverson, Theorems 2 and 6, establish the cited skew Hadamard and ETF doubling constructions. https://arxiv.org/html/2312.09975v1",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Glazyrin, Theorem 3, covers the entire factor-3 family. Proposition 2 and Lemma 4.1 give the conference core used for equal orders. https://arxiv.org/html/2608.16116v1",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Iverson, Jasper and Mixon, Theorem 8 and Corollary 11, give the equal-order ETF from the bordered real conference matrix. These cited results leave the general unequal-order threshold open. https://arxiv.org/html/2410.17379v1",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "The frozen parent note, snapshot ef8539d19230, states the registered claim in Theorem 2, second assertion. Appendix B, §§1–4, supports the attribution.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Fallon and Iverson, On the optimal arrangement of 2d lines in C^d, Theorems 2 and 6](https://arxiv.org/html/2312.09975v1) — skew Hadamard construction and ETF doubling.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Glazyrin, New constructions of optimal arrangements of 2d lines in C^d, Theorems 1 and 3, Proposition 2 and Lemma 4.1](https://arxiv.org/html/2608.16116v1) — compatible tensor multiplication, the factor-three family and the equal-order construction.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -180,13 +159,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Glazyrin, New constructions of optimal arrangements of 2d lines in C^d, Theorems 1 and 3, Proposition 2 and Lemma 4.1](https://arxiv.org/html/2608.16116v1) — compatible tensor multiplication, the factor-three family and the equal-order construction.",
+      "candidate": "The frozen parent note, snapshot ef8539d19230, states the registered claim in Theorem 2, second assertion. Appendix B, §§1–4, supports the attribution.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 7,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

@@ -117,41 +117,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Horowitz and Sahni (1976) give the optimal minimum-mean-flow-time algorithm. https://doi.org/10.1145/321941.321951",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Hoeksma and Uetz (2019), Sections 3–4, give the optimal-schedule characterization and the greedy equilibrium condition. https://doi.org/10.1016/j.disopt.2018.08.001",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Gong, Tan and Yan (2022), Theorem 1, give a parametric upper bound. Their introduction credits Yan’s 2017 thesis for the lower bounds and gives the exact value 7/6 at s=2. At s=3/2 their upper bound is 6/5, strictly above the proved value 121/102. https://www.ort.shu.edu.cn/article/2022/1007-6093/20220307.shtml",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Brokkelkamp (2022), Section 5.5 and Table 5.1, gives the all-fast recurrence with the same geometric tail and reports 1.1880 at s=1.58605 for 250 jobs. https://ir.cwi.nl/pub/32132/32132D.pdf#page=138",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Berger, Rouhani and Schröder (2025) give a speed-independent upper bound of 3/2 for two machines. https://doi.org/10.1016/j.disopt.2025.100911",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Horowitz and Sahni (1976), Exact and Approximate Algorithms for Scheduling Nonidentical Processors](https://doi.org/10.1145/321941.321951) establishes the classical optimal scheduling rule.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -166,7 +131,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Gong, Tan and Yan (2022), On the worst-case ratio of algorithm SPT for two uniform machines scheduling with minisum criteria](https://www.ort.shu.edu.cn/CN/10.15960/j.cnki.issn.1007-6093.2022.03.007) reports a remaining overall gap of 0.0147 and attributes the lower bound to Yan (2017).",
+      "candidate": "Gong, Tan and Yan (2022), Theorem 1, give a parametric upper bound. Their introduction credits Yan’s 2017 thesis for the lower bounds and gives the exact value 7/6 at s=2. At s=3/2 their upper bound is 6/5, strictly above the proved value 121/102. https://www.ort.shu.edu.cn/article/2022/1007-6093/20220307.shtml",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -174,6 +139,20 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Brokkelkamp (2022), How Close Does It Get?, Section 5.5](https://ir.cwi.nl/pub/32132/32132D.pdf#page=138) gives the all-fast recurrence and numerical lower bound of 1.1880. Its geometric tail yields the claimed limiting lower bound.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Berger, Rouhani and Schröder (2025) give a speed-independent upper bound of 3/2 for two machines. https://doi.org/10.1016/j.disopt.2025.100911",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gong, Tan and Yan (2022), On the worst-case ratio of algorithm SPT for two uniform machines scheduling with minisum criteria](https://www.ort.shu.edu.cn/CN/10.15960/j.cnki.issn.1007-6093.2022.03.007) reports a remaining overall gap of 0.0147 and attributes the lower bound to Yan (2017).",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -193,7 +172,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 11,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

@@ -112,7 +112,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Kamri, Glineur, Hendrickx and Necoara, Theorem 3.2, gives the comparison implying W_K ≥ 1/(4K+1). Section 4.2, Figure 2, presents the finite-horizon numerical fit suggesting O(1/K). The paper identifies the analytical rate under Setting INIT as unresolved. https://arxiv.org/html/2507.16675v2",
+      "candidate": "[Kamri, Glineur, Hendrickx and Necoara (2025, revised 2026), Theorem 3.2 and Section 4.2](https://arxiv.org/html/2507.16675v2) provides the weaker analytical lower bound and numerical evidence suggesting O(1/K) under Setting INIT. The present construction overturns that extrapolation. Live searches found no prior proof of the claimed divergence.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -130,16 +130,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Kamri, Glineur, Hendrickx and Necoara (2025, revised 2026), Theorem 3.2 and Section 4.2](https://arxiv.org/html/2507.16675v2) provides the weaker analytical lower bound and numerical evidence suggesting O(1/K) under Setting INIT. The present construction overturns that extrapolation. Live searches found no prior proof of the claimed divergence.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 5,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

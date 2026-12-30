@@ -139,20 +139,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Jianxi Mao, Wenle Shi and Bao-xuan Zhu, “Proof of Almkvist's conjecture on the unimodality of partition polynomials.” This establishes unimodality for the finite products. https://arxiv.org/abs/2609.23779",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Qi-Yang Zheng, “Sharp quadratic and cubic Turan thresholds for regular partitions.” This addresses the infinite-product thresholds. https://arxiv.org/abs/2612.05761",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Mao, Shi and Zhu, Proof of Almkvist's conjecture on the unimodality of partition polynomials (2026)](https://arxiv.org/abs/2609.23779) establishes unimodality for the same finite products. Strict log-concavity is substantially stronger.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -166,7 +152,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 4,
+  "reductions_ruled_out": 2,
   "verify_checks": [
     {
       "claim": "python3 verify/audit.py (exit_code=0)",

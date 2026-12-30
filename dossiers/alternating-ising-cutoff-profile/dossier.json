@@ -132,7 +132,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Mayer and Sollich solve the multispin correlation hierarchy. https://arxiv.org/abs/cond-mat/0307214",
+      "candidate": "[Mayer and Sollich, General Solutions for Multispin Two-Time Correlation and Response Functions in the Glauber-Ising Chain](https://arxiv.org/abs/cond-mat/0307214) establishes related correlation formulas.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -167,20 +167,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Mayer and Sollich, General Solutions for Multispin Two-Time Correlation and Response Functions in the Glauber-Ising Chain](https://arxiv.org/abs/cond-mat/0307214) establishes related correlation formulas.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Karageorgiou and Prodromidis, Limit Profile for the high-temperature Curie-Weiss model](https://arxiv.org/pdf/2510.18793) treats a different geometry and identifies the broader profile question.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 10,
+  "reductions_ruled_out": 9,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

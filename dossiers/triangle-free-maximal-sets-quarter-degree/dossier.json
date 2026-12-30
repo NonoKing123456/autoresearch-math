@@ -111,41 +111,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Ilinca and Kahn, Theorem 1.2(a). The regular triangle-free bound is correctly quoted. https://arxiv.org/abs/1202.4427",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Kahn and Park, Theorem 1.4 and §3.1. The induced-matching stability statement and the maximum-degree deletion rule are correctly attributed. https://arxiv.org/abs/1808.06666",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Palmer and Patkós, Theorem 6. The matching-deficiency bound and its root constant are correctly quoted. https://arxiv.org/abs/2205.04082",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Kahn and Park, §3. The cited algorithm explicitly allows a variable stopping rule. https://arxiv.org/abs/1909.04283",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Xiao, Wang and Tu, Extremal number of maximal independent sets in graphs with a given minimum degree. Bibliographic metadata was available, but the theorem statement could not be verified. Its overlap remains unresolved. https://doi.org/10.1016/j.dam.2026.11.026",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Ilinca and Kahn, Counting maximal antichains and independent sets, Theorem 1.2(a)](https://arxiv.org/abs/1202.4427) establishes logarithmic asymptotics for regular triangle-free graphs.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -174,13 +139,20 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Xiao, Wang and Tu, Extremal number of maximal independent sets in graphs with a given minimum degree. Bibliographic metadata was available, but the theorem statement could not be verified. Its overlap remains unresolved. https://doi.org/10.1016/j.dam.2026.11.026",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Maximal independent sets in graphs with bounded minimum degree](https://arxiv.org/abs/2611.41396) treats fixed minimum degree in unrestricted graphs and does not imply the claimed result.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 10,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

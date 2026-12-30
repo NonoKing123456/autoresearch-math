@@ -112,49 +112,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Brasco, De Philippis and Velichkov, Theorem 3.3 and Lemma 3.4, give local torsion stability and its second variation. https://arxiv.org/abs/1306.0392",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Barbato and Salerno, Theorem 1.2, gives local H^{1/2} stability for nearly spherical sets. https://arxiv.org/abs/2606.27031",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Guerra, Machado and Ramos, Theorem 1.2, gives a computable global Saint-Venant constant and explicitly leaves its numerical optimization open. https://arxiv.org/abs/2609.07772",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Bianchini, Croce and Henrot, Theorem 2.13, determines the analogous planar perimeter asymptotic. https://arxiv.org/abs/1507.08189",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Littlewood, On Inequalities in the Theory of Functions, is the cited source for subordination. Section 6 independently proves the comparison and its required equality condition. https://doi.org/10.1112/plms/s2-23.1.481",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Brasco, De Philippis and Velichkov, Faber–Krahn inequalities in sharp quantitative form](https://arxiv.org/abs/1306.0392). Theorem 3.3 and Lemma 3.4 establish local coercivity and the relevant second variation, without optimizing the asymptotic Fraenkel quotient.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Guerra, Machado and Ramos, On the effective sharp stability of the Faber–Krahn inequality](https://arxiv.org/abs/2609.07772). Theorem 1.2 provides a computable global Saint-Venant stability constant. The authors explicitly leave numerical optimization aside.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -168,7 +126,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Cicalese and Leonardi, Best constants for the isoperimetric inequality in quantitative form](https://arxiv.org/abs/1101.0169). Establishes analogous asymptotic results for perimeter.",
+      "candidate": "[Guerra, Machado and Ramos, On the effective sharp stability of the Faber–Krahn inequality](https://arxiv.org/abs/2609.07772). Theorem 1.2 provides a computable global Saint-Venant stability constant. The authors explicitly leave numerical optimization aside.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -186,9 +144,16 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Cicalese and Leonardi, Best constants for the isoperimetric inequality in quantitative form](https://arxiv.org/abs/1101.0169). Establishes analogous asymptotic results for perimeter.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 11,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

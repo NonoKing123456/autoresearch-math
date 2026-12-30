@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +60,6 @@
     "AutoResearch",
     "Verification Dossier",
     "AI-driven mathematical research",
-    "AutoResearch",
     "solved open problem"
   ],
   "about": "Combinatorics & Graph Theory",
@@ -81,50 +81,50 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L4</span> · <span>Combinatorics &amp; Graph Theory</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-12-30</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-12-30" data-zh="已解公开问题 · 已发布预印本 · 2026-12-30">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-12-30</p>
     <h1 class="paper-h1">The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/25780261" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.25780261)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/25780261" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.25780261)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.25780261）">Read Full PDF on Zenodo (10.5281/zenodo.25780261)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
       <p class="paper-abstract">We prove that the ordinary crossing number of the Cartesian product of two cycles of lengths $3\le m\le n$ is $(m-2)n$. The proof uses the pairs of fundamental cycles that meet only at their common vertex. At such vertices, pairing paths over $\mathbb F_2$ bounds how many can reach prescribed pieces of two other cycles. We sum the resulting inequalities in two ways. Positive weights on the cycles allow us to assign individual crossings without repetition on short cyclic intervals. On longer intervals we count every use of a crossing in both directions. Two obstructions involving three cycles of each family give complementary bounds when few cycles within a family intersect. Together these estimates yield a cubic inequality that rules out a minimal counterexample for $m\ge21$. For $m\le20$ an exact calculation over 154 dimension pairs leaves eight possibilities. Each requires at least four components in an intersection graph that has at most three.</p>
       
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
-        <div><span>Tier / Track</span><strong>L4 · toptier</strong></div>
-        <div><span>Calibrated Venue</span><strong>Advances in Mathematics</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.25780261</strong></div>
-        <div><span>MSC 2020</span><strong>—</strong></div>
-        <div><span>Verification</span><strong>2 cold audits · 1 scripts · 8 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Top-Tier Sprint">Top-Tier Sprint</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Advances in Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.25780261</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 1 script · 8 refs" data-zh="2 轮独立冷审 · 1 份脚本 · 8 篇文献">2 cold audits · 1 script · 8 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 2</span><span class="dossier-pill">Key Steps Audited: 5</span><span class="dossier-pill">Runnable Scripts: 1</span><span class="dossier-pill">Mock Referee: ACCEPT</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
       <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The geometric steps withstand review. In Lemma 3, a duplicated charge would require two intervals of at most half the total weight to cover the circle and overlap at a positive-weight label. In Lemma 4, opposite mod-two sides separate the two parameter intervals even when a walk self-intersects, which justifies the simultaneous contractions. For m ≥ 21, the independent lower bound for Φ is 131231/147456 &gt; 7/8. Across all 154 smaller dimension pairs, the audit reproduced exactly eight surviving tuples. Each requires at least four red components, contradicting the proved maximum of three. The cited 2026 result concerns 1-planar drawings. I could not independently inspect Gu’s reported single-square preprint.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The supplied proof passes my independent mathematical audit. I checked the deletion induction, complementary-component arguments, parity pairing, both endpoint-cut bounds, weighted allocation and its equality cases, six-cycle contractions, triple estimates, cyclic multiplicities, polynomial inequalities and residual exclusions. The arguments accommodate self-intersecting fundamental cycles and unrestricted edge-crossing multiplicities. Independent in-memory recomputation reproduced every coefficient table, the exact polynomial certificates, all 14,842 base-case planarizations, both allocation diagnostics and both finite calculations. Solving the interval inequalities directly for B at each R, without using either projection test for rejection, reproduced all 770,778 parameter choices, 132 interval survivors and exactly eight matrix survivors. The alternative calculation reproduced 178 intermediate survivors and the six final rectangles with P=0. I inspected the supplied Python program and independently implemented its numerical checks rather than executing the original Python block. Live literature searches found no earlier proof of the unrestricted theorem. <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.GD.2026.31" target="_blank" rel="noopener">Felsner et al. (2026)</a> establish the restricted 1-planar result. <a href="https://www.ifisica.uaslp.mx/~gsalazar/RESEARCH/cmXcn.pdf" target="_blank" rel="noopener">Glebsky–Salazar</a> establish the sufficiently elongated regime, and <a href="https://doi.org/10.1016/j.jctb.2003.05.001" target="_blank" rel="noopener">Adamsson–Richter</a> establish earlier dimension and component results. The full resolution appears genuinely novel and comparable in significance to an L4 result. The remaining concerns concern attribution and bibliographic verification.</p></div>
-      <details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 1 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/verify/top_audit_a.py" target="_blank" rel="noopener">verify/top_audit_a.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/top_audit_a.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Round 1, archived certificate
+      <details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 1 check)" data-zh="独立计算与符号验算（1 份脚本 · 1 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 1 check)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/verify/top_audit_a.py" target="_blank" rel="noopener">verify/top_audit_a.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/top_audit_a.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Round 1, archived certificate
 Paired-exit configurations checked for Lemma 1: 23378
 Simple graphs checked for the triple bounds: 33864
 Dimensions, pair counts, and matching survivors: 154 817675 8
@@ -141,12 +141,15 @@ Lemma 4 rectangle controls, admissible and separating counterexamples: 164 20
 All-positive-weight placement pairs, feasible pairs, and exact partitions: 226317 130494 1001
 Refined rational Bernstein lower bound for Phi: 131231/147456
 Matching thresholds, graph/subset cases and sparse edge budgets: 2131008 1680
-PASS</pre></li></ul></details><details class="dossier-details" open><summary>Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>The path-pairing lemma accounts for intersections between opposite arms of the same contact. Interchanging the two parity vectors cancels these diagonal terms. Since both vectors have even coordinate sum, the remaining identity gives self-orthogonality and hence the claimed bound on the number of contacts.</li><li>The weighted allocation works even at exactly half the total weight. Reusing a crossing with reversed roles would require two intervals to cover the cyclic label set while sharing a positive-weight label. Edge-disjointness of backward arms handles repeated use in the same role.</li><li>The six-cycle contraction remains valid for self-crossing walks. The two complementary open parameter intervals have opposite parity relative to the other walk, so their images are disjoint. This justifies the simultaneous contractions before the plane K₃,₃ contradiction.</li><li>For the large dimensions, I reproduced the coefficient tuple (76, 196, 72, 26, 60, 24). The cubic argument uses concavity in the aspect ratio before substituting t = 1/21, so the endpoint comparison also covers z &gt; 20/21.</li><li>An independent implementation of the distance formulas and finite inequalities reproduced all six totals and all eight residual tuples. As a second check, imposing the component bounds X ≥ 2(n−3) and Y ≥ 2(m−3) at the outset left 36 tuples after the interval tests, all on squares of side 3 through 7. The matrix tests eliminated all 36.</li></ol></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the ordinary crossing-number formula for all stated dimensions. On the cited record, settling the comparable-dimension cases with no restriction on crossings per edge merits publication in Advances in Mathematics. The introduction distinguishes the result from both the long-grid theorem and the 1-planar result, and it credits the earlier path and mesh arguments. The tone is measured. The AI declaration identifies the tool, credits the author with supplying the proof and initial program, and specifies the drafting and computational assistance. My novelty assessment is relative to the cited literature. I did not independently verify the two 2026 bibliographic records.</li><li><strong>Scope Integrity Check:</strong> Final proved statement: For every pair of integers 3 ≤ m ≤ n, the ordinary crossing number of the Cartesian product C_m □ C_n equals (m−2)n.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+PASS</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>The path-pairing lemma accounts for intersections between opposite arms of the same contact. Interchanging the two parity vectors cancels these diagonal terms. Since both vectors have even coordinate sum, the remaining identity gives self-orthogonality and hence the claimed bound on the number of contacts.</li><li>The weighted allocation works even at exactly half the total weight. Reusing a crossing with reversed roles would require two intervals to cover the cyclic label set while sharing a positive-weight label. Edge-disjointness of backward arms handles repeated use in the same role.</li><li>The six-cycle contraction remains valid for self-crossing walks. The two complementary open parameter intervals have opposite parity relative to the other walk, so their images are disjoint. This justifies the simultaneous contractions before the plane K₃,₃ contradiction.</li><li>For the large dimensions, I reproduced the coefficient tuple (76, 196, 72, 26, 60, 24). The cubic argument uses concavity in the aspect ratio before substituting t = 1/21, so the endpoint comparison also covers z &gt; 20/21.</li><li>An independent implementation of the distance formulas and finite inequalities reproduced all six totals and all eight residual tuples. As a second check, imposing the component bounds X ≥ 2(n−3) and Y ≥ 2(m−3) at the outset left 36 tuples after the interval tests, all on squares of side 3 through 7. The matrix tests eliminated all 36.</li></ol></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (2)" data-zh="模拟审稿意见、范围核查与注意事项（2 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the ordinary crossing-number formula for all stated dimensions. On the cited record, settling the comparable-dimension cases with no restriction on crossings per edge merits publication in Advances in Mathematics. The introduction distinguishes the result from both the long-grid theorem and the 1-planar result, and it credits the earlier path and mesh arguments. The tone is measured. The AI declaration identifies the tool, credits the author with supplying the proof and initial program, and specifies the drafting and computational assistance. My novelty assessment is relative to the cited literature. I did not independently verify the two 2026 bibliographic records.</li><li><strong>Scope Integrity Check:</strong> Final proved statement: For every pair of integers 3 ≤ m ≤ n, the ordinary crossing number of the Cartesian product $C_m \mathbin{\square} C_n$ equals (m−2)n.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_harary_kainen_schwenk_toroid,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_harary_kainen_schwenk_toroid,
   author = {Fang, Yiheng},
   title = {{The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids}},
   year = {2026},
@@ -156,14 +159,14 @@ PASS</pre></li></ul></details><details class="dossier-details" open><summary>Key
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/jgt.20016" target="_blank" rel="noopener">10.1002/jgt.20016</a></li><li><a href="https://doi.org/10.1007/BF02574034" target="_blank" rel="noopener">10.1007/BF02574034</a></li><li><a href="https://doi.org/10.1007/s00373-003-0549-5" target="_blank" rel="noopener">10.1007/s00373-003-0549-5</a></li><li><a href="https://doi.org/10.1016/j.jctb.2003.05.001" target="_blank" rel="noopener">10.1016/j.jctb.2003.05.001</a></li><li><a href="https://doi.org/10.4230/LIPIcs.GD.2026.31" target="_blank" rel="noopener">10.4230/LIPIcs.GD.2026.31</a></li><li><a href="https://doi.org/10.5281/zenodo.22162315" target="_blank" rel="noopener">10.5281/zenodo.22162315</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (6)" data-zh="引用文献 DOI（6 篇）">Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/jgt.20016" target="_blank" rel="noopener">10.1002/jgt.20016</a></li><li><a href="https://doi.org/10.1007/BF02574034" target="_blank" rel="noopener">10.1007/BF02574034</a></li><li><a href="https://doi.org/10.1007/s00373-003-0549-5" target="_blank" rel="noopener">10.1007/s00373-003-0549-5</a></li><li><a href="https://doi.org/10.1016/j.jctb.2003.05.001" target="_blank" rel="noopener">10.1016/j.jctb.2003.05.001</a></li><li><a href="https://doi.org/10.4230/LIPIcs.GD.2026.31" target="_blank" rel="noopener">10.4230/LIPIcs.GD.2026.31</a></li><li><a href="https://doi.org/10.5281/zenodo.22162315" target="_blank" rel="noopener">10.5281/zenodo.22162315</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -174,8 +177,21 @@ PASS</pre></li></ul></details><details class="dossier-details" open><summary>Key
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

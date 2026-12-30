@@ -120,48 +120,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Pippenger treats occupancy on regular trees and graphs with edge-disjoint cycles. https://doi.org/10.1137/0402034",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Penrose and Sudbury derive joint vacancy equations for blocking adsorption. https://arxiv.org/abs/math/0503519",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Gamarnik and Goldberg give factorial finite-girth error bounds. https://arxiv.org/abs/0807.1277",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Krivelevich, Mészáros, Michaeli and Shikhelman obtain limiting greedy densities via local convergence. https://arxiv.org/abs/1907.07216",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Johnson’s Theorem 11 gives joint total-variation bounds for short-cycle counts. https://arxiv.org/pdf/1112.0704",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Gao’s Example 14, equation (8), independently yields the coefficient in (17) after multiplication by the number of vertex triples. https://arxiv.org/pdf/2012.01492",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Pippenger (1989), Random Sequential Adsorption on Graphs](https://doi.org/10.1137/0402034) treats regular trees and graphs with edge-disjoint cycles.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -169,7 +127,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Penrose and Sudbury (2005), Proposition 2 and Theorem 13](https://arxiv.org/pdf/math/0503519) establish vacancy equations and the endpoint recurrence underlying equation (18).",
+      "candidate": "Penrose and Sudbury derive joint vacancy equations for blocking adsorption. https://arxiv.org/abs/math/0503519",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -201,9 +159,16 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Penrose and Sudbury (2005), Proposition 2 and Theorem 13](https://arxiv.org/pdf/math/0503519) establish vacancy equations and the endpoint recurrence underlying equation (18).",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 12,
+  "reductions_ruled_out": 7,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

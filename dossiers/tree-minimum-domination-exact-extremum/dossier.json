@@ -113,20 +113,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11, prove the forest upper bound and give the stated earlier constructions. https://arxiv.org/pdf/2206.13182",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Rote (2019), Sections 6.2–6.4, develops the bilinear convex-hull method for inclusion-minimal dominating sets at fixed tree order. https://arxiv.org/pdf/1903.04517",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11](https://arxiv.org/pdf/2206.13182) establish the forest upper bound 5^(g/2), the same odd construction, and a weaker even construction. Neither exact upper bound follows directly.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -154,7 +140,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 6,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

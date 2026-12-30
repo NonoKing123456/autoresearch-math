@@ -10,7 +10,7 @@
   "redteam_count": 1,
   "reductions_ruled_out": 3,
   "verify_verdict": "PASS",
-  "verify_method": "Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](D:/WorkSpace/Research/verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.",
+  "verify_method": "Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.",
   "verify_independence": "PROOF_NOTE.md was the only research input. No author scripts or certificate files were opened, imported, or copied. The implementation generated the order-four certificates independently and computed characters with the Frobenius alternant formula.",
   "verify_coverage_gaps": [
     "The arbitrary-rank audit uses Young’s rule, the sign-twist identity, and the cited compatible-path immanant positivity theorem as inputs. It checks their application here and leaves their proofs outside scope.",

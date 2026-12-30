@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,61 +88,65 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L1</span> · <span>Combinatorics &amp; Graph Theory</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25" data-zh="已解公开问题 · 已发布预印本 · 2026-11-25">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-25</p>
     <h1 class="paper-h1">Bounded switching quotients in the determinant hierarchy of tournaments</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/records/24519871" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24519871)</a>
+      <a class="action-link primary" href="https://zenodo.org/records/24519871" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24519871)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24519871）">Read Full PDF on Zenodo (10.5281/zenodo.24519871)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
       <p class="paper-abstract">Principal minors of the skew-adjacency matrix give a hierarchy of tournament classes indexed by the largest absolute principal Pfaffian. For every positive odd bound $k$, we prove that a tournament in the class is, after switching, a transitive blowup of a tournament whose order is bounded by a computable function of $k$. At each exact level $k\ge 3$, this yields finitely many basic tournaments up to switching isomorphism. The proof takes a smallest principal minor attaining the bound and uses its Pfaffian Schur complement to partition the remaining vertices into transitive modules. For each fixed $k$, the decomposition gives quadratic-time recognition from an adjacency matrix. A matching lower bound holds for bounded-error randomized adjacency queries. Exact enumeration gives eight basic classes at level seven and 58 at level nine. The largest basic orders are nine and twelve, and the sharp orders for induced-subtournament recognition at these two thresholds are ten and twelve, respectively.</p>
       
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
-        <div><span>Tier / Track</span><strong>L1 · standard</strong></div>
-        <div><span>Calibrated Venue</span><strong>Discrete Mathematics</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24519871</strong></div>
-        <div><span>MSC 2020</span><strong>05C20 , 05C50 , 05C85</strong></div>
-        <div><span>Verification</span><strong>1 cold audits · 1 scripts · 14 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Standard Track">Standard Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Discrete Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24519871</strong></div>
+        <div><span data-en="MSC 2020" data-zh="MSC 2020 分类">MSC 2020</span><strong>05C20 , 05C50 , 05C85</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="1 cold audit · 1 script · 14 refs" data-zh="1 轮独立冷审 · 1 份脚本 · 14 篇文献">1 cold audit · 1 script · 14 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 1</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 1</span><span class="dossier-pill">Runnable Scripts: 1</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 1" data-zh="独立冷审：1 轮">Cold Audits: 1</span><span class="dossier-pill" data-en="Prior Work Checked: 1" data-zh="先例与归约核查：1 项">Prior Work Checked: 1</span><span class="dossier-pill" data-en="Runnable Scripts: 1" data-zh="可运行脚本：1 份">Runnable Scripts: 1</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The exceptional Type 2 pattern a=b=−1, c=+1 defeats any unrooted proof of the obstruction claim. Switching all witnesses makes the entire pattern transitive, so arbitrarily large copies already lie in D_1. The submitted proof keeps the source, whose arcs then alternate on the selected transitive chain. The constructive proof also survives independently: the extremal witness has nonzero Pfaffian, the skew Schur correction has the stated plus sign, and the interval refinement preserves homogeneity without exceeding the claimed bound.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (1)</summary><ul class="dossier-list"><li><strong>[CHECKED] The Ramsey proof compresses to a short corollary of Balogh–Bollobás–Morris, whose Lemma 10 already performs the canonicalization in RESULT.md step 4. An explicit reduction follows.
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (1)" data-zh="已核查先例与经典归约（1 项）">Prior Work &amp; Classical Reductions Checked (1)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The Ramsey proof compresses to a short corollary of Balogh–Bollobás–Morris, whose Lemma 10 already performs the canonicalization in RESULT.md step 4. An explicit reduction follows.
 1. Normalize a root to a source and let P_k consist of tournaments whose source extension is in D_k. This class is hereditary.
 2. An odd alternating chain of length ℓ with its witness has absolute Pfaffian ℓ, so large Type 1 structures are excluded.
 3. If the homogeneous block count is unbounded, Lemmas 6 and 10 give arbitrarily large canonical Type 2 families with signs (a,b,c).
 4. In each triangle, add the first two basis vectors to the witness vector and eliminate their unit pivot. For even t triples the absolute Pfaffian is |4+2a+2b+c|^(t/2), which grows unless a=b=−1.
 5. For a=b=−1, select alternating chain vertices and witnesses from successive triples and switch the witnesses. If c=+1 the retained source alternates against a transitive chain. If c=−1 the alternating-position correction gives Pfaffian ∑ⱼ binom(h,2j)2^j ≥ 1+h(h−1) on 2h vertices.
-6. Thus the block count is bounded. Quotient by transitive blocks, contract any remaining CR pairs, and use preservation of the exact level under switching and blow-ups for both directions. <a href="https://arxiv.org/pdf/math/0702371" target="_blank" rel="noopener">Balogh–Bollobás–Morris, Lemmas 6 and 10</a></strong> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (1 scripts · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Fraction-free integer Pfaffian and Bareiss determinant checks on matrices built from the definitions. Exhaustive one- and two-vertex extension enumeration with exact switching-isomorphism matching, cross-checked against all 2,131,016 source-normalized labelled tournaments of orders 4 through 8. The all-order Pfaffian derivations and the proof that the search is exhaustive are in verify/justification.md. The reconstructed classes are in verify/representatives.tsv.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/verify/check_pfaffians.py" target="_blank" rel="noopener">verify/check_pfaffians.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The Pfaffian identities in steps 3, 5 and 6 hold, including the exceptional case that retains the universal source.</li><li><strong class="mono">[PASS]</strong> The independent enumeration compiles with compiler warnings enabled.</li><li><strong class="mono">[PASS]</strong> Exact level 7 has eight basic switching classes with maximum order 9 and recognition order 10. Exact level 9 has 58 classes with maximum order 12 and recognition order 12.</li><li><strong class="mono">[PASS]</strong> The supplied 12-vertex tournament is a minimal obstruction to D_9.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Full specialist paper in structural and algorithmic tournament theory. It answers Question 6.5 of Zeng–You–Zhao–Lai for every odd k ≥ 7. The constructive Pfaffian proof gives a computable bound on basic tournament order, the recognition algorithm has optimal quadratic dependence on the number of vertices for fixed k, and the exact level-nine census identifies 58 switching-isomorphism classes and a sharp recognition order of 12. The Ramsey proof alone is short-note material because existing hereditary-tournament theory supplies much of its structure. The full-paper verdict assumes the constructive proof, recognition theorem, and certified census are presented together. Published priority remains unconfirmed. <a href="https://arxiv.org/html/2508.07332v2#S6" target="_blank" rel="noopener">Question 6.5</a></li><li><strong>Caveat [MINOR] (RESULT.md step 1 and RECOGNITION.md quotient argument):</strong> Preservation of every determinant value needs the empty principal minor convention. A two-vertex transitive tournament has a nonempty principal minor of determinant 1, while its one-vertex quotient has none. Pair elimination can end at the empty minor of determinant 1. This leaves D_k membership and all exact levels k ≥ 3 unchanged.</li><li><strong>Caveat [MINOR] (RESULT.md finite recognition bound and LEVEL9.md closure argument):</strong> The one/two-vertex extension argument needs an explicit quantifier over the embedded base. Replace a vertex of a basic tournament by a source over a directed triangle and choose that source in the base copy. The larger tournament is basic, yet every extension of that fixed copy by one or two vertices is nonbasic. The version needed for closure holds because a vertex of the triangle can replace the source in the base copy before the other two are added.</li><li><strong>Caveat [MINOR] (check_next_level.py, verify_next_level.py, and test_order.py):</strong> The supplied scripts import level-seven helpers and data outside the allowed audit inputs, so their imported routines were not inspected. Independent exact enumeration reproduced all 68 basic classes through level nine, including the 58 listed at level nine, and direct Bareiss elimination checked 20,966 even principal minors of those 58 representatives. An exhaustive check of all 600 two-step extensions of the unique order-12 base whose proper minors pass found no order-14 obstruction. The supplied order-12 witness has determinant 121 and maximum proper principal determinant 81. In the visible NumPy filter each dot product has absolute value at most 13 × 9 = 117.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+6. Thus the block count is bounded. Quotient by transitive blocks, contract any remaining CR pairs, and use preservation of the exact level under switching and blow-ups for both directions. <a href="https://arxiv.org/pdf/math/0702371" target="_blank" rel="noopener">Balogh–Bollobás–Morris, Lemmas 6 and 10</a> <span class="mono">(Cold Red-Team #1)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (1 script · 4 checks)" data-zh="独立计算与符号验算（1 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (1 script · 4 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Fraction-free integer Pfaffian and Bareiss determinant checks on matrices built from the definitions. Exhaustive one- and two-vertex extension enumeration with exact switching-isomorphism matching, cross-checked against all 2,131,016 source-normalized labelled tournaments of orders 4 through 8. The all-order Pfaffian derivations and the proof that the search is exhaustive are in verify/justification.md. The reconstructed classes are in verify/representatives.tsv.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/verify/check_pfaffians.py" target="_blank" rel="noopener">verify/check_pfaffians.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> The Pfaffian identities in steps 3, 5 and 6 hold, including the exceptional case that retains the universal source.</li><li><strong class="mono">[PASS]</strong> The independent enumeration compiles with compiler warnings enabled.</li><li><strong class="mono">[PASS]</strong> Exact level 7 has eight basic switching classes with maximum order 9 and recognition order 10. Exact level 9 has 58 classes with maximum order 12 and recognition order 12.</li><li><strong class="mono">[PASS]</strong> The supplied 12-vertex tournament is a minimal obstruction to D_9.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Venue Calibration Benchmark:</strong> Full specialist paper in structural and algorithmic tournament theory. It answers Question 6.5 of Zeng–You–Zhao–Lai for every odd k ≥ 7. The constructive Pfaffian proof gives a computable bound on basic tournament order, the recognition algorithm has optimal quadratic dependence on the number of vertices for fixed k, and the exact level-nine census identifies 58 switching-isomorphism classes and a sharp recognition order of 12. The Ramsey proof alone is short-note material because existing hereditary-tournament theory supplies much of its structure. The full-paper verdict assumes the constructive proof, recognition theorem, and certified census are presented together. Published priority remains unconfirmed. <a href="https://arxiv.org/html/2508.07332v2#S6" target="_blank" rel="noopener">Question 6.5</a></li><li><strong>Caveat [MINOR] (RESULT.md step 1 and RECOGNITION.md quotient argument):</strong> Preservation of every determinant value needs the empty principal minor convention. A two-vertex transitive tournament has a nonempty principal minor of determinant 1, while its one-vertex quotient has none. Pair elimination can end at the empty minor of determinant 1. This leaves D_k membership and all exact levels k ≥ 3 unchanged.</li><li><strong>Caveat [MINOR] (RESULT.md finite recognition bound and LEVEL9.md closure argument):</strong> The one/two-vertex extension argument needs an explicit quantifier over the embedded base. Replace a vertex of a basic tournament by a source over a directed triangle and choose that source in the base copy. The larger tournament is basic, yet every extension of that fixed copy by one or two vertices is nonbasic. The version needed for closure holds because a vertex of the triangle can replace the source in the base copy before the other two are added.</li><li><strong>Caveat [MINOR] (check_next_level.py, verify_next_level.py, and test_order.py):</strong> The supplied scripts import level-seven helpers and data outside the allowed audit inputs, so their imported routines were not inspected. Independent exact enumeration reproduced all 68 basic classes through level nine, including the 58 listed at level nine, and direct Bareiss elimination checked 20,966 even principal minors of those 58 representatives. An exhaustive check of all 600 two-step extensions of the unique order-12 base whose proper minors pass found no order-14 obstruction. The supplied order-12 witness has determinant 121 and maximum proper principal determinant 81. In the visible NumPy filter each dot product has absolute value at most 13 × 9 = 117.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/tournament-det-finiteness/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_tournament_det_finiteness,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_tournament_det_finiteness,
   author = {Fang, Yiheng},
   title = {{Bounded switching quotients in the determinant hierarchy of tournaments}},
   year = {2026},
@@ -151,14 +156,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (12)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/0012-365X(72)90016-7" target="_blank" rel="noopener">10.1016/0012-365X(72)90016-7</a></li><li><a href="https://doi.org/10.1016/0304-3975(90)90131-Z" target="_blank" rel="noopener">10.1016/0304-3975(90)90131-Z</a></li><li><a href="https://doi.org/10.1016/B978-0-12-189420-7.50018-9" target="_blank" rel="noopener">10.1016/B978-0-12-189420-7.50018-9</a></li><li><a href="https://doi.org/10.1016/j.disc.2008.07.015" target="_blank" rel="noopener">10.1016/j.disc.2008.07.015</a></li><li><a href="https://doi.org/10.1016/j.disc.2023.113552" target="_blank" rel="noopener">10.1016/j.disc.2023.113552</a></li><li><a href="https://doi.org/10.1016/j.disc.2025.114766" target="_blank" rel="noopener">10.1016/j.disc.2025.114766</a></li><li><a href="https://doi.org/10.1016/j.laa.2009.11.034" target="_blank" rel="noopener">10.1016/j.laa.2009.11.034</a></li><li><a href="https://doi.org/10.1016/j.laa.2012.01.019" target="_blank" rel="noopener">10.1016/j.laa.2012.01.019</a></li><li><a href="https://doi.org/10.1137/100817255" target="_blank" rel="noopener">10.1137/100817255</a></li><li><a href="https://doi.org/10.13001/1081-3810.3346" target="_blank" rel="noopener">10.13001/1081-3810.3346</a></li><li><a href="https://doi.org/10.37236/270" target="_blank" rel="noopener">10.37236/270</a></li><li><a href="https://doi.org/10.37236/978" target="_blank" rel="noopener">10.37236/978</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (12)" data-zh="引用文献 DOI（12 篇）">Cited Literature DOIs (12)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/0012-365X(72)90016-7" target="_blank" rel="noopener">10.1016/0012-365X(72)90016-7</a></li><li><a href="https://doi.org/10.1016/0304-3975(90)90131-Z" target="_blank" rel="noopener">10.1016/0304-3975(90)90131-Z</a></li><li><a href="https://doi.org/10.1016/B978-0-12-189420-7.50018-9" target="_blank" rel="noopener">10.1016/B978-0-12-189420-7.50018-9</a></li><li><a href="https://doi.org/10.1016/j.disc.2008.07.015" target="_blank" rel="noopener">10.1016/j.disc.2008.07.015</a></li><li><a href="https://doi.org/10.1016/j.disc.2023.113552" target="_blank" rel="noopener">10.1016/j.disc.2023.113552</a></li><li><a href="https://doi.org/10.1016/j.disc.2025.114766" target="_blank" rel="noopener">10.1016/j.disc.2025.114766</a></li><li><a href="https://doi.org/10.1016/j.laa.2009.11.034" target="_blank" rel="noopener">10.1016/j.laa.2009.11.034</a></li><li><a href="https://doi.org/10.1016/j.laa.2012.01.019" target="_blank" rel="noopener">10.1016/j.laa.2012.01.019</a></li><li><a href="https://doi.org/10.1137/100817255" target="_blank" rel="noopener">10.1137/100817255</a></li><li><a href="https://doi.org/10.13001/1081-3810.3346" target="_blank" rel="noopener">10.13001/1081-3810.3346</a></li><li><a href="https://doi.org/10.37236/270" target="_blank" rel="noopener">10.37236/270</a></li><li><a href="https://doi.org/10.37236/978" target="_blank" rel="noopener">10.37236/978</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -169,8 +174,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }

@@ -109,14 +109,14 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Mateusz Kwaśnicki, Spectral analysis of subordinate Brownian motions on the half-line, Example 6.1. The symmetric stable half-line profile has the stated phase shift. https://arxiv.org/abs/1006.0524",
+      "candidate": "[Kwaśnicki, Spectral analysis of subordinate Brownian motions in half-line](https://arxiv.org/abs/1006.0524), Example 6.1, establishes the half-line profile.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Mateusz Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval, §§3–5. This establishes the single-interval quasimode construction and eigenvalue asymptotics. https://arxiv.org/abs/1012.1133",
+      "candidate": "[Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval](https://arxiv.org/abs/1012.1133), establishes the single-interval eigenvalue asymptotics.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -131,20 +131,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Andrews and Chen study low-index perturbations of separated wells. Felli, Roychowdhury and Siclari study eigenbranches under vanishing-capacity perforations. Neither establishes the simultaneous high-index, closing-gap asymptotics audited here. https://arxiv.org/abs/2507.19016 and https://arxiv.org/abs/2611.29580",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Kwaśnicki, Spectral analysis of subordinate Brownian motions in half-line](https://arxiv.org/abs/1006.0524), Example 6.1, establishes the half-line profile.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval](https://arxiv.org/abs/1012.1133), establishes the single-interval eigenvalue asymptotics.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -171,7 +157,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 7,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

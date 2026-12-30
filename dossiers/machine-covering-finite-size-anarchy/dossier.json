@@ -104,7 +104,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Chen, Epstein, Kleiman and van Stee, Maximizing the minimum load: The cost of selfishness (2013). Claim 11 and Theorem 16 with Lemmas 17–18 in the author manuscript confirm the base weight and matching construction. https://doi.org/10.1016/j.tcs.2013.02.033",
+      "candidate": "Chen, Epstein, Kleiman and van Stee (2013), [Maximizing the minimum load: The cost of selfishness](https://doi.org/10.1016/j.tcs.2013.02.033), Observation 2 and Theorems 15–16. Establishes the global 1.7 bound, monotonicity and the matching construction, which imply the deficit upper bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -112,13 +112,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Qin, Tight Maximin Share Guarantees of EFX and PMMS (2026), §5. Establishes a fixed-agent correspondence and reports exact small-machine values. It does not derive the universal finite-size deficit rate. https://arxiv.org/abs/2608.30267v2",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Chen, Epstein, Kleiman and van Stee (2013), [Maximizing the minimum load: The cost of selfishness](https://doi.org/10.1016/j.tcs.2013.02.033), Observation 2 and Theorems 15–16. Establishes the global 1.7 bound, monotonicity and the matching construction, which imply the deficit upper bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -138,7 +131,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 5,
+  "reductions_ruled_out": 4,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

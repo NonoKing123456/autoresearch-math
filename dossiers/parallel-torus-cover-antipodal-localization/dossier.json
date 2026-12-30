@@ -113,14 +113,14 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Ivašković et al., Main Result 3, gives the order of the expected common-start parallel cover time in the overlapping regime 0 < β ≤ 2. https://doi.org/10.4230/LIPIcs.STACS.2017.44",
+      "candidate": "[Ivašković et al., Multiple Random Walks on Paths and Grids (2017), Main Result 3](https://doi.org/10.4230/LIPIcs.STACS.2017.44) establishes the cover-time order in the overlapping regime, without the claimed fluctuations or localization.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Benjamini et al., Section 6.2 and Proposition 6.2, treat multiple walks with independent uniform starts. https://arxiv.org/pdf/1610.04301",
+      "candidate": "[Benjamini et al., On an epidemic model on finite graphs, Proposition 6.2](https://arxiv.org/pdf/1610.04301) analyzes multiple walks with independent uniform starting positions.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -142,20 +142,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Bouchot, Section 1.2.2, studies a confined walk whose spatial minimum is attained on a positive proportion of the target boundary. https://arxiv.org/pdf/2511.08817",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Ivašković et al., Multiple Random Walks on Paths and Grids (2017), Main Result 3](https://doi.org/10.4230/LIPIcs.STACS.2017.44) establishes the cover-time order in the overlapping regime, without the claimed fluctuations or localization.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Benjamini et al., On an epidemic model on finite graphs, Proposition 6.2](https://arxiv.org/pdf/1610.04301) analyzes multiple walks with independent uniform starting positions.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -189,7 +175,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 11,
+  "reductions_ruled_out": 9,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

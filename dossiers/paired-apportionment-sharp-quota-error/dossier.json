@@ -113,7 +113,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Varshney, “House-monotone multi-level apportionment has logarithmic quota discrepancy” (2026), proves bounds for deep comb hierarchies and explicitly raises the bounded-depth question in Section 5. https://arxiv.org/abs/2608.02559",
+      "candidate": "Varshney, [House-monotone multi-level apportionment has logarithmic quota discrepancy](https://arxiv.org/abs/2608.02559), Theorems 2–3 and Remark 3. Establishes logarithmic discrepancy for nested comb hierarchies and explicitly leaves bounded-depth questions open. Its construction does not establish the paired bounds.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -134,20 +134,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Varshney, [House-monotone multi-level apportionment has logarithmic quota discrepancy](https://arxiv.org/abs/2608.02559), Theorems 2–3 and Remark 3. Establishes logarithmic discrepancy for nested comb hierarchies and explicitly leaves bounded-depth questions open. Its construction does not establish the paired bounds.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "Angel, Holroyd, Martin and Propp, [Discrete Low-Discrepancy Sequences](https://arxiv.org/abs/0910.1077), Theorem 2. Provides classical earliest-deadline scheduling precedent relevant to Lemma 3 and the elementary quota upper bound.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 6,
+  "reductions_ruled_out": 5,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

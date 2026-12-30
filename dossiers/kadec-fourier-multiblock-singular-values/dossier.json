@@ -113,41 +113,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Yu and Townsend, Theorem 2.1 and Corollary 2.2, establish uniform conditioning for fixed perturbation bounds below 1/4. https://arxiv.org/abs/2202.04722",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Asipchuk, De Carli and Li, Section 5, give a numerical critical-periodic example and ask whether its condition numbers diverge. https://arxiv.org/pdf/2404.05469",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Chen, Lin and Zhang, Theorems 1.4 and 1.5, give a general inverse-norm upper bound and a single-step lower bound differing by a logarithmic factor. https://arxiv.org/pdf/2608.21960",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Stepaniants, Theorem 1, proves the inverse-norm bound without logarithmic loss for fixed 1/4 < α < 1/2 and explicitly excludes the endpoint from that assertion. https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Vellucci and Samad, Theorem 3.1 and Sections 7.1–7.2, give the binary block-spectrum reduction and pose the balanced-pattern and critical-rate questions. The fixed-geometry theorem supplies an upper bound for their minimum along odd periods. https://arxiv.org/pdf/2610.31956",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Yu and Townsend (2023)](https://arxiv.org/abs/2202.04722) establish subcritical discrete Kadec stability.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -169,7 +134,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Stepaniants, IE-26](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/README.md) resolves the fixed supercritical inverse-norm bound and explicitly excludes the critical endpoint.",
+      "candidate": "Stepaniants, Theorem 1, proves the inverse-norm bound without logarithmic loss for fixed 1/4 < α < 1/2 and explicitly excludes the endpoint from that assertion. https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -177,6 +142,13 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Vellucci and Samad, Sections 7.1–7.2](https://arxiv.org/pdf/2610.31956) formulate related binary-pattern extremal and critical-rate questions.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Stepaniants, IE-26](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/README.md) resolves the fixed supercritical inverse-norm bound and explicitly excludes the critical endpoint.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -196,7 +168,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 12,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

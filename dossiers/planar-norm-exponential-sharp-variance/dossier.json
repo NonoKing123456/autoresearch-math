@@ -105,20 +105,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Brayden Letwin, Theorem 1.2, gives constant 8 for isotropic log-concave laws. https://arxiv.org/pdf/2607.24164#page=3",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Dave Goel, Theorem 1.1, reports constant 5.49 for even isotropic log-concave laws and identifies the Laplace lower bound of 5. https://hexagonmath.org/pdf/2612.10076v1#page=2",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Brayden Letwin, The KLS constant is O(log^(1/4) n), Theorem 1.2 (2026)](https://arxiv.org/pdf/2607.24164#page=3) establishes the general constant 8.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -132,7 +118,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 4,
+  "reductions_ruled_out": 2,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

@@ -10,7 +10,7 @@
   "redteam_count": 2,
   "reductions_ruled_out": 5,
   "verify_verdict": "PASS",
-  "verify_method": "Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/D:/WorkSpace/Research/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)",
+  "verify_method": "Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)",
   "verify_independence": "I wrote and ran the checker from the definitions and permitted Markdown proof text. I did not open, import, copy, or run any author code, executable, or machine-readable certificate.",
   "verify_coverage_gaps": [
     "The audit used the cited circumradius interpolation inequality and Sobolev extension, density, embedding, and trace results as stated in the permitted proof text. Those external results were not independently re-proved."

@@ -1389,7 +1389,7 @@
     "redteam_count": 1,
     "reductions_ruled_out": 2,
     "verify_verdict": "PASS",
-    "verify_method": "Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/D:/WorkSpace/Research/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.",
+    "verify_method": "Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.",
     "verify_independence": "I used only the supplied report as project input. I wrote the verifier and derivation independently and did not open, import, or copy any author scripts or certificates.",
     "verify_coverage_gaps": [],
     "verify_checks": [
@@ -1556,7 +1556,7 @@
     "redteam_count": 1,
     "reductions_ruled_out": 3,
     "verify_verdict": "PASS",
-    "verify_method": "Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](D:/WorkSpace/Research/verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.",
+    "verify_method": "Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.",
     "verify_independence": "PROOF_NOTE.md was the only research input. No author scripts or certificate files were opened, imported, or copied. The implementation generated the order-four certificates independently and computed characters with the Frobenius alternant formula.",
     "verify_coverage_gaps": [
       "The arbitrary-rank audit uses Young’s rule, the sign-twist identity, and the cited compatible-path immanant positivity theorem as inputs. It checks their application here and leaves their proofs outside scope.",
@@ -3948,7 +3948,7 @@
     "redteam_count": 2,
     "reductions_ruled_out": 5,
     "verify_verdict": "PASS",
-    "verify_method": "Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/D:/WorkSpace/Research/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)",
+    "verify_method": "Used exact rational arithmetic, exact sign tests in Q(sqrt(2)), exhaustive fixture enumeration, and polynomial coefficient identities on whole knot intervals. Computed free-patch scores independently by weighted orthogonal projection of the nodal hat gradients. The independent analytic audit covers the arbitrary-mesh and limiting arguments for both theorems and the stated counterexamples. [Analytic audit](/verify/GATE2A_20270118_ANALYTIC_AUDIT.md)",
     "verify_independence": "I wrote and ran the checker from the definitions and permitted Markdown proof text. I did not open, import, copy, or run any author code, executable, or machine-readable certificate.",
     "verify_coverage_gaps": [
       "The audit used the cited circumradius interpolation inequality and Sobolev extension, density, embedding, and trace results as stated in the permitted proof text. Those external results were not independently re-proved."
@@ -4289,7 +4289,7 @@
     "redteam_count": 1,
     "reductions_ruled_out": 2,
     "verify_verdict": "PASS",
-    "verify_method": "Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/D:/WorkSpace/Research/verify/VERIFICATION.md).",
+    "verify_method": "Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/verify/VERIFICATION.md).",
     "verify_independence": "Read only PROOF_NOTE.md as source input. No author code, certificates, or adjacency lists were opened, imported, or copied.",
     "verify_coverage_gaps": [
       "Global completeness of the obstruction list uses the published total of 49 stated in the proof note. The independent enumeration established minimality and distinctness for all 49 classes through order six. The published global count was taken as a premise."
@@ -6173,20 +6173,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Jianxi Mao, Wenle Shi and Bao-xuan Zhu, “Proof of Almkvist's conjecture on the unimodality of partition polynomials.” This establishes unimodality for the finite products. https://arxiv.org/abs/2609.23779",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Qi-Yang Zheng, “Sharp quadratic and cubic Turan thresholds for regular partitions.” This addresses the infinite-product thresholds. https://arxiv.org/abs/2612.05761",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Mao, Shi and Zhu, Proof of Almkvist's conjecture on the unimodality of partition polynomials (2026)](https://arxiv.org/abs/2609.23779) establishes unimodality for the same finite products. Strict log-concavity is substantially stronger.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -6200,7 +6186,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 4,
+    "reductions_ruled_out": 2,
     "verify_checks": [
       {
         "claim": "python3 verify/audit.py (exit_code=0)",
@@ -6408,7 +6394,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Mayer and Sollich solve the multispin correlation hierarchy. https://arxiv.org/abs/cond-mat/0307214",
+        "candidate": "[Mayer and Sollich, General Solutions for Multispin Two-Time Correlation and Response Functions in the Glauber-Ising Chain](https://arxiv.org/abs/cond-mat/0307214) establishes related correlation formulas.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -6443,20 +6429,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Mayer and Sollich, General Solutions for Multispin Two-Time Correlation and Response Functions in the Glauber-Ising Chain](https://arxiv.org/abs/cond-mat/0307214) establishes related correlation formulas.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Karageorgiou and Prodromidis, Limit Profile for the high-temperature Curie-Weiss model](https://arxiv.org/pdf/2510.18793) treats a different geometry and identifies the broader profile question.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 10,
+    "reductions_ruled_out": 9,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -6907,7 +6886,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Gardner, Kiderlen and Milanfar, Proposition 9.2, gives a bounded-Lipschitz stability estimate with exponent strictly below 2/(r(r+4)) from spherical L² data. https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36",
+        "candidate": "[Gardner, Kiderlen and Milanfar, Proposition 9.2](https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36) establish a related stability estimate using spherical L² data.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -6935,13 +6914,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Gardner, Kiderlen and Milanfar, Proposition 9.2](https://faculty.gardner.wwu.edu/GKMExtendedversion.pdf#page=36) establish a related stability estimate using spherical L² data.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Intersection and proximity of processes of flats, proof of Theorem 3.3](https://arxiv.org/pdf/1406.3999#page=10) derives bounded-Lipschitz control from uniform cosine-transform data, with different hypotheses and exponents.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -6955,7 +6927,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 10,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -7279,7 +7251,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Leah Epstein, “On bin packing with clustering and bin packing with delays,” Sections 2.1–2.2. Epstein explicitly suggests continuing the lower-bound construction at 1/7 and 1/42. The paper gives a lower bound of approximately 1.9355858244424 and an upper bound of 581/300, leaving the equality open. https://arxiv.org/pdf/1908.06727",
+        "candidate": "[Epstein, On Bin Packing with Clustering and Bin Packing with Delays, 2021](https://arxiv.org/pdf/1908.06727) established bounds of 1.93558 and 1.93667. Section 2.1 anticipates further reciprocal-cluster constructions but leaves their details undeveloped and does not establish the matching upper bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -7290,16 +7262,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Epstein, On Bin Packing with Clustering and Bin Packing with Delays, 2021](https://arxiv.org/pdf/1908.06727) established bounds of 1.93558 and 1.93667. Section 2.1 anticipates further reciprocal-cluster constructions but leaves their details undeveloped and does not establish the matching upper bound.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 3,
+    "reductions_ruled_out": 2,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -7484,7 +7449,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Casazza, Fickus, Heinecke, Wang and Zhou give the spectral tetris construction used in Lemma 6. https://arxiv.org/abs/1108.4061",
+        "candidate": "[Spectral Tetris Fusion Frame Constructions (2011)](https://arxiv.org/abs/1108.4061) supplies the construction technique used in Lemma 6.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -7516,16 +7481,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Spectral Tetris Fusion Frame Constructions (2011)](https://arxiv.org/abs/1108.4061) supplies the construction technique used in Lemma 6.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 10,
+    "reductions_ruled_out": 9,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -7689,7 +7647,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Lo and Wade (2019), On the centre of mass of a random walk. Theorems 1.5–1.6 give the cited recurrence and transience results and leave the general criterion open. https://arxiv.org/pdf/1708.04470",
+        "candidate": "[Lo and Wade (2019), On the centre of mass of a random walk](https://arxiv.org/pdf/1708.04470). Theorems 1.5–1.6 cover integrable symmetric increments and certain lattice stable laws of index below one. The general recurrence criterion is explicitly identified as open.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -7703,7 +7661,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Basrak and Planinić, A note on vague convergence of measures. Section 4 supports the Laplace-functional criterion used in the proof. https://arxiv.org/pdf/1803.07024",
+        "candidate": "[Basrak and Planinić, A note on vague convergence of measures](https://arxiv.org/pdf/1803.07024). Section 4 supports the Laplace-functional convergence criterion used in the proof.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -7711,13 +7669,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Grill (1988), On the average of a random walk](https://ideas.repec.org/a/eee/stapro/v6y1988i5p357-361.html). Establishes lower-envelope results for simple random walks.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Lo and Wade (2019), On the centre of mass of a random walk](https://arxiv.org/pdf/1708.04470). Theorems 1.5–1.6 cover integrable symmetric increments and certain lattice stable laws of index below one. The general recurrence criterion is explicitly identified as open.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -7735,16 +7686,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Basrak and Planinić, A note on vague convergence of measures](https://arxiv.org/pdf/1803.07024). Section 4 supports the Laplace-functional convergence criterion used in the proof.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 7,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -8292,14 +8236,14 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Chan, Lin and Wang, Section 5, identify exact guarantees for each fixed d ≥ 3 as open in their prediction model and explicitly describe the information lost by the mean constraint. https://arxiv.org/pdf/2609.12829#page=22",
+        "candidate": "[Chan, Lin and Wang (2026), Section 5](https://arxiv.org/pdf/2609.12829#page=22) explicitly identifies exact fixed-dimensional guarantees and the loss of sign-pattern information as open issues.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Jia, Theorem 9.3, identifies the large-population strategyproof optimum with the fixed-dimensional median supremum. The binary-game evaluation of that supremum is a separate contribution of the audited proof. https://arxiv.org/pdf/2609.19394v2#page=39",
+        "candidate": "[Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) characterizes the large-population optimum through the median supremum without evaluating that supremum in each dimension.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8320,27 +8264,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Chan, Lin and Wang (2026), Section 5](https://arxiv.org/pdf/2609.12829#page=22) explicitly identifies exact fixed-dimensional guarantees and the loss of sign-pattern information as open issues.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Jia (2026), Theorem 9.3](https://arxiv.org/pdf/2609.19394v2#page=39) characterizes the large-population optimum through the median supremum without evaluating that supremum in each dimension.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Hastings (2026), Theorem 3](https://arxiv.org/pdf/2606.12187#page=16) develops related dimension-independent guarantees for generalized social costs.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 7,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -8502,7 +8432,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Abdul-Hadi, “Antiferromagnetic Biclique Maximization for Cubic Graphs,” Theorems 1.2–1.3. Controls the optimal stability rate up to constant factors. https://hexagonmath.org/pdf/2612.08238v1",
+        "candidate": "Abdul-Hadi, [Antiferromagnetic Biclique Maximization for Cubic Graphs](https://hexagonmath.org/pdf/2612.08238v1), Theorems 1.2–1.3, December 2026. Gives quantitative stability up to absolute constant factors. Its explicit bound specializes to a leading logarithmic coefficient of 168/115 for the even-subgraph model, substantially weaker than the claimed sharp coefficient of 5/6.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8527,16 +8457,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Abdul-Hadi, [Antiferromagnetic Biclique Maximization for Cubic Graphs](https://hexagonmath.org/pdf/2612.08238v1), Theorems 1.2–1.3, December 2026. Gives quantitative stability up to absolute constant factors. Its explicit bound specializes to a leading logarithmic coefficient of 168/115 for the even-subgraph model, substantially weaker than the claimed sharp coefficient of 5/6.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 5,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -8692,7 +8615,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Badea, Grivaux and Müller, §3, defines the generalized Friedrichs number used in the projection reduction. https://arxiv.org/abs/1006.2047",
+        "candidate": "[Badea, Grivaux and Müller, The rate of convergence in the method of alternating projections](https://arxiv.org/abs/1006.2047). Provides the generalized Friedrichs-number framework.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8713,7 +8636,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Eriksson, v1, reports an exact spectral-radius formula, a general one-sweep norm bound and an exact three-subspace law. Its general spectral-radius result concerns a different objective from the one-sweep norm expanded here. https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/",
+        "candidate": "[Eriksson (2026), Exact Spectral Radius, Sharp Detectability Lemma Constants, and Pancharatnam-Berry Holonomy Phase Transitions for Products of Orthogonal Projections](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/). Theorem 1.2 establishes analogous spectral-radius transitions. Theorem 1.3 gives a first-order one-sweep bound and exact three-subspace solution. These leave the present large-n one-sweep expansion unresolved.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8727,27 +8650,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Eriksson (2026), Exact Spectral Radius, Sharp Detectability Lemma Constants, and Pancharatnam-Berry Holonomy Phase Transitions for Products of Orthogonal Projections](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/). Theorem 1.2 establishes analogous spectral-radius transitions. Theorem 1.3 gives a first-order one-sweep bound and exact three-subspace solution. These leave the present large-n one-sweep expansion unresolved.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Miura, Li–Yau type inequality for curves in any codimension](https://arxiv.org/pdf/2102.06597). Section 2 establishes the classical elliptic parameter equation underlying the continuum profile.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Badea, Grivaux and Müller, The rate of convergence in the method of alternating projections](https://arxiv.org/abs/1006.2047). Provides the generalized Friedrichs-number framework.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 8,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -8905,7 +8814,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Dwyer, Random convex hulls in a product of balls, gives expectation bounds. The author's zbMATH summary confirms their scope. https://doi.org/10.1007/BF01198169",
+        "candidate": "[Dwyer, Random convex hulls in a product of balls](https://doi.org/10.1007/BF01198169). Gives expectation bounds for product bodies.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8933,14 +8842,14 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Thäle proves Berry–Esseen bounds for random polygons in planar convex bodies. https://arxiv.org/abs/2612.00369",
+        "candidate": "[Thäle, Uniform Berry–Esseen bounds for random polygons](https://arxiv.org/abs/2612.00369). Covers planar convex hulls and does not establish the three-dimensional cylinder result.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Chen and Shao, Theorem 2.7, gives the dependency-graph bound used in Lemma 2 with p = 3. https://arxiv.org/pdf/math/0410104",
+        "candidate": "[Chen and Shao, Normal approximation under local dependence](https://arxiv.org/pdf/math/0410104), Theorem 2.7. Supports the dependency-graph estimate used in Lemma 2.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8948,13 +8857,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Besau, Gusakova and Thäle, Random polytopes in convex bodies: Bridging the gap between extremal containers](https://arxiv.org/pdf/2411.19163), Theorem 1.1 and Open Problems 5.3 and 5.6. Establishes expectation orders and explicitly asks for leading constants, variance asymptotics and quantitative central limit theorems.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Dwyer, Random convex hulls in a product of balls](https://doi.org/10.1007/BF01198169). Gives expectation bounds for product bodies.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -8972,23 +8874,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Thäle, Uniform Berry–Esseen bounds for random polygons](https://arxiv.org/abs/2612.00369). Covers planar convex hulls and does not establish the three-dimensional cylinder result.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Chen and Shao, Normal approximation under local dependence](https://arxiv.org/pdf/math/0410104), Theorem 2.7. Supports the dependency-graph estimate used in Lemma 2.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 12,
+    "reductions_ruled_out": 9,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -9165,28 +9053,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Lippner and Ortiz San Miguel, Appendix A, Proposition A.1 and p. 16. They identify H as their best degree-five construction and explicitly leave its optimality open. https://arxiv.org/pdf/2601.20988#page=16",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Davey, Hurley, de Joannis de Verclos, Kang and Volec, Theorem 1.5. Their sharp bound of 12|V(G)| assumes triangle-freeness, which excludes H. https://arxiv.org/pdf/2607.12461#page=2",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Lippner and Ortiz San Miguel, Maximizing subgraph counts in regular graphs (2026), Appendix A](https://arxiv.org/pdf/2601.20988#page=16) explicitly leave degree five unresolved and identify H as their best construction.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Cambie, de Joannis de Verclos and Kang, Regular Turán numbers and some Gan–Loh–Sudakov-type problems, Question 24 and Proposition 25](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22857) address the broader problem and a different parameter range.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -9197,9 +9064,16 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Cambie, de Joannis de Verclos and Kang, Regular Turán numbers and some Gan–Loh–Sudakov-type problems, Question 24 and Proposition 25](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22857) address the broader problem and a different parameter range.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -9368,7 +9242,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Marynych and Molchanov, Corollary 6.7, proves distributional and moment convergence of face counts for the unit ball at equal radii. https://arxiv.org/abs/2102.10009",
+        "candidate": "Marynych and Molchanov (2022), [Facial structure of strongly convex sets generated by random samples](https://arxiv.org/abs/2102.10009). Establishes zero-cell and face-vector convergence for random K-hulls, including the critical endpoint.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -9396,7 +9270,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Nagy and Thäle establish a spherical transition for perimeter deviations with equal sampling and hull radii. https://arxiv.org/abs/2612.22622",
+        "candidate": "Nagy and Thäle (2026), [Zero-cell limit and a critical transition for spherical random disc-polygons](https://arxiv.org/abs/2612.22622). Treats a different spherical transition and distributional limits for geometric functionals.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -9404,13 +9278,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Fodor, Kevei and Vígh (2014), [On Random Disc Polygons in Smooth Convex Discs](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4910C36245F859DC5F2D618B261400CB/S0001867800007473a.pdf/on_random_disc_polygons_in_smooth_convex_discs.pdf). Establishes expectation asymptotics in the fixed-curvature and equal-radius regimes.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Marynych and Molchanov (2022), [Facial structure of strongly convex sets generated by random samples](https://arxiv.org/abs/2102.10009). Establishes zero-cell and face-vector convergence for random K-hulls, including the critical endpoint.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -9435,16 +9302,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Nagy and Thäle (2026), [Zero-cell limit and a critical transition for spherical random disc-polygons](https://arxiv.org/abs/2612.22622). Treats a different spherical transition and distributional limits for geometric functionals.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 9,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -10211,14 +10071,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Trinas and Valle, Proposition 2.1 and Theorem 3.1, establish the finite-difference bounds and the parity-normalized lattice local limit used in Section 2. https://arxiv.org/abs/2609.14753",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Trinas, Theorem 1.1 and Corollaries 8.2 and 9.1, gives last-visit tails and almost sure finiteness with infinite mean for site occupation. Section 10, page 19, explicitly leaves the distribution of total visits to a fixed finite set open. https://arxiv.org/pdf/2611.01279#page=19",
+        "candidate": "[Trinas and Valle, A Superdiffusive Local Limit Theorem for the Elephant Random Walk (2026)](https://arxiv.org/abs/2609.14753) establishes the marginal local limit and finite-difference estimates used in Lemma 1.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -10226,13 +10079,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Trinas, The Prodigal Elephant Returns, Corollary 9.1 and Section 10 (2026)](https://arxiv.org/pdf/2611.01279#page=19) establishes last-visit asymptotics and explicitly leaves the total finite-set visit distribution open.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Trinas and Valle, A Superdiffusive Local Limit Theorem for the Elephant Random Walk (2026)](https://arxiv.org/abs/2609.14753) establishes the marginal local limit and finite-difference estimates used in Lemma 1.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -10259,7 +10105,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 5,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -10422,34 +10268,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Czabarka, Székely and Wagner (2017), Question 1 poses the inducibility problem for this tree. https://arxiv.org/pdf/1601.07149#page=5",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Dossou-Olory and Wagner (2019), Theorem 1 and Figure 6 give the stated bounds and four-branch construction. https://dmtcs.episciences.org/articles/5804",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Brosch and Puges (published online 2025), Table 3 gives the upper bound 0.2471566. https://arxiv.org/pdf/2404.12838#page=18",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ali Romman (November 26, 2026), Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅. The root-rotation argument excludes each fixed positive four-branch construction and leaves the value of I(A₅) open. https://doi.org/10.5281/zenodo.25175547",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Czabarka, Székely and Wagner (2017), Question 1](https://arxiv.org/pdf/1601.07149#page=5) explicitly poses the inducibility problem for this five-leaf tree.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -10468,9 +10286,16 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Ali Romman (November 26, 2026), Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅. The root-rotation argument excludes each fixed positive four-branch construction and leaves the value of I(A₅) open. https://doi.org/10.5281/zenodo.25175547",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -10638,14 +10463,14 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Mateusz Kwaśnicki, Spectral analysis of subordinate Brownian motions on the half-line, Example 6.1. The symmetric stable half-line profile has the stated phase shift. https://arxiv.org/abs/1006.0524",
+        "candidate": "[Kwaśnicki, Spectral analysis of subordinate Brownian motions in half-line](https://arxiv.org/abs/1006.0524), Example 6.1, establishes the half-line profile.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Mateusz Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval, §§3–5. This establishes the single-interval quasimode construction and eigenvalue asymptotics. https://arxiv.org/abs/1012.1133",
+        "candidate": "[Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval](https://arxiv.org/abs/1012.1133), establishes the single-interval eigenvalue asymptotics.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -10660,20 +10485,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Andrews and Chen study low-index perturbations of separated wells. Felli, Roychowdhury and Siclari study eigenbranches under vanishing-capacity perforations. Neither establishes the simultaneous high-index, closing-gap asymptotics audited here. https://arxiv.org/abs/2507.19016 and https://arxiv.org/abs/2611.29580",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Kwaśnicki, Spectral analysis of subordinate Brownian motions in half-line](https://arxiv.org/abs/1006.0524), Example 6.1, establishes the half-line profile.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Kwaśnicki, Eigenvalues of the fractional Laplace operator in the interval](https://arxiv.org/abs/1012.1133), establishes the single-interval eigenvalue asymptotics.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -10700,7 +10511,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 7,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -11043,48 +10854,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Pippenger treats occupancy on regular trees and graphs with edge-disjoint cycles. https://doi.org/10.1137/0402034",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Penrose and Sudbury derive joint vacancy equations for blocking adsorption. https://arxiv.org/abs/math/0503519",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Gamarnik and Goldberg give factorial finite-girth error bounds. https://arxiv.org/abs/0807.1277",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Krivelevich, Mészáros, Michaeli and Shikhelman obtain limiting greedy densities via local convergence. https://arxiv.org/abs/1907.07216",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Johnson’s Theorem 11 gives joint total-variation bounds for short-cycle counts. https://arxiv.org/pdf/1112.0704",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Gao’s Example 14, equation (8), independently yields the coefficient in (17) after multiplication by the number of vertex triples. https://arxiv.org/pdf/2012.01492",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Pippenger (1989), Random Sequential Adsorption on Graphs](https://doi.org/10.1137/0402034) treats regular trees and graphs with edge-disjoint cycles.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -11092,7 +10861,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Penrose and Sudbury (2005), Proposition 2 and Theorem 13](https://arxiv.org/pdf/math/0503519) establish vacancy equations and the endpoint recurrence underlying equation (18).",
+        "candidate": "Penrose and Sudbury derive joint vacancy equations for blocking adsorption. https://arxiv.org/abs/math/0503519",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -11124,9 +10893,16 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Penrose and Sudbury (2005), Proposition 2 and Theorem 13](https://arxiv.org/pdf/math/0503519) establish vacancy equations and the endpoint recurrence underlying equation (18).",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 12,
+    "reductions_ruled_out": 7,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -11473,41 +11249,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Yu and Townsend, Theorem 2.1 and Corollary 2.2, establish uniform conditioning for fixed perturbation bounds below 1/4. https://arxiv.org/abs/2202.04722",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Asipchuk, De Carli and Li, Section 5, give a numerical critical-periodic example and ask whether its condition numbers diverge. https://arxiv.org/pdf/2404.05469",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Chen, Lin and Zhang, Theorems 1.4 and 1.5, give a general inverse-norm upper bound and a single-step lower bound differing by a logarithmic factor. https://arxiv.org/pdf/2608.21960",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Stepaniants, Theorem 1, proves the inverse-norm bound without logarithmic loss for fixed 1/4 < α < 1/2 and explicitly excludes the endpoint from that assertion. https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Vellucci and Samad, Theorem 3.1 and Sections 7.1–7.2, give the binary block-spectrum reduction and pose the balanced-pattern and critical-rate questions. The fixed-geometry theorem supplies an upper bound for their minimum along odd periods. https://arxiv.org/pdf/2610.31956",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Yu and Townsend (2023)](https://arxiv.org/abs/2202.04722) establish subcritical discrete Kadec stability.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -11529,7 +11270,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Stepaniants, IE-26](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/README.md) resolves the fixed supercritical inverse-norm bound and explicitly excludes the critical endpoint.",
+        "candidate": "Stepaniants, Theorem 1, proves the inverse-norm bound without logarithmic loss for fixed 1/4 < α < 1/2 and explicitly excludes the endpoint from that assertion. https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -11537,6 +11278,13 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Vellucci and Samad, Sections 7.1–7.2](https://arxiv.org/pdf/2610.31956) formulate related binary-pattern extremal and critical-rate questions.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Stepaniants, IE-26](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/README.md) resolves the fixed supercritical inverse-norm bound and explicitly excludes the critical endpoint.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -11556,7 +11304,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 12,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -11713,13 +11461,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Higuita-Diaz, López and Roldán-Correa (2026), §5.5, explicitly identifies stochastic dominance on ladders as open. https://arxiv.org/html/2611.14718v3#S5.SS5",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Higuita-Diaz, López and Roldán-Correa (2026), [Random Sequential Adsorption versus the Uniform Ensemble of Jammed Configurations: Stochastic Dominance on Graphs](https://arxiv.org/html/2611.14718v3#S5.SS5), §5.5. Explicitly identifies stochastic dominance on ladders as open for general n.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -11740,7 +11481,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 5,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -11885,27 +11626,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Minghua Lin, Conjecture 5.1 (2024). Pang reproduces the conjecture, and the substitution in the proof gives the stated factor (27/2)^(1/3). https://doi.org/10.1016/j.laa.2024.05.021",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Zhekai Pang, Theorem 2. The theorem gives a fixed real 3×3 counterexample at j=2 with exponents (3/2, 6, 6). https://arxiv.org/pdf/2607.11866#page=4",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Teng Zhang (2026). The zbMATH review confirms three-factor positive results and counterexamples. The accessible review omits the precise hypotheses and example exponents, so I could not independently confirm those two bibliographic details. The growth proof is self-contained. https://zbmath.org/08267207",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Minghua Lin (2024), [On some extensions of the Hua determinant inequality and a question of Poon](https://doi.org/10.1016/j.laa.2024.05.021), Conjecture 5.1.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -11920,13 +11640,20 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Teng Zhang (2026). The zbMATH review confirms three-factor positive results and counterexamples. The accessible review omits the precise hypotheses and example exponents, so I could not independently confirm those two bibliographic details. The growth proof is self-contained. https://zbmath.org/08267207",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Teng Zhang (2026), [Three-factor positive results and counterexamples for a conjectured Young-type inequality](https://doi.org/10.1016/j.laa.2026.07.014). Establishes special positive cases and counterexamples for different exponents.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -12077,7 +11804,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Chen, Epstein, Kleiman and van Stee, Maximizing the minimum load: The cost of selfishness (2013). Claim 11 and Theorem 16 with Lemmas 17–18 in the author manuscript confirm the base weight and matching construction. https://doi.org/10.1016/j.tcs.2013.02.033",
+        "candidate": "Chen, Epstein, Kleiman and van Stee (2013), [Maximizing the minimum load: The cost of selfishness](https://doi.org/10.1016/j.tcs.2013.02.033), Observation 2 and Theorems 15–16. Establishes the global 1.7 bound, monotonicity and the matching construction, which imply the deficit upper bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -12085,13 +11812,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Qin, Tight Maximin Share Guarantees of EFX and PMMS (2026), §5. Establishes a fixed-agent correspondence and reports exact small-machine values. It does not derive the universal finite-size deficit rate. https://arxiv.org/abs/2608.30267v2",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Chen, Epstein, Kleiman and van Stee (2013), [Maximizing the minimum load: The cost of selfishness](https://doi.org/10.1016/j.tcs.2013.02.033), Observation 2 and Theorems 15–16. Establishes the global 1.7 bound, monotonicity and the matching construction, which imply the deficit upper bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -12111,7 +11831,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 5,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -12265,7 +11985,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Cameron and Mol established counterexamples to unrestricted edge monotonicity. https://arxiv.org/abs/1911.05794",
+        "candidate": "[Cameron and Mol, On the Mean Subtree Order of Graphs Under Edge Addition](https://arxiv.org/abs/1911.05794) establishes unrestricted counterexamples.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -12287,13 +12007,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Schubr, edition 5, Theorem 4 and Remark 4.10, give the closest prior gain estimate. Its error has the same order as its leading term for complement degree proportional to n, leaving the sharp threshold open. https://research.luminaryoddities.org/LO-2026-0204/v/5/files/cameron_mol_edge_addition_conjecture_complete_bipartite_near_complete_graphs_ed5.pdf",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Cameron and Mol, On the Mean Subtree Order of Graphs Under Edge Addition](https://arxiv.org/abs/1911.05794) establishes unrestricted counterexamples.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -12327,7 +12040,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -12854,27 +12567,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ballantine, Burson, Craig, Folsom, and Wen, §7.1, explicitly raise the growing-hook question. https://arxiv.org/pdf/2303.16512#page=33",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Craig, Dawsey, and Han, Theorems 1.2 and 1.4–1.6, establish the fixed-hook results. Remark 1.3 describes 0.6h² as a computational estimate. https://arxiv.org/pdf/2311.15013#page=3",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Eunmi Kim treats hook lengths 1, 2, and 3 for ℓ-regular and ℓ-distinct partitions. https://arxiv.org/abs/2501.10916",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Ballantine, Burson, Craig, Folsom and Wen, Hook length biases and general linear partition inequalities, Section 7.1](https://arxiv.org/pdf/2303.16512#page=33) explicitly discusses the unresolved growing-hook regime.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -12895,7 +12587,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 3,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -13052,28 +12744,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Guillot, Khare and Rajaratnam, Theorem 4.10, establishes critical exponent one for connected bipartite graphs on at least three vertices. https://arxiv.org/pdf/1504.04069#page=16",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Bouthat and Guillot, Theorem 4.1, Proposition 4.3 and Lemma 4.4, establish the unrestricted triangle-free supremum, the two-layer witness and the power-two upper bound. These results leave the fixed-degree, large-odd-girth rate open. https://arxiv.org/pdf/2612.09089#page=26",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Marcus, Spielman and Srivastava establish the one-sided signing method. Lemma 2 proves the weighted multigraph estimate used here. https://arxiv.org/abs/1304.4132",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Csikvári, Lemma 4.4, attributes girth growth by iterated two-lifts to Linial. Lemma 3 supplies the simultaneous weighted spectral bound. https://arxiv.org/pdf/1406.0766#page=26",
+        "candidate": "[Guillot, Khare and Rajaratnam, Theorem 4.10](https://arxiv.org/pdf/1504.04069#page=16) establish the bipartite critical exponent.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -13087,14 +12758,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Guillot, Khare and Rajaratnam, Theorem 4.10](https://arxiv.org/pdf/1504.04069#page=16) establish the bipartite critical exponent.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Marcus, Spielman and Srivastava, Theorem 5.3](https://arxiv.org/pdf/1304.4132#page=8) establish the underlying one-sided signing theorem.",
+        "candidate": "Marcus, Spielman and Srivastava establish the one-sided signing method. Lemma 2 proves the weighted multigraph estimate used here. https://arxiv.org/abs/1304.4132",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -13105,9 +12769,16 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Marcus, Spielman and Srivastava, Theorem 5.3](https://arxiv.org/pdf/1304.4132#page=8) establish the underlying one-sided signing theorem.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 8,
+    "reductions_ruled_out": 5,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -13269,7 +12940,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Firman, Gutowski, Kryven, Okada and Wolff, Lemmas 6 and 7, establish related bounded-piercing triangulation results. https://arxiv.org/pdf/2408.04264",
+        "candidate": "[Firman et al., Bounding the Treewidth of Outer k-Planar Graphs via Triangulations, Lemmas 6–7](https://arxiv.org/pdf/2408.04264) establishes related bounded-piercing triangulation results.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -13290,20 +12961,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Firman et al., Bounding the Treewidth of Outer k-Planar Graphs via Triangulations, Lemmas 6–7](https://arxiv.org/pdf/2408.04264) establishes related bounded-piercing triangulation results.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Pfister, On the maximum number of edges of outer k-planar graphs](https://arxiv.org/abs/2505.24490) gives general density bounds without resolving the sharp k=5 case.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 5,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -13462,20 +13126,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Wang, Győri, Tompkins and Zhao, Theorem 1.2, gives the asymptotic upper bound n²/2 + O(n log n) for induced P₄ counts. https://arxiv.org/pdf/2604.11525#page=2",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Győri, Paulos and Xiao, Theorem 3, gives the exact maximum 2n² − 7n + 2 for ordinary P₄ subgraphs when n ≥ 8. https://arxiv.org/pdf/2110.06921#page=3",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Wang, Győri, Tompkins and Zhao, [The number of induced paths in outerplanar graphs](https://arxiv.org/pdf/2604.11525#page=2), Theorem 1.2 (2026). Establishes the asymptotic upper bound n²/2 + O(n log n).",
         "disposition": "CHECKED",
         "evidence": "",
@@ -13489,7 +13139,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 4,
+    "reductions_ruled_out": 2,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -13655,7 +13305,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Varshney, “House-monotone multi-level apportionment has logarithmic quota discrepancy” (2026), proves bounds for deep comb hierarchies and explicitly raises the bounded-depth question in Section 5. https://arxiv.org/abs/2608.02559",
+        "candidate": "Varshney, [House-monotone multi-level apportionment has logarithmic quota discrepancy](https://arxiv.org/abs/2608.02559), Theorems 2–3 and Remark 3. Establishes logarithmic discrepancy for nested comb hierarchies and explicitly leaves bounded-depth questions open. Its construction does not establish the paired bounds.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -13676,20 +13326,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Varshney, [House-monotone multi-level apportionment has logarithmic quota discrepancy](https://arxiv.org/abs/2608.02559), Theorems 2–3 and Remark 3. Establishes logarithmic discrepancy for nested comb hierarchies and explicitly leaves bounded-depth questions open. Its construction does not establish the paired bounds.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Angel, Holroyd, Martin and Propp, [Discrete Low-Discrepancy Sequences](https://arxiv.org/abs/0910.1077), Theorem 2. Provides classical earliest-deadline scheduling precedent relevant to Lemma 3 and the elementary quota upper bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 5,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -13841,20 +13484,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality, J. Geom. Anal. 35, article 102 (2025). Theorem 1.2 and Remark 1.4 give 1/(25√5) as a nonoptimal Hausdorff coefficient. Section 6 proves sharpness of the exponent. https://doi.org/10.1007/s12220-025-01931-7",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026). Theorem 1.2 and Section 5 establish the optimal Hausdorff stability order for r-ball convex bodies. https://arxiv.org/abs/2606.02882",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality (2025)](https://doi.org/10.1007/s12220-025-01931-7). Theorem 1.2 and Remark 1.4 establish linear stability with an explicitly nonoptimal constant. Section 6 establishes exponent sharpness.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -13875,7 +13504,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 5,
+    "reductions_ruled_out": 3,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -14112,14 +13741,14 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Kaufman and Meisel, Theorem 2(ii), proves the transient threshold equivalent. Equation (14) also implies the sharp planar upper bound on 1−ρ_c. https://arxiv.org/pdf/2512.00720v1",
+        "candidate": "[Kaufman and Meisel, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2512.00720v1) establish the transient asymptotic and a one-sided planar order bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Levine and Liang, Theorem 1 and Lemma 6, establish the filled-start stationary sampler and uniqueness under uniform driving. https://arxiv.org/pdf/2110.14008v3",
+        "candidate": "[Levine and Liang, Theorem 1 and Lemma 6](https://arxiv.org/pdf/2110.14008v3) establish exact stationary sampling and uniqueness.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -14147,20 +13776,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Kaufman and Meisel, Theorem 2 and Proposition 3](https://arxiv.org/pdf/2512.00720v1) establish the transient asymptotic and a one-sided planar order bound.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Levine and Liang, Theorem 1 and Lemma 6](https://arxiv.org/pdf/2110.14008v3) establish exact stationary sampling and uniqueness.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Junge, Kaufman and Meisel, Lemma 10](https://arxiv.org/pdf/2509.10616) establish the finite-set filling comparison underlying F.2.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -14181,7 +13796,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 10,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -14226,7 +13841,7 @@
       "finite_chain.py"
     ],
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-arw-stationary-density-cubes-738354111077/VERIFICATION_DOSSIER.md",
-    "redteam_count": 9
+    "redteam_count": 4
   },
   "paper-conlon-lee-bipartite-power-saving-00ecf52630f2": {
     "schema": "autoresearch-dossier-v1",
@@ -14607,7 +14222,7 @@
       "check_moments.py"
     ],
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-conlon-lee-bipartite-power-saving-00ecf52630f2/VERIFICATION_DOSSIER.md",
-    "redteam_count": 14
+    "redteam_count": 4
   },
   "paper-contact-configuration-tree-extinctio-9fb08198ed32": {
     "schema": "autoresearch-dossier-v1",
@@ -14953,14 +14568,14 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Duminil-Copin and Hammond, Lemma 2.2 and Theorem 2.5, establish critical normalization and infinite mean atom length. https://arxiv.org/pdf/1205.0401",
+        "candidate": "[Duminil-Copin and Hammond, Self-avoiding walk is sub-ballistic](https://arxiv.org/pdf/1205.0401), Lemma 2.2 and Theorem 2.5. Critical normalization and infinite mean irreducible bridge length.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Arıkök, Panagiotis, Pischke and Powell, Theorems 1.4–1.5, give the O(1/log log N) bridge average and a truncated first-moment bound. https://arxiv.org/pdf/2610.40520",
+        "candidate": "[Arikök, Panagiotis, Pischke and Powell, Quantitative sub-ballisticity of self-avoiding walk on Zᵈ](https://arxiv.org/pdf/2610.40520), Theorems 1.4–1.5. Iterated-logarithmic bridge-average bound.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -14974,21 +14589,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Krachun and Panagiotis prove polynomial decay for critical bridge mass indexed by height on the hexagonal lattice. https://arxiv.org/abs/2310.17299",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Duminil-Copin and Hammond, Self-avoiding walk is sub-ballistic](https://arxiv.org/pdf/1205.0401), Lemma 2.2 and Theorem 2.5. Critical normalization and infinite mean irreducible bridge length.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Arikök, Panagiotis, Pischke and Powell, Quantitative sub-ballisticity of self-avoiding walk on Zᵈ](https://arxiv.org/pdf/2610.40520), Theorems 1.4–1.5. Iterated-logarithmic bridge-average bound.",
+        "candidate": "[Krachun and Panagiotis, Quantitative sub-ballisticity of self-avoiding walk on the hexagonal lattice](https://arxiv.org/abs/2310.17299). Polynomial bridge-height decay on a different lattice.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -15006,16 +14607,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Krachun and Panagiotis, Quantitative sub-ballisticity of self-avoiding walk on the hexagonal lattice](https://arxiv.org/abs/2310.17299). Polynomial bridge-height decay on a different lattice.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -15214,35 +14808,14 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Fallon and Iverson, Theorems 2 and 6, establish the cited skew Hadamard and ETF doubling constructions. https://arxiv.org/html/2312.09975v1",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Glazyrin, Theorem 3, covers the entire factor-3 family. Proposition 2 and Lemma 4.1 give the conference core used for equal orders. https://arxiv.org/html/2608.16116v1",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Iverson, Jasper and Mixon, Theorem 8 and Corollary 11, give the equal-order ETF from the bordered real conference matrix. These cited results leave the general unequal-order threshold open. https://arxiv.org/html/2410.17379v1",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "The frozen parent note, snapshot ef8539d19230, states the registered claim in Theorem 2, second assertion. Appendix B, §§1–4, supports the attribution.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Fallon and Iverson, On the optimal arrangement of 2d lines in C^d, Theorems 2 and 6](https://arxiv.org/html/2312.09975v1) — skew Hadamard construction and ETF doubling.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Glazyrin, New constructions of optimal arrangements of 2d lines in C^d, Theorems 1 and 3, Proposition 2 and Lemma 4.1](https://arxiv.org/html/2608.16116v1) — compatible tensor multiplication, the factor-three family and the equal-order construction.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -15256,13 +14829,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Glazyrin, New constructions of optimal arrangements of 2d lines in C^d, Theorems 1 and 3, Proposition 2 and Lemma 4.1](https://arxiv.org/html/2608.16116v1) — compatible tensor multiplication, the factor-three family and the equal-order construction.",
+        "candidate": "The frozen parent note, snapshot ef8539d19230, states the registered claim in Theorem 2, second assertion. Appendix B, §§1–4, supports the attribution.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -15537,7 +15110,7 @@
       "local_matching.py"
     ],
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-fiamcik-acyclic-edge-delta-plus-two-95fa5355fdc1/VERIFICATION_DOSSIER.md",
-    "redteam_count": 13
+    "redteam_count": 4
   },
   "paper-frankl-union-closed-half-d5e70eec10eb": {
     "schema": "autoresearch-dossier-v1",
@@ -15751,7 +15324,7 @@
       "entropy_check.py"
     ],
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-frankl-union-closed-half-d5e70eec10eb/VERIFICATION_DOSSIER.md",
-    "redteam_count": 12
+    "redteam_count": 4
   },
   "parallel-torus-cover-antipodal-localization": {
     "schema": "autoresearch-dossier-v1",
@@ -15868,14 +15441,14 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ivašković et al., Main Result 3, gives the order of the expected common-start parallel cover time in the overlapping regime 0 < β ≤ 2. https://doi.org/10.4230/LIPIcs.STACS.2017.44",
+        "candidate": "[Ivašković et al., Multiple Random Walks on Paths and Grids (2017), Main Result 3](https://doi.org/10.4230/LIPIcs.STACS.2017.44) establishes the cover-time order in the overlapping regime, without the claimed fluctuations or localization.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Benjamini et al., Section 6.2 and Proposition 6.2, treat multiple walks with independent uniform starts. https://arxiv.org/pdf/1610.04301",
+        "candidate": "[Benjamini et al., On an epidemic model on finite graphs, Proposition 6.2](https://arxiv.org/pdf/1610.04301) analyzes multiple walks with independent uniform starting positions.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -15897,20 +15470,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Bouchot, Section 1.2.2, studies a confined walk whose spatial minimum is attained on a positive proportion of the target boundary. https://arxiv.org/pdf/2511.08817",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Ivašković et al., Multiple Random Walks on Paths and Grids (2017), Main Result 3](https://doi.org/10.4230/LIPIcs.STACS.2017.44) establishes the cover-time order in the overlapping regime, without the claimed fluctuations or localization.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Benjamini et al., On an epidemic model on finite graphs, Proposition 6.2](https://arxiv.org/pdf/1610.04301) analyzes multiple walks with independent uniform starting positions.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -15944,7 +15503,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 9,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -16097,20 +15656,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Brayden Letwin, Theorem 1.2, gives constant 8 for isotropic log-concave laws. https://arxiv.org/pdf/2607.24164#page=3",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Dave Goel, Theorem 1.1, reports constant 5.49 for even isotropic log-concave laws and identifies the Laplace lower bound of 5. https://hexagonmath.org/pdf/2612.10076v1#page=2",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Brayden Letwin, The KLS constant is O(log^(1/4) n), Theorem 1.2 (2026)](https://arxiv.org/pdf/2607.24164#page=3) establishes the general constant 8.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -16124,7 +15669,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 4,
+    "reductions_ruled_out": 2,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -16314,7 +15859,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Barak, Facility Location Mechanism Design: Breaking The Deterministic Barrier (2026), Appendix D, PDF page 36. It explicitly lists both the planar approximation gap and strict separation from the randomly rotated coordinate-wise median as open. https://arxiv.org/pdf/2605.24750#page=36",
+        "candidate": "[Barak, 2026, Appendix D](https://arxiv.org/pdf/2605.24750#page=36) explicitly identifies the planar approximation gap and strict separation from RR-CWM as open.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -16339,16 +15884,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Barak, 2026, Appendix D](https://arxiv.org/pdf/2605.24750#page=36) explicitly identifies the planar approximation gap and strict separation from RR-CWM as open.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -16895,7 +16433,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Bogosel, Bucur and Fragalà prove global optimality of the regular polygon at fixed area. https://arxiv.org/abs/2611.24573",
+        "candidate": "[Bogosel, Bucur and Fragalà, Proof of the polygonal Saint-Venant inequality conjectured by Pólya–Szegő](https://arxiv.org/abs/2611.24573). Global optimality does not determine the sharp vertex Hessian gap.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -16923,13 +16461,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Bogosel, Bucur and Fragalà, Proof of the polygonal Saint-Venant inequality conjectured by Pólya–Szegő](https://arxiv.org/abs/2611.24573). Global optimality does not determine the sharp vertex Hessian gap.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Wang, The Pólya-Szegő inequalities for polygons](https://arxiv.org/pdf/2611.22305). Theorem 6.1 supplies Hausdorff stability with an explicit coefficient of order n⁻⁵, insufficient to recover the claimed sharp Euclidean spectral asymptotics.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -16943,7 +16474,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -17634,202 +17165,6 @@
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-walk-hull-joint-logarithmic-clt/VERIFICATION_DOSSIER.md",
     "redteam_count": 2
   },
-  "random-walk-hull-joint-perimeter-clt": {
-    "schema": "autoresearch-dossier-v1",
-    "generated_at": "2026-12-29T18:00:38Z",
-    "project_id": "random-walk-hull-joint-perimeter-clt",
-    "title": "Joint fluctuations of the upper and lower hull lengths of a random walk",
-    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
-    "scope": {
-      "narrowed": false,
-      "original_problem": "Let S_0=0 and S_k=X_1+...+X_k, where the increments are i.i.d. with mean zero, variance σ²>0 and E|X_1|³<∞. Let U_n and D_n denote the Euclidean lengths of the upper and lower boundaries of the convex hull of {(k,S_k):0≤k≤n}. Prove that ((U_n−b_n),(D_n−b_n))/(σ²√log n) converges jointly to a centered Gaussian vector with covariance matrix [[3/4,c],[c,3/4]], where b_n=n+(σ²/2)log n and c=3/2−π²/6−(log 2)/2+(1/2)Σ_{k≥2}k⁻²log(k²/(k²−1)). Establish convergence of second moments as well. In particular, prove that the perimeter P_n satisfies Var(P_n)∼0.6096494355…σ⁴log n, with exact coefficient 3/2+2c.",
-      "final_statement": "Under the stated finite-third-moment assumption, the normalized upper and lower hull lengths converge jointly to N₂(0,Σ), with diagonal entries 3/4 and the conjectured exact off-diagonal entry c. All first and second moments converge. In particular, Var(P_n) ∼ (3/2+2c)σ⁴ log n, where 3/2+2c = 0.609649435511… .",
-      "open_gap": "",
-      "scope_diff_summary": "The final theorem matches every requested hypothesis and conclusion, including the exact covariance, convergence of second moments and perimeter variance coefficient. It resolves the finite-third-moment instance of [McRedmond–Wade, Conjecture 1.13](https://arxiv.org/pdf/1803.08293), whose original formulation assumes only finite variance. The supplied proof excerpt ends during Lemma 6, and local file access was blocked. Its required marginal moment conclusions are independently supported by published results."
-    },
-    "venue_calibration": {
-      "primary_level": "L2",
-      "primary_venue": "Electronic Journal of Probability",
-      "backup_level": "L2",
-      "backup_venue": "Journal of Theoretical Probability",
-      "desk_reject_risk": "MEDIUM",
-      "benchmark_comparison": "Fresh searches found no existing proof of the stated joint CLT and exact covariance. [Alsmeyer et al., EJP 2020](https://arxiv.org/pdf/1909.12322) establish the marginal CLT and variance asymptotics while explicitly leaving joint convergence open in Remark 1.4. The recent [Cygan et al. multiple-walk preprint](https://arxiv.org/pdf/2509.17590) treats a different fluctuation scale. Seven published benchmarks support the calibration. [Cygan–Sandrić–Šebek, EJP 2022](https://doi.org/10.1214/22-EJP826) develops broader stable-hull convergence theory, whereas this manuscript resolves finer fluctuations. [Ouaki–Pitman, EJP 2022](https://doi.org/10.1214/22-EJP769) develops related Brownian majorant structure, with comparable specialization. [Bai–Delmas–Hu, EJP 2025](https://doi.org/10.1214/25-EJP1334) establishes a more technically substantial random-walk functional limit. [Marckert–Morin, EJP 2026](https://doi.org/10.1214/26-EJP1563) demonstrates the journal's appetite for focused geometric probability problems. [Fodor–Papvári, DCG 2026](https://doi.org/10.1007/s00454-024-00701-6) proves a quantitative geometric CLT, while this paper offers an explicit dependence constant without a convergence rate. [Chen–Woessner, JTP 2025](https://doi.org/10.1007/s10959-024-01399-1) similarly resolves a specific open Brownian problem. [Bhattacharya–Volkov, JTP 2026](https://doi.org/10.1007/s10959-026-01497-2) provides a comparable specialist random-walk contribution. The exact negative covariance and common-path approximation make this a substantial L2 paper. Its narrow model and reliance on established probabilistic machinery limit the case for L3. EJP has exceptionally close editorial precedent, with Springer’s JTP providing a credible independent backup."
-    },
-    "stress_tests": {
-      "audit_a_model": "gpt-6.2-astra",
-      "audit_a_verdict": "PASS",
-      "audit_b_model": "gpt-6.3-astra",
-      "audit_b_verdict": "PASS",
-      "referee_model": "gpt-6.2-astra",
-      "referee_recommendation": "MINOR_REVISION",
-      "revisions_triggered": [
-        "`2026-12-29T13:20:31Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
-        "`2026-12-29T13:23:23Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
-        "`2026-12-29T13:23:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
-        "`2026-12-29T13:28:59Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
-      ],
-      "objections_and_clearances": [
-        {
-          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
-          "kind": "Verdict: PASS",
-          "detail": "The joint CLT and second-moment convergence hold under the stated finite third moment. The Brownian approximation has a tight error, sufficient for joint weak convergence. The separate cycle argument establishes convergence of each marginal second moment, which gives the uniform integrability needed to pass to the mixed moment. Both verification scripts passed. The new verify/audit_a_check.py checked both hull laws on tied and highly skewed examples, matched the wedge formula against the Brownian bridge heat kernel in 220 cases, and independently obtained c = −0.44517528224438 and 3/2 + 2c = 0.60964943551124."
-        },
-        {
-          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
-          "kind": "Verdict: PASS",
-          "detail": "The proof is rigorous under the stated finite-third-moment assumption. The simultaneous Brownian approximation preserves dependence between the two boundaries, the stationary blocking argument establishes the joint CLT, and the wedge-probability calculation correctly evaluates the mixed covariance. The independent marginal argument establishes uniform integrability and justifies convergence of mixed second moments. I independently verified the numerical coefficient 0.609649435511… . The literature search found the marginal results and an explicit open problem concerning joint convergence, with no prior proof of the claimed joint theorem or exact perimeter variance."
-        }
-      ]
-    },
-    "prior_work_checked": [
-      "Alsmeyer, Kabluchko, Marynych and Vysotsky, “How long is the convex minorant of a one-dimensional random walk?” Theorem 1.5 gives the marginal variance asymptotic. Remark 1.4 explicitly leaves joint convergence open in the case considered here. https://arxiv.org/pdf/1909.12322",
-      "Ycart and Drouilhet, “Computing wedge probabilities,” equation (3). Taking their lower boundary parameters as (r, y) and their upper boundary parameters as (1, x) reproduces all four exponential terms in Lemma 5. https://arxiv.org/pdf/1612.05764",
-      "[Alsmeyer, Kabluchko, Marynych and Vysotsky (2020), How long is the convex minorant of a one-dimensional random walk?](https://arxiv.org/pdf/1909.12322) Theorems 1.1 and 1.5 establish the marginal results. Remark 1.4 explicitly leaves joint convergence open, and Corollary 1.6 gives the logarithmic perimeter variance upper bound.",
-      "[McRedmond and Wade (2018), The convex hull of a planar random walk: perimeter, diameter, and shape](https://arxiv.org/pdf/1803.08293) Conjecture 1.13 proposes a positive logarithmic variance limit under broader moment assumptions.",
-      "[Ycart and Drouilhet, Computing wedge probabilities](https://arxiv.org/pdf/1612.05764) Equation (3) records Doob's classical wedge formula used in Lemma 5.",
-      "[Cygan et al., Fluctuations for diameter and perimeter of convex hulls of multiple random walks](https://arxiv.org/pdf/2509.17590) The general fluctuation theory does not establish the claimed logarithmic-scale joint limit or its covariance."
-    ],
-    "reproducible_verification": {
-      "bundled_scripts": [
-        "audit_a_check.py",
-        "check_main.py"
-      ],
-      "runs": [
-        {
-          "script": "audit_a_check.py",
-          "exit_code": 0,
-          "stdout": "Both hull transforms agree with the cycle recursion for 12 laws and sizes.\nDirichlet heat kernel agrees with the wedge formula in 220 cases.\nIntegrated bridge covariance -0.44517528224438, perimeter coefficient 0.60964943551124",
-          "stderr": ""
-        },
-        {
-          "script": "check_main.py",
-          "exit_code": 0,
-          "stdout": "Perimeter coefficient bounds (display rounded): 0.60964943551117208416 0.60964943551127760037\nWedge martingale, boundary and first-term identities passed\nSupport and cycle formulas passed: [0]\nSupport and cycle formulas passed: [3, 3, 3]\nSupport and cycle formulas passed: [-3, 0, 0, 1, 2]\nSupport and cycle formulas passed: [-5, -2, 1, 3, 4, 8]",
-          "stderr": ""
-        }
-      ]
-    },
-    "latex_build": {
-      "build_ok": true,
-      "pdf_bytes": 294741,
-      "undefined_citations": 0,
-      "undefined_references": 0,
-      "overfull_severe": 0
-    },
-    "human_reading_map": [
-      "Lemma 2.2 and Proposition 2.3. Check that the embedding gives both path bounds under the finite third absolute moment. Their exponents give the integrable slope error q^(−10/11). The reversed second half must supply the opposite sign on the same path for the two envelopes.",
-      "Lemma 3.1. Check that separated blocks use disjoint Brownian increments and that the truncation and omitted-gap errors are o(√T) in L². With T = (log n)/2, the two independent endpoints give exactly Γ after normalization.",
-      "Lemma 4.1 and Proposition 4.2. Check the cancellations on both wedge boundaries and group the k = 1 terms with the marginal product before integrating in r. This group contributes −2 log 2 to four times the limiting covariance.",
-      "Lemma 5.1 and Theorem 1.1. Check that the cycle replacement has mean-square error o(log n). Marginal second-moment convergence then gives uniform integrability of each squared coordinate, and 2|xy| ≤ x² + y² gives the mixed-moment passage needed for the perimeter variance."
-    ],
-    "minor_referee_comments": [
-      "Supply the compiled PDF or the source from “Expanding the square” onward. The remaining marginal-moment argument, the appendix proof of Lemma 2.2, and the example supporting the claim about the second-moment assumption could not be inspected.",
-      "The excerpt ends before the disclosure. Confirm that the complete manuscript identifies the AI assistance actually used and that the human authors take responsibility for the final text and proofs."
-    ],
-    "objections": [
-      {
-        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
-        "verdict": "PASS",
-        "confidence": "HIGH",
-        "objection": "The joint CLT and second-moment convergence hold under the stated finite third moment. The Brownian approximation has a tight error, sufficient for joint weak convergence. The separate cycle argument establishes convergence of each marginal second moment, which gives the uniform integrability needed to pass to the mixed moment. Both verification scripts passed. The new verify/audit_a_check.py checked both hull laws on tied and highly skewed examples, matched the wedge formula against the Brownian bridge heat kernel in 220 cases, and independently obtained c = −0.44517528224438 and 3/2 + 2c = 0.60964943551124."
-      },
-      {
-        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
-        "verdict": "PASS",
-        "confidence": "HIGH",
-        "objection": "The proof is rigorous under the stated finite-third-moment assumption. The simultaneous Brownian approximation preserves dependence between the two boundaries, the stationary blocking argument establishes the joint CLT, and the wedge-probability calculation correctly evaluates the mixed covariance. The independent marginal argument establishes uniform integrability and justifies convergence of mixed second moments. I independently verified the numerical coefficient 0.609649435511… . The literature search found the marginal results and an explicit open problem concerning joint convergence, with no prior proof of the claimed joint theorem or exact perimeter variance."
-      }
-    ],
-    "classical_reductions": [
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Alsmeyer, Kabluchko, Marynych and Vysotsky, “How long is the convex minorant of a one-dimensional random walk?” Theorem 1.5 gives the marginal variance asymptotic. Remark 1.4 explicitly leaves joint convergence open in the case considered here. https://arxiv.org/pdf/1909.12322",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ycart and Drouilhet, “Computing wedge probabilities,” equation (3). Taking their lower boundary parameters as (r, y) and their upper boundary parameters as (1, x) reproduces all four exponential terms in Lemma 5. https://arxiv.org/pdf/1612.05764",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Alsmeyer, Kabluchko, Marynych and Vysotsky (2020), How long is the convex minorant of a one-dimensional random walk?](https://arxiv.org/pdf/1909.12322) Theorems 1.1 and 1.5 establish the marginal results. Remark 1.4 explicitly leaves joint convergence open, and Corollary 1.6 gives the logarithmic perimeter variance upper bound.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[McRedmond and Wade (2018), The convex hull of a planar random walk: perimeter, diameter, and shape](https://arxiv.org/pdf/1803.08293) Conjecture 1.13 proposes a positive logarithmic variance limit under broader moment assumptions.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Ycart and Drouilhet, Computing wedge probabilities](https://arxiv.org/pdf/1612.05764) Equation (3) records Doob's classical wedge formula used in Lemma 5.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Cygan et al., Fluctuations for diameter and perimeter of convex hulls of multiple random walks](https://arxiv.org/pdf/2509.17590) The general fluctuation theory does not establish the claimed logarithmic-scale joint limit or its covariance.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      }
-    ],
-    "reductions_ruled_out": 6,
-    "verify_checks": [
-      {
-        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
-        "result": "PASS",
-        "detail": "Both hull transforms agree with the cycle recursion for 12 laws and sizes.\nDirichlet heat kernel agrees with the wedge formula in 220 cases.\nIntegrated bridge covariance -0.44517528224438, perimeter coefficient 0.60964943551124"
-      },
-      {
-        "claim": "python3 verify/check_main.py (exit_code=0)",
-        "result": "PASS",
-        "detail": "Perimeter coefficient bounds (display rounded): 0.60964943551117208416 0.60964943551127760037\nWedge martingale, boundary and first-term identities passed\nSupport and cycle formulas passed: [0]\nSupport and cycle formulas passed: [3, 3, 3]\nSupport and cycle formulas passed: [-3, 0, 0, 1, 2]\nSupport and cycle formulas passed: [-5, -2, 1, 3, 4, 8]"
-      }
-    ],
-    "verify_verdict": "PASS",
-    "revisions_triggered": [
-      "`2026-12-29T13:20:31Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
-      "`2026-12-29T13:23:23Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
-      "`2026-12-29T13:23:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
-      "`2026-12-29T13:28:59Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
-    ],
-    "referee_recommendation": "MINOR_REVISION",
-    "referee_summary": "The endpoint approximation, stationary Gaussian limit, and wedge calculation support the joint limit in Theorem 1.1. Independent evaluation of the series gives c = −0.4451752822443824 and 3/2 + 2c = 0.6096494355112352, confirming the stated perimeter coefficient. The abstract and introduction use appropriate scholarly language, and the cited works are consistent with their stated roles. Full sign-off remains pending because the supplied source ends mid-proof in Lemma 5.1 and the complete local manuscript was inaccessible.",
-    "calibration_summary": "Fresh searches found no existing proof of the stated joint CLT and exact covariance. [Alsmeyer et al., EJP 2020](https://arxiv.org/pdf/1909.12322) establish the marginal CLT and variance asymptotics while explicitly leaving joint convergence open in Remark 1.4. The recent [Cygan et al. multiple-walk preprint](https://arxiv.org/pdf/2509.17590) treats a different fluctuation scale. Seven published benchmarks support the calibration. [Cygan–Sandrić–Šebek, EJP 2022](https://doi.org/10.1214/22-EJP826) develops broader stable-hull convergence theory, whereas this manuscript resolves finer fluctuations. [Ouaki–Pitman, EJP 2022](https://doi.org/10.1214/22-EJP769) develops related Brownian majorant structure, with comparable specialization. [Bai–Delmas–Hu, EJP 2025](https://doi.org/10.1214/25-EJP1334) establishes a more technically substantial random-walk functional limit. [Marckert–Morin, EJP 2026](https://doi.org/10.1214/26-EJP1563) demonstrates the journal's appetite for focused geometric probability problems. [Fodor–Papvári, DCG 2026](https://doi.org/10.1007/s00454-024-00701-6) proves a quantitative geometric CLT, while this paper offers an explicit dependence constant without a convergence rate. [Chen–Woessner, JTP 2025](https://doi.org/10.1007/s10959-024-01399-1) similarly resolves a specific open Brownian problem. [Bhattacharya–Volkov, JTP 2026](https://doi.org/10.1007/s10959-026-01497-2) provides a comparable specialist random-walk contribution. The exact negative covariance and common-path approximation make this a substantial L2 paper. Its narrow model and reliance on established probabilistic machinery limit the case for L3. EJP has exceptionally close editorial precedent, with Springer’s JTP providing a credible independent backup.",
-    "scope_audit": "The final theorem matches every requested hypothesis and conclusion, including the exact covariance, convergence of second moments and perimeter variance coefficient. It resolves the finite-third-moment instance of [McRedmond–Wade, Conjecture 1.13](https://arxiv.org/pdf/1803.08293), whose original formulation assumes only finite variance. The supplied proof excerpt ends during Lemma 6, and local file access was blocked. Its required marginal moment conclusions are independently supported by published results.",
-    "caveats_noted": [
-      {
-        "source": "Mock Referee",
-        "severity": "MINOR",
-        "location": "",
-        "issue": "Supply the compiled PDF or the source from “Expanding the square” onward. The remaining marginal-moment argument, the appendix proof of Lemma 2.2, and the example supporting the claim about the second-moment assumption could not be inspected."
-      },
-      {
-        "source": "Mock Referee",
-        "severity": "MINOR",
-        "location": "",
-        "issue": "The excerpt ends before the disclosure. Confirm that the complete manuscript identifies the AI assistance actually used and that the human authors take responsibility for the final text and proofs."
-      }
-    ],
-    "id": "random-walk-hull-joint-perimeter-clt",
-    "verify_scripts": [
-      "audit_a_check.py",
-      "check_main.py"
-    ],
-    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-walk-hull-joint-perimeter-clt/VERIFICATION_DOSSIER.md",
-    "redteam_count": 2
-  },
   "recursive-tree-root-leadership-asymptotics": {
     "schema": "autoresearch-dossier-v1",
     "generated_at": "2026-12-29T18:00:46Z",
@@ -17940,7 +17275,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Yushu Zheng, Theorems 1.1–1.2. Theorem 1.2 proves that permanent leadership probability tends to zero as p decreases to zero. It leaves the decay rate open. https://arxiv.org/pdf/2606.01881",
+        "candidate": "[Zheng (2026), Theorems 1.1–1.2](https://arxiv.org/pdf/2606.01881) establishes positivity, monotonicity, continuity and vanishing at zero, without the sharp asymptotic.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -17954,20 +17289,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Zheng (2026), Theorems 1.1–1.2](https://arxiv.org/pdf/2606.01881) establishes positivity, monotonicity, continuity and vanishing at zero, without the sharp asymptotic.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Baur and Bertoin (2017), Theorem 4](https://arxiv.org/pdf/1603.06564) establishes high-mutation extreme-size and Poisson exceedance results at a single observation size. These results do not resolve permanent leadership or its Brownian correction.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 4,
+    "reductions_ruled_out": 3,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -18151,21 +17479,21 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Mountford and Saliba, Theorem 3.1, establish first-order flooding asymptotics for more general weight tails. https://arxiv.org/abs/1909.04563",
+        "candidate": "[Mountford and Saliba](https://arxiv.org/abs/1909.04563) extend first-order asymptotics to general exponential-tail weights.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Van der Hofstad explicitly asks for flooding and diameter fluctuations in Open Problem 3.5. The proof resolves the fixed-degree exponential flooding case. https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151",
+        "candidate": "[Van der Hofstad, Open Problem 3.5](https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151) explicitly asks for weighted flooding and diameter fluctuations.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Salez studies joint limits of recentered point-to-point distances. https://doi.org/10.1239/jap/1378401241",
+        "candidate": "[Salez, Theorem 1.1](https://doi.org/10.1239/jap/1378401241) establishes recentered distance-array convergence, which does not control growing-index extremes.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18186,13 +17514,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Van der Hofstad, Open Problem 3.5](https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151) explicitly asks for weighted flooding and diameter fluctuations.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Amini, Draief and Lelarge, Theorem 2.1](https://arxiv.org/pdf/1011.5994) establishes the first-order flooding coefficient.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -18201,20 +17522,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Amini and Lelarge, equation (1.6)](https://arxiv.org/pdf/1112.6330) establishes first-order flooding asymptotics for broader degree sequences.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Mountford and Saliba](https://arxiv.org/abs/1909.04563) extend first-order asymptotics to general exponential-tail weights.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Salez, Theorem 1.1](https://doi.org/10.1239/jap/1378401241) establishes recentered distance-array convergence, which does not control growing-index extremes.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18241,7 +17548,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 14,
+    "reductions_ruled_out": 11,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -18413,41 +17720,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Biroli, Mori and Majumdar, “Number of distinct sites visited by a resetting random walker” (2022), pp. 33–34. The authors explicitly leave the variance asymptotics and the distribution in d > 1 open. https://arxiv.org/pdf/2202.04906#page=34",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This gives the related anisotropic Green-function asymptotic used for comparison in Lemma 1. https://arxiv.org/abs/2101.04717",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Glynn, “On the range of a regenerative sequence” (1985). Its convergence results concern the range on the linear time scale. https://web.stanford.edu/~glynn/papers/1985/G85b.pdf",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Hwang and Janson, “Local limit theorems for finite and infinite urn models” (2008). Their occupancy model assigns each draw to one urn, whereas a single excursion can visit many sites. https://arxiv.org/abs/math/0604397",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Smith, “Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2” (2025). The paper studies ordinary walks without resetting. https://arxiv.org/abs/2506.11235",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Biroli, Mori and Majumdar (2022), Number of distinct sites visited by a resetting random walker, pp. 33–34](https://arxiv.org/pdf/2202.04906#page=34) explicitly leave the variance asymptotics and higher-dimensional distribution open.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -18455,7 +17727,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Michta and Slade, Asymptotic behaviour of the lattice Green function, Theorem 1.3(i)](https://arxiv.org/pdf/2101.04717) establishes related spatial asymptotics underlying Lemma 1.",
+        "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This gives the related anisotropic Green-function asymptotic used for comparison in Lemma 1. https://arxiv.org/abs/2101.04717",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18476,20 +17748,27 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Penrose and Peres (2011), Local central limit theorems in stochastic geometry](https://arxiv.org/abs/1006.3523) provides a related independent-component smoothing principle. Establishing the requisite Bernoulli components for resetting excursions remains a substantive model-specific step.",
+        "candidate": "[Smith (2025), Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2](https://arxiv.org/abs/2506.11235) concerns ordinary random walks and their large deviations.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Smith (2025), Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2](https://arxiv.org/abs/2506.11235) concerns ordinary random walks and their large deviations.",
+        "candidate": "[Michta and Slade, Asymptotic behaviour of the lattice Green function, Theorem 1.3(i)](https://arxiv.org/pdf/2101.04717) establishes related spatial asymptotics underlying Lemma 1.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Penrose and Peres (2011), Local central limit theorems in stochastic geometry](https://arxiv.org/abs/1006.3523) provides a related independent-component smoothing principle. Establishing the requisite Bernoulli components for resetting excursions remains a substantive model-specific step.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 7,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -18649,7 +17928,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Manvel Gasparyan, An Explicit Formula for the Covariogram of the Reuleaux Triangle. This computes the reference body's covariogram and chord-length distributions. https://arxiv.org/abs/2612.15596",
+        "candidate": "Manvel Gasparyan, [An Explicit Formula for the Covariogram of the Reuleaux Triangle](https://arxiv.org/abs/2612.15596). Derives the reference body's covariogram and chord-length distributions without establishing the claimed extremal comparison.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18660,16 +17939,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Manvel Gasparyan, [An Explicit Formula for the Covariogram of the Reuleaux Triangle](https://arxiv.org/abs/2612.15596). Derives the reference body's covariogram and chord-length distributions without establishing the claimed extremal comparison.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 4,
+    "reductions_ruled_out": 3,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -18825,28 +18097,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Björck (1956) established the classical uniqueness and equilibrium conditions. The proof also derives the required optimality criterion independently. Bibliographic details were checked against Crossref and the attribution against Finch. https://doi.org/10.1007/BF02589412",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Larcher, Schmid and Wolf (2000), Example 1. Finch §6 explicitly attributes the full-support conjecture to this example. The DOI record was verified, but the original full text was unavailable for direct inspection. https://doi.org/10.1023/A:1006773702255",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Finch (2026), §§4.2–4.4, 7 and Appendix A.2, reports numerical gaps and potential dips, derives the local density equation, and leaves rigorous certification open. https://arxiv.org/pdf/2612.01755",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Finch (2026), When Positivity Matters II: Reuleaux Triangle](https://arxiv.org/pdf/2612.01755), §§4.2–4.4 and 7. Numerical discovery of the gaps and potential dips, with rigorous certification and endpoint behavior left open.",
+        "candidate": "[Björck (1956), Distributions of Positive Mass, Which Maximize a Certain Generalized Energy Integral](https://doi.org/10.1007/BF02589412). Classical uniqueness and equilibrium theory.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18860,7 +18111,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Björck (1956), Distributions of Positive Mass, Which Maximize a Certain Generalized Energy Integral](https://doi.org/10.1007/BF02589412). Classical uniqueness and equilibrium theory.",
+        "candidate": "[Finch (2026), When Positivity Matters II: Reuleaux Triangle](https://arxiv.org/pdf/2612.01755), §§4.2–4.4 and 7. Numerical discovery of the gaps and potential dips, with rigorous certification and endpoint behavior left open.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -18873,7 +18124,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -19255,49 +18506,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Brasco, De Philippis and Velichkov, Theorem 3.3 and Lemma 3.4, give local torsion stability and its second variation. https://arxiv.org/abs/1306.0392",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Barbato and Salerno, Theorem 1.2, gives local H^{1/2} stability for nearly spherical sets. https://arxiv.org/abs/2606.27031",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Guerra, Machado and Ramos, Theorem 1.2, gives a computable global Saint-Venant constant and explicitly leaves its numerical optimization open. https://arxiv.org/abs/2609.07772",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Bianchini, Croce and Henrot, Theorem 2.13, determines the analogous planar perimeter asymptotic. https://arxiv.org/abs/1507.08189",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Littlewood, On Inequalities in the Theory of Functions, is the cited source for subordination. Section 6 independently proves the comparison and its required equality condition. https://doi.org/10.1112/plms/s2-23.1.481",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Brasco, De Philippis and Velichkov, Faber–Krahn inequalities in sharp quantitative form](https://arxiv.org/abs/1306.0392). Theorem 3.3 and Lemma 3.4 establish local coercivity and the relevant second variation, without optimizing the asymptotic Fraenkel quotient.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Guerra, Machado and Ramos, On the effective sharp stability of the Faber–Krahn inequality](https://arxiv.org/abs/2609.07772). Theorem 1.2 provides a computable global Saint-Venant stability constant. The authors explicitly leave numerical optimization aside.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -19311,7 +18520,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Cicalese and Leonardi, Best constants for the isoperimetric inequality in quantitative form](https://arxiv.org/abs/1101.0169). Establishes analogous asymptotic results for perimeter.",
+        "candidate": "[Guerra, Machado and Ramos, On the effective sharp stability of the Faber–Krahn inequality](https://arxiv.org/abs/2609.07772). Theorem 1.2 provides a computable global Saint-Venant stability constant. The authors explicitly leave numerical optimization aside.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -19329,9 +18538,16 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Cicalese and Leonardi, Best constants for the isoperimetric inequality in quantitative form](https://arxiv.org/abs/1101.0169). Establishes analogous asymptotic results for perimeter.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -20576,28 +19792,14 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "He and Tao, Theorem 1 and Table 1, give the (3,5,5) obstruction and its numerical costs. Their example supplies the upper bound. https://arxiv.org/html/2606.08872#S3",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Qin et al., Appendix D, Table 3, give a ten-chore obstruction with six distinct cost columns, including in its strictly positive variant. https://arxiv.org/pdf/2611.07468#page=24",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Atashbar, Sections 3–5, gives the certificate method, proves bounded-size existence for goods, and tests a finite symmetric family for chores. The universal chore classification is distinct. https://hexagonmath.org/pdf/2612.00537v1",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[He and Tao, Theorem 1 and Table 1](https://arxiv.org/html/2606.08872#S3) establish the thirteen-chore obstruction with multiplicities (3,5,5).",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Qin et al., Appendix D](https://arxiv.org/pdf/2611.07468#page=24) establishes a ten-chore obstruction using six distinct chore types.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -20618,20 +19820,13 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Qin et al., Appendix D](https://arxiv.org/pdf/2611.07468#page=24) establishes a ten-chore obstruction using six distinct chore types.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[The Agent Threshold for EFX with Three Types of Indivisible Chores](https://aixiv.science/abs/aixiv.261129.000005) addresses the agent threshold and establishes existence for three agents.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -20813,7 +20008,7 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Šebek, Parking triangles on a continuous ladder (2025), computes the triangular jamming density. https://doi.org/10.1016/j.amc.2025.129431",
+        "candidate": "[Šebek (2025), Parking triangles on a continuous ladder](https://doi.org/10.1016/j.amc.2025.129431) establishes the triangular parking constant.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -20835,13 +20030,6 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Kramer-Bang and Šebek (2026), Generalised Random Parking for Trapeziums on a Strip](https://arxiv.org/pdf/2609.02491) establishes fixed-geometry moment asymptotics and explicitly leaves asymptotic normality open on page 4.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Šebek (2025), Parking triangles on a continuous ladder](https://doi.org/10.1016/j.amc.2025.129431) establishes the triangular parking constant.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -20875,7 +20063,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 9,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -21036,20 +20224,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11, prove the forest upper bound and give the stated earlier constructions. https://arxiv.org/pdf/2206.13182",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Rote (2019), Sections 6.2–6.4, develops the bilinear convex-hull method for inclusion-minimal dominating sets at fixed tree order. https://arxiv.org/pdf/1903.04517",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Petr, Portier and Versteegen (2024), Theorems 1.2 and 2.11](https://arxiv.org/pdf/2206.13182) establish the forest upper bound 5^(g/2), the same odd construction, and a weaker even construction. Neither exact upper bound follows directly.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -21077,7 +20251,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 6,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -21236,27 +20410,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ahanjideh, Ekim and Yıldız state the intermediate formula as Conjecture 6.1 and the arbitrary-m formula as Conjecture 6.4. https://arxiv.org/pdf/2207.02271",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Banak, Ekim and Taşkın give the intermediate construction on pp. 12–13. Proposition 4.1 verifies its edge count and states extremality conditionally. https://arxiv.org/pdf/2304.01729",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "The separate formal result reported for Conjecture 6.5 concerns the odd-degree value of Z(d). https://www.trureturing.org/research/ahanjideh-ekim-yildiz-2022-z-of-d-conjecture-6-5/",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Ahanjideh, Ekim and Yıldız, Maximum size of a triangle-free graph with bounded maximum degree and matching number](https://arxiv.org/pdf/2207.02271), especially Conjectures 6.1, 6.4 and 6.5.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -21284,7 +20437,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 7,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -21435,41 +20588,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Ilinca and Kahn, Theorem 1.2(a). The regular triangle-free bound is correctly quoted. https://arxiv.org/abs/1202.4427",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Kahn and Park, Theorem 1.4 and §3.1. The induced-matching stability statement and the maximum-degree deletion rule are correctly attributed. https://arxiv.org/abs/1808.06666",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Palmer and Patkós, Theorem 6. The matching-deficiency bound and its root constant are correctly quoted. https://arxiv.org/abs/2205.04082",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Kahn and Park, §3. The cited algorithm explicitly allows a variable stopping rule. https://arxiv.org/abs/1909.04283",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Xiao, Wang and Tu, Extremal number of maximal independent sets in graphs with a given minimum degree. Bibliographic metadata was available, but the theorem statement could not be verified. Its overlap remains unresolved. https://doi.org/10.1016/j.dam.2026.11.026",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Ilinca and Kahn, Counting maximal antichains and independent sets, Theorem 1.2(a)](https://arxiv.org/abs/1202.4427) establishes logarithmic asymptotics for regular triangle-free graphs.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -21498,13 +20616,20 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Xiao, Wang and Tu, Extremal number of maximal independent sets in graphs with a given minimum degree. Bibliographic metadata was available, but the theorem statement could not be verified. Its overlap remains unresolved. https://doi.org/10.1016/j.dam.2026.11.026",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Maximal independent sets in graphs with bounded minimum degree](https://arxiv.org/abs/2611.41396) treats fixed minimum degree in unrestricted graphs and does not imply the claimed result.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 10,
+    "reductions_ruled_out": 6,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -21830,7 +20955,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Kamri, Glineur, Hendrickx and Necoara, Theorem 3.2, gives the comparison implying W_K ≥ 1/(4K+1). Section 4.2, Figure 2, presents the finite-horizon numerical fit suggesting O(1/K). The paper identifies the analytical rate under Setting INIT as unresolved. https://arxiv.org/html/2507.16675v2",
+        "candidate": "[Kamri, Glineur, Hendrickx and Necoara (2025, revised 2026), Theorem 3.2 and Section 4.2](https://arxiv.org/html/2507.16675v2) provides the weaker analytical lower bound and numerical evidence suggesting O(1/K) under Setting INIT. The present construction overturns that extrapolation. Live searches found no prior proof of the claimed divergence.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -21848,16 +20973,9 @@
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Kamri, Glineur, Hendrickx and Necoara (2025, revised 2026), Theorem 3.2 and Section 4.2](https://arxiv.org/html/2507.16675v2) provides the weaker analytical lower bound and numerical evidence suggesting O(1/K) under Setting INIT. The present construction overturns that extrapolation. Live searches found no prior proof of the claimed divergence.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
       }
     ],
-    "reductions_ruled_out": 5,
+    "reductions_ruled_out": 4,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",
@@ -22018,13 +21136,6 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "The Fang (2026) citation in SPEC.md remains unverified because the linked source returned HTTP 403. The proof uses no result from that citation.",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Braun, Buttkus and Kesselheim (2021), [Asymptotically Optimal Welfare of Posted Pricing for Multiple Items with MHR Distributions](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2021.22). Theorem 7 covers identical items with an asymptotic welfare guarantee. It leaves the exact finite-horizon extremizer unresolved.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -22047,6 +21158,13 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "Kong and Murthy (2026), [Multiunit I.I.D. Prophet Inequalities via Extreme Value Asymptotics](https://arxiv.org/abs/2602.18756). Characterizes large-horizon performance using extreme-value indices.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "The Fang (2026) citation in SPEC.md remains unverified because the linked source returned HTTP 403. The proof uses no result from that citation.",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -22214,41 +21332,6 @@
     "classical_reductions": [
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Horowitz and Sahni (1976) give the optimal minimum-mean-flow-time algorithm. https://doi.org/10.1145/321941.321951",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Hoeksma and Uetz (2019), Sections 3–4, give the optimal-schedule characterization and the greedy equilibrium condition. https://doi.org/10.1016/j.disopt.2018.08.001",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Gong, Tan and Yan (2022), Theorem 1, give a parametric upper bound. Their introduction credits Yan’s 2017 thesis for the lower bounds and gives the exact value 7/6 at s=2. At s=3/2 their upper bound is 6/5, strictly above the proved value 121/102. https://www.ort.shu.edu.cn/article/2022/1007-6093/20220307.shtml",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Brokkelkamp (2022), Section 5.5 and Table 5.1, gives the all-fast recurrence with the same geometric tail and reports 1.1880 at s=1.58605 for 250 jobs. https://ir.cwi.nl/pub/32132/32132D.pdf#page=138",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "Berger, Rouhani and Schröder (2025) give a speed-independent upper bound of 3/2 for two machines. https://doi.org/10.1016/j.disopt.2025.100911",
-        "disposition": "CHECKED",
-        "evidence": "",
-        "clearance": ""
-      },
-      {
-        "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Horowitz and Sahni (1976), Exact and Approximate Algorithms for Scheduling Nonidentical Processors](https://doi.org/10.1145/321941.321951) establishes the classical optimal scheduling rule.",
         "disposition": "CHECKED",
         "evidence": "",
@@ -22263,7 +21346,7 @@
       },
       {
         "source": "Prior-Work & Classical Reduction Check",
-        "candidate": "[Gong, Tan and Yan (2022), On the worst-case ratio of algorithm SPT for two uniform machines scheduling with minisum criteria](https://www.ort.shu.edu.cn/CN/10.15960/j.cnki.issn.1007-6093.2022.03.007) reports a remaining overall gap of 0.0147 and attributes the lower bound to Yan (2017).",
+        "candidate": "Gong, Tan and Yan (2022), Theorem 1, give a parametric upper bound. Their introduction credits Yan’s 2017 thesis for the lower bounds and gives the exact value 7/6 at s=2. At s=3/2 their upper bound is 6/5, strictly above the proved value 121/102. https://www.ort.shu.edu.cn/article/2022/1007-6093/20220307.shtml",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -22271,6 +21354,20 @@
       {
         "source": "Prior-Work & Classical Reduction Check",
         "candidate": "[Brokkelkamp (2022), How Close Does It Get?, Section 5.5](https://ir.cwi.nl/pub/32132/32132D.pdf#page=138) gives the all-fast recurrence and numerical lower bound of 1.1880. Its geometric tail yields the claimed limiting lower bound.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Berger, Rouhani and Schröder (2025) give a speed-independent upper bound of 3/2 for two machines. https://doi.org/10.1016/j.disopt.2025.100911",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Gong, Tan and Yan (2022), On the worst-case ratio of algorithm SPT for two uniform machines scheduling with minisum criteria](https://www.ort.shu.edu.cn/CN/10.15960/j.cnki.issn.1007-6093.2022.03.007) reports a remaining overall gap of 0.0147 and attributes the lower bound to Yan (2017).",
         "disposition": "CHECKED",
         "evidence": "",
         "clearance": ""
@@ -22290,7 +21387,7 @@
         "clearance": ""
       }
     ],
-    "reductions_ruled_out": 11,
+    "reductions_ruled_out": 8,
     "verify_checks": [
       {
         "claim": "python3 verify/audit_a_check.py (exit_code=0)",

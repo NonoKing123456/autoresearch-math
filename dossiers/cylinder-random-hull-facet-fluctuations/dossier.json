@@ -115,7 +115,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Dwyer, Random convex hulls in a product of balls, gives expectation bounds. The author's zbMATH summary confirms their scope. https://doi.org/10.1007/BF01198169",
+      "candidate": "[Dwyer, Random convex hulls in a product of balls](https://doi.org/10.1007/BF01198169). Gives expectation bounds for product bodies.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -143,14 +143,14 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Thäle proves Berry–Esseen bounds for random polygons in planar convex bodies. https://arxiv.org/abs/2612.00369",
+      "candidate": "[Thäle, Uniform Berry–Esseen bounds for random polygons](https://arxiv.org/abs/2612.00369). Covers planar convex hulls and does not establish the three-dimensional cylinder result.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Chen and Shao, Theorem 2.7, gives the dependency-graph bound used in Lemma 2 with p = 3. https://arxiv.org/pdf/math/0410104",
+      "candidate": "[Chen and Shao, Normal approximation under local dependence](https://arxiv.org/pdf/math/0410104), Theorem 2.7. Supports the dependency-graph estimate used in Lemma 2.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -158,13 +158,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Besau, Gusakova and Thäle, Random polytopes in convex bodies: Bridging the gap between extremal containers](https://arxiv.org/pdf/2411.19163), Theorem 1.1 and Open Problems 5.3 and 5.6. Establishes expectation orders and explicitly asks for leading constants, variance asymptotics and quantitative central limit theorems.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Dwyer, Random convex hulls in a product of balls](https://doi.org/10.1007/BF01198169). Gives expectation bounds for product bodies.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -182,23 +175,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Thäle, Uniform Berry–Esseen bounds for random polygons](https://arxiv.org/abs/2612.00369). Covers planar convex hulls and does not establish the three-dimensional cylinder result.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Chen and Shao, Normal approximation under local dependence](https://arxiv.org/pdf/math/0410104), Theorem 2.7. Supports the dependency-graph estimate used in Lemma 2.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 12,
+  "reductions_ruled_out": 9,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

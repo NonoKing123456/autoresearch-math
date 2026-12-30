@@ -17,7 +17,7 @@ The order-four headline combines known determinant positivity, two generic minor
 - **[CHECKED] Young's rule and reciprocity supply the endpoint exclusions once the moment factorization is available. Attainment and the lower bound still require the Pascal path witness. The graph satisfies the cited crossed-path compatibility condition, and the chosen arc multiset permits exactly the height-preserving permutations. [Li et al., Corollary 3.5](https://arxiv.org/abs/2106.12816)** (Cold Red-Team #1)
 
 ## 3. Independent Computational & Symbolic Verification
-Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](D:/WorkSpace/Research/verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.
+Gate 2 Track A passes for Theorems 1 and 2 as stated. Exact rational arithmetic verified independently generated order-four identities for a generic matrix. Integer polynomial arithmetic checked the Hankel claims directly from the defining binomial coefficients. The arbitrary-rank argument is recorded in [verification_notes.md](verify/verification_notes.md), including the determinant and deletion inequalities and the extremal coefficient bound.
 
 Runnable standalone scripts bundled in [`./verify/`](./verify/):
 - `python3 verify/independent_verify.py`

@@ -131,28 +131,14 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "He and Tao, Theorem 1 and Table 1, give the (3,5,5) obstruction and its numerical costs. Their example supplies the upper bound. https://arxiv.org/html/2606.08872#S3",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Qin et al., Appendix D, Table 3, give a ten-chore obstruction with six distinct cost columns, including in its strictly positive variant. https://arxiv.org/pdf/2611.07468#page=24",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Atashbar, Sections 3–5, gives the certificate method, proves bounded-size existence for goods, and tests a finite symmetric family for chores. The universal chore classification is distinct. https://hexagonmath.org/pdf/2612.00537v1",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[He and Tao, Theorem 1 and Table 1](https://arxiv.org/html/2606.08872#S3) establish the thirteen-chore obstruction with multiplicities (3,5,5).",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Qin et al., Appendix D](https://arxiv.org/pdf/2611.07468#page=24) establishes a ten-chore obstruction using six distinct chore types.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -173,20 +159,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Qin et al., Appendix D](https://arxiv.org/pdf/2611.07468#page=24) establishes a ten-chore obstruction using six distinct chore types.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[The Agent Threshold for EFX with Three Types of Indivisible Chores](https://aixiv.science/abs/aixiv.261129.000005) addresses the agent threshold and establishes existence for three agents.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

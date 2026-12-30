@@ -137,7 +137,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Barak, Facility Location Mechanism Design: Breaking The Deterministic Barrier (2026), Appendix D, PDF page 36. It explicitly lists both the planar approximation gap and strict separation from the randomly rotated coordinate-wise median as open. https://arxiv.org/pdf/2605.24750#page=36",
+      "candidate": "[Barak, 2026, Appendix D](https://arxiv.org/pdf/2605.24750#page=36) explicitly identifies the planar approximation gap and strict separation from RR-CWM as open.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -162,16 +162,9 @@
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Barak, 2026, Appendix D](https://arxiv.org/pdf/2605.24750#page=36) explicitly identifies the planar approximation gap and strict separation from RR-CWM as open.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
     }
   ],
-  "reductions_ruled_out": 7,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

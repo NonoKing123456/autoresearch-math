@@ -106,20 +106,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality, J. Geom. Anal. 35, article 102 (2025). Theorem 1.2 and Remark 1.4 give 1/(25√5) as a nonoptimal Hausdorff coefficient. Section 6 proves sharpness of the exponent. https://doi.org/10.1007/s12220-025-01931-7",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026). Theorem 1.2 and Section 5 establish the optimal Hausdorff stability order for r-ball convex bodies. https://arxiv.org/abs/2606.02882",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality (2025)](https://doi.org/10.1007/s12220-025-01931-7). Theorem 1.2 and Remark 1.4 establish linear stability with an explicitly nonoptimal constant. Section 6 establishes exponent sharpness.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -140,7 +126,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 5,
+  "reductions_ruled_out": 3,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

@@ -119,41 +119,6 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Biroli, Mori and Majumdar, “Number of distinct sites visited by a resetting random walker” (2022), pp. 33–34. The authors explicitly leave the variance asymptotics and the distribution in d > 1 open. https://arxiv.org/pdf/2202.04906#page=34",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This gives the related anisotropic Green-function asymptotic used for comparison in Lemma 1. https://arxiv.org/abs/2101.04717",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Glynn, “On the range of a regenerative sequence” (1985). Its convergence results concern the range on the linear time scale. https://web.stanford.edu/~glynn/papers/1985/G85b.pdf",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Hwang and Janson, “Local limit theorems for finite and infinite urn models” (2008). Their occupancy model assigns each draw to one urn, whereas a single excursion can visit many sites. https://arxiv.org/abs/math/0604397",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Smith, “Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2” (2025). The paper studies ordinary walks without resetting. https://arxiv.org/abs/2506.11235",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Biroli, Mori and Majumdar (2022), Number of distinct sites visited by a resetting random walker, pp. 33–34](https://arxiv.org/pdf/2202.04906#page=34) explicitly leave the variance asymptotics and higher-dimensional distribution open.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -161,7 +126,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Michta and Slade, Asymptotic behaviour of the lattice Green function, Theorem 1.3(i)](https://arxiv.org/pdf/2101.04717) establishes related spatial asymptotics underlying Lemma 1.",
+      "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This gives the related anisotropic Green-function asymptotic used for comparison in Lemma 1. https://arxiv.org/abs/2101.04717",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -182,20 +147,27 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Penrose and Peres (2011), Local central limit theorems in stochastic geometry](https://arxiv.org/abs/1006.3523) provides a related independent-component smoothing principle. Establishing the requisite Bernoulli components for resetting excursions remains a substantive model-specific step.",
+      "candidate": "[Smith (2025), Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2](https://arxiv.org/abs/2506.11235) concerns ordinary random walks and their large deviations.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Smith (2025), Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2](https://arxiv.org/abs/2506.11235) concerns ordinary random walks and their large deviations.",
+      "candidate": "[Michta and Slade, Asymptotic behaviour of the lattice Green function, Theorem 1.3(i)](https://arxiv.org/pdf/2101.04717) establishes related spatial asymptotics underlying Lemma 1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Penrose and Peres (2011), Local central limit theorems in stochastic geometry](https://arxiv.org/abs/1006.3523) provides a related independent-component smoothing principle. Establishing the requisite Bernoulli components for resetting excursions remains a substantive model-specific step.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 11,
+  "reductions_ruled_out": 7,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

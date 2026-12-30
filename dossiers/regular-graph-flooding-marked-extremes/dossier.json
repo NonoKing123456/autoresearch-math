@@ -129,21 +129,21 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Mountford and Saliba, Theorem 3.1, establish first-order flooding asymptotics for more general weight tails. https://arxiv.org/abs/1909.04563",
+      "candidate": "[Mountford and Saliba](https://arxiv.org/abs/1909.04563) extend first-order asymptotics to general exponential-tail weights.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Van der Hofstad explicitly asks for flooding and diameter fluctuations in Open Problem 3.5. The proof resolves the fixed-degree exponential flooding case. https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151",
+      "candidate": "[Van der Hofstad, Open Problem 3.5](https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151) explicitly asks for weighted flooding and diameter fluctuations.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Salez studies joint limits of recentered point-to-point distances. https://doi.org/10.1239/jap/1378401241",
+      "candidate": "[Salez, Theorem 1.1](https://doi.org/10.1239/jap/1378401241) establishes recentered distance-array convergence, which does not control growing-index extremes.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -164,13 +164,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Van der Hofstad, Open Problem 3.5](https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151) explicitly asks for weighted flooding and diameter fluctuations.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Amini, Draief and Lelarge, Theorem 2.1](https://arxiv.org/pdf/1011.5994) establishes the first-order flooding coefficient.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -179,20 +172,6 @@
     {
       "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Amini and Lelarge, equation (1.6)](https://arxiv.org/pdf/1112.6330) establishes first-order flooding asymptotics for broader degree sequences.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Mountford and Saliba](https://arxiv.org/abs/1909.04563) extend first-order asymptotics to general exponential-tail weights.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Salez, Theorem 1.1](https://doi.org/10.1239/jap/1378401241) establishes recentered distance-array convergence, which does not control growing-index extremes.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -219,7 +198,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 14,
+  "reductions_ruled_out": 11,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

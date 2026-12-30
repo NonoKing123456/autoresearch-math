@@ -16,7 +16,7 @@ Most of the large-order existence argument is a short consequence of Jiang and P
 - **[CHECKED] The rooted converse is a standard Schur-complement calculation once the unique joining edge is known. Eliminating the positive definite F block preserves inertia and subtracts its tip inverse entry at v, namely R at t and 4/3 at 2. No comparably short reduction was found for the signed one- and two-neighbor exclusions or for the 15-class table.** (Cold Red-Team #1)
 
 ## 3. Independent Computational & Symbolic Verification
-Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/D:/WorkSpace/Research/verify/VERIFICATION.md).
+Used integer characteristic-polynomial coefficients for spectral tests, exact rational arithmetic for inverse quadratic forms, polynomial reduction for identities at the algebraic threshold, and exhaustive enumeration from the D_n Gram definition. Reconstructed all 49 minimal obstructions from scratch. The unbounded reductions are documented in [VERIFICATION.md](/verify/VERIFICATION.md).
 
 Runnable standalone scripts bundled in [`./verify/`](./verify/):
 - `python3 verify/verify.py`

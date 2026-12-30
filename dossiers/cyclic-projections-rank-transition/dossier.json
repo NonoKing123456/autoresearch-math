@@ -110,7 +110,7 @@
   "classical_reductions": [
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Badea, Grivaux and Müller, §3, defines the generalized Friedrichs number used in the projection reduction. https://arxiv.org/abs/1006.2047",
+      "candidate": "[Badea, Grivaux and Müller, The rate of convergence in the method of alternating projections](https://arxiv.org/abs/1006.2047). Provides the generalized Friedrichs-number framework.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -131,7 +131,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Eriksson, v1, reports an exact spectral-radius formula, a general one-sweep norm bound and an exact three-subspace law. Its general spectral-radius result concerns a different objective from the one-sweep norm expanded here. https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/",
+      "candidate": "[Eriksson (2026), Exact Spectral Radius, Sharp Detectability Lemma Constants, and Pancharatnam-Berry Holonomy Phase Transitions for Products of Orthogonal Projections](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/). Theorem 1.2 establishes analogous spectral-radius transitions. Theorem 1.3 gives a first-order one-sweep bound and exact three-subspace solution. These leave the present large-n one-sweep expansion unresolved.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -145,27 +145,13 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Eriksson (2026), Exact Spectral Radius, Sharp Detectability Lemma Constants, and Pancharatnam-Berry Holonomy Phase Transitions for Products of Orthogonal Projections](https://airr.science/papers/ARR-2026-4MFK7TMQ099H9V36/versions/v1/). Theorem 1.2 establishes analogous spectral-radius transitions. Theorem 1.3 gives a first-order one-sweep bound and exact three-subspace solution. These leave the present large-n one-sweep expansion unresolved.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Miura, Li–Yau type inequality for curves in any codimension](https://arxiv.org/pdf/2102.06597). Section 2 establishes the classical elliptic parameter equation underlying the continuum profile.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Badea, Grivaux and Müller, The rate of convergence in the method of alternating projections](https://arxiv.org/abs/1006.2047). Provides the generalized Friedrichs-number framework.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 8,
+  "reductions_ruled_out": 6,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

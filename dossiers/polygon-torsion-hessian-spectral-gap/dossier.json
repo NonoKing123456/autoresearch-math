@@ -125,7 +125,7 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "Bogosel, Bucur and Fragalà prove global optimality of the regular polygon at fixed area. https://arxiv.org/abs/2611.24573",
+      "candidate": "[Bogosel, Bucur and Fragalà, Proof of the polygonal Saint-Venant inequality conjectured by Pólya–Szegő](https://arxiv.org/abs/2611.24573). Global optimality does not determine the sharp vertex Hessian gap.",
       "disposition": "CHECKED",
       "evidence": "",
       "clearance": ""
@@ -153,13 +153,6 @@
     },
     {
       "source": "Prior-Work & Classical Reduction Check",
-      "candidate": "[Bogosel, Bucur and Fragalà, Proof of the polygonal Saint-Venant inequality conjectured by Pólya–Szegő](https://arxiv.org/abs/2611.24573). Global optimality does not determine the sharp vertex Hessian gap.",
-      "disposition": "CHECKED",
-      "evidence": "",
-      "clearance": ""
-    },
-    {
-      "source": "Prior-Work & Classical Reduction Check",
       "candidate": "[Wang, The Pólya-Szegő inequalities for polygons](https://arxiv.org/pdf/2611.22305). Theorem 6.1 supplies Hausdorff stability with an explicit coefficient of order n⁻⁵, insufficient to recover the claimed sharp Euclidean spectral asymptotics.",
       "disposition": "CHECKED",
       "evidence": "",
@@ -173,7 +166,7 @@
       "clearance": ""
     }
   ],
-  "reductions_ruled_out": 9,
+  "reductions_ruled_out": 8,
   "verify_checks": [
     {
       "claim": "python3 verify/audit_a_check.py (exit_code=0)",

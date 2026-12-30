@@ -24,7 +24,7 @@ The title can be read as claiming instancewise or fixed-n optimality among all s
 - **[CHECKED] The finite-n lower bound uses the same argument with a binomial reference. For the acceptance term, couple D_{-i} to a larger Bernoulli sum by increasing its parameters continuously until its tail reaches s, then apply the upper-block order. The matching rare-value construction supplies the additional sharpness argument. No numerical certificate is invoked. An independent rational-arithmetic check found no prefix-sign violation in 2,290 equal-tail binomial comparisons, including 1,794 with deterministic Bernoulli parameters.** (Cold Red-Team #1)
 
 ## 3. Independent Computational & Symbolic Verification
-Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/D:/WorkSpace/Research/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.
+Re-derived the theorem from the report’s definitions using integer polynomial interpolation, exact rational enumeration, and rational interval bounds. The [independent derivation](/verify/derivation.md) extends the checks to every inventory and arrival count, arbitrary stockout targets in (0,1), and worst-case optimality within the common-tie static-threshold class.
 
 Runnable standalone scripts bundled in [`./verify/`](./verify/):
 - `python3 verify/verify_stockout.py`

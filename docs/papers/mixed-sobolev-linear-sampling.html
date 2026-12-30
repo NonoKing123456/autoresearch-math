@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 &lt; p &lt; 2 &lt; q &lt; infinity — AutoResearch</title>
+  <title>An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 &lt; p &lt; 2 &lt; q &lt; \infty$ — AutoResearch</title>
   <meta name="description" content="We study recovery in $L_q$ from point values on the unit ball of the periodic bivariate Sobolev space of dominating mixed smoothness one. For fixed $1&lt;p&lt;2&lt;q&lt;\infty$, write $\beta=1-1/p+1/q$. For $n\ge2$, every linear reconstruction from $n$ fixed sites has worst-case error at lea">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/mixed-sobolev-linear-sampling.html">
-  <meta name="citation_title" content="An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 &lt; p &lt; 2 &lt; q &lt; infinity">
+  <meta name="citation_title" content="An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 &lt; p &lt; 2 &lt; q &lt; \infty$">
   <meta name="citation_author" content="Fang, Yiheng">
   <meta name="citation_author_institution" content="New York University">
   <meta name="citation_author_orcid" content="0009-0002-0607-1355">
@@ -17,7 +17,7 @@
   <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/mixed-sobolev-linear-sampling.html">
   <meta name="citation_public_url" content="https://zenodo.org/record/24596283">
   <meta name="citation_keywords" content="Sampling numbers, Mixed Sobolev spaces, Linear recovery, Dyadic rectangles, Dispersion; AI-driven mathematical research; AutoResearch">
-  <meta name="DC.title" content="An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 &lt; p &lt; 2 &lt; q &lt; infinity">
+  <meta name="DC.title" content="An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 &lt; p &lt; 2 &lt; q &lt; \infty$">
   <meta name="DC.creator" content="Yiheng Fang">
   <meta name="DC.date" content="2026-11-27">
   <meta name="DC.identifier" content="doi:10.5281/zenodo.24596283">
@@ -25,15 +25,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 < p < 2 < q < infinity",
-  "name": "An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 < p < 2 < q < infinity",
+  "headline": "An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 < p < 2 < q < \\infty$",
+  "name": "An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 < p < 2 < q < \\infty$",
   "author": {
     "@type": "Person",
     "name": "Yiheng Fang",
@@ -82,57 +83,61 @@
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
         <span class="brand-name">AutoResearch</span>
-        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
-        <nav class="nav desktop-nav">
-          <a href="../index.html#papers">All 130 Preprints</a>
-          <a href="../solved-problems.json">solved-problems.json</a>
-          <a href="../llms.txt">llms.txt</a>
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 129 Preprints" data-zh="全部 129 篇论文">All 129 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
           <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
         </nav>
       </div>
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L2</span> · <span>Analysis &amp; Special Functions</span></div>
-    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-27</p>
-    <h1 class="paper-h1">An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 &lt; p &lt; 2 &lt; q &lt; infinity</h1>
-    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 129 Preprints" data-zh="← 返回 129 篇预印本目录">← Back to 129 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-27" data-zh="已解公开问题 · 已发布预印本 · 2026-11-27">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-11-27</p>
+    <h1 class="paper-h1">An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 &lt; p &lt; 2 &lt; q &lt; \infty$</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="https://zenodo.org/record/24596283" target="_blank" rel="noopener">Read Full PDF on Zenodo (10.5281/zenodo.24596283)</a>
+      <a class="action-link primary" href="https://zenodo.org/record/24596283" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.24596283)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.24596283）">Read Full PDF on Zenodo (10.5281/zenodo.24596283)</a>
       
-      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
-      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
     </div>
     <section class="paper-body">
-      <h2>Abstract</h2>
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
       <p class="paper-abstract">We study recovery in $L_q$ from point values on the unit ball of the periodic bivariate Sobolev space of dominating mixed smoothness one. For fixed $1&lt;p&lt;2&lt;q&lt;\infty$, write $\beta=1-1/p+1/q$. For $n\ge2$, every linear reconstruction from $n$ fixed sites has worst-case error at least a constant times $(\log_2^* n/n)^\beta$, where $\log_2^*$ is the iterated logarithm. Arbitrary sites can avoid large empty rectangles, so the proof tests recovery across many dyadic rectangle shapes and controls the contribution of successive sample gaps within rows. On the lattice whose mesh is the reciprocal of the least power of two at least $2n$, the bound improves to $n^{-\beta}(\log(2n))^{\beta/[q(2-1/p)]}$ when each internal row gap is uniformly large or polynomially small. When all such gaps are polynomially small and there are at most a constant times $n/(\log(2n))^{2-1/p-1/q}$ occupied rows, the lower bound is $(\log(2n)/n)^\beta$. Uniform matchings of two prescribed lattice coordinate lists give the latter bound with high probability for arbitrary recovery, even after adding up to $n^{1-\delta}$ sites within the $n$-site budget, for any fixed $0&lt;\delta&lt;1$.</p>
       
       <div class="meta-grid mono">
-        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
-        <div><span>Tier / Track</span><strong>L2 · high</strong></div>
-        <div><span>Calibrated Venue</span><strong>Journal of Approximation Theory</strong></div>
-        <div><span>Zenodo DOI</span><strong>10.5281/zenodo.24596283</strong></div>
-        <div><span>MSC 2020</span><strong>41A25, 41A46, 41A63</strong></div>
-        <div><span>Verification</span><strong>2 cold audits · 2 scripts · 7 refs</strong></div>
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="High Track">High Track</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Approximation Theory</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong>10.5281/zenodo.24596283</strong></div>
+        <div><span data-en="MSC 2020" data-zh="MSC 2020 分类">MSC 2020</span><strong>41A25, 41A46, 41A63</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 7 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 7 篇文献">2 cold audits · 2 scripts · 7 refs</strong></div>
       </div>
       <section id="audit-dossier" class="dossier-section">
-      <h2>Adversarial Audit &amp; Verification Dossier</h2>
-      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
-      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 2</span><span class="dossier-pill">Prior Work &amp; Reductions Checked: 5</span><span class="dossier-pill">Runnable Scripts: 2</span><span class="dossier-pill">Mock Referee: MAJOR_REVISION</span></div>
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="MAJOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MAJOR_REVISION</span></div>
       <div class="dossier-card"><h4>Independent Cold Red-Team #1 — PASS · Confidence: HIGH</h4><p>The unrestricted result has the correct exponent beta = 1 - 1/p + 1/q and improves the known polynomial lower bound by (log-star n)^beta. Its practical gain is very slow and the logarithmic gap to the published upper bound persists throughout the stated exponent range. The stronger estimates rely on the stated support or matching hypotheses. The title is accurate for the arbitrary fixed-site linear model. Coordinate transport combines weights at repeated images, and the interpolation remainder is absorbed by the unused-index test. The high-probability events are defined before the choice of additions or reconstruction and the zero-data sign argument works for arbitrary maps under the indicated hypotheses. The proof uses no finite certificate or published square-function or sampling upper estimate as a dependency.</p></div><div class="dossier-card"><h4>Independent Cold Red-Team #2 (Cross-Model) — PASS · Confidence: HIGH</h4><p>The threshold bands must simultaneously spare enough boxes and force a trace contradiction at volume of order log-star(n)/n. The trace sum charges each anchor and each surviving endpoint through its dyadic overlap moment. Dividing produces the factor k^(1/q&#x27;+beta)=k^(1+a). Below a threshold band the gap cost is at most T^(1/(2q)); above it the cost is at most 2. Every second tower level separates consecutive bands. Among the last half of J bands one has at most 2n/J gaps, and removing both endpoints loses at most 8/32 of each shape when V&lt;=2J/(32n). Its T grows at least exponentially in J, contradicting T^(1/(2q)) &lt;= C J^(1+a) for large J. R8 bounds log-star(n) by 2J+O(1); an unused row covers all remaining n. The transfer absorbs the mesh interpolation error using that same row baseline. These steps use neither a two-sided estimate nor published norm equivalences or sampling bounds. All retained estimates are analytic.</p></div>
-      <details class="dossier-details" open><summary>Classical Reductions &amp; Prior-Art Overlaps Explicitly Ruled Out (5)</summary><ul class="dossier-list"><li><strong>[CHECKED] The projection estimate is the classical one-dimensional empty-gap construction. A fitted zero-endpoint tent over a gap of length h has L_q norm proportional to h^(1/q) and Sobolev norm at most a constant times h^(-a), and the two signs yield the bound. The projection consequence for a &gt;= 1/q follows directly from the row-count hypothesis.</strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] The dispersion estimate within Theorem 5 follows from binary net occupancy. Corollary 4 then uses an elementary empty-box test once its uniform fixed-marginal occupancy event has been established. These ingredients do not supply an unrestricted iterated-logarithm improvement.</strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] In Theorem 2 the low-error assumption forces a positive integral of every reconstructed box tent. This is used through the row-anchor and row-gap telescoping identity and an intersection moment bound summed across shapes. With R_S plus the number of indexed internal gaps equal to |S|, disjoint discarded bands supply a window with at most 2n/J discarded gaps. A dyadic volume comparable to J/n forces a contradiction between T^(1/(2q)) and a constant times J^(1+a). The two-level spacing of tower indices leaves J comparable to log-star n for large J. No classical shortcut yielding this unrestricted gain was identified.</strong> <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED] The projection corollary follows from the one-dimensional largest-gap tent. This already yields Theorem 3(2) for arbitrary reconstruction if a &gt;= 1/q. When a &lt; 1/q its row-count hypothesis alone gives a smaller logarithmic exponent.</strong> <span class="mono">(Cold Red-Team #2)</span></li><li><strong>[CHECKED] The random matching estimate uses hypergeometric avoidance and negative pairwise covariance followed by a single tensor tent. Hammersley occupancy also directly explains the deterministic dispersion assertion. Neither yields the all-site lower bound.</strong> <span class="mono">(Cold Red-Team #2)</span></li></ul></details><details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (2 scripts · 5 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Independent analytic rederivation over all stated ranges in independent_review.md, supplemented by exact rational arithmetic and exhaustive finite enumeration in a new checker. Theorems 1?6 and the unnumbered projection consequence were checked. No finite check is a premise.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/verify/check_definitions.py" target="_blank" rel="noopener">verify/check_definitions.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/verify/independent_gate2_audit.py" target="_blank" rel="noopener">verify/independent_gate2_audit.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Theorem 1, Theorem 3 and the projection consequence: exact extraction moments and mesh-peak balance; arbitrary-size proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorems 2 and 3: dyadic common-cell intersections and exact row reconstruction identity; full trace, tower argument and exponents in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Corollary 4 and Theorem 5: avoidance probability and pairwise covariance; uniform probability and joint-event proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorem 5: fixed-net occupancy and exact rescaled coordinates; expansion, cutoff and norm proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorem 6: analytic two-strip bound and disjoint-support summation; no finite computational premise.</li></ul></details><details class="dossier-details"><summary>Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Mock Referee (MAJOR_REVISION):</strong> Theorem 2 proves that for every fixed 1 &lt; p &lt; 2 &lt; q &lt; ∞, arbitrary fixed sampling sites and linear reconstruction incur worst-case L_q error at least of order (log₂* n/n)^β, where β = 1 − 1/p + 1/q. I find the main proof correct and complete. The coordinate transport in Appendix A permits coincident image nodes, and the bounded extraction operator transfers the error back to the array model without evaluating arbitrary L_q outputs. In Appendix B, rowwise telescoping and the dyadic intersection estimate give the trace inequality. The disjoint gap bands then supply a window in which deleting both endpoints of each discarded gap still leaves enough rectangles for the contradiction. I also checked the arguments for the site-specific results and reran the independent finite checks. The recommendation reflects the presentation of the proof and the need to show what the stronger geometric results add.</li><li><strong>Venue Calibration Benchmark:</strong> 预计 L2（Journal of Approximation Theory）/ 备选 L2（BIT Numerical Mathematics）. Full specialist paper on sampling numbers. For every fixed 1 &lt; p &lt; 2 &lt; q &lt; ∞, it improves the known n^(−β) lower bound by (log₂* n)^β for arbitrary fixed sites and linear reconstruction, where β = 1 − 1/p + 1/q. The continuous-to-lattice equivalence and the multiscale trace estimate over row gaps give the paper its technical depth. Independent verification and cold red-team review passed. The unrestricted rate remains open.</li></ul></details>
-      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> The projection estimate is the classical one-dimensional empty-gap construction. A fitted zero-endpoint tent over a gap of length h has L_q norm proportional to h^(1/q) and Sobolev norm at most a constant times h^(-a), and the two signs yield the bound. The projection consequence for a &gt;= 1/q follows directly from the row-count hypothesis. <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> The dispersion estimate within Theorem 5 follows from binary net occupancy. Corollary 4 then uses an elementary empty-box test once its uniform fixed-marginal occupancy event has been established. These ingredients do not supply an unrestricted iterated-logarithm improvement. <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> In Theorem 2 the low-error assumption forces a positive integral of every reconstructed box tent. This is used through the row-anchor and row-gap telescoping identity and an intersection moment bound summed across shapes. With R_S plus the number of indexed internal gaps equal to |S|, disjoint discarded bands supply a window with at most 2n/J discarded gaps. A dyadic volume comparable to J/n forces a contradiction between T^(1/(2q)) and a constant times J^(1+a). The two-level spacing of tower indices leaves J comparable to log-star n for large J. No classical shortcut yielding this unrestricted gain was identified. <span class="mono">(Cold Red-Team #1)</span></li><li><strong>[CHECKED]</strong> The projection corollary follows from the one-dimensional largest-gap tent. This already yields Theorem 3(2) for arbitrary reconstruction if a &gt;= 1/q. When a &lt; 1/q its row-count hypothesis alone gives a smaller logarithmic exponent. <span class="mono">(Cold Red-Team #2)</span></li><li><strong>[CHECKED]</strong> The random matching estimate uses hypergeometric avoidance and negative pairwise covariance followed by a single tensor tent. Hammersley occupancy also directly explains the deterministic dispersion assertion. Neither yields the all-site lower bound. <span class="mono">(Cold Red-Team #2)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 5 checks)" data-zh="独立计算与符号验算（2 份脚本 · 5 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 5 checks)</summary><p style="margin:12px 18px 6px;font-size:0.88rem;line-height:1.62;color:var(--ink-2)">Independent analytic rederivation over all stated ranges in independent_review.md, supplemented by exact rational arithmetic and exhaustive finite enumeration in a new checker. Theorems 1?6 and the unnumbered projection consequence were checked. No finite check is a premise.</p><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/verify/check_definitions.py" target="_blank" rel="noopener">verify/check_definitions.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/verify/independent_gate2_audit.py" target="_blank" rel="noopener">verify/independent_gate2_audit.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> Theorem 1, Theorem 3 and the projection consequence: exact extraction moments and mesh-peak balance; arbitrary-size proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorems 2 and 3: dyadic common-cell intersections and exact row reconstruction identity; full trace, tower argument and exponents in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Corollary 4 and Theorem 5: avoidance probability and pairwise covariance; uniform probability and joint-event proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorem 5: fixed-net occupancy and exact rescaled coordinates; expansion, cutoff and norm proofs in independent_review.md.</li><li><strong class="mono">[PASS]</strong> Theorem 6: analytic two-strip bound and disjoint-support summation; no finite computational premise.</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (2)" data-zh="模拟审稿意见、范围核查与注意事项（2 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (2)</summary><ul class="dossier-list"><li><strong>Mock Referee (MAJOR_REVISION):</strong> Theorem 2 proves that for every fixed 1 &lt; p &lt; 2 &lt; q &lt; ∞, arbitrary fixed sampling sites and linear reconstruction incur worst-case L_q error at least of order (log₂* n/n)^β, where β = 1 − 1/p + 1/q. I find the main proof correct and complete. The coordinate transport in Appendix A permits coincident image nodes, and the bounded extraction operator transfers the error back to the array model without evaluating arbitrary L_q outputs. In Appendix B, rowwise telescoping and the dyadic intersection estimate give the trace inequality. The disjoint gap bands then supply a window in which deleting both endpoints of each discarded gap still leaves enough rectangles for the contradiction. I also checked the arguments for the site-specific results and reran the independent finite checks. The recommendation reflects the presentation of the proof and the need to show what the stronger geometric results add.</li><li><strong>Venue Calibration Benchmark:</strong> 预计 L2（Journal of Approximation Theory）/ 备选 L2（BIT Numerical Mathematics）. Full specialist paper on sampling numbers. For every fixed 1 &lt; p &lt; 2 &lt; q &lt; ∞, it improves the known n^(−β) lower bound by (log₂* n)^β for arbitrary fixed sites and linear reconstruction, where β = 1 − 1/p + 1/q. The continuous-to-lattice equivalence and the multiscale trace estimate over row gaps give the paper its technical depth. Independent verification and cold red-team review passed. The unrestricted rate remains open.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mixed-sobolev-linear-sampling/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
     </section>
       <div class="sub-block">
-        <h3>BibTeX</h3>
-        <pre class="bibtex-box mono">@misc{fang2026_mixed_sobolev_linear_samplin,
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_mixed_sobolev_linear_samplin,
   author = {Fang, Yiheng},
-  title = {{An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when 1 &lt; p &lt; 2 &lt; q &lt; infinity}},
+  title = {{An iterated-logarithm lower bound for linear sampling of bivariate first-order mixed Sobolev functions when $1 &lt; p &lt; 2 &lt; q &lt; \infty$}},
   year = {2026},
   publisher = {Zenodo},
   doi = {10.5281/zenodo.24596283},
@@ -140,14 +145,14 @@
   note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
 }</pre>
       </div>
-      <section class="sub-block"><h3>Cited Literature DOIs (7)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-319-92240-9" target="_blank" rel="noopener">10.1007/978-3-319-92240-9</a></li><li><a href="https://doi.org/10.1007/s00605-021-01525-9" target="_blank" rel="noopener">10.1007/s00605-021-01525-9</a></li><li><a href="https://doi.org/10.1007/s10476-017-0303-5" target="_blank" rel="noopener">10.1007/s10476-017-0303-5</a></li><li><a href="https://doi.org/10.1007/s40306-017-0230-3" target="_blank" rel="noopener">10.1007/s40306-017-0230-3</a></li><li><a href="https://doi.org/10.1090/mcom/4148" target="_blank" rel="noopener">10.1090/mcom/4148</a></li><li><a href="https://doi.org/10.1214/aos/1176346079" target="_blank" rel="noopener">10.1214/aos/1176346079</a></li><li><a href="https://doi.org/10.4213/sm10250e" target="_blank" rel="noopener">10.4213/sm10250e</a></li></ul></section>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (7)" data-zh="引用文献 DOI（7 篇）">Cited Literature DOIs (7)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-319-92240-9" target="_blank" rel="noopener">10.1007/978-3-319-92240-9</a></li><li><a href="https://doi.org/10.1007/s00605-021-01525-9" target="_blank" rel="noopener">10.1007/s00605-021-01525-9</a></li><li><a href="https://doi.org/10.1007/s10476-017-0303-5" target="_blank" rel="noopener">10.1007/s10476-017-0303-5</a></li><li><a href="https://doi.org/10.1007/s40306-017-0230-3" target="_blank" rel="noopener">10.1007/s40306-017-0230-3</a></li><li><a href="https://doi.org/10.1090/mcom/4148" target="_blank" rel="noopener">10.1090/mcom/4148</a></li><li><a href="https://doi.org/10.1214/aos/1176346079" target="_blank" rel="noopener">10.1214/aos/1176346079</a></li><li><a href="https://doi.org/10.4213/sm10250e" target="_blank" rel="noopener">10.4213/sm10250e</a></li></ul></section>
     </section>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
       <div class="footer-links mono">
-        <a href="../index.html">Home</a>
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../solved-problems.json">solved-problems.json</a>
         <a href="../sitemap.xml">sitemap.xml</a>
@@ -158,8 +163,21 @@
     window.addEventListener("load", function () {
       if (typeof renderMathInElement === "function") {
         renderMathInElement(document.querySelector("main"), {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
           throwOnError: false
         });
       }
