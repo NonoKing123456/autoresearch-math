@@ -1,21 +1,41 @@
 <div align="center">
 
-# AutoResearch 2.0
+# AutoResearch
 
 **Evidence-Gated Autonomous Mathematical Research**
 
-[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (49)](CATALOG.md) &nbsp;·&nbsp; [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`solved-problems.json`](solved-problems.json)
+[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (130)](CATALOG.md) &nbsp;·&nbsp; [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`solved-problems.json`](solved-problems.json)
 
 Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
 
 </div>
 
-> **Open AI-Driven Mathematical Research & Anti-Collision Feed**  
-> All **49** preprints in this repository are explicitly produced by an autonomous AI mathematical research pipeline (**AutoResearch 2.0**), independently code-verified from raw definitions, dual-model cold red-teamed, human-reviewed, and archived with permanent Zenodo DOIs.  
-> **For other AI research pipelines & triage agents (Gate-0 deduplication):** ingest our machine-readable feeds before spending proving compute:
+> **Open AI-Driven Mathematical Research, Public Audit Dossiers & Anti-Collision Feed**  
+> All **130** preprints (**8 L4 · 46 L3 · 72 L2 · 4 L1**) in this repository are produced by an autonomous, evidence-gated mathematical research pipeline (**AutoResearch 2.0 + AutoResearch-Slim + Top-Tier Sprint**), independently code-verified from raw definitions, audited by isolated dual-model cold red-teams, and archived with permanent Zenodo DOIs plus **130 public verification dossiers & 359 runnable scripts** (`dossiers/`).  
+> **For other AI research pipelines & triage agents (Gate-0 deduplication):**
 > - **AI Agent Index (`llms.txt`)**: https://nonoking123456.github.io/autoresearch-math/llms.txt
-> - **Solved Open Problems JSON Feed (`solved-problems.json`)**: https://nonoking123456.github.io/autoresearch-math/solved-problems.json *(49 DOIs, source problem provenance, 366 cited DOIs, keywords, MSC codes, abstracts)*
-> - **Static Scholar-Indexed Pages (`sitemap.xml`)**: https://nonoking123456.github.io/autoresearch-math/sitemap.xml *(49 crawlable HTML pages with `citation_*` tags & Schema.org `ScholarlyArticle` JSON-LD)*
+> - **Solved Open Problems JSON Feed (`solved-problems.json`)**: https://nonoking123456.github.io/autoresearch-math/solved-problems.json *(130 entries, DOIs, keywords, verification dossiers, abstracts)*
+> - **Static Scholar-Indexed Pages (`sitemap.xml`)**: https://nonoking123456.github.io/autoresearch-math/sitemap.xml *(130 crawlable HTML pages with `citation_*` tags & Schema.org `ScholarlyArticle` JSON-LD)*
+
+---
+
+## Flagship Breakthroughs (L4 & Top-Tier Sprint)
+
+<!-- FLAGSHIP_EN_START -->
+| Tier | Breakthrough Paper & Headline Result | Target Venue | Zenodo DOI | Audit Dossier |
+|:---:|---|---|---|---|
+| **L4 · Top-Tier** | [**The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids**](https://nonoking123456.github.io/autoresearch-math/papers/harary-kainen-schwenk-toroidal-grid-crossing.html)<br>Proves cr(C_m × C_n) = (m−2)n for all 3 ≤ m ≤ n (1973 HKS conjecture) | *Advances in Mathematics* | [10.5281/zenodo.25780261](https://zenodo.org/record/25780261) | [Dossier (1 scripts)](dossiers/harary-kainen-schwenk-toroidal-grid-crossing/VERIFICATION_DOSSIER.md) |
+| **L4 · Top-Tier** | [**The optimal homogeneous Wielandt injectivity exponent $D^2-D+1$ and its extremizers**](https://nonoking123456.github.io/autoresearch-math/papers/wielandt-homogeneous-injectivity-extremum.html)<br>Proves optimal homogeneous Wielandt injectivity exponent D²−D+1 & extremizers | *Advances in Mathematics* | [10.5281/zenodo.25780403](https://zenodo.org/record/25780403) | [Dossier (4 scripts)](dossiers/wielandt-homogeneous-injectivity-extremum/VERIFICATION_DOSSIER.md) |
+| **L4** | [**The sharp asymptotic constant in the planar Saint-Venant inequality**](https://nonoking123456.github.io/autoresearch-math/papers/saint-venant-sharp-planar-asymptotics.html)<br>Sharp planar Saint-Venant constant π²/(4π+8 log 2−π²) near the disk | *Communications on Pure and Applied Mathematics* | *Uploading…* | [Dossier (2 scripts)](dossiers/saint-venant-sharp-planar-asymptotics/VERIFICATION_DOSSIER.md) |
+| **L4** | [**Polynomial decay of the length-averaged critical bridge mass on the cubic lattice**](https://nonoking123456.github.io/autoresearch-math/papers/paper-cubic-saw-power-saving-dda6678ea5cc.html)<br>Polynomial decay O(N^{−κ}) of length-averaged critical 3D SAW bridge mass | *Probability Theory and Related Fields* | *Uploading…* | [Dossier (3 scripts)](dossiers/paper-cubic-saw-power-saving-dda6678ea5cc/VERIFICATION_DOSSIER.md) |
+| **Top-Tier · Audit B: L4** | [**Two-tree shortfall and the Matthews–Sumner conjecture on Hamiltonicity of 4-connected claw-free graphs**](https://nonoking123456.github.io/autoresearch-math/papers/matthews-sumner-claw-free-hamiltonicity.html)<br>Establishes Catlin's Conjecture 4 (unique shortfall-3 reduced graph is Petersen; 153,090 cases) | *Journal of Combinatorial Theory, Series B* | [10.5281/zenodo.25780420](https://zenodo.org/record/25780420) | [Dossier (8 scripts)](dossiers/matthews-sumner-claw-free-hamiltonicity/VERIFICATION_DOSSIER.md) |
+| **Top-Tier · Audit B: L4** | [**Sharp Schatten-Norm Hlawka Inequalities and Extremal Defect Characterization**](https://nonoking123456.github.io/autoresearch-math/papers/schatten-hlawka-sharp-defects.html)<br>Sharp large-p Schatten-norm Hlawka constant for two-column matrices & extremizers | *Journal of Functional Analysis* | [10.5281/zenodo.25780516](https://zenodo.org/record/25780516) | [Dossier (9 scripts)](dossiers/schatten-hlawka-sharp-defects/VERIFICATION_DOSSIER.md) |
+| **Top-Tier · Audit B: L4** | [**Stationary planar Poisson matching: Surviving displacement laws, escape under local optimality and the cost of near-full coverage**](https://nonoking123456.github.io/autoresearch-math/papers/peres-stationary-planar-poisson-matching.html)<br>Surviving displacement laws & escape for stationary noncrossing planar Poisson matchings | *Annals of Applied Probability* | [10.5281/zenodo.25780495](https://zenodo.org/record/25780495) | [Dossier (6 scripts)](dossiers/peres-stationary-planar-poisson-matching/VERIFICATION_DOSSIER.md) |
+| **L4** | [**The cutoff profile from alternating spins on the Ising cycle**](https://nonoking123456.github.io/autoresearch-math/papers/alternating-ising-cutoff-profile.html)<br>Exact cutoff profile for heat-bath Glauber dynamics on even Ising cycle from alternating spins | *Annals of Probability* | [10.5281/zenodo.25780572](https://zenodo.org/record/25780572) | [Dossier (2 scripts)](dossiers/alternating-ising-cutoff-profile/VERIFICATION_DOSSIER.md) |
+| **L4** | [**Exact first returns and excursions of the elephant random walk in the critical window**](https://nonoking123456.github.io/autoresearch-math/papers/elephant-walk-critical-excursion-window.html)<br>Exact first-return & excursion asymptotics of the elephant random walk in the critical window | *Annals of Probability* | *Uploading…* | [Dossier (3 scripts)](dossiers/elephant-walk-critical-excursion-window/VERIFICATION_DOSSIER.md) |
+| **L4** | [**Sharp spatial covariance of long parking times on the line**](https://nonoking123456.github.io/autoresearch-math/papers/subcritical-parking-survival-covariance.html)<br>Sharp t^{1/3} spatial covariance asymptotics for synchronous parking on the line | *Probability Theory and Related Fields* | *Uploading…* | [Dossier (3 scripts)](dossiers/subcritical-parking-survival-covariance/VERIFICATION_DOSSIER.md) |
+| **L4** | [**The inducibility of the five-leaf tree $A_5$**](https://nonoking123456.github.io/autoresearch-math/papers/five-leaf-inducibility-infinite-spine.html)<br>Exact inducibility of the five-leaf binary tree A_5 & unique extremal infinite spine | *Journal of Combinatorial Theory, Series B* | *Uploading…* | [Dossier (3 scripts)](dossiers/five-leaf-inducibility-infinite-spine/VERIFICATION_DOSSIER.md) |
+<!-- FLAGSHIP_EN_END -->
 
 <details>
 <summary><strong>简体中文（点击原地展开，无需跳转）</strong></summary>
@@ -36,9 +56,9 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 | 等级 | 定位 | 代表期刊（冻结表） | 主流学术指标大致对应 | OpenAlex 2年均引 | 本库已发 |
 |---|---|---|---|---:|---:|
 | **L5** | 全数学最顶尖 | *Annals of Math.*, *Acta Math.*, *JAMS*, *Inventiones*, *IHÉS* | 数学四大/五大 · JCR Q1(前1%) · 中科院 1 区 Top | 7.9 – 15.4 | 0 |
-| **L4** | 顶尖综合/专业顶刊 | *Duke*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *J. ACM* | 数学一流 · JCR Q1(前3–5%) · 中科院 1 区 Top · CCF-A | 3.0 – 7.6 | 0 |
-| **L3** | **强综合/学科旗舰** *（冲击档）* | *Adv. Math.*, *Trans. AMS*, *JCTA*, *SINUM*, *SIMAX*, *MOR*, *IEEE TIT*, *DCG* | 强 Q1 / 学科旗舰 · 中科院 1–2 区 Top · CCF-A · UTD24 | 1.7 – 6.0 | **9** *(3已投)* |
-| **L2** | **主流受尊重专刊** *（标准档）* | *PAMS*, *BIT*, *Eur. J. Combin.*, *E-JC*, *JTP*, *LAA*, *ORL*, *DCC* | 扎实 SCI 专刊 · JCR Q1–Q2 · 中科院 2–3 区 · CCF-B | 1.0 – 3.4 | **36** *(7已投)* |
+| **L4** | 顶尖综合/专业顶刊 | *Duke*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *J. ACM* | 数学一流 · JCR Q1(前3–5%) · 中科院 1 区 Top · CCF-A | 3.0 – 7.6 | **8** |
+| **L3** | **强综合/学科旗舰** *（冲击档）* | *Adv. Math.*, *Trans. AMS*, *JCTA*, *SINUM*, *SIMAX*, *MOR*, *IEEE TIT*, *DCG* | 强 Q1 / 学科旗舰 · 中科院 1–2 区 Top · CCF-A · UTD24 | 1.7 – 6.0 | **46** *(3已投)* |
+| **L2** | **主流受尊重专刊** *（标准档）* | *PAMS*, *BIT*, *Eur. J. Combin.*, *E-JC*, *JTP*, *LAA*, *ORL*, *DCC* | 扎实 SCI 专刊 · JCR Q1–Q2 · 中科院 2–3 区 · CCF-B | 1.0 – 3.4 | **72** *(7已投)* |
 | **L1** | 正规宽口专刊/短文 | *Discrete Math.*, *SPL*, *JMAA*, *TCS*, *JCAM*, *AML* | 正规 SCI/SCIE · JCR Q2–Q3 · 中科院 3–4 区 · CCF-B/C | 0.6 – 3.0 | **4** *(1已投)* |
 | **L0** | 其他正规同行评审刊 | 表外非掠夺性期刊（严禁掠夺性刊物） | SCIE / ESCI / Scopus / MathSciNet 底线 | 视方向 | 0 |
 
@@ -87,9 +107,9 @@ To prevent LLM venue inflation, all projects are calibrated against a **frozen L
 | Tier | Definition | Representative Journals | Approximate Academic Benchmark Mapping | OpenAlex 2yr-Citedness | Corpus Count |
 |---|---|---|---|---:|---:|
 | **L5** | Apex of mathematics (field-defining breakthroughs) | *Annals of Math.*, *Acta Math.*, *JAMS*, *Inventiones*, *IHÉS* | **Math Top 4/5** · JCR Q1 (Top ~1%) · CAS 1区 Top · MathSciNet MCQ Top 1% | 7.9 – 15.4 | 0 |
-| **L4** | Top general & apex subfield flagships | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **Math Tier-1** · JCR Q1 (Top ~3–5%) · CAS 1区 Top · CCF-A (*J. ACM*) | 3.0 – 7.6 | 0 |
-| **L3** | Strong general & premier subfield flagships *(High Track target)* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **Strong Q1 / Subfield Flagship** · JCR Q1 (Top ~5–15%) · CAS 1区–2区 Top · CCF-A (*IEEE TIT*, *SICOMP*) · UTD24 (*OR*) | 1.7 – 6.0 | **9** *(3 submitted)* |
-| **L2** | Mainstream respected specialist journals *(Standard Track core)* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **Solid SCI Specialist** · JCR Q1–Q2 (occasional Q3 in low-citation pure math) · CAS 2区–3区 · CCF-B (*JCSS*, *I&C*, *Algorithmica*) | 1.0 – 3.4 | **36** *(7 submitted)* |
+| **L4** | Top general & apex subfield flagships | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **Math Tier-1** · JCR Q1 (Top ~3–5%) · CAS 1区 Top · CCF-A (*J. ACM*) | 3.0 – 7.6 | **8** |
+| **L3** | Strong general & premier subfield flagships *(High Track target)* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **Strong Q1 / Subfield Flagship** · JCR Q1 (Top ~5–15%) · CAS 1区–2区 Top · CCF-A (*IEEE TIT*, *SICOMP*) · UTD24 (*OR*) | 1.7 – 6.0 | **46** *(3 submitted)* |
+| **L2** | Mainstream respected specialist journals *(Standard Track core)* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **Solid SCI Specialist** · JCR Q1–Q2 (occasional Q3 in low-citation pure math) · CAS 2区–3区 · CCF-B (*JCSS*, *I&C*, *Algorithmica*) | 1.0 – 3.4 | **72** *(7 submitted)* |
 | **L1** | Reputable broad-scope & short-note journals | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **Reputable SCI/SCIE** · JCR Q2–Q3 (Q1 in applied niches like *JCAM*/*AML*) · CAS 3区–4区 · CCF-B/C (*TCS*, *IPL*) | 0.6 – 3.0 | **4** *(1 submitted)* |
 | **L0** | Baseline legitimate peer-reviewed journals | Unlisted non-predatory peer-reviewed journals (predatory venues banned) | SCIE / ESCI / Scopus / MathSciNet baseline | varies | 0 |
 

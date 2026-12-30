@@ -1,0 +1,99 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:50Z",
+  "project_id": "two-choice-prophet-exponential-cutoff",
+  "title": "A sharp horizon cutoff for the two-choice prophet inequality with increasing hazard rate",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let X₁,…,Xₙ be independent draws from a known continuous nonnegative distribution F with positive finite mean and log-concave survival function. Let V₂(n,F) be the maximum expected sum obtainable by irrevocably accepting at most two observations online, and let P₂(n,F) be the expected sum of the two largest observations. Define a₀=b₀=0, aₘ₊₁=aₘ+exp(−aₘ), bₘ₊₁=bₘ+exp(aₘ−bₘ), and Hₙ=∑_{j=1}ⁿ1/j. Prove or disprove that for every n≥5, inf_F V₂(n,F)/P₂(n,F)=bₙ/(2Hₙ−1), attained by exponential distributions. The proposed cutoff is sharp among n≥3. For n=3,4, the law of 0.9E+0.1 min(E,0.6), with E standard exponential, gives a strictly smaller ratio.",
+    "final_statement": "For every n≥5, the infimum of V₂(n,F)/P₂(n,F) is bₙ/(2Hₙ−1). The minimizers are precisely positive scale multiples of the standard exponential distribution. The proposed counterexample gives strictly smaller ratios for n=3,4, establishing sharpness.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the entire original conjecture, including the prescribed counterexamples at n=3,4, and strengthens it by characterizing all minimizers. No additional distributional assumptions or horizon restrictions were introduced. I independently verified all 857 finite inequalities using outward-rounded integer interval arithmetic. Workspace access was blocked and the supplied Python certificate was truncated, so I could not audit that specific implementation."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Mathematical Programming",
+    "backup_level": "L1",
+    "backup_venue": "Statistics & Probability Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of this exact cutoff or uniqueness theorem. [Braun, Buttkus and Kesselheim](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2021.22) establish asymptotic MHR welfare guarantees. [Kong and Murthy](https://arxiv.org/abs/2602.18756) characterize asymptotic multiunit performance. [The Infinite Horizon Is Worst](https://hexagonmath.org/2612.00548v1) concerns unrestricted two-choice distributions. None establishes the present finite-horizon extremizer. Five journal benchmarks support a cautious assessment. In Mathematical Programming, [Gupta et al.](https://link.springer.com/article/10.1007/s10107-025-02253-w) develop substantially broader contention-resolution machinery, and [Gallego and Segev](https://link.springer.com/article/10.1007/s10107-025-02211-6) address general adaptive top-K probing. Both exceed this manuscript in methodological breadth. In Statistics & Probability Letters, [Lin (2024)](https://doi.org/10.1016/j.spl.2023.109989) gives an explicit optimal-stopping threshold characterization, [Alomani et al. (2026)](https://doi.org/10.1016/j.spl.2025.110514) derive sharp exponential order-statistic bounds, and [Koolen et al. (2026)](https://doi.org/10.1016/j.spl.2025.110577) establish a sharp generalized Ville inequality with equality examples. The present result compares favorably with these focused contributions. Its natural assessment is strong L1 to ordinary L2. The unsaturated L3 primary is an ambitious submission with substantial desk-rejection risk. The different-publisher L1 backup is the more realistic fit. The manuscript needs explicit prior-work positioning before submission."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:34:01Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the bound for every n ≥ 5, uniqueness up to positive scaling, and strict counterexamples at n = 3, 4. The tangent argument covers every cap between grid points, the tail estimates cover all larger caps, and the concave representation handles bounded support and an unbounded derivative at zero. I verified the outward rounding in the integer certificate and reran it successfully. The new independent script verify/audit_a_check.py reproduced all 857 finite inequalities using forward selection probabilities and conditioning on the number of exceedances. The smallest tangent margin was 0.0028260382 at n = 5, i = 6, above the required 0.001. At n = 4, the closer counterexample, the optimal ratio was 0.9265783804 versus 0.9266575655 for the exponential."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the exact cutoff, uniqueness of exponential minimizers, and both counterexamples. The hazard inversion, concave-function representation, strict equality argument, stopping recursions, interpolation, and uniform large-horizon estimates are valid. An independent integer-interval implementation reproduced all 857 finite inequalities, with minimum left sides approximately 0.01017236, 0.12868328, 0.00282604, and 0.00074339 for (10), (11), (12), and (15), respectively. Direct execution of the supplied Python file was blocked by the shell policy. Live literature searches found related asymptotic and unrestricted-distribution results, but no prior proof or routine corollary yielding this exact finite-horizon theorem. The strict capped-reward comparison constitutes a substantive contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "D. P. Kennedy (1987), “Prophet-type inequalities for multi-choice optimal stopping.” Related work on general independent observations. https://ideas.repec.org/a/eee/spapps/v24y1987i1p77-88.html",
+    "A. Goldenshluger, Y. Malinovsky and A. Zeevi (2026), “Optimal single-threshold stopping rules and sharp prophet inequalities.” https://doi.org/10.1017/jpr.2026.10117",
+    "The Fang (2026) citation in SPEC.md remains unverified because the linked source returned HTTP 403. The proof uses no result from that citation.",
+    "Braun, Buttkus and Kesselheim (2021), [Asymptotically Optimal Welfare of Posted Pricing for Multiple Items with MHR Distributions](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2021.22). Theorem 7 covers identical items with an asymptotic welfare guarantee. It leaves the exact finite-horizon extremizer unresolved.",
+    "Jiang, Ma and Zhang (2022), [Tightness without Counterexamples](https://arxiv.org/abs/2205.00588). Characterizes finite-horizon multi-selection guarantees over unrestricted i.i.d. distributions.",
+    "Brustle, Perez-Salazar and Verdugo (2024), [Splitting Guarantees for Prophet Inequalities via Nonlinear Systems](https://arxiv.org/abs/2406.17767). Provides an unrestricted-distribution linear programming characterization and asymptotic bounds.",
+    "Kong and Murthy (2026), [Multiunit I.I.D. Prophet Inequalities via Extreme Value Asymptotics](https://arxiv.org/abs/2602.18756). Characterizes large-horizon performance using extreme-value indices."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "n=3: transformed 0.9489490568, exponential 0.9492988520\nn=4: transformed 0.9265783804, exponential 0.9266575655\nsmallest tested counterexample margin 0.0007433937 at 4\nsmallest tested tail margin 0.1286832804 at 5\nsmallest tested tangent margin 0.0028260382 at (5, 6)\nsmallest tested scalar margin 0.0101723623 at 24",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Constants and single test for n = 24..99 passed\nTail and 760 tangent tests for n = 5..23 passed\nStrict counterexamples at n = 3, 4 passed",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 279220,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 1 and Proposition 2. In the inverse-hazard representation, every level v above the limiting slope has a finite cap t(v). Strictness at each positive finite cap forces t(v) = 0 almost everywhere under equality. The separate term 2(1 − r_n)g(0) rules out a positive shift.",
+    "Lemma 3. Check both sides of the comparison level s_n. Below it, the chord from the origin bounds A_n from below. Above it, thinning bounds the prophet’s remaining loss from below while the expected second-acceptance index bounds the online loss from above.",
+    "Lemma 4 and Proposition 5. Check q_m ≥ 2/x_m in the induction for K_m and the handoff at n = 100. Over 24 ≤ n ≤ 99, the smallest scalar test value is approximately 0.01017236 at n = 24, above the claimed 0.001.",
+    "Proposition 2. At short horizons the grid test uses the online chord and the prophet tangent at the left endpoint. Across all 760 intervals, the smallest test value is approximately 0.00282604 at n = 5 on [3/4, 7/8], above the claimed 0.001. The separate tail estimate covers every cap above 5.",
+    "Theorem 1, sharpness at n = 3 and 4. Reoptimizing with the transformed stop-loss function gives b_n W_n − v_n P_n approximately 0.00233899 and 0.00074339, respectively. Both exceed 1/2000, with the sign required for a strictly smaller ratio."
+  ],
+  "minor_referee_comments": [
+    "The supplied text ends mid-sentence in Section 7, and workspace access was blocked. I could verify the numerical claims independently, but could not inspect the compiled appendix or confirm the presence of an AI-assistance disclosure. Check that the final PDF contains the complete certificate and a disclosure accurately describing the assistance used.",
+    "The citations are relevant on their face. I could not independently authenticate the external records. Before sign-off, verify the version-specific preprint links, particularly Fang’s Hexagon Math entry, and the 2026 Journal of Applied Probability DOI against their bibliographic records."
+  ],
+  "id": "two-choice-prophet-exponential-cutoff",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-choice-prophet-exponential-cutoff/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

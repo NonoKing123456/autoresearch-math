@@ -1,0 +1,97 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:40Z",
+  "project_id": "two-agent-eq1-welfare-staircase",
+  "title": "The two-agent welfare frontier for equitability up to one good",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For two agents with nonnegative additive valuations a,b normalized by a(M)=b(M)=1, let d=½∑_{g∈M}|a_g−b_g|. An allocation (A,B) is EQ1 if a(A)−max_{g∈A}a_g≤b(B) and b(B)−max_{g∈B}b_g≤a(A), with empty maxima zero. Let W(d) be the infimum, over all finite instances at distance d, of the maximum EQ1 utilitarian welfare. Determine W(d) exactly. Conjecturally, W(d)=1+d−d/(1+⌊1/(1−d)⌋) for 0≤d<1, with W(1)=2. This would establish a discontinuous welfare frontier and settle the unrestricted two-agent price of EQ1 at 6/5.",
+    "final_statement": "For 0 ≤ d < 1, W(d) = 1 + d − d/(1 + ⌊1/(1−d)⌋), and W(1) = 2. The infimum is attained at every distance. The unrestricted two-agent price of EQ1 is exactly 6/5, and no instance attains this supremum.",
+    "open_gap": "None. Both audit objections are resolved.",
+    "scope_diff_summary": "The theorem resolves the original conjecture completely, including every distance, the discontinuities, and the unrestricted two-agent price. Pointwise attainment and nonattainment of the global supremum strengthen the original objective. No additional valuation restrictions or unresolved mathematical gaps were identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Operations Research Letters",
+    "backup_level": "L2",
+    "backup_venue": "Social Choice and Welfare",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the exact frontier or the matching 6/5 upper bound. [Sun, Chen and Doan (2023), Theorem 3.5](https://doi.org/10.1007/s10458-022-09587-1) established the interval [6/5,(1+√2)/2]. [Bhaskar et al.](https://arxiv.org/abs/2307.06726) derive type-dependent bounds for binary valuations. Neither subsumes this result. The supplied benchmark list was empty, so five actual journal papers were independently identified. (1) [Kyropoulou and Voudouris, Operations Research Letters (2025)](https://doi.org/10.1016/j.orl.2025.107351) establish the exact two-agent EF1 price for ternary valuations and additional multi-agent bounds. This is the closest precedent, with comparable significance. (2) [Choo et al., ORL (2024)](https://doi.org/10.1016/j.orl.2024.107103) establish hardness and tractable cases for minimum-subsidy house allocation. The present theorem has less computational breadth but a sharper extremal characterization. (3) [Chen et al., ORL (2023)](https://doi.org/10.1016/j.orl.2023.10.010) characterize efficiency on restricted preference domains, supporting the suitability of a concise structural result. (4) [Montanari et al., Social Choice and Welfare (2025)](https://doi.org/10.1007/s00355-025-01599-6) develop weighted fairness notions and algorithms for submodular valuations, offering substantially greater methodological breadth. (5) [Brandl, Suksompong and Teh, Social Choice and Welfare (2026)](https://doi.org/10.1007/s00355-026-01685-3) provide general and two-agent axiomatic characterizations under binary valuations. The present result is narrower but has a compelling exact welfare interpretation. ORL (Elsevier) is the strongest format match, with Social Choice and Welfare (Springer) a credible backup. The numerical improvement alone is modest, approximately 0.0071. The discontinuous frontier and partition lemma justify L2. The current scope offers insufficient evidence for L3."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:02:05Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:04:34Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:07:32Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed frontier is correct and is attained at every distance. Lemma 1 gives the required bound for every group in the same partition, including empty groups and arbitrary load ties. In Lemma 2, removing any good from a minimum-cardinality eligible transfer yields the strict inequality needed for the recipient’s EQ1 condition. The matching construction remains sharp at each jump because the floor selects the larger k at the threshold. The price approaches 6/5 as d tends to 1/2 from below and is strictly smaller on every instance. The new verify/audit_a_check.py passed on 6,185 allocation instances, 114,591 greedy paths, 154 rational sharpness probes below 1, and the endpoint d=1. The original verifier also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the complete claimed theorem. Both cases of the partition lemma are valid, including empty groups and zero-valued goods. The minimal-transfer argument correctly establishes both EQ1 inequalities. The floor-function boundaries, matching instances, discontinuities, endpoint cases, and nonattainment of the unrestricted supremum all check out. Independent exhaustive enumeration confirmed the bound on all 8,406 and 59,521 instances of the two stated integer grids. Live literature searches found no previous proof of the exact frontier or the unrestricted upper bound of 6/5. The partition lemma constitutes a substantive contribution beyond the known results."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Sun, Chen, and Doan, “Equitability and welfare maximization for allocating indivisible items,” Autonomous Agents and Multi-Agent Systems 37, article 8 (2023). Theorem 3.5 on page 11 gives the cited bounds of 6/5 and (1+√2)/2. Table 5 on page 13 gives exactly the k=2 family under d=1/2−2ε. The proof credits both results. https://d-nb.info/1280888393/34",
+    "Sun, Chen, and Doan (2023), [Equitability and welfare maximization for allocating indivisible items](https://doi.org/10.1007/s10458-022-09587-1), Theorem 3.5 and Table 5. Establishes the cited bounds and three-good example, leaving the upper-bound gap open.",
+    "Li et al. (2024), [A Complete Landscape for the Price of Envy-Freeness](https://arxiv.org/abs/2401.01516), Theorem 3.1. Uses related partition and minimum-surplus techniques for EF1. Its result does not imply the EQ1 frontier.",
+    "Bhaskar et al. (2023), [The Price of Equity with Binary Valuations and Few Agent Types](https://arxiv.org/abs/2307.06726). Studies EQ1 welfare guarantees under restricted valuation classes and does not establish the claimed general additive result."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Allocation oracle and transfer checks passed on 6185 instances.\nPartition inequality passed on 114591 greedy paths.\nSharpness passed at 154 rational distances below 1 and at distance 1.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "denominator 8: 8406 instances, brute force = True\ndenominator 10: 59521 instances, brute force = False\n39 sharp examples passed, branch counts = {'early last': 163710, 'all late or empty': 11191}",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 188773,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 1. For the last transferred good g, failure of the preceding prefix gives G > w(T) − b_g. This proves the second EQ1 inequality even if the transfer reverses which agent is better off. The empty prefix is covered separately.",
+    "Lemma 2. In the case with an early marked good, focus on the first marked good f. Every preceding good is early and unmarked, so b(P) ≥ w(P)/k ≥ p. Deleting f also restores its group's load to p. These two uses of p justify the cancellation that yields a(D) ≤ (k−1)(L+H).",
+    "Theorem 1, lower bound. From v = u−d ≤ t and G ≤ uv, obtain (k−1)G ≤ u. Adding G and using u ≤ 1 gives kG ≤ 1+G = w(D). This checks that both terms in the minimum in Lemma 2 reach the transfer threshold.",
+    "Theorem 1, attainment. The strict inequality t > 1/k forces at least one identical good to move. The weak inequality t ≤ 1/(k−1) makes the proposed one-good transfer sufficient. At d = 1/2 these bounds select k = 3, giving W(1/2) = 4/3 against a left limit of 5/4.",
+    "Corollary 1. On the k = 2 interval, the ratio approaches 6/5 as d approaches 1/2 from below. For k ≥ 3, d/[k(1+d)] < 1/6, and the ratio at d = 1 is one. Together these establish nonattainment."
+  ],
+  "minor_referee_comments": [
+    "The four references appear consistent with the claims attributed to them. I assessed citation plausibility from the supplied material. The precise Theorem 3.5 and Table 5 pointers in Sun, Chen, and Doan still warrant confirmation against the published article at sign-off."
+  ],
+  "id": "two-agent-eq1-welfare-staircase",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-agent-eq1-welfare-staircase/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

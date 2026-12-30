@@ -1,0 +1,119 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:50Z",
+  "project_id": "three-type-chore-efx-first-obstruction",
+  "title": "The first EFX obstruction for four agents and three chore types",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Four agents have strictly positive additive costs over indivisible chores of three types A,B,C, with arbitrary personal cost vectors c_i in R_{>0}^3 and positive integer multiplicities (a,b,c). An allocation (X_1,...,X_4) is EFX if c_i(X_i\\{g}) ≤ c_i(X_j) for every i,j and every g in X_i. Determine the minimum m*=a+b+c admitting an instance without a complete EFX allocation, and characterize all multiplicity triples attaining m* up to permutation. The conjecture is m*=13, with (3,5,5) the unique extremal triple.",
+    "final_statement": "The minimum is m*=13. Up to permutation, (3,5,5) is the unique positive multiplicity triple attaining this minimum.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves both original questions exactly, preserving four agents, arbitrary strictly positive real additive costs, three chore types and complete EFX. The symmetric cost restriction applies only to the nonexistence witness. I independently reimplemented the calculation using integer polygon clipping and reproduced all 65 verified triples, 8,190 roots, 148,629 leaves and maximum depth 37. Exhaustive enumeration also confirmed zero EFX allocations among the 62,720 allocations of the exceptional instance. Workspace access was blocked, so the supplied certificate files themselves remain unaudited."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Social Choice and Welfare",
+    "backup_level": "L1",
+    "backup_venue": "Information Processing Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of the minimum and uniqueness together. [He and Tao](https://arxiv.org/html/2606.08872#S3) establish the upper bound. [Kobayashi et al.](https://arxiv.org/abs/2305.04168) cover totals through eight. [Atashbar](https://hexagonmath.org/pdf/2612.00537v1#page=4) supplies the central certificate method and tests 5,280 restricted chore profiles. [Qin et al.](https://arxiv.org/pdf/2611.07468#page=24) use six distinct chore types. The genuine contribution is universal existence for 50 additional sorted triples and the resulting sharp classification. Five independently located journal benchmarks support the calibration. Social Choice and Welfare's [Fair division with binary valuations](https://link.springer.com/article/10.1007/s00355-026-01685-3) establishes broader axiomatic characterizations, [Weighted envy-freeness for submodular valuations](https://link.springer.com/article/10.1007/s00355-025-01599-6) develops more general fairness guarantees, and [Truthful cake sharing](https://doi.org/10.1007/s00355-023-01503-0) combines incentive and welfare results. All three have greater conceptual breadth. Information Processing Letters' [Fair and truthful allocations under leveled valuations](https://doi.org/10.1016/j.ipl.2025.106577) provides exact EFX for a general restricted valuation class, while [Connected equitable cake division via Sperner's lemma](https://doi.org/10.1016/j.ipl.2024.106554) demonstrates the viability of a concise, focused fair-division contribution. The present result is nontrivial and reproducible, but its fixed-size scope and substantial methodological dependence make L2 ambitious and L1 realistic. The backup requires a concise presentation with accessible supplementary certificates."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:33:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:36:46Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:40:25Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The minimum is 13, and (3,5,5) is the unique obstructing triple up to permutation. The new independent verifier in verify/audit_a_check.py checked every occupied-type deletion at every relevant vertex across 8,190 roots and 148,629 leaves. The closed regions cover ties and split boundaries, so the certificate applies to arbitrary positive real cost vectors. The standalone appendix reproduced every table row, and regeneration matched the certificate byte for byte. For (3,5,5), the direct counting proof holds. Independently, none of the 62,720 labelled count allocations was EFX anywhere in the claimed open parameter family. The checker found 300 allocations feasible on its boundary."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The theorem is rigorously established. The obstruction argument, normalization, rank symmetry, vertex characterization, leaf criterion and finite termination argument are sound. An independent implementation reproduced all 65 triples, 8,190 roots, 148,629 leaves, maximum depth 37 and the stated SHA-256 digest. Independent enumeration also confirmed the obstruction throughout the claimed open parameter range. Direct workspace access was blocked, so verification used the supplied proof and independently regenerated trees. Literature searches found the known upper bound and certificate methodology, but no prior proof of the minimum or uniqueness classification. The universal lower bound and classification constitute a nontrivial computational contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Kobayashi, Mahara and Sakamoto prove existence for m ≤ 2n, covering totals through eight here. https://arxiv.org/abs/2305.04168",
+    "He and Tao, Theorem 1 and Table 1, give the (3,5,5) obstruction and its numerical costs. Their example supplies the upper bound. https://arxiv.org/html/2606.08872#S3",
+    "Qin et al., Appendix D, Table 3, give a ten-chore obstruction with six distinct cost columns, including in its strictly positive variant. https://arxiv.org/pdf/2611.07468#page=24",
+    "Atashbar, Sections 3–5, gives the certificate method, proves bounded-size existence for goods, and tests a finite symmetric family for chores. The universal chore classification is distinct. https://hexagonmath.org/pdf/2612.00537v1",
+    "[He and Tao, Theorem 1 and Table 1](https://arxiv.org/html/2606.08872#S3) establish the thirteen-chore obstruction with multiplicities (3,5,5).",
+    "[Atashbar, Sections 3–5](https://hexagonmath.org/pdf/2612.00537v1) develops the certificate methodology and examines restricted chore profiles. Its universal existence certificates concern goods.",
+    "[Kobayashi, Mahara and Sakamoto, Theorem 3.1](https://arxiv.org/pdf/2305.04168) guarantees existence through eight chores for four agents.",
+    "[Qin et al., Appendix D](https://arxiv.org/pdf/2611.07468#page=24) establishes a ten-chore obstruction using six distinct chore types.",
+    "[The Agent Threshold for EFX with Three Types of Indivisible Chores](https://aixiv.science/abs/aixiv.261129.000005) addresses the agent threshold and establishes existence for three agents."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "build.py",
+      "check.py",
+      "check_obstruction.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "65 triples, 8190 roots, 148629 valid leaves, maximum depth 37\n62720 allocations, zero feasible anywhere in the open obstruction family\n300 allocations feasible on its boundary",
+        "stderr": ""
+      },
+      {
+        "script": "build.py",
+        "exit_code": 0,
+        "stdout": "1 1 2 126 0\n1 1 3 126 0\n1 2 2 126 0\n1 1 4 126 0\n1 2 3 142 2\n2 2 2 126 0\n1 1 5 132 2\n1 2 4 149 4\n1 3 3 234 6\n2 2 3 175 7\n1 1 6 170 3\n1 2 5 307 8\n1 3 4 299 9\n2 2 4 249 6\n2 3 3 494 15\n1 1 7 195 6\n1 2 6 351 10\n1 3 5 391 11\n1 4 4 146 4\n2 2 5 392 10\n2 3 4 525 19\n3 3 3 2241 17\n1 1 8 349 11\n1 2 7 711 12\n1 3 6 804 15\n1 4 5 244 10\n2 2 6 498 12\n2 3 5 985 24\n2 4 4 596 15\n3 3 4 4003 24\n1 1 9 283 9\n1 2 8 882 16\n1 3 7 1704 22\n1 4 6 466 14\n1 5 5 434 14\n2 2 7 826 16\n2 3 6 911 34\n2 4 5 1381 21\n3 3 5 7351 25\n3 4 4 4340 27\n1 1 10 563 14\n1 2 9 2113 22\n1 3 8 2092 20\n1 4 7 446 15\n1 5 6 1275 18\n2 2 8 2417 25\n2 3 7 2788 33\n2 4 6 1764 22\n2 5 5 3587 26\n3 3 6 10421 30\n3 4 5 9023 32\n4 4 4 126 0\n1 1 11 729 15\n1 2 10 3666 25\n1 3 9 2776 26\n1 4 8 603 20\n1 5 7 1388 25\n1 6 6 3301 26\n2 2 9 2005 22\n2 3 8 6204 34\n2 4 7 3346 25\n2 5 6 4942 28\n3 3 7 31707 35\n3 4 6 17211 37\n4 4 5 146 4",
+        "stderr": ""
+      },
+      {
+        "script": "check.py",
+        "exit_code": 0,
+        "stdout": "a b c leaves depth\n1 1 2 126 0\n1 1 3 126 0\n1 2 2 126 0\n1 1 4 126 0\n1 2 3 142 2\n2 2 2 126 0\n1 1 5 132 2\n1 2 4 149 4\n1 3 3 234 6\n2 2 3 175 7\n1 1 6 170 3\n1 2 5 307 8\n1 3 4 299 9\n2 2 4 249 6\n2 3 3 494 15\n1 1 7 195 6\n1 2 6 351 10\n1 3 5 391 11\n1 4 4 146 4\n2 2 5 392 10\n2 3 4 525 19\n3 3 3 2241 17\n1 1 8 349 11\n1 2 7 711 12\n1 3 6 804 15\n1 4 5 244 10\n2 2 6 498 12\n2 3 5 985 24\n2 4 4 596 15\n3 3 4 4003 24\n1 1 9 283 9\n1 2 8 882 16\n1 3 7 1704 22\n1 4 6 466 14\n1 5 5 434 14\n2 2 7 826 16\n2 3 6 911 34\n2 4 5 1381 21\n3 3 5 7351 25\n3 4 4 4340 27\n1 1 10 563 14\n1 2 9 2113 22\n1 3 8 2092 20\n1 4 7 446 15\n1 5 6 1275 18\n2 2 8 2417 25\n2 3 7 2788 33\n2 4 6 1764 22\n2 5 5 3587 26\n3 3 6 10421 30\n3 4 5 9023 32\n4 4 4 126 0\n1 1 11 729 15\n1 2 10 3666 25\n1 3 9 2776 26\n1 4 8 603 20\n1 5 7 1388 25\n1 6 6 3301 26\n2 2 9 2005 22\n2 3 8 6204 34\n2 4 7 3346 25\n2 5 6 4942 28\n3 3 7 31707 35\n3 4 6 17211 37\n4 4 5 146 4\nPASS 65 triples, 148629 leaves, max depth 37",
+        "stderr": ""
+      },
+      {
+        "script": "check_obstruction.py",
+        "exit_code": 0,
+        "stdout": "[(20, 1, 7), (20, 1, 7), (20, 7, 1), (20, 7, 1)] 62720 allocations, zero EFX\n[(35, 2, 12), (35, 2, 12), (35, 12, 2), (35, 12, 2)] 62720 allocations, zero EFX",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 253733,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2. Follow the argument from the perspective of the agent receiving Z. Once Z contains at least three chores of each abundant type, deleting a cheap chore leaves cost at least 3M+2L. One A-holder’s bundle costs that same agent at most H+2L.",
+    "Lemmas 4 and 5. Check that a retained cross product has positive coordinate sum and satisfies every row. At each resulting vertex, deleting the cheapest occupied type tests the largest residual cost. Convexity then extends each individual linear EFX inequality to the whole polygon.",
+    "Proposition 6. Check that sorting the four rankings gives 126 roots while allowing agents with identical rankings to choose cost vectors independently. Weak inequalities put a tied profile in either applicable child.",
+    "Proposition 7 and Theorem 1. Run the Appendix A checker on the distributed certificate. Confirm it covers all 65 eligible triples, including the 13 nonexceptional triples at total thirteen. The direct three-chore allocation and Lemma 2 then complete the threshold and uniqueness claims."
+  ],
+  "minor_referee_comments": [
+    "Qualify the abstract’s final sentence with “For the supplies covered by the existence proof” so the 37-comparison guarantee has an explicit domain.",
+    "Before sign-off, verify the preprint identifiers and cited theorem, table, and section numbers against the originals, particularly the Atashbar version on Hexagon and the Song arXiv entry. The bibliography is internally consistent, but I could not independently authenticate those records.",
+    "The supplied excerpt ends midway through Appendix A, and the workspace policy blocked local file reads. The independent computation confirms Proposition 7. The distributed checker, certificate digest, and remainder of the appendix still need a package-level check."
+  ],
+  "id": "three-type-chore-efx-first-obstruction",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "build.py",
+    "check.py",
+    "check_obstruction.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-type-chore-efx-first-obstruction/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

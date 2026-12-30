@@ -1,0 +1,141 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T21:31:08Z",
+  "project_id": "schatten-hlawka-sharp-defects",
+  "title": "Sharp Schatten-Norm Hlawka Inequalities and Extremal Defect Characterization",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "Prove an L4-caliber definitive theorem on sharp Schatten-norm Hlawka defects and extremal rigidity, closing the residual objections raised by cold audit B against our 89 KB proof note.",
+    "final_statement": "For all sufficiently large real p, the sharp complex two-column Schatten–Hlawka constant is determined by an explicit strictly convex two-parameter minimization, with complete extremizer classification, an all-orders expansion and sharp quantitative rigidity. Prescribed norm proportions admit exactly two ordered minimizing unitary orbits whenever min_i w_i ≥ p^(-η) for some absolute η > 0, together with a two-variable value approximation of absolute C² error at most p^(-1/3). Writing ℓ = log p and s = Σ_i 1/w_i, uniform contact rigidity under s ≤ S_p holds precisely when S_p = o((ℓ/log ℓ)²) for first-order equality and S_p = o(ℓ²) for prescribed-weight minimizers. Both critical error profiles are explicit. In arbitrary dimensions, the proof establishes exponentially accurate scalar comparison, quantitative simultaneous contact rigidity and the sharp dimensional threshold for operator-norm diagonal approximation.",
+    "open_gap": "",
+    "scope_diff_summary": ""
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Journal of Functional Analysis",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Functional Analysis",
+    "desk_reject_risk": "UNKNOWN",
+    "benchmark_comparison": ""
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The decisive step for Theorem A is (7.5). It puts every competitor at or below the model value inside the convex neighborhood, including sequences with vanishing triangle loss. Ambient stationarity then gives global optimality and the complete orbit classification. The moving-weight proof supplies a separate coverage argument in §19, and the matching constructions in §§15–16 establish necessity at both contact thresholds. The first threshold uses the absolute error |J_p/log p − Γ(w)| in (13.2). I rate the exact two-column theorem and its rigidity theory L3. The unrestricted leading asymptotic already appears in the November 30 manuscript. The cited Formalpedia dependency is marked Open in the pinned export, and I did not independently verify the later reported exact unrestricted bound."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The main mathematical claims pass the independent audit of the supplied text. I found no fatal error in the contact reduction, singular-frame construction, growing-ball convexity, ambient stationarity, expansion coefficients, stability spectrum, moving-weight curvature, critical profiles, or unrestricted overlap absorption. The passage from subpower sequences to an absolute power range is logically valid. Live literature confirms that [Eriksson](https://airr.science/papers/ARR-2026-5ECQ232XSV82B96S/ARR-2026-5ECQ232XSV82B96S-v1.pdf) supplies the relevant boundary constructions, [Esa](https://github.com/savarin/hlawka-schatten/blob/1c4524705be5983e93fd4c519f6e1e536a54a282/README.md) establishes the diagonal theory, and the [November 30 manuscript](https://github.com/FlareZ123/sniper/blob/0686b06e01158b80ae802a36ef6a7b3d1fe1cac0/problems/schatten-hlawka/im-results/sharp-unrestricted-asymptotic-agent18.md) already states the unrestricted leading coefficient. I found no matching prior determination of the sharp complex two-column constant, its complete extremizer classification, or the prescribed-weight transition laws. These constitute a plausible L4 contribution. The verdict applies to the main results and available proof text, with the missing Appendix N ending and formal dependency status expressly unverified."
+      }
+    ]
+  },
+  "prior_work_checked": [],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_consolidation.py",
+      "check_contact_costs.py",
+      "check_extremizers.py",
+      "check_main.py",
+      "check_moving_weights.py",
+      "check_normalized_spectrum.py",
+      "check_singular_coordinates.py",
+      "top_audit_a.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "cycle phase 0, k=0: constant-term error 8.64e-7\ncycle phase 0, k=0.125: constant-term error 8.74e-7\ncycle phase 0, k=1: constant-term error 9.97e-7\ncycle phase 0, k=3: constant-term error 0.00000119\ncycle phase pi/2, k=0: constant-term error 8.64e-7\ncycle phase pi/2, k=0.125: constant-term error 8.76e-7\ncycle phase pi/2, k=1: constant-term error 0.00000112\ncycle phase pi/2, k=3: constant-term error 0.00000150\n(25) weak eigenline: 180 cases, largest pre-factor ratio 0.44444\nAppendix D tangent and norm gaps passed, including rank collapse\ntrace-norm common contacts and 729 scalar boundary triples passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_consolidation.py",
+        "exit_code": 0,
+        "stdout": "401206 bytes, 255 tags, 47 lossless sections verified\n44520 bytes, 13 tags, 4 lossless sections verified\n2001 three-point minima and inequalities passed, including equilateral equality\n1200 complex positive-sum trials passed for m and J/θ\np=2048, witness, squared sine / L = 5.906012317\np=32768, witness, squared sine / L = 5.992776541\np=524288, witness, squared sine / L = 5.999468756",
+        "stderr": ""
+      },
+      {
+        "script": "check_contact_costs.py",
+        "exit_code": 0,
+        "stdout": "p=10^10+0.5, 24 trials, pL in [0.0434294, 4.79853], max profile residual 1.41134e-7\np=10^20+0.5, 24 trials, pL in [0.0217147, 6.78614], max profile residual 4.93988e-17\np=10^38+0.5, 24 trials, pL in [0.0114288, 9.35405], max profile residual 1.68487e-34",
+        "stderr": ""
+      },
+      {
+        "script": "check_extremizers.py",
+        "exit_code": 0,
+        "stdout": "p=512.5, 2 rows, 8 null, 16 positive, least positive 7.50936e-05\np=512.5, 3 rows, 12 null, 24 positive, least positive 7.50936e-05\np=512.5, 6 rows, 24 null, 48 positive, least positive 7.50936e-05\np=512.5, 9 rows, 36 null, 72 positive, least positive 7.50936e-05\n  weight shift 0.25, excess 5.671892, squared distance / relative shortfall 0.5811125\n  weight shift 0.160274, excess 1.345282, squared distance / relative shortfall 0.6802449\n  weight shift 0.00320549, excess 0.0004140002, squared distance / relative shortfall 0.7521644\np=2048, 2 rows, 8 null, 16 positive, least positive 5.77679e-06\np=2048, 3 rows, 12 null, 24 positive, least positive 5.77679e-06\np=2048, 6 rows, 24 null, 48 positive, least positive 5.77679e-06\np=2048, 9 rows, 36 null, 72 positive, least positive 5.77679e-06\n  weight shift 0.25, excess 7.166281, squared distance / relative shortfall 0.5675059\n  weight shift 0.131154, excess 1.019819, squared distance / relative shortfall 0.6843162\n  weight shift 0.00262308, excess 0.0003440543, squared distance / relative shortfall 0.7300933\np=8192.25, 2 rows, 8 null, 16 positive, least positive 4.25261e-07\np=8192.25, 3 rows, 12 null, 24 positive, least positive 4.25261e-07\np=8192.25, 6 rows, 24 null, 48 positive, least positive 4.25261e-07\np=8192.25, 9 rows, 36 null, 72 positive, least positive 4.25261e-07\n  weight shift 0.25, excess 8.4757, squared distance / relative shortfall 0.5616366\n  weight shift 0.110976, excess 0.8167057, squared distance / relative shortfall 0.6870388\n  weight shift 0.00221952, excess 0.0002899713, squared distance / relative shortfall 0.7185976",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "scaled numerator [3887108556627690720812614600, 3887108556627690720812614618] denominator [3268707359891430429833106999, 3268707359891430429833107057]\np=        32  expansion error 0.110542010\np=       100  expansion error 0.0597197880\np=      1000  expansion error 0.0128177482\np=     10000  expansion error 0.00222546358\np=   1000000  expansion error 0.0000490349736\np=1000000000  expansion error 1.09076943e-7\n256 overlap and signed contact trials passed (standard library)\nlargest sampled ratio in (25) before absolute constant 0.487715\n128 complex triples passed the signed contact checks",
+        "stderr": ""
+      },
+      {
+        "script": "check_moving_weights.py",
+        "exit_code": 0,
+        "stdout": "(5, 3, 2) value, first and second difference errors 8.27629e-23 3.06492e-23 9.24814e-23\n(120, 12, 1) value, first and second difference errors 1.16328e-21 1.78583e-22 5.79632e-22\n(10000, 50, 1) value, first and second difference errors 7.52962e-20 1.08932e-20 2.77486e-20",
+        "stderr": ""
+      },
+      {
+        "script": "check_normalized_spectrum.py",
+        "exit_code": 0,
+        "stdout": "p = 1000000000.5 normalized low spectrum ['3.081470748', '3.081470748', '5.882605542', '5.882605542', '12.20410209', '12.20410209'] next 1.4476482e+8\np = 1000000000000000000000000.25 normalized low spectrum ['3.031623629', '3.031623629', '5.955977185', '5.955977185', '12.07546658', '12.07546658'] next 5.428681e+22",
+        "stderr": ""
+      },
+      {
+        "script": "check_singular_coordinates.py",
+        "exit_code": 0,
+        "stdout": "600 rectangular scalar, polar and rank-one loss decompositions passed\n16 prescribed-loss tests passed, including pL tending to zero and infinity\np=512.5 vector cost/L^2=3.379875650, phase error=0.234438, sum of (1.11)=1.56667\np=2048 vector cost/L^2=3.152525237, phase error=0.0701084, sum of (1.11)=0.55581\np=32768 vector cost/L^2=3.018627969, phase error=0.00568568, sum of (1.11)=0.0592179\np=524288 vector cost/L^2=3.001903137, phase error=0.000434734, sum of (1.11)=0.00561283",
+        "stderr": ""
+      },
+      {
+        "script": "top_audit_a.py",
+        "exit_code": 0,
+        "stdout": "225 weak-line checks of (U4.1) and (N.6) passed\np=12  measured cyclic ratio minus P* = 1.931622E-11\np=23.5  measured cyclic ratio minus P* = 1.615510E-26\np=64  measured cyclic ratio minus P* = 1.142302E-92\np=127.5  measured cyclic ratio minus P* = 5.698157E-215\np=1e8  scaled ratios, equal / unequal / k=2: 0.295857399 / 0.260171552 / 0.158084819\n  angular costs at squared sines p^-1, p^-2, p^-4: 1.1295442, 2.1295439, 4.1295427\np=1e24  scaled ratios, equal / unequal / k=2: 0.319829163 / 0.279524600 / 0.163704338\n  angular costs at squared sines p^-1, p^-2, p^-4: 1.0431814, 2.0431814, 4.0431814\np=1e48  scaled ratios, equal / unequal / k=2: 0.326441648 / 0.284821285 / 0.165172221\n  angular costs at squared sines p^-1, p^-2, p^-4: 1.0215907, 2.0215907, 4.0215907\np=1000000.5  maximum transverse cost error 3.987E-5 (9 rectangular triples)\np=1E+12  maximum transverse cost error 7.441E-11 (9 rectangular triples)\np=1E+24  maximum transverse cost error 1.435E-22 (9 rectangular triples)\np=1000000000000.5  independent log-mass slopes: -0.22222222, 0.00000000, 0.22222222\np=1000000000000000000000000000000000000000000000000.25  independent log-mass slopes: -0.22222222, 0.00000000, 0.22222222\np=1000000000000.5  unequal-weight and mass profile error 1.358E-9\np=1000000000000000000000000000000000000000000000000.25  unequal-weight and mass profile error 1.914E-44\np=1000000000000.5  maximum scalar Hessian row error 1.807E-10\np=10000000000000000000000.25  maximum scalar Hessian row error 3.201E-20\nw1=0.01 p=100000000000000.5  fitted phase=-1.63115464  maximum phase, curvature and scaled value error 3.012E-10\nw1=0.01 p=1000000000000000000000000000000.25  fitted phase=-1.63115464  maximum phase, curvature and scaled value error 1.477E-25\nw1=0.8 p=100000000000000.5  fitted phase=0.71319739  maximum phase, curvature and scaled value error 5.494E-11\nw1=0.8 p=1000000000000000000000000000000.25  fitted phase=0.71319739  maximum phase, curvature and scaled value error 2.524E-26\nw1=0.999 p=100000000000000.5  fitted phase=0.86537540  maximum phase, curvature and scaled value error 9.469E-9\nw1=0.999 p=1000000000000000000000000000000.25  fitted phase=0.86537540  maximum phase, curvature and scaled value error 5.369E-24\np=1000000000.5  optimized weight curvatures 127.764396065 and 127.764406978, absolute difference 1.091E-5\np=1000000000000000000.25  optimized weight curvatures 252.174613718 and 252.174613718, absolute difference 4.243E-14\n240 signed-compression checks passed",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 689783,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "The decisive step in Theorem A is the passage from a stationary three-phase model to a global optimum. The fixed-subspace argument supplies stationarity in every matrix entry. Coverage of every competitor of comparable value by the frame coordinates, followed by strict convexity on the covering ball, supplies global minimality. The scalar Hessian alone would establish only optimality within the model.",
+    "The estimates near L=0 address a genuine compactness problem. The lower bound on the smaller singular mass controls |log L| before the proof discards the secondary singular values of the sums. The Gram determinant bound establishes positive triangle area before the circumcenter enters the coordinates. Both steps are important to the uniformity claim.",
+    "Clarify the zero endpoint in Theorem D. With S_p=9 and ε_p=0, the only weights are equal, and j_p(1/3,1/3,1/3)−log p tends to 2−log(3/2)>0. Thus no triple satisfies J_p=ℓΓ there for large p. The stated zero limit is valid under the empty-supremum convention. The exact-equality construction establishes attainability for positive limiting scale.",
+    "Preserve the distinction between the two unrestricted error estimates. The explicit cyclic witness gives the much finer equivalent for R_cyc−P_*. The four-test argument gives an exponential upper bound for C_p−P_*. The finer equivalent for the unrestricted optimum does not follow from that bound."
+  ],
+  "minor_referee_comments": [],
+  "id": "schatten-hlawka-sharp-defects",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_consolidation.py",
+    "check_contact_costs.py",
+    "check_extremizers.py",
+    "check_main.py",
+    "check_moving_weights.py",
+    "check_normalized_spectrum.py",
+    "check_singular_coordinates.py",
+    "top_audit_a.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/schatten-hlawka-sharp-defects/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:34Z",
+  "project_id": "paper-fallon-iverson-redundancy-two-etf-ef8539d19230",
+  "title": "Redundancy-two equiangular tight frames from pairs of imaginary conference cores",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "# Independent theorem\n\nFor an odd integer n ≥ 3, call n an imaginary-core order if there exists an n × n Hermitian matrix E with zero diagonal, every off-diagonal entry in {i,−i}, E1=0 and E²=nI_n−J_n, where i²=−1, 1 is the all-ones vector, I_n is the identity and J_n is the all-ones matrix. For d=mq, existence means that there are 2d unit vectors v₁,…,v₂d in ℂ^d with ∑ⱼvⱼvⱼ*=2I_d and |vᵢ*vⱼ|²=1/(2d−1) for every pair of distinct indices, where * denotes conjugate transpose. For two imaginary-core orders m,q, existence holds whenever max(m,q) is sufficiently large, with an absolute threshold. Precisely, there is a constant Q independent of both orders and of the chosen cores such that the conclusion holds for every such m,q with max(m,q)≥Q, including equal orders and repeated prime factors.\n\nRequired claims\n- For two imaginary-core orders m,q, existence holds whenever max(m,q) is sufficiently large, with an absolute threshold.\n\nDo not claim any unregistered case of the parent problem.",
+    "final_statement": "There exists an absolute integer Q such that for every pair of imaginary-core orders m,q with max(m,q) ≥ Q, there exists a complex equiangular tight frame of 2mq unit vectors in dimension mq, with frame operator 2I and squared coherence 1/(2mq−1). Equal orders and repeated prime factors are included.",
+    "open_gap": "None for the registered theorem. The threshold is existential.",
+    "scope_diff_summary": "The final theorem exactly matches the registered claim. The absolute threshold, unrestricted ratio, equal orders and repeated prime factors are preserved. No assertion concerning arbitrary dimensions is made. The supplied proof excerpt ends during Lemma 5, and local file access was blocked. I independently checked that the remaining limiting equations admit a nonsingular solution, although the complete manuscript text remains unverified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Linear Algebra and its Applications",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh literature searches found no result subsuming the full two-order theorem. [Fallon–Iverson (2025)](https://arxiv.org/abs/2312.09975) require a skew Hadamard matrix of order d+1. [Iverson–Jasper–Mixon](https://arxiv.org/abs/2410.17379) obtain conference-graph families and certification through d=165. [Glazyrin (2026)](https://arxiv.org/abs/2608.16116) is the essential competing reference. His Theorem 3 already covers m=3, and his Lemma 4.1 combined with the conference-graph construction covers equal orders. The apparent novelty is uniform existence for general unequal imaginary-core factors. Five published benchmarks support L2 calibration. (1) [Fickus–Iverson–Jasper–Mixon, LAA 702 (2024)](https://doi.org/10.1016/j.laa.2024.08.002) derive new infinite fusion-frame families from conference matrices, closely comparable in construction scope. (2) [Fickus–Lake, LAA 726 (2025)](https://doi.org/10.1016/j.laa.2025.07.023) develop broader structural theory for doubly transitive ETFs. (3) [Fallon, LAA 751 (2026)](https://www.sciencedirect.com/science/article/pii/S0024379526003149) establishes a more conceptually ambitious equivalence involving symplectic ETFs and skew Hadamard matrices. (4) [Sin, ELA 41 (2025)](https://doi.org/10.13001/ela.2025.9615) computes Smith forms for a specific Hadamard family, a narrower contribution. (5) [Hopkins–Nicoara, ELA 42 (2026)](https://doi.org/10.13001/ela.2026.9703) prove finiteness of complex Hadamard matrices under a structural hypothesis, comparable in specialized matrix-theoretic depth. The present uniform continuation argument justifies LAA consideration. Its restricted input class, existential threshold and substantial overlap with existing constructions make L3 optimistic. The introduction should identify an infinite subfamily escaping previously known sufficient conditions."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T12:26:42Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:35:32Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:35:55Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:40:42Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Prior Cold Audit 1",
+        "kind": "Strongest Objection Tested",
+        "detail": "The most fragile step is dividing F_od by 2r while the phase w has an imaginary part of order √r. In the odd coefficient of |V|² the slope −g p(z) is real, so only Re(w)=1−rℓ enters this quotient. Its numerator vanishes identically at r=0 and has r-derivative β−α+ℓ there. The remaining terms extend smoothly in t=√r. The eight limiting rows have triangular Jacobian with determinant −16cR², where R²=2−k²c²≥6/5 on the closed interval 0≤k≤1. This resolves the endpoint objection and permits a finite cover with a common positive t-radius. For each of the finitely many smaller orders, the F derivatives determine da+df and da−df, the G derivatives have trivial kernel, and the reduced W equation has positive λ-slope (m−2)b²+a² even at m=3. Taking the maximum of those finitely many thresholds gives the claimed absolute Q. I also checked that the omitted spectral residual has multiplicity (m−1)(q−1) and vanishes by trace, and that the resulting projection has diagonal 1/2 and rank mq. These checks use only the prescribed entries and spectra of each core. I inspected and ran check_etf.py successfully. Its symbolic polynomial and Jacobian checks use exact arithmetic. Positivity, smooth extension and uniform continuation follow from the analytic argument."
+      },
+      {
+        "source": "Prior Cold Audit 2",
+        "kind": "Strongest Objection Tested",
+        "detail": "The main risk was the singular rescaling in Step 3 and Appendix A §2, particularly F_od/(2r) when k approaches zero. I independently expanded the nonconstant eigenmodes. The potentially singular numerator is (p(x)−a p(T))b p(T)−(1−rℓ−f p(z))g p(z). It vanishes identically at r=0 and has derivative β−α+ℓ there. The imaginary square-root term in w drops out of this numerator. The other terms extend smoothly in t=√r without dividing by k. The limiting Jacobian has determinant −16cR², with R²≥6/5 on the entire closed ratio interval. Local continuation therefore supplies open parameter rectangles, and a finite subcover gives a uniform positive radius in t. I separately checked the fixed-order derivative blocks, including the final positive denominator (m−2)b²+a² at m=3. Taking the maximum over the finitely many remaining smaller orders gives the claimed absolute threshold. The entry identities, residual trace argument and projection normalization also check out. I inspected and ran verify/check_etf.py successfully. Its algebra is exact, with smooth radical placeholders and no floating-point comparisons. The analytic argument independently supplies the positivity and continuation claims that the script does not certify."
+      },
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the registered theorem. The trace identity forces the omitted ninth spectral residual to vanish. The rescaled equations extend smoothly through both ratio endpoints, and their limiting Jacobian has determinant −16cR², with R² ≥ 6/5 throughout [0,1]. Compactness gives a single cutoff for large smaller orders. The fixed-order argument includes m=3, and taking the maximum over the finitely many remaining cutoffs gives the absolute Q. Neither step requires distinct orders, coprimality, or a particular choice of cores. The new independent verify/audit_a_check.py passed checks of all nine spectral values, signed limits, four ratios, and five fixed orders. Both companion scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the registered theorem. I independently verified the entrywise modulus identities, spectral reduction, trace argument, smooth extensions, limiting equations and both Jacobian calculations. The large-order determinant is indeed −16cR², uniformly nonzero for k in [0,1]. The finite-cover argument handles arbitrarily unequal orders and equal orders, while the fixed-order argument covers every remaining smaller factor, including m=3. Combining these gives an absolute threshold independent of the cores. Live literature searches confirmed the acknowledged special cases but found no prior theorem or routine corollary covering arbitrary pairs. Glazyrin’s multiplication construction requires additional compatibility conditions, and his power construction repeats a single core. The uniform two-order construction appears genuinely novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Fallon and Iverson, Theorems 2 and 6, establish the cited skew Hadamard and ETF doubling constructions. https://arxiv.org/html/2312.09975v1",
+    "Glazyrin, Theorem 3, covers the entire factor-3 family. Proposition 2 and Lemma 4.1 give the conference core used for equal orders. https://arxiv.org/html/2608.16116v1",
+    "Iverson, Jasper and Mixon, Theorem 8 and Corollary 11, give the equal-order ETF from the bordered real conference matrix. These cited results leave the general unequal-order threshold open. https://arxiv.org/html/2410.17379v1",
+    "The frozen parent note, snapshot ef8539d19230, states the registered claim in Theorem 2, second assertion. Appendix B, §§1–4, supports the attribution.",
+    "[Fallon and Iverson, On the optimal arrangement of 2d lines in C^d, Theorems 2 and 6](https://arxiv.org/html/2312.09975v1) — skew Hadamard construction and ETF doubling.",
+    "[Iverson, Jasper and Mixon, More on the optimal arrangement of 2d lines in C^d, Theorem 8 and Corollary 11](https://arxiv.org/html/2410.17379v1) — construction from real conference matrices.",
+    "[Glazyrin, New constructions of optimal arrangements of 2d lines in C^d, Theorems 1 and 3, Proposition 2 and Lemma 4.1](https://arxiv.org/html/2608.16116v1) — compatible tensor multiplication, the factor-three family and the equal-order construction."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_etf.py",
+      "check_frames.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "PASS: nine spectral energies, signed limits, four ratios and five fixed orders",
+        "stderr": ""
+      },
+      {
+        "script": "check_etf.py",
+        "exit_code": 0,
+        "stdout": "9 entry types and 3 spectral identities passed\n8 pole-free large-order rows, limiting zero and Jacobian determinant passed\nFixed-order F and G zeros and Jacobian determinants passed\nFixed-order normalized W equations and determinant passed\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "check_frames.py",
+        "exit_code": 0,
+        "stdout": "m=3, q=43, large=False, max relative spectral error 4.44e-16\n  frame shape (129, 258), max normalized error 1.69e-14\nm=7, q=7, large=False, max relative spectral error 5.55e-16\nm=7, q=47, large=False, max relative spectral error 7.33e-15\nm=7, q=59, large=False, max relative spectral error 5.55e-16\nm=7, q=79, large=False, max relative spectral error 6.66e-16\nm=7, q=127, large=False, max relative spectral error 6.66e-16\nm=11, q=11, large=True, max relative spectral error 4.44e-16\n  frame shape (121, 242), max normalized error 9.66e-15\nm=127, q=127, large=True, max relative spectral error 4.44e-16\nm=127, q=8191, large=True, max relative spectral error 6.66e-16",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 236367,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2. Multiply out the entry of B when both coordinates differ to check the sign in the unimodular factorization. Then verify that the rank-d projection gives Gram matrix 2Π and frame operator 2I.",
+    "Lemma 3. After imposing the eight equations, the only possible residual eigenvalue is F_av on a space of dimension (m−1)(q−1). Its positive multiplicity and the trace identity force it to vanish.",
+    "Lemma 4. In F_od/(2r), only the real part of w enters, so the numerator is r(β−α+ℓ) plus a smooth multiple of r². Check the limiting Jacobian determinant −16cR² at both endpoints before applying the finite-cover argument.",
+    "Lemma 5. In the fixed-order Jacobian, the first two orthogonality rows force dc+dC=dy=0 in the kernel. In the last block, eliminating ξ gives the positive slope B_m=(m−2)b²+a². These are the two eliminations on which invertibility depends.",
+    "Theorem 1. After ordering m≤q, check that Q_m>ε_m⁻² gives the strict inequality q⁻¹ᐟ²<ε_m whenever q≥Q. Only finitely many Q_m enter the maximum, and none depends on the chosen cores."
+  ],
+  "minor_referee_comments": [
+    "The supplied excerpt ends mid-sentence after “OpenAI Codex was used to organize and”. I could verify that the manuscript identifies the tool, but the complete disclosure was unavailable for inspection. At sign-off, check that the compiled paragraph accurately describes the assistance and the review the authors performed.",
+    "The bibliography identifies the arXiv versions used for theorem numbering. I found no internal citation inconsistency. The external records and theorem numbers were not independently verified, so the authors should check the version-specific citations in the related-work discussion."
+  ],
+  "id": "paper-fallon-iverson-redundancy-two-etf-ef8539d19230",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_etf.py",
+    "check_frames.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-fallon-iverson-redundancy-two-etf-ef8539d19230/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

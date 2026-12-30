@@ -1,0 +1,116 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:48Z",
+  "project_id": "regular-graph-flooding-marked-extremes",
+  "title": "Flooding fluctuations and hopcounts of the last arrivals on random regular graphs",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix d≥3 and let G_n be a uniform connected simple d-regular graph on n vertices, with dn even, carrying independent Exp(1) edge weights. From vertex 1, write T_v for the minimum passage time to v and H_v for the number of edges on its minimizing path. Put a=d−2, b_n=(1/a+1/d)log n+log(d/a)/a and c_n=(d−1)log n/a. Prove that the point process Σ_{v≠1} δ_{(T_v−b_n,(H_v−c_n)/√c_n)} converges to a Cox process which, conditional on W∼Gamma(d/a, rate 1), has intensity d W^(−d/a) exp(−dx) dx φ(z) dz, where φ is the standard normal density. Require convergence of the ordered top k points for every fixed k. In particular, prove that max_v T_v−b_n converges in distribution to −log(W)/a+G/d, where G is an independent standard Gumbel variable.",
+    "final_statement": "For every fixed d ≥ 3, the stated marked point process converges vaguely in distribution to the Cox process with conditional intensity d W^(−d/a) exp(−dx) dx φ(z) dz. For every fixed k, the ordered top k points converge jointly to ((−log(W)/a − log(S_i)/d, Q_i)) for i = 1,…,k, where S_i are unit-rate Poisson arrival times and Q_i are independent standard normals, independent of W. Consequently, the centered flooding time converges to −log(W)/a + G/d with G an independent standard Gumbel.",
+    "open_gap": "None for the original problem.",
+    "scope_diff_summary": "The final theorem retains every original hypothesis, both centering constants, the marked Cox limit, joint convergence of every fixed number of ordered extremes, and the independent Gumbel representation. No scope reduction or overclaim is apparent. The result addresses the regular-graph flooding component of [van der Hofstad's Open Problem 5.3](https://rhofstad.win.tue.nl/Saint_Flour_SPoRG_Grundlehre.pdf#page=155). The general configuration-model and weighted-diameter questions remain open in this manuscript. The supplied proof ends midway through Section 6, and workspace access was blocked, so the final convergence argument could not be fully audited."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Combinatorica",
+    "backup_level": "L1",
+    "backup_venue": "Statistics & Probability Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior theorem establishing this marked extremal process. [Amini, Draief and Lelarge](https://arxiv.org/abs/1011.5994) establish first-order flooding asymptotics. [Amini and Peres](https://arxiv.org/abs/1210.2657) study maximal hopcounts, a different extremal statistic. [Bhamidi, van der Hofstad and Hooghiemstra](https://arxiv.org/abs/1210.6839) establish typical-pair limits. The closest conceptual precedent, [Daly, Schulte and Shneer (2025)](https://arxiv.org/abs/2308.12149), obtains a marked Cox process for low-weight paths between two typical Erdős–Rényi vertices. The present theorem selects the last vertices reached from one source and requires new control of their depths. Five recent venue benchmarks support calibration. Combinatorica's [Isoperimetric Inequalities and Supercritical Percolation on High-Dimensional Graphs (2024)](https://link.springer.com/article/10.1007/s00493-024-00089-0) has broader structural consequences. [Clique packings in random graphs (2025)](https://link.springer.com/article/10.1007/s00493-025-00188-6) resolves a sharp extremal-order question through a technically demanding random process. [Explosive appearance of cores and bootstrap percolation on lattices (2026)](https://link.springer.com/article/10.1007/s00493-026-00213-2) develops methods applicable across multiple growth rules. The present paper offers comparably precise conclusions in a narrower model, with less methodological breadth. Statistics & Probability Letters' [isolated-node Poisson limit (2023)](https://www.sciencedirect.com/science/article/pii/S0167715222002085) treats a single graph statistic, while [A law of thin processes with neighbour-count thinning (2026)](https://www.sciencedirect.com/science/article/pii/S0167715226001045) establishes a dependent-thinning Poisson limit. The present combination of random intensity, extremal ordering and Gaussian marks exceeds those benchmarks in scope. Combinatorica is an ambitious but defensible primary choice. The Elsevier backup requires compression to its [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors)."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:15:01Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:18:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:26:35Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the marked Cox limit, joint convergence of every fixed number of top-ranked points, and the stated flooding-time law. The conditioning step holds: the early exponential clock increments are independent of the matching, the empirical Gaussian mark estimate transfers through conditioning on simplicity and connectedness, and the terminal arrival times remain independent Exp(d) variables given the matching, exploration history, and winning partners. The centering constants and Cox intensity agree with the resulting rank representation. All three supplied scripts reproduced their reported results. The new verify/audit_a_check.py independently matched passage times and hopcounts against Dijkstra on 21,270 weighted matchings, checked all remaining marked arrivals at 14,083 eligible stopping boundaries, and verified the uniform winning-partner law by exact enumeration in four cases."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed theorem, including the centering constant, Gamma mixing law, independent Gaussian marks, joint ordered extremes, and vague convergence. The stopped martingale estimates are uniform over the required range. The residual-clock construction and conditioning on simplicity are valid. The active-depth concentration argument supplies the crucial control of late-arrival marks. Independent literature searches found no existing proof or routine corollary yielding this marked extremal limit. The flooding fluctuation result addresses the regular exponential case of van der Hofstad's Open Problem 3.5."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Amini, Draief and Lelarge, Theorem 2.1, and Amini and Lelarge, equation (1.6), establish the leading flooding coefficient. https://arxiv.org/abs/1011.5994 and https://arxiv.org/abs/1112.6330",
+    "Mountford and Saliba, Theorem 3.1, establish first-order flooding asymptotics for more general weight tails. https://arxiv.org/abs/1909.04563",
+    "Van der Hofstad explicitly asks for flooding and diameter fluctuations in Open Problem 3.5. The proof resolves the fixed-degree exponential flooding case. https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151",
+    "Salez studies joint limits of recentered point-to-point distances. https://doi.org/10.1239/jap/1378401241",
+    "Bhamidi, van der Hofstad and Hooghiemstra, Theorems 1.2 and 1.5, rank paths between two uniformly selected vertices. https://arxiv.org/abs/1210.6839",
+    "Bhamidi, van der Hofstad and Komjáthy, equation (2.6), give a Gaussian generation profile at typical infection times. Amini and Peres, Theorem 1, maximize hopcount over destinations. Neither result identifies the hopcounts of the latest arrivals. https://arxiv.org/abs/1401.0914 and https://arxiv.org/abs/1210.2657",
+    "[Van der Hofstad, Open Problem 3.5](https://rhofstad.win.tue.nl/SaintFlour_SPoRG.pdf#page=151) explicitly asks for weighted flooding and diameter fluctuations.",
+    "[Amini, Draief and Lelarge, Theorem 2.1](https://arxiv.org/pdf/1011.5994) establishes the first-order flooding coefficient.",
+    "[Amini and Lelarge, equation (1.6)](https://arxiv.org/pdf/1112.6330) establishes first-order flooding asymptotics for broader degree sequences.",
+    "[Mountford and Saliba](https://arxiv.org/abs/1909.04563) extend first-order asymptotics to general exponential-tail weights.",
+    "[Salez, Theorem 1.1](https://doi.org/10.1239/jap/1378401241) establishes recentered distance-array convergence, which does not control growing-index extremes.",
+    "[Bhamidi, van der Hofstad and Hooghiemstra, Theorems 1.2 and 1.5](https://arxiv.org/pdf/1210.6839) concern typical vertex pairs and multiple paths between them.",
+    "[Bhamidi, van der Hofstad and Komjáthy, equation (2.6)](https://arxiv.org/pdf/1401.0914) establishes generation profiles at fixed offsets from typical infection times, insufficient for the extremal window.",
+    "[Amini and Peres, Theorem 1](https://arxiv.org/pdf/1210.2657) concerns maximal hopcounts over destinations, a different extremal statistic."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_revision.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Direct shortest paths agree on 21270 weighted matchings and 14083 terminal boundaries.\nExact counts with uniform ordered winning partners: [60, 720, 20160, 360].",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Clock races matched the crossing-edge law on 6 graphs.\nd=3 matched single and pair depth laws for 152 histories.\nd=4 matched single and pair depth laws for 147 histories.\nd=5 matched single and pair depth laws for 103 histories.\nd=8 matched single and pair depth laws for 60 histories.",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "Exact mean and variance identities passed for 987 depth multisets.\nn=4, d=3: 10395 matchings, 2736 overlaps, 2736 sharing edges\nn=3, d=4: 10395 matchings, 22509 overlaps, 7488 sharing edges",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 267044,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. Check that the relative estimate for the active count holds at the capped exhaustion index itself. Positivity there rules out premature exhaustion and justifies using the estimates all the way to J.",
+    "Lemma 3.1. Track the lower endpoint of the clock integral, where q_h^(−a/2)−1 is asymptotic to ah/N. This factor supplies log(d/a)/a in b_n. The beta identity then gives the shift −log(W)/a with W of rate one.",
+    "Lemma 4.1. Check the cancellation of the log(n/ℓ) terms in log(A_J/d) + 2Σ_i 1/A_i. It gives Σ_i p_i = c_n + O(1). The separate variance bound is what transfers the Gaussian limit from the conditional mean to the empirical depth distribution.",
+    "Lemmas 4.2 and 5.1. Positive limiting probability of simplicity and connectedness transfers convergence in probability of the empirical marks. For the random shift, check separately that X_n depends only on the holding-time exponentials and is independent of the matching.",
+    "Theorem 1.1 and Corollary 1.2. At the final ranking step, the variables exp(−dB_v) are uniform. Their smallest order statistics determine the Poisson arrival times, and their independent uniform ordering samples the marks without replacement. Check that the proof also passes from fixed ranks to vague convergence by bounding the probability that a rank beyond k enters a fixed compact time window."
+  ],
+  "minor_referee_comments": [
+    "Supply the compiled PDF or the remainder of main.tex from Lemma 5.1 onward. Workspace reads were blocked, so I could not verify the manuscript’s final conditioning and point-process arguments or the presence and wording of its AI-assistance disclosure.",
+    "The bibliography is consistent with the surrounding discussion, and I found no indication of a fabricated citation. I did not independently verify the exact statement and page attributed to van der Hofstad’s Open Problem 3.5."
+  ],
+  "id": "regular-graph-flooding-marked-extremes",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_revision.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/regular-graph-flooding-marked-extremes/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:38Z",
+  "project_id": "random-walk-hull-joint-perimeter-clt",
+  "title": "Joint fluctuations of the upper and lower hull lengths of a random walk",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let S_0=0 and S_k=X_1+...+X_k, where the increments are i.i.d. with mean zero, variance σ²>0 and E|X_1|³<∞. Let U_n and D_n denote the Euclidean lengths of the upper and lower boundaries of the convex hull of {(k,S_k):0≤k≤n}. Prove that ((U_n−b_n),(D_n−b_n))/(σ²√log n) converges jointly to a centered Gaussian vector with covariance matrix [[3/4,c],[c,3/4]], where b_n=n+(σ²/2)log n and c=3/2−π²/6−(log 2)/2+(1/2)Σ_{k≥2}k⁻²log(k²/(k²−1)). Establish convergence of second moments as well. In particular, prove that the perimeter P_n satisfies Var(P_n)∼0.6096494355…σ⁴log n, with exact coefficient 3/2+2c.",
+    "final_statement": "Under the stated finite-third-moment assumption, the normalized upper and lower hull lengths converge jointly to N₂(0,Σ), with diagonal entries 3/4 and the conjectured exact off-diagonal entry c. All first and second moments converge. In particular, Var(P_n) ∼ (3/2+2c)σ⁴ log n, where 3/2+2c = 0.609649435511… .",
+    "open_gap": "",
+    "scope_diff_summary": "The final theorem matches every requested hypothesis and conclusion, including the exact covariance, convergence of second moments and perimeter variance coefficient. It resolves the finite-third-moment instance of [McRedmond–Wade, Conjecture 1.13](https://arxiv.org/pdf/1803.08293), whose original formulation assumes only finite variance. The supplied proof excerpt ends during Lemma 6, and local file access was blocked. Its required marginal moment conclusions are independently supported by published results."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Electronic Journal of Probability",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Theoretical Probability",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no existing proof of the stated joint CLT and exact covariance. [Alsmeyer et al., EJP 2020](https://arxiv.org/pdf/1909.12322) establish the marginal CLT and variance asymptotics while explicitly leaving joint convergence open in Remark 1.4. The recent [Cygan et al. multiple-walk preprint](https://arxiv.org/pdf/2509.17590) treats a different fluctuation scale. Seven published benchmarks support the calibration. [Cygan–Sandrić–Šebek, EJP 2022](https://doi.org/10.1214/22-EJP826) develops broader stable-hull convergence theory, whereas this manuscript resolves finer fluctuations. [Ouaki–Pitman, EJP 2022](https://doi.org/10.1214/22-EJP769) develops related Brownian majorant structure, with comparable specialization. [Bai–Delmas–Hu, EJP 2025](https://doi.org/10.1214/25-EJP1334) establishes a more technically substantial random-walk functional limit. [Marckert–Morin, EJP 2026](https://doi.org/10.1214/26-EJP1563) demonstrates the journal's appetite for focused geometric probability problems. [Fodor–Papvári, DCG 2026](https://doi.org/10.1007/s00454-024-00701-6) proves a quantitative geometric CLT, while this paper offers an explicit dependence constant without a convergence rate. [Chen–Woessner, JTP 2025](https://doi.org/10.1007/s10959-024-01399-1) similarly resolves a specific open Brownian problem. [Bhattacharya–Volkov, JTP 2026](https://doi.org/10.1007/s10959-026-01497-2) provides a comparable specialist random-walk contribution. The exact negative covariance and common-path approximation make this a substantial L2 paper. Its narrow model and reliance on established probabilistic machinery limit the case for L3. EJP has exceptionally close editorial precedent, with Springer’s JTP providing a credible independent backup."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T13:20:31Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:23:23Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:23:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:28:59Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The joint CLT and second-moment convergence hold under the stated finite third moment. The Brownian approximation has a tight error, sufficient for joint weak convergence. The separate cycle argument establishes convergence of each marginal second moment, which gives the uniform integrability needed to pass to the mixed moment. Both verification scripts passed. The new verify/audit_a_check.py checked both hull laws on tied and highly skewed examples, matched the wedge formula against the Brownian bridge heat kernel in 220 cases, and independently obtained c = −0.44517528224438 and 3/2 + 2c = 0.60964943551124."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous under the stated finite-third-moment assumption. The simultaneous Brownian approximation preserves dependence between the two boundaries, the stationary blocking argument establishes the joint CLT, and the wedge-probability calculation correctly evaluates the mixed covariance. The independent marginal argument establishes uniform integrability and justifies convergence of mixed second moments. I independently verified the numerical coefficient 0.609649435511… . The literature search found the marginal results and an explicit open problem concerning joint convergence, with no prior proof of the claimed joint theorem or exact perimeter variance."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Alsmeyer, Kabluchko, Marynych and Vysotsky, “How long is the convex minorant of a one-dimensional random walk?” Theorem 1.5 gives the marginal variance asymptotic. Remark 1.4 explicitly leaves joint convergence open in the case considered here. https://arxiv.org/pdf/1909.12322",
+    "Ycart and Drouilhet, “Computing wedge probabilities,” equation (3). Taking their lower boundary parameters as (r, y) and their upper boundary parameters as (1, x) reproduces all four exponential terms in Lemma 5. https://arxiv.org/pdf/1612.05764",
+    "[Alsmeyer, Kabluchko, Marynych and Vysotsky (2020), How long is the convex minorant of a one-dimensional random walk?](https://arxiv.org/pdf/1909.12322) Theorems 1.1 and 1.5 establish the marginal results. Remark 1.4 explicitly leaves joint convergence open, and Corollary 1.6 gives the logarithmic perimeter variance upper bound.",
+    "[McRedmond and Wade (2018), The convex hull of a planar random walk: perimeter, diameter, and shape](https://arxiv.org/pdf/1803.08293) Conjecture 1.13 proposes a positive logarithmic variance limit under broader moment assumptions.",
+    "[Ycart and Drouilhet, Computing wedge probabilities](https://arxiv.org/pdf/1612.05764) Equation (3) records Doob's classical wedge formula used in Lemma 5.",
+    "[Cygan et al., Fluctuations for diameter and perimeter of convex hulls of multiple random walks](https://arxiv.org/pdf/2509.17590) The general fluctuation theory does not establish the claimed logarithmic-scale joint limit or its covariance."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Both hull transforms agree with the cycle recursion for 12 laws and sizes.\nDirichlet heat kernel agrees with the wedge formula in 220 cases.\nIntegrated bridge covariance -0.44517528224438, perimeter coefficient 0.60964943551124",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Perimeter coefficient bounds (display rounded): 0.60964943551117208416 0.60964943551127760037\nWedge martingale, boundary and first-term identities passed\nSupport and cycle formulas passed: [0]\nSupport and cycle formulas passed: [3, 3, 3]\nSupport and cycle formulas passed: [-3, 0, 0, 1, 2]\nSupport and cycle formulas passed: [-5, -2, 1, 3, 4, 8]",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 294741,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.2 and Proposition 2.3. Check that the embedding gives both path bounds under the finite third absolute moment. Their exponents give the integrable slope error q^(−10/11). The reversed second half must supply the opposite sign on the same path for the two envelopes.",
+    "Lemma 3.1. Check that separated blocks use disjoint Brownian increments and that the truncation and omitted-gap errors are o(√T) in L². With T = (log n)/2, the two independent endpoints give exactly Γ after normalization.",
+    "Lemma 4.1 and Proposition 4.2. Check the cancellations on both wedge boundaries and group the k = 1 terms with the marginal product before integrating in r. This group contributes −2 log 2 to four times the limiting covariance.",
+    "Lemma 5.1 and Theorem 1.1. Check that the cycle replacement has mean-square error o(log n). Marginal second-moment convergence then gives uniform integrability of each squared coordinate, and 2|xy| ≤ x² + y² gives the mixed-moment passage needed for the perimeter variance."
+  ],
+  "minor_referee_comments": [
+    "Supply the compiled PDF or the source from “Expanding the square” onward. The remaining marginal-moment argument, the appendix proof of Lemma 2.2, and the example supporting the claim about the second-moment assumption could not be inspected.",
+    "The excerpt ends before the disclosure. Confirm that the complete manuscript identifies the AI assistance actually used and that the human authors take responsibility for the final text and proofs."
+  ],
+  "id": "random-walk-hull-joint-perimeter-clt",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-walk-hull-joint-perimeter-clt/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

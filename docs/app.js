@@ -18,26 +18,70 @@
   const ROLE = Object.fromEntries(DATA.role_stats.map((r) => [r.role, r]));
   const runsOf = (...roles) => roles.reduce((s, r) => s + (ROLE[r] ? ROLE[r].runs : 0), 0);
   const nSub = PAPERS.filter((p) => p.status === "Submitted").length;
+  const nDoi = PAPERS.filter((p) => p.doi).length;
   const nVenues = new Set(PAPERS.map((p) => p.venue)).size;
   const tierCount = (t) => PAPERS.filter((p) => p.tier === t).length;
+  const totalScripts = OV.total_verify_scripts || PAPERS.reduce((s, p) => s + (p.audit_stats ? p.audit_stats.scripts : 0), 0);
 
-  // Hand-written one-line summaries of the abstracts, for the featured papers.
+  // Top 2 Hero Spotlight breakthroughs (Dual-L4 Top-Tier Sprint -> Advances in Mathematics)
+  const FEATURED_HERO = [
+    {
+      id: "harary-kainen-schwenk-toroidal-grid-crossing",
+      badge_en: "L4 · TOP-TIER SPRINT · ACCEPT",
+      badge_zh: "L4 · 高刊冲刺 · ACCEPT",
+      en: "Resolves the 1973 Harary–Kainen–Schwenk conjecture: proves the crossing number of every toroidal grid $C_m \\times C_n$ ($3 \\le m \\le n$) is exactly $(m-2)n$.",
+      zh: "解决 1973 年 Harary–Kainen–Schwenk 公开猜想：证明任意环面网格图 $C_m \\times C_n$（$3 \\le m \\le n$）的平面交叉数精确等于 $(m-2)n$。",
+    },
+    {
+      id: "wielandt-homogeneous-injectivity-extremum",
+      badge_en: "L4 · TOP-TIER SPRINT",
+      badge_zh: "L4 · 高刊冲刺",
+      en: "Proves the sharp homogeneous Wielandt injectivity exponent $D^2 - D + 1$ for complex $D \\times D$ matrix spaces (normal MPS bond-dimension bound) and classifies its extremizers.",
+      zh: "证明复 $D \\times D$ 矩阵空间齐次 Wielandt 单射指数（正规矩阵乘积态键维上界）的精确极值 $D^2 - D + 1$，并刻画其全部极值结构。",
+    },
+  ];
+
+  // Next 4 Flagship Breakthroughs across PDE, 3D Probability, Graph Theory & Functional Analysis
   const FEATURED = [
     {
-      id: "weighted-rademacher-spectral-norm",
-      en: "Proves a conjecture of Latała and Świątkowski: a two-sided formula for the expected spectral norm of any random sign matrix.",
-      zh: "证明了 Latała 与 Świątkowski 的一个猜想：给出任意随机符号矩阵谱范数期望的双边估计。",
+      id: "saint-venant-sharp-planar-asymptotics",
+      badge_en: "L4 · CPAM · ACCEPT",
+      badge_zh: "L4 · CPAM · ACCEPT",
+      en: "Determines the sharp asymptotic quadratic constant $\\pi^2 / (4\\pi + 8\\log 2 - \\pi^2)$ in the planar Saint-Venant torsional rigidity inequality near the disk—strictly below the ellipse value $\\pi^2/8$.",
+      zh: "精确求出平面 Saint-Venant 扭转刚度不等式在圆盘邻域的最优二次稳定系数 $\\pi^2 / (4\\pi + 8\\log 2 - \\pi^2)$，严格小于椭圆值 $\\pi^2/8$。",
     },
     {
-      id: "uniform-auction-lottery-optimality",
-      en: "Shows that a simple deterministic auction earns the most revenue possible — lotteries included — when a buyer values up to 82 goods uniformly at random.",
-      zh: "证明当买家对至多 82 件商品的估值均匀随机时，一种简单的确定性拍卖已是收益最优，任何抽奖式机制都无法超过它。",
+      id: "paper-cubic-saw-power-saving-dda6678ea5cc",
+      badge_en: "L4 · PTRF",
+      badge_zh: "L4 · PTRF",
+      en: "Proves polynomial decay $O(N^{-\\kappa})$ ($\\kappa = 10^{-6}$) for the length-averaged critical self-avoiding bridge mass $b_j \\mu^{-j}$ on the 3D cubic lattice.",
+      zh: "证明三维立方格临界自回避桥（SAW bridges）平均质量 $b_j \\mu^{-j}$ 满足多项式衰减 $O(N^{-\\kappa})$（$\\kappa = 10^{-6}$）。",
     },
     {
-      id: "small-smoothness-cubature",
-      en: "Pins down the optimal error of numerical integration for functions of small mixed smoothness, down to the $\\sqrt{\\log\\log m}$ factor at the boundary case.",
-      zh: "确定了小混合光滑度函数数值积分的最优误差阶，连临界情形中的 $\\sqrt{\\log\\log m}$ 因子也精确刻画。",
+      id: "matthews-sumner-claw-free-hamiltonicity",
+      badge_en: "TOP-TIER SPRINT · AUDIT B: L4",
+      badge_zh: "高刊冲刺 · 盲审 B 评 L4",
+      en: "Establishes Catlin's Conjecture 4: proves the Petersen graph is the unique connected reduced graph of minimum degree $\\ge 3$ and two-tree shortfall $3$, certified across all $153{,}090$ finite cases.",
+      zh: "无限制证明 Catlin 猜想 4（Petersen 图是最小度 $\\ge 3$ 且双树短缺度为 $3$ 的唯一连通约化图），全部 $153{,}090$ 个有限情形经独立代码复现验证。",
     },
+    {
+      id: "schatten-hlawka-sharp-defects",
+      badge_en: "TOP-TIER SPRINT · AUDIT B: L4",
+      badge_zh: "高刊冲刺 · 盲审 B 评 L4",
+      en: "Determines the exact large-$p$ Schatten-norm Hlawka constant $C_p^{[2]}$ for complex two-column matrices to all orders, classifies all extremizers, and proves the sharp stability spectrum.",
+      zh: "精确确定大 $p$ 情形复双列矩阵 Schatten 范数 Hlawka 不等式的最优常数 $C_p^{[2]}$ 及其全阶展开，完整刻画极值阵并给出尖锐稳定谱。",
+    },
+  ];
+
+  const EXTRA_FLAGSHIPS = [
+    { id: "alternating-ising-cutoff-profile", label: "Ising Cutoff Profile (L4 · Ann. Probab.)" },
+    { id: "elephant-walk-critical-excursion-window", label: "Elephant Random Walk (L4 · Ann. Probab.)" },
+    { id: "subcritical-parking-survival-covariance", label: "Parking Survival Covariance (L4 · PTRF)" },
+    { id: "five-leaf-inducibility-infinite-spine", label: "Five-Leaf Tree Inducibility (L4 · JCTB)" },
+    { id: "peres-stationary-planar-poisson-matching", label: "Planar Poisson Matching (Top-Tier · AAP)" },
+    { id: "weighted-rademacher-spectral-norm", label: "Weighted Rademacher Norm (Submitted · Trans. AMS)" },
+    { id: "uniform-auction-lottery-optimality", label: "Uniform Auction Optimality (Submitted · MOR)" },
+    { id: "small-smoothness-cubature", label: "Small-Smoothness Cubature (Submitted · SINUM)" },
   ];
 
   const T = {
@@ -52,16 +96,22 @@
       title: "Can AI models do research mathematics that holds up?",
       lede: "I built a pipeline to find out. Models propose and prove results; independent code and a second model try to break every proof before anything gets written up.",
       stats: [
-        [PAPERS.length, "preprints on Zenodo"],
-        [nSub, "submitted to journals"],
-        [OV.total_projects, "problems attempted"],
+        [PAPERS.length, `preprints (${nDoi} live Zenodo DOIs)`],
+        [tierCount("L4"), `L4 top-tier breakthroughs · ${tierCount("L3")} L3`],
+        [totalScripts, `runnable verify scripts across ${PAPERS.length} dossiers`],
       ],
-      feat_title: "Three results now under review",
+      feat_title: "Flagship breakthroughs",
+      feat_note: "Headline L4 and Top-Tier Sprint results—each backed by dual-model isolated cold audits, ruled-out classical reductions, and runnable verification code.",
+      feat_more_lbl: "More L4 & under-review highlights:",
+      view_all_l4: "Filter all L4 papers →",
       submitted_to: "Submitted to",
       target: "Target:",
-      work: (p) => `${p.runs} model runs · ${hrs(p.worker_minutes)} · about $${paperUsd(p).toFixed(0)}`,
+      work: (p) =>
+        p.wave === 2
+          ? `${p.audit_stats ? p.audit_stats.redteams : 2} cold audits · ${p.audit_stats ? p.audit_stats.scripts : 0} verify scripts · ${p.bib_count} refs`
+          : `${p.runs} model runs · ${hrs(p.worker_minutes)} · about $${paperUsd(p).toFixed(0)}`,
       how_title: "How it works",
-      how_note: "Each step has to pass before the next one starts. The bars show how many of the 100 problems got through.",
+      how_note: "Each step has to pass before the next one starts. The bars below show the Wave-1 (n=100) audited funnel.",
       steps: [
         ["Pick an open problem", "Search the literature first, so nothing already known — or a quick corollary of something known — gets proved again.", F["G0 Registered"], runsOf("scout_high", "speedtest")],
         ["Prove it", "A model writes the proof. Harder problems get several independent attempts.", F["G1 Proved"], runsOf("prove", "weigh")],
@@ -71,18 +121,22 @@
       ],
       passed: "passed",
       runs_lbl: "runs",
-      after_steps: `In the end <b>${F["Zenodo Published (DOI)"]}</b> became public preprints and <b>${F["Journal Submitted"]}</b> went to journals — each to a different one.`,
+      after_steps: `Across Wave 1 (AutoResearch 2.0) and Wave 2 (Slim + Top-Tier Sprint), <b>${PAPERS.length}</b> L2+ / archived preprints (<b>${tierCount("L4")} L4 · ${tierCount("L3")} L3 · ${tierCount("L2")} L2</b>) are openly indexed here with public verification dossiers, and <b>${nSub}</b> went to distinct journals.`,
       papers_title: "Papers",
       search: "Search",
-      spread: `Tier is the level of the target journal: L3 subfield flagship, L2 solid specialist, L1 broad-scope. ${nVenues} different journals in all.`,
-      chips: { ALL: "All", SUB: "Submitted", L3: "L3", L2: "L2", L1: "L1", CODE: "With code" },
+      spread: `Tier is the level of the calibrated journal: L4 apex flagship, L3 subfield flagship, L2 solid specialist, L1 broad-scope. ${nVenues} journals in all.`,
+      chips: { ALL: "All", L4: "L4", L3: "L3", L2: "L2", L1: "L1", SUB: "Submitted", CODE: "With code" },
       all_fields: "All fields",
       more: (n) => `Show all ${n}`,
       less: "Show fewer",
       empty: "No papers match.",
-      facts: (p) => `${p.runs} model runs · ${hrs(p.worker_minutes)} of compute · about $${paperUsd(p).toFixed(2)} · ${p.bib_count} references${p.msc ? " · MSC " + p.msc : ""}`,
+      facts: (p) =>
+        p.wave === 2
+          ? `Wave 2 (${p.track === "toptier" ? "Top-Tier Sprint" : "Slim"}) · ${p.bib_count} references · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo DOI queued"}`
+          : `${p.runs} model runs · ${hrs(p.worker_minutes)} of compute · about $${paperUsd(p).toFixed(2)} · ${p.bib_count} references${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "Paper page & BibTeX",
       audit_dossier: "Audit dossier & code",
+      zenodo_queued: "Zenodo (uploading…)",
       audit_line: (a) =>
         `Audit record: ${a.redteams} cold red-team${a.redteams > 1 ? "s" : ""} · ${a.reductions} classical reduction${a.reductions === 1 ? "" : "s"} ruled out · ${a.scripts} runnable script${a.scripts === 1 ? "" : "s"}${a.referee ? " · Referee: " + a.referee : ""}`,
       copy: "Copy citation",
@@ -108,16 +162,22 @@
       title: "AI 能做出站得住脚的数学研究吗？",
       lede: "我搭了一套流程来验证这件事：模型负责提出并证明结果；在动笔写论文之前，独立代码和另一个模型会想尽办法推翻每一个证明。",
       stats: [
-        [PAPERS.length, "篇 Zenodo 预印本"],
-        [nSub, "篇已投期刊"],
-        [OV.total_projects, "个尝试过的问题"],
+        [PAPERS.length, `篇公开预印本（${nDoi} 篇已有 Zenodo DOI）`],
+        [tierCount("L4"), `篇 L4 顶刊级突破 · ${tierCount("L3")} 篇 L3`],
+        [totalScripts, `份可运行验算脚本（覆盖全部 ${PAPERS.length} 份拷打档案）`],
       ],
-      feat_title: "三个正在审稿的结果",
+      feat_title: "重磅核心成果",
+      feat_note: "最重量级的 L4 与高刊冲刺代表作——每篇均附独立双模型冷审记录、已排除经典归约清单与可运行验算代码。",
+      feat_more_lbl: "更多 L4 与在审代表作：",
+      view_all_l4: "筛选全部 L4 论文 →",
       submitted_to: "已投",
       target: "目标期刊：",
-      work: (p) => `${p.runs} 次模型调用 · ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(0)}`,
+      work: (p) =>
+        p.wave === 2
+          ? `${p.audit_stats ? p.audit_stats.redteams : 2} 轮独立冷审 · ${p.audit_stats ? p.audit_stats.scripts : 0} 份验算脚本 · ${p.bib_count} 篇文献`
+          : `${p.runs} 次模型调用 · ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(0)}`,
       how_title: "工作方式",
-      how_note: "每一步通过了才能进下一步。进度条是 100 个问题里通过这一步的数量。",
+      how_note: "每一步通过了才能进下一步。下方进度条展示第一批（100 题）的实测漏斗。",
       steps: [
         ["选一个公开问题", "先查文献，确认没人解决过，也不是已知结果的简单推论。", F["G0 Registered"], runsOf("scout_high", "speedtest")],
         ["证明", "模型写出证明，难题会从几条路线分别尝试。", F["G1 Proved"], runsOf("prove", "weigh")],
@@ -127,18 +187,22 @@
       ],
       passed: "通过",
       runs_lbl: "次调用",
-      after_steps: `最终 <b>${F["Zenodo Published (DOI)"]}</b> 篇公开为预印本，<b>${F["Journal Submitted"]}</b> 篇投给了期刊，每篇投的都是不同期刊。`,
+      after_steps: `两轮流水线合计已公开 <b>${PAPERS.length}</b> 篇预印本（<b>${tierCount("L4")} 篇 L4 · ${tierCount("L3")} 篇 L3 · ${tierCount("L2")} 篇 L2</b>），全部配齐可复现拷打档案与代码，其中 <b>${nSub}</b> 篇已投给不同期刊。`,
       papers_title: "论文",
       search: "搜索",
-      spread: `等级指目标期刊的档次：L3 方向旗舰刊，L2 扎实专业刊，L1 综合刊。共涉及 ${nVenues} 本不同期刊。`,
-      chips: { ALL: "全部", SUB: "已投稿", L3: "L3", L2: "L2", L1: "L1", CODE: "含代码" },
+      spread: `等级指目标期刊档次：L4 顶级综合/方向顶刊，L3 方向旗舰刊，L2 扎实专业刊，L1 综合刊。共涉及 ${nVenues} 本期刊。`,
+      chips: { ALL: "全部", L4: "L4", L3: "L3", L2: "L2", L1: "L1", SUB: "已投稿", CODE: "含代码" },
       all_fields: "全部领域",
       more: (n) => `显示全部 ${n} 篇`,
       less: "收起",
       empty: "没有匹配的论文。",
-      facts: (p) => `${p.runs} 次模型调用 · 算力 ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(2)} · ${p.bib_count} 篇参考文献${p.msc ? " · MSC " + p.msc : ""}`,
+      facts: (p) =>
+        p.wave === 2
+          ? `第二批（${p.track === "toptier" ? "高刊冲刺线" : "Slim 精简线"}） · ${p.bib_count} 篇参考文献 · ${p.published_date}${p.doi ? " · DOI " + p.doi : " · Zenodo 自动挂载排队中"}`
+          : `${p.runs} 次模型调用 · 算力 ${hrs(p.worker_minutes)} · 约 $${paperUsd(p).toFixed(2)} · ${p.bib_count} 篇参考文献${p.msc ? " · MSC " + p.msc : ""}`,
       paper_page: "论文页与 BibTeX",
       audit_dossier: "拷打档案与验算代码",
+      zenodo_queued: "Zenodo（自动上传中…）",
       audit_line: (a) =>
         `实证审验：${a.redteams} 轮独立冷红队 · 排除 ${a.reductions} 项经典归约 · ${a.scripts} 份可运行验算脚本${a.referee ? " · 模拟审稿：" + a.referee : ""}`,
       copy: "复制引用",
@@ -166,7 +230,7 @@
     "编码/设计/有限域": "Coding theory",
     "运筹/优化": "Optimization",
   };
-  const TIER_RANK = { L3: 3, L2: 2, L1: 1, L0: 0 };
+  const TIER_RANK = { L4: 4, L3: 3, L2: 2, L1: 1, L0: 0 };
 
   const esc = (s) =>
     String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -196,6 +260,7 @@
           { left: "$", right: "$", display: false },
           { left: "\\(", right: "\\)", display: false },
         ],
+        macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
         throwOnError: false,
       });
     } catch (_) {}
@@ -215,17 +280,49 @@
 
     $("stats").innerHTML = L.stats.map(([n, s]) => `<li><b>${n}</b><span>${esc(s)}</span></li>`).join("");
 
-    // featured results
-    $("featured").innerHTML = FEATURED.map((f) => {
+    // featured hero + flagship grid
+    const renderFeatCard = (f, isHero) => {
       const p = PAPERS.find((x) => x.id === f.id);
       if (!p) return "";
-      return `<article class="feat">
-          <div class="feat-tags"><span class="tag">${esc(p.tier)}</span><span class="tag plain">${esc(fieldName(p))}</span></div>
+      const badge = lang === "zh" ? f.badge_zh : f.badge_en;
+      const zLink = p.zenodo_url
+        ? `<a href="${esc(p.zenodo_url)}" target="_blank" rel="noopener">Zenodo (${esc(p.doi)})</a>`
+        : `<span class="feat-work">${esc(L.zenodo_queued)}</span>`;
+      return `<article class="feat ${isHero ? "hero-card" : ""}">
+          <div class="feat-tags">
+            <span class="tag ${esc(p.tier)}">${esc(badge)}</span>
+            <span class="tag plain">${esc(fieldName(p))}</span>
+          </div>
           <p class="feat-claim">${esc(f[lang])}</p>
           <a class="feat-title" href="papers/${esc(p.id)}.html">${esc(p.title)}</a>
-          <div class="feat-foot">${venueLine(p, L)}<span class="feat-work">${esc(L.work(p))}</span></div>
+          <div class="feat-foot">
+            <div>${venueLine(p, L)} · <span class="feat-work">${esc(L.work(p))}</span></div>
+            <div class="feat-links">
+              ${zLink}
+              <a href="papers/${esc(p.id)}.html#audit-dossier">${esc(L.audit_dossier)}</a>
+            </div>
+          </div>
         </article>`;
-    }).join("");
+    };
+    $("featured-hero").innerHTML = FEATURED_HERO.map((f) => renderFeatCard(f, true)).join("");
+    $("featured").innerHTML = FEATURED.map((f) => renderFeatCard(f, false)).join("");
+    $("feat-more-bar").innerHTML =
+      `<div><strong>${esc(L.feat_more_lbl)}</strong> <span class="feat-more-links">${EXTRA_FLAGSHIPS.map(
+        (x) => `<a href="papers/${esc(x.id)}.html">${esc(x.label)}</a>`
+      ).join(" · ")}</span></div>` +
+      `<button type="button" class="chip on" id="jump-l4">${esc(L.view_all_l4)}</button>`;
+    const jumpL4 = $("jump-l4");
+    if (jumpL4) {
+      jumpL4.addEventListener("click", () => {
+        filter = "L4";
+        field = "ALL";
+        showAll = true;
+        renderChips();
+        renderList();
+        $("papers").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    typeset($("featured-hero"));
     typeset($("featured"));
 
     // steps with pass counts
@@ -250,7 +347,7 @@
       .join("");
 
     // tier spread bar
-    const tiers = ["L3", "L2", "L1"];
+    const tiers = ["L4", "L3", "L2", "L1"];
     $("spread").innerHTML =
       `<div class="stack">${tiers
         .map((tr) => `<span class="seg ${tr}" style="flex:${tierCount(tr)}" title="${tr}: ${tierCount(tr)}"></span>`)
@@ -279,10 +376,11 @@
     const L = t();
     const count = {
       ALL: PAPERS.length,
-      SUB: nSub,
+      L4: tierCount("L4"),
       L3: tierCount("L3"),
       L2: tierCount("L2"),
       L1: tierCount("L1"),
+      SUB: nSub,
       CODE: PAPERS.filter((p) => p.has_code).length,
     };
     $("chips").innerHTML = Object.keys(L.chips)
@@ -316,7 +414,8 @@
   }
 
   function citation(p) {
-    return `Yiheng Fang (${(p.published_date || "2026").slice(0, 4)}). ${p.title}. Zenodo. https://doi.org/${p.doi}`;
+    const url = p.doi ? `https://doi.org/${p.doi}` : `https://nonoking123456.github.io/autoresearch-math/papers/${p.id}.html`;
+    return `Yiheng Fang (${(p.published_date || "2026").slice(0, 4)}). ${p.title}. Zenodo. ${url}`;
   }
 
   function renderList() {
@@ -325,14 +424,15 @@
     const rows = PAPERS.filter((p) => {
       if (filter === "SUB" && p.status !== "Submitted") return false;
       if (filter === "CODE" && !p.has_code) return false;
-      if (["L3", "L2", "L1"].includes(filter) && p.tier !== filter) return false;
+      if (["L4", "L3", "L2", "L1"].includes(filter) && p.tier !== filter) return false;
       if (field !== "ALL" && p.bucket !== field) return false;
-      if (q && !`${p.title} ${p.venue} ${p.doi} ${p.domain} ${BUCKET_EN[p.bucket] || ""} ${p.bucket} ${(p.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
+      if (q && !`${p.title} ${p.venue} ${p.doi || ""} ${p.domain} ${BUCKET_EN[p.bucket] || ""} ${p.bucket} ${(p.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort(
       (a, b) =>
-        (b.status === "Submitted") - (a.status === "Submitted") ||
         TIER_RANK[b.tier] - TIER_RANK[a.tier] ||
+        (b.track === "toptier") - (a.track === "toptier") ||
+        (b.status === "Submitted") - (a.status === "Submitted") ||
         a.title.localeCompare(b.title)
     );
 
@@ -343,13 +443,16 @@
       ? shown
           .map((p) => {
             const open = p.id === openId;
+            const zAnchor = p.zenodo_url
+              ? `<a href="${esc(p.zenodo_url)}" target="_blank" rel="noopener">Zenodo</a>`
+              : `<span class="p-facts">${esc(L.zenodo_queued)}</span>`;
             const detail = open
               ? `<div class="p-detail">
                   <p>${esc(p.abstract)}${p.has_code ? " " + esc(L.has_code) : ""}</p>
                   ${p.audit_stats ? `<p class="p-facts">${esc(L.audit_line(p.audit_stats))}</p>` : ""}
                   <p class="p-facts">${esc(L.facts(p))}</p>
                   <div class="p-links">
-                    <a href="${esc(p.zenodo_url)}" target="_blank" rel="noopener">Zenodo</a>
+                    ${zAnchor}
                     <a href="papers/${esc(p.id)}.html">${esc(L.paper_page)}</a>
                     <a href="papers/${esc(p.id)}.html#audit-dossier">${esc(L.audit_dossier)}</a>
                     ${p.hal_url ? `<a href="${esc(p.hal_url)}" target="_blank" rel="noopener">HAL</a>` : ""}
@@ -357,12 +460,13 @@
                   </div>
                 </div>`
               : "";
+            const rightTag = p.wave === 2 ? (p.doi ? "DOI ✓" : "Zenodo…") : hrs(p.worker_minutes);
             return `<li class="paper">
                 <button type="button" class="paper-btn" data-id="${esc(p.id)}" aria-expanded="${open}">
                   <span class="p-title">${esc(p.title)}</span>
                   <span class="tier ${esc(p.tier)}">${esc(p.tier)}</span>
                   <span class="p-meta">${venueLine(p, L)} · ${esc(fieldName(p))}</span>
-                  <span class="p-hrs">${hrs(p.worker_minutes)}</span>
+                  <span class="p-hrs">${esc(rightTag)}</span>
                 </button>${detail}
               </li>`;
           })
@@ -418,6 +522,7 @@
 
   renderAll();
   window.addEventListener("load", () => {
+    typeset($("featured-hero"));
     typeset($("featured"));
     typeset($("list"));
   });

@@ -1,0 +1,78 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T15:44:29Z",
+  "project_id": "harary-kainen-schwenk-toroidal-grid-crossing",
+  "title": "The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Achieve an L4-caliber breakthrough on the Harary-Kainen-Schwenk conjecture for cr(C_m x C_n) (matching lower bounds / infinite families / sharp structural discharging or crossing-lemma barrier resolution), eliminating the 5-vertex overcounting flaw found in earlier attempts via airtight induction and computer-verified base cases.",
+    "final_statement": "For every pair of integers 3 ≤ m ≤ n, the ordinary crossing number of the Cartesian product C_m □ C_n equals (m−2)n.",
+    "open_gap": "",
+    "scope_diff_summary": ""
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Advances in Mathematics",
+    "backup_level": "L3",
+    "backup_venue": "Journal of the European Mathematical Society",
+    "desk_reject_risk": "UNKNOWN",
+    "benchmark_comparison": ""
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The geometric steps withstand review. In Lemma 3, a duplicated charge would require two intervals of at most half the total weight to cover the circle and overlap at a positive-weight label. In Lemma 4, opposite mod-two sides separate the two parameter intervals even when a walk self-intersects, which justifies the simultaneous contractions. For m ≥ 21, the independent lower bound for Φ is 131231/147456 > 7/8. Across all 154 smaller dimension pairs, the audit reproduced exactly eight surviving tuples. Each requires at least four red components, contradicting the proved maximum of three. The cited 2026 result concerns 1-planar drawings. I could not independently inspect Gu’s reported single-square preprint."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The supplied proof passes my independent mathematical audit. I checked the deletion induction, complementary-component arguments, parity pairing, both endpoint-cut bounds, weighted allocation and its equality cases, six-cycle contractions, triple estimates, cyclic multiplicities, polynomial inequalities and residual exclusions. The arguments accommodate self-intersecting fundamental cycles and unrestricted edge-crossing multiplicities. Independent in-memory recomputation reproduced every coefficient table, the exact polynomial certificates, all 14,842 base-case planarizations, both allocation diagnostics and both finite calculations. Solving the interval inequalities directly for B at each R, without using either projection test for rejection, reproduced all 770,778 parameter choices, 132 interval survivors and exactly eight matrix survivors. The alternative calculation reproduced 178 intermediate survivors and the six final rectangles with P=0. I inspected the supplied Python program and independently implemented its numerical checks rather than executing the original Python block. Live literature searches found no earlier proof of the unrestricted theorem. [Felsner et al. (2026)](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.GD.2026.31) establish the restricted 1-planar result. [Glebsky–Salazar](https://www.ifisica.uaslp.mx/~gsalazar/RESEARCH/cmXcn.pdf) establish the sufficiently elongated regime, and [Adamsson–Richter](https://doi.org/10.1016/j.jctb.2003.05.001) establish earlier dimension and component results. The full resolution appears genuinely novel and comparable in significance to an L4 result. The remaining concerns concern attribution and bibliographic verification."
+      }
+    ]
+  },
+  "prior_work_checked": [],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "top_audit_a.py"
+    ],
+    "runs": [
+      {
+        "script": "top_audit_a.py",
+        "exit_code": 0,
+        "stdout": "Round 1, archived certificate\nPaired-exit configurations checked for Lemma 1: 23378\nSimple graphs checked for the triple bounds: 33864\nDimensions, pair counts, and matching survivors: 154 817675 8\nRatio [1, 3/2]: gap > 494 on 1598 rational boxes\nRatio [3/2, 2]: gap > 213 on 7134 rational boxes\nAll eight residual exclusions checked.\nRound 2, direct placements, wider pair ranges and the original budget filter\nDimensions, pair counts, and matching survivors: 154 817675 8\nBoth sets of weights give the same eight excluded tuples.\nLemma 3 charge uniqueness: 4072 contact patterns, 11712 exact-half placements.\nSection 8 rational Bernstein lower bound for Phi: 109/128\nLemma 4 simple-curve block orders with explicit K3,3 minors: 19683\nLemma 4 rectangle controls, admissible and separating counterexamples: 164 20\nAll-positive-weight placement pairs, feasible pairs, and exact partitions: 226317 130494 1001\nRefined rational Bernstein lower bound for Phi: 131231/147456\nMatching thresholds, graph/subset cases and sparse edge budgets: 2131008 1680\nPASS",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 368468,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "The path-pairing lemma accounts for intersections between opposite arms of the same contact. Interchanging the two parity vectors cancels these diagonal terms. Since both vectors have even coordinate sum, the remaining identity gives self-orthogonality and hence the claimed bound on the number of contacts.",
+    "The weighted allocation works even at exactly half the total weight. Reusing a crossing with reversed roles would require two intervals to cover the cyclic label set while sharing a positive-weight label. Edge-disjointness of backward arms handles repeated use in the same role.",
+    "The six-cycle contraction remains valid for self-crossing walks. The two complementary open parameter intervals have opposite parity relative to the other walk, so their images are disjoint. This justifies the simultaneous contractions before the plane K₃,₃ contradiction.",
+    "For the large dimensions, I reproduced the coefficient tuple (76, 196, 72, 26, 60, 24). The cubic argument uses concavity in the aspect ratio before substituting t = 1/21, so the endpoint comparison also covers z > 20/21.",
+    "An independent implementation of the distance formulas and finite inequalities reproduced all six totals and all eight residual tuples. As a second check, imposing the component bounds X ≥ 2(n−3) and Y ≥ 2(m−3) at the outset left 36 tuples after the interval tests, all on squares of side 3 through 7. The matrix tests eliminated all 36."
+  ],
+  "minor_referee_comments": [],
+  "id": "harary-kainen-schwenk-toroidal-grid-crossing",
+  "verify_scripts": [
+    "top_audit_a.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

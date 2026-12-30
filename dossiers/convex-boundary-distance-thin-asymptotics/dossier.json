@@ -1,0 +1,97 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:38Z",
+  "project_id": "convex-boundary-distance-thin-asymptotics",
+  "title": "Sharp asymptotics for mean boundary distance in thin planar convex bodies",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a planar convex body K, let P(K) denote its perimeter, A(K) its area, and θ(K) the expected Euclidean distance between two independent points sampled uniformly by arclength on ∂K. Define m(a)=inf{θ(K)/P(K)−1/6 : A(K)/P(K)²=a}. Prove or disprove the sharp two-term expansion m(a)=4a² log(1/a)−(6+4 log 2)a²+o(a²) as a↓0. Equivalently, determine whether thin rectangles remain asymptotically optimal through the first nonlogarithmic correction.",
+    "final_statement": "As a↓0, m(a)=4a² log(1/a)−(6+4 log 2)a²+o(a²). Thin rectangles are asymptotically optimal through the first nonlogarithmic correction. The proof also establishes the uniform first-order expansion and the L² rigidity criterion for normalized section lengths.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers the original problem exactly, including both coefficients and the o(a²) remainder, over all planar convex bodies. The uniform expansion and L² criterion add substantive results. The statement correctly limits rectangle optimality to the specified asymptotic order. The supplied proof ends at (19), and local file access was blocked. I independently checked the remaining lower-bound argument and rectangle coefficient, but could not inspect the manuscript's omitted ending."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Proceedings of the American Mathematical Society",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Theoretical Probability",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the two-term infimum. [Shen (2026)](https://arxiv.org/pdf/2611.21661) establishes the sharp 1/6 bound and rectangle limit without a rate. [Kukushkin (2026)](https://arxiv.org/abs/2608.14833) compares interior and boundary expectations. Neither supplies the constrained expansion. Six independently retrieved journal benchmarks support the calibration. In Proceedings AMS, [Wang and Wang (2024)](https://doi.org/10.1090/proc/16555) resolve two planar isoperimetric cases, a comparable focused geometric contribution. [Artstein-Avidan and Putterman (2025)](https://doi.org/10.1090/proc/17428) prove broader mixed-volume inequalities connected to Godbersen's conjecture. [Barber et al. (2023)](https://doi.org/10.1090/proc/16439) establish substantially broader isoperimetric stability results. In Journal of Theoretical Probability, [Visonà (2025)](https://doi.org/10.1007/s10959-024-01371-z) develops random-set scaling limits, and [Arenas-Velilla et al. (2025)](https://doi.org/10.1007/s10959-025-01426-9) establish quantitative crossing limit theorems. Both have stronger probabilistic content, making this backup less natural. The L3 comparator [Prochno et al., Mathematische Annalen (2025)](https://doi.org/10.1007/s00208-025-03186-7) obtains exact boundary-sampling asymptotics for polygonal approximation using point-process methods. The present paper has comparable precision but a narrower research context. Its genuinely difficult contribution is the uniform second-order lower bound across degenerating shapes. A concise L2 submission is justified."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:32:26Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:35:55Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:38:35Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed expansion. The transverse estimate is uniform even with unbounded endpoint slopes. For every sequence with finite centered liminf, the width variance tends to zero, the interior horizontal loss cancels the affine tilt term, and the two ends together cost at most 2 after normalization by A². The rectangle calculation attains the resulting coefficient −6−4 log 2 for every sufficiently small prescribed a. The uniform first-order formula and both directions of the L² criterion also hold. The new verify/audit_a_check.py passed all 234 energy-enclosure checks. At width 2⁻¹⁰⁰, the stadium’s centered coefficient exceeded the rectangle’s limiting coefficient by 12−π² to within 7.1×10⁻²⁸. Both supplied scripts also passed when rerun."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed two-term expansion, uniform first-order formula, and L² rigidity criterion. The cap lemma, uniform transverse remainder, endpoint estimates, affine-tilt cancellation, and conversion to normalized area all check out. The rectangle computation independently gives the matching constant −6−4 log 2. Live literature searches found no prior proof or routine corollary establishing the prescribed-area asymptotics. The uniform lower bound constitutes a substantial contribution beyond Shen's sharp inequality."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Eric Shen, A Sharp Perimeter Inequality for Mean Distances on Convex Curves (2026), Theorem 1.1 and p. 10. The theorem proves θ/P > 1/6, and the rectangle argument on p. 10 establishes convergence to 1/6 without identifying either correction at fixed area-to-perimeter ratio. https://arxiv.org/pdf/2611.21661v1",
+    "[Eric Shen, A Sharp Perimeter Inequality for Mean Distances on Convex Curves (2026), Theorem 1.1 and p. 10](https://arxiv.org/pdf/2611.21661). Establishes the sharp lower bound and degenerating-rectangle limit without a quantitative asymptotic expansion.",
+    "[A. S. Tokmachev, Mean distance between random points on the boundary of a convex body (2022/2024)](https://www.mathnet.ru/php/archive.phtml?jrnid=znsl&option_lang=eng&paperid=7205&wshow=paper). Establishes the complementary maximum at the disk and continuity.",
+    "[Eric Shen, The Zaporozhets–Tarasov Conjecture on Mean Distances (2026)](https://arxiv.org/abs/2608.06470). Addresses comparison between interior and boundary mean distances.",
+    "[Maksim Kukushkin, The Zaporozhets–Tarasov Inequality for an Arbitrary Planar Convex Body (2026)](https://arxiv.org/abs/2608.14833). Establishes the interior-boundary comparison and discusses the thin-rectangle limit."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "2^-24: 78 enclosures, largest deviation 3.7968e-5\n2^-56: 78 enclosures, largest deviation 1.8406e-14\n2^-100: 78 enclosures, largest deviation 1.7939e-27\nStadium offset at 2^-100: 2.1303955989106414 to within 7.0713e-28\nAll checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Passed 2000 monotone step-function cap tests.\nrectangle              T finite part    horizontal loss    D/a^2 finite part\n  w=1e-02                  0.48804147        2.01333333       -8.52166285\n  w=1e-03                  0.39953993        2.00133333       -8.73233283\n  w=1e-04                  0.38792593        2.00013333       -8.76703050\n  w=1e-05                  0.38649002        2.00001571       -8.77188057\n  predicted limit            0.38629436        2.00000000       -8.77258872\ncaps 0.5,0.5,0.0       T finite part    horizontal loss    D/a^2 finite part\n  w=1e-02                  0.48721367        1.97386916       -8.44510355\n  w=1e-03                  0.39953131        1.99733867       -8.72438561\n  w=1e-04                  0.38792586        1.99973335       -8.76623112\n  w=1e-05                  0.38648781        1.99997574       -8.77180507\n  predicted limit            0.38629436        2.00000000       -8.77258872\ncaps 0.05,0.95,0.0     T finite part    horizontal loss    D/a^2 finite part\n  w=1e-02                  1.04355709        2.53365629       -8.45169056\n  w=1e-03                  0.94115007        2.53899474       -8.72445350\n  w=1e-04                  0.92808781        2.53989572       -8.76623186\n  w=1e-05                  0.92650473        2.53998822       -8.77179618\n  predicted limit            0.92629436        2.54000000       -8.77258872\ncaps 0.84,0.27,0.7     T finite part    horizontal loss    D/a^2 finite part\n  w=1e-02                  0.72845675        1.62762923       -7.30987979\n  w=1e-03                  0.62111968        1.60192098       -7.49994501\n  w=1e-04                  0.60529552        1.59939055       -7.53232939\n  w=1e-05                  0.60319374        1.59913434       -7.53691925\n  predicted limit            0.60289436        1.59910986       -7.53760845\ndiamond                T finite part    horizontal loss    D/a^2 finite part\n  w=1e-02                  0.22135317        2.66746661      -12.28399638\n  w=1e-03                  0.21199965        2.66667467      -12.30287744\n  w=1e-04                  0.21184628        2.66666675      -12.30321021\n  w=1e-05                  0.21184649        2.66666689      -12.30321071\n  predicted limit            0.21184411        2.66666667      -12.30321504\nAll checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 210189,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 3. Check the factor 4 in the cap inequality. For u ≥ w ≥ 0, the integrand uw − e(u)e(w) is at least 2e(w), and integration over the two ordered halves of the square gives the stated factor.",
+    "Proposition 4 and Theorem 2. Check that the pointwise quadratic subtraction leaves 4(C(x)−C(y))² before division by 2|x−y|. The translation estimate controls the integrated remainder uniformly, yielding the coefficient ∫H² = 1 + ∫(H−1)².",
+    "Lemma 5. Check the order of limits at the endpoints. With d fixed, Lemma 3 controls 4W_I + s_I² at each end. Sending d to zero leaves a total endpoint bound of 2 after division by A², while the interior contribution 2b²/3 cancels the limit of J(C).",
+    "Theorem 1. Check both constants in the final comparison. For the rectangle, Q = 2w² changes the constant in (E−P³/6)/w² from 2 log 2−1 to 2 log 2−3. Substituting A = aP² and P = 2+O(a) then gives the coefficient −6−4 log 2 in D."
+  ],
+  "minor_referee_comments": [
+    "Both citations are internally consistent with their use as background. I could not independently verify the source records. At sign-off, confirm Shen’s Theorem 1.1 and page 10 in the cited arXiv version, and Tokmachev’s disk equality statement against the cited DOI. The asymptotic proof is self-contained."
+  ],
+  "id": "convex-boundary-distance-thin-asymptotics",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/convex-boundary-distance-thin-asymptotics/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

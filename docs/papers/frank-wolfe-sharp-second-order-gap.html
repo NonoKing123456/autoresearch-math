@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe — AutoResearch</title>
+  <meta name="description" content="We determine the worst-case objective error after $N$ iterations of the Frank–Wolfe method with step sizes $2/(k+1)$, starting at $k=1$. For convex functions with globally $1$-Lipschitz gradient on Euclidean spaces and compact convex feasible sets of diameter at most one, the sup">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html">
+  <meta name="citation_title" content="The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, SIAM Journal on Numerical Analysis, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe",
+  "name": "The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "SIAM Journal on Numerical Analysis",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Operations Research & Optimization",
+  "abstract": "We determine the worst-case objective error after $N$ iterations of the Frank–Wolfe method with step sizes $2/(k+1)$, starting at $k=1$. For convex functions with globally $1$-Lipschitz gradient on Euclidean spaces and compact convex feasible sets of diameter at most one, the supremum over all finite dimensions, initial points, and exact oracle choices is $N^{-1}-\\sqrt{2}\\,N^{-3/2}+o(N^{-3/2})$. The leading term halves the classical upper bound asymptotically. To obtain the correction, we retain two quadratic terms in the descent estimate and eliminate the gradients. The diameter constraint then reduces the problem to a trace bound for the inverse of a tridiagonal matrix. We construct matching examples using squared distance to a polytope. The prescribed projections smooth the coefficients of the Frank–Wolfe iterates over a range of order $\\sqrt{k}$ at iteration $k$.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1002/nav.3800030109",
+    "https://doi.org/10.1007/s10107-013-0653-0",
+    "https://doi.org/10.1007/s10107-016-1009-3",
+    "https://doi.org/10.1007/s10107-026-02373-x",
+    "https://doi.org/10.1137/16M108104X"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav desktop-nav">
+          <a href="../index.html#papers">All 130 Preprints</a>
+          <a href="../solved-problems.json">solved-problems.json</a>
+          <a href="../llms.txt">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to 130 Preprints</a> · <span>L3</span> · <span>Operations Research &amp; Optimization</span></div>
+    <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · 2026-12-30</p>
+    <h1 class="paper-h1">The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe</h1>
+    <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> Open AI-Driven Mathematical Research (AutoResearch 2.0): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frank-wolfe-sharp-second-order-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2>Abstract</h2>
+      <p class="paper-abstract">We determine the worst-case objective error after $N$ iterations of the Frank–Wolfe method with step sizes $2/(k+1)$, starting at $k=1$. For convex functions with globally $1$-Lipschitz gradient on Euclidean spaces and compact convex feasible sets of diameter at most one, the supremum over all finite dimensions, initial points, and exact oracle choices is $N^{-1}-\sqrt{2}\,N^{-3/2}+o(N^{-3/2})$. The leading term halves the classical upper bound asymptotically. To obtain the correction, we retain two quadratic terms in the descent estimate and eliminate the gradients. The diameter constraint then reduces the problem to a trace bound for the inverse of a tridiagonal matrix. We construct matching examples using squared distance to a polytope. The prescribed projections smooth the coefficients of the Frank–Wolfe iterates over a range of order $\sqrt{k}$ at iteration $k$.</p>
+      
+      <div class="meta-grid mono">
+        <div><span>Status</span><strong>SOLVED · Preprint</strong></div>
+        <div><span>Tier / Track</span><strong>L3 · slim</strong></div>
+        <div><span>Calibrated Venue</span><strong>SIAM Journal on Numerical Analysis</strong></div>
+        <div><span>Zenodo DOI</span><strong>Queued (uploading)</strong></div>
+        <div><span>MSC 2020</span><strong>—</strong></div>
+        <div><span>Verification</span><strong>2 cold audits · 2 scripts · 7 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2>Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead">Substantive record of the strongest mathematical objections tested against this proof, classical reductions ruled out with counterexamples, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass">Code Verify: PASS</span><span class="dossier-pill pass">Cold Red-Teams: 2</span><span class="dossier-pill">Classical Reductions Checked: 0</span><span class="dossier-pill">Runnable Scripts: 2</span></div>
+      
+      <details class="dossier-details" open><summary>Independent Computational &amp; Symbolic Verification (2 scripts · 0 checks)</summary><div class="dossier-scripts" style="padding:0 18px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frank-wolfe-sharp-second-order-gap/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frank-wolfe-sharp-second-order-gap/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frank-wolfe-sharp-second-order-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <h3>BibTeX</h3>
+        <pre class="bibtex-box mono">@misc{fang2026_frank_wolfe_sharp_second_ord,
+  author = {Fang, Yiheng},
+  title = {{The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe}},
+  year = {2026},
+  publisher = {Zenodo},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/frank-wolfe-sharp-second-order-gap.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3>Cited Literature DOIs (5)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/nav.3800030109" target="_blank" rel="noopener">10.1002/nav.3800030109</a></li><li><a href="https://doi.org/10.1007/s10107-013-0653-0" target="_blank" rel="noopener">10.1007/s10107-013-0653-0</a></li><li><a href="https://doi.org/10.1007/s10107-016-1009-3" target="_blank" rel="noopener">10.1007/s10107-016-1009-3</a></li><li><a href="https://doi.org/10.1007/s10107-026-02373-x" target="_blank" rel="noopener">10.1007/s10107-026-02373-x</a></li><li><a href="https://doi.org/10.1137/16M108104X" target="_blank" rel="noopener">10.1137/16M108104X</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>AutoResearch 2.0 · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
+          macros: { "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\C": "\\mathbb{C}", "\\F": "\\mathbb{F}" },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

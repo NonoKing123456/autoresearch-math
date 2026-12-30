@@ -1,0 +1,102 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:42Z",
+  "project_id": "mean-subtree-edge-degree-threshold",
+  "title": "The minimum-degree threshold for increasing mean subtree order by edge addition",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a finite simple connected graph G, let μ(G) be the expected number of vertices of a uniformly chosen nonempty tree subgraph, including singletons. Let D(n) be the least integer d such that every connected n-vertex graph G with minimum degree at least d satisfies μ(G+uv)>μ(G) for every nonedge uv. Prove or disprove that D(n)=n/W(2e)+O(1), where W is the positive Lambert W function. The predicted threshold is approximately 0.727366609n.",
+    "final_statement": "For all sufficiently large n, D(n) = n/W(2e) + O(1), with 1/W(2e) ≈ 0.727366609.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers the original problem exactly, preserving the graph class, uniform subtree distribution, universal quantifier over nonedges, strict inequality and additive O(1) precision. The sufficiently-large-n qualification is inherent in the asymptotic statement. The supplied proof ends during Section 3, and workspace access was blocked. I independently recovered the necessary extremal bound and matching construction, but could not inspect the manuscript's final sections."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "European Journal of Combinatorics",
+    "backup_level": "L2",
+    "backup_venue": "Electronic Journal of Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of this threshold. [Cameron and Mol](https://arxiv.org/abs/1911.05794) disprove unrestricted monotonicity. [Cambie, Jooken and Wagner, Section 4.2](https://arxiv.org/pdf/2508.20593) give computational dense counterexamples. [Wagner and Wang](https://arxiv.org/pdf/2605.03583) establish aggregate Poisson asymptotics. [Schubr, edition 5, Theorem 4 and Remark 4.10](https://research.luminaryoddities.org/LO-2026-0204/v/5/files/cameron_mol_edge_addition_conjecture_complete_bipartite_near_complete_graphs_ed5.pdf) is the closest predecessor. Its resistance-covariance method establishes near-complete positivity, but its error does not resolve the sharp linear threshold. The new uniform degree-dependent coefficient and matching extremal examples constitute a substantial advance. Six independently retrieved journal benchmarks support L2. In European Journal of Combinatorics, [Cambie, Wagner and Wang (2021)](https://doi.org/10.1016/j.ejc.2021.103388) obtain comparable additive O(1) precision for maximum mean subtree order, [Aragão, Marciano and Mendonça (2025)](https://doi.org/10.1016/j.ejc.2024.104082) determine an exact Ramsey minimum-degree threshold, and [Tapp (2026)](https://doi.org/10.1016/j.ejc.2025.104325) bounds extremal spanning-tree probability decay on grids. In Electronic Journal of Combinatorics, [Luo and Xu (2023)](https://doi.org/10.37236/11280) resolve local and global sub-k-tree mean problems, [Cambie et al. (2024)](https://doi.org/10.37236/12426) settle further extremal mean-order questions, and [Sereni and Yilma (2024)](https://doi.org/10.37236/12576) determine a sharp asymptotic spanning-tree constant for 4-regular graphs. The present result compares favorably in precision and technical substance. Its specialized motivation and overlap with Schubr's framework make L3 ambitious. Both recommended journals have strong subject fit and different publishers."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:12:05Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:14:26Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:18:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes D(n)=n/W(2e)+O(1). The deletion estimates are uniform through the truncation boundary. The covariance calculation accounts for simultaneous omission of both endpoints and retains an O(n⁻³) error in the mean gain after summing over neighbors. Since g′(B)≤−1/e, a fixed additive shift in minimum degree suffices to determine the sign on either side. The even-degree circulant construction supplies a counterexample for every sufficiently large order, including odd orders. The new verify/audit_a_check.py passed 14 exact counting and covariance comparisons, 24 exact deletion checks, and 32 critical-window coefficient checks. verify/check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed threshold. The Laplacian estimates, deletion identities, omission covariance, and tail bounds yield the required uniform O(n⁻³) error in the mean difference. Lemma 4 correctly bounds the coefficient, and the regular-graph construction attains the bound asymptotically for every sufficiently large order. The rounding and strict-sign arguments are valid. Independent literature searches found no existing proof or routine derivation of the sharp Lambert W threshold. The degree-dependent expansion and matching extremal construction constitute a substantive novel contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Cameron and Mol established counterexamples to unrestricted edge monotonicity. https://arxiv.org/abs/1911.05794",
+    "Cambie, Jooken and Wagner, §4.2, verified dense split-graph counterexamples for specified finite parameter values. https://arxiv.org/pdf/2508.20593",
+    "Wagner and Wang, Theorem 2, give a Poisson approximation for counts grouped by omission number. https://arxiv.org/pdf/2605.03583",
+    "Schubr, edition 5, Theorem 4 and Remark 4.10, give the closest prior gain estimate. Its error has the same order as its leading term for complement degree proportional to n, leaving the sharp threshold open. https://research.luminaryoddities.org/LO-2026-0204/v/5/files/cameron_mol_edge_addition_conjecture_complete_bipartite_near_complete_graphs_ed5.pdf",
+    "[Cameron and Mol, On the Mean Subtree Order of Graphs Under Edge Addition](https://arxiv.org/abs/1911.05794) establishes unrestricted counterexamples.",
+    "[Cambie, Jooken and Wagner, Section 4.2](https://arxiv.org/pdf/2508.20593#page=14) gives computational dense counterexamples without establishing the sharp threshold.",
+    "[Wagner and Wang, Theorem 2](https://arxiv.org/pdf/2605.03583#page=2) establishes an aggregate Poisson approximation with insufficient precision for the claimed edge-specific expansion.",
+    "[Schubr, edition 5, Theorem 4 and Remark 4.10](https://research.luminaryoddities.org/LO-2026-0204/v/5/read) develops the closest resistance and covariance approach, with an error depending on complement maximum degree that leaves the sharp threshold unresolved.",
+    "[Chen, Jin, Li and Ma, Theorem 5.1 and Section 7](https://arxiv.org/pdf/2609.14355) establishes global complete-graph extremality and explicitly distinguishes the local edge-addition problem."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact order counts and truncated covariance agree in 14 cases.\nLargest sampled n*abs(n^2*gain-F): 2.499968\n24 exact deletion checks, largest scaled resistance remainder: 11.032166\n32 critical-window constructions, largest n*abs(F-2g): 4.342695",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "irregular n= 10  n^2 gain= 1.0747373  F= 1.2385180\nirregular n= 11  n^2 gain= 0.9131274  F= 1.0647851\nirregular n= 12  n^2 gain= 0.9662157  F= 1.1082176\nirregular n= 13  n^2 gain= 0.9937883  F= 1.1258570\nAll six small count vectors match direct subset enumeration.\n  n      d/n       n^2 gain        F        2g(B)     n*(n^2 gain-F)\n 30   0.7000000   0.0226747   0.0570983  -0.0924800  -1.0327102\n 58   0.7068966  -0.0141140   0.0026766  -0.0687716  -0.9738548\n114   0.7105263  -0.0297484  -0.0214847  -0.0564042  -0.9420613\n170   0.7117647  -0.0345760  -0.0290980  -0.0522020  -0.9312488\n226   0.7123894  -0.0369196  -0.0328231  -0.0500857  -0.9258120\n 34   0.7352941   0.1445619   0.1735713   0.0260110  -0.9863204\n 66   0.7424242   0.1063170   0.1204332   0.0491181  -0.9316708\n130   0.7461538   0.0892109   0.0961592   0.0610981  -0.9032848\n194   0.7474227   0.0837940   0.0884008   0.0651573  -0.8937306\n258   0.7480620   0.0811379   0.0845834   0.0671994  -0.8889410",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 259481,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 4. In the Schur-complement tree-count ratio, taking cofactors on the same retained vertex set cancels the determinant normalization. The log-determinant remainder is O(n‖U‖²) = O(n⁻¹), which gives the stated additive deletion error.",
+    "Lemma 5. Check the resistance difference directly. Each potential away from the endpoints is O(n⁻²), so their squared contributions sum to O(n⁻³). The term (cᵀy)²/q is also O(n⁻³). This precision survives summation over successive deletions as O(k²/n³).",
+    "Lemma 6 and Proposition 2. Reindexing an omitted set containing i changes f(K) to f(K+1), producing the leading term a_i/n in the covariance. In the gain formula, the O(n⁻²) covariance error is summed over at most 2n neighbours and multiplied by n⁻², leaving O(n⁻³).",
+    "Lemma 3 and Theorem 1. Check the affine majorant on both sides of h_i = 1. Its slope term cancels because the h_i sum to n. This gives the average bound B/e and hence the sign function g(B) = 2e⁻ᴮ − B/e.",
+    "Theorem 1. Since g′(B) ≤ −1/e, a fixed degree offset C gives a margin of at least 2βC/(en) in the scaled gain. Choosing C to dominate the uniform error yields strict signs. Rounding the lower example’s degree down to an even integer costs less than two and permits the circulant construction for either parity of n."
+  ],
+  "minor_referee_comments": [
+    "I found no internal bibliographic inconsistency, but could not independently verify the cited source texts. Before sign-off, check in particular the unit-weight specialization attributed to Schubr’s Theorem 4 in edition 5 and the hypotheses of Wagner and Wang’s Theorem 2. The manuscript proves its threshold independently of both results."
+  ],
+  "id": "mean-subtree-edge-degree-threshold",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/mean-subtree-edge-degree-threshold/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

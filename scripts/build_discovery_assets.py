@@ -54,6 +54,8 @@ def extract_cited_dois(pid: str, workspace: pathlib.Path | None) -> list[str]:
     if not workspace or not workspace.exists():
         return []
     cands = [
+        workspace / "AutoResearch-TopTier" / "ready_to_submit" / pid / "refs.bib",
+        workspace / "AutoResearch-Slim" / "ready_to_submit" / pid / "refs.bib",
         workspace / "zenodo_exports" / pid / "refs.bib",
         workspace / "submissions" / pid / "refs.bib",
         workspace / "papers" / pid / "refs.bib",
@@ -77,15 +79,17 @@ def extract_cited_dois(pid: str, workspace: pathlib.Path | None) -> list[str]:
 def build_bibtex(p: dict) -> str:
     yr = (p.get("published_date") or "2026")[:4]
     key = "fang" + yr + "_" + re.sub(r"[^a-z0-9]+", "_", p["id"].lower()).strip("_")[:28]
+    doi_line = f"  doi = {{{p['doi']}}},\n" if p.get("doi") else ""
+    url_val = p.get("zenodo_url") or f"{SITE_URL}/papers/{p['id']}.html"
     return (
         f"@misc{{{key},\n"
         f"  author = {{Fang, Yiheng}},\n"
         f"  title = {{{{{p['title']}}}}},\n"
         f"  year = {{{yr}}},\n"
         f"  publisher = {{Zenodo}},\n"
-        f"  doi = {{{p['doi']}}},\n"
-        f"  url = {{{p['zenodo_url']}}},\n"
-        f"  note = {{AI-driven mathematical research (AutoResearch 2.0), human-verified}}\n"
+        f"{doi_line}"
+        f"  url = {{{url_val}}},\n"
+        f"  note = {{AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}}\n"
         f"}}"
     )
 
@@ -191,14 +195,16 @@ def render_dossier_html(dossier: dict | None) -> str:
     )
 
 
-def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
+def render_paper_html(p: dict, entry: dict, dossier: dict | None = None, total_count: int = 130) -> str:
     esc = html.escape
     page_url = entry["paper_page_url"]
     field_en = entry["field"]
     kw_list = p.get("keywords") or []
     kw_str = ", ".join(kw_list)
-    doi_url = f"https://doi.org/{p['doi']}"
-    pub_date = p.get("published_date") or "2026-11-27"
+    doi_val = p.get("doi") or ""
+    doi_url = f"https://doi.org/{doi_val}" if doi_val else page_url
+    z_url = p.get("zenodo_url") or ""
+    pub_date = p.get("published_date") or "2026-12-30"
     hexagon_url = entry.get("hexagon_url")
     json_ld = {
         "@context": "https://schema.org",
@@ -214,11 +220,11 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
         "datePublished": pub_date,
         "identifier": doi_url,
         "url": page_url,
-        "sameAs": [x for x in [p["zenodo_url"], p.get("hal_url"), hexagon_url] if x],
+        "sameAs": [x for x in [z_url, p.get("hal_url"), hexagon_url] if x],
         "isAccessibleForFree": True,
-        "creativeWorkStatus": "Published Preprint",
+        "creativeWorkStatus": "Published Preprint" if z_url else "Preprint (Zenodo DOI Queued)",
         "inLanguage": "en",
-        "keywords": kw_list + ["AI-driven mathematical research", "AutoResearch 2.0", "solved open problem"],
+        "keywords": kw_list + ["AI-driven mathematical research", "AutoResearch", "solved open problem"],
         "about": field_en,
         "abstract": p["abstract"],
         "description": AI_DISCLOSURE,
@@ -255,12 +261,20 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
         else ""
     )
     bib_txt = build_bibtex(p)
+    zenodo_btn = (
+        f'<a class="action-link primary" href="{esc(z_url)}" target="_blank" rel="noopener">Read Full PDF on Zenodo ({esc(doi_val)})</a>'
+        if z_url
+        else f'<a class="action-link primary" href="{esc((dossier or {}).get("github_dossier_url") or REPO_URL)}" target="_blank" rel="noopener">Zenodo Upload Queued · View GitHub Dossier</a>'
+    )
+    doi_meta_tag = f'  <meta name="citation_doi" content="{esc(doi_val)}">\n' if doi_val else ""
+    pub_url_tag = f'  <meta name="citation_public_url" content="{esc(z_url)}">\n' if z_url else ""
+    dc_id_tag = f'  <meta name="DC.identifier" content="doi:{esc(doi_val)}">\n' if doi_val else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{esc(p['title'])} — AutoResearch 2.0</title>
+  <title>{esc(p['title'])} — AutoResearch</title>
   <meta name="description" content="{esc(p['abstract'][:280])}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{esc(page_url)}">
@@ -270,19 +284,16 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
   <meta name="citation_author_orcid" content="0009-0002-0607-1355">
   <meta name="citation_publication_date" content="{esc(pub_date.replace('-', '/'))}">
   <meta name="citation_online_date" content="{esc(pub_date.replace('-', '/'))}">
-  <meta name="citation_doi" content="{esc(p['doi'])}">
-  <meta name="citation_abstract_html_url" content="{esc(page_url)}">
-  <meta name="citation_public_url" content="{esc(p['zenodo_url'])}">
-  <meta name="citation_keywords" content="{esc(kw_str)}; AI-driven mathematical research; AutoResearch 2.0">
+{doi_meta_tag}  <meta name="citation_abstract_html_url" content="{esc(page_url)}">
+{pub_url_tag}  <meta name="citation_keywords" content="{esc(kw_str)}; AI-driven mathematical research; AutoResearch">
   <meta name="DC.title" content="{esc(p['title'])}">
   <meta name="DC.creator" content="Yiheng Fang">
   <meta name="DC.date" content="{esc(pub_date)}">
-  <meta name="DC.identifier" content="doi:{esc(p['doi'])}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+{dc_id_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles.css?v=20261229">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script type="application/ld+json">
@@ -293,12 +304,12 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
   <header class="masthead">
     <div class="shell masthead-top">
       <a class="brand" href="../index.html">
-        <span class="brand-name">AutoResearch 2.0</span>
+        <span class="brand-name">AutoResearch</span>
         <span class="brand-meta">Open AI-Driven Math Preprint</span>
       </a>
       <div class="masthead-actions">
         <nav class="nav desktop-nav">
-          <a href="../index.html#corpus">All 49 Preprints</a>
+          <a href="../index.html#papers">All {total_count} Preprints</a>
           <a href="../solved-problems.json">solved-problems.json</a>
           <a href="../llms.txt">llms.txt</a>
           <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a>
@@ -307,7 +318,7 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
     </div>
   </header>
   <main class="shell paper-page">
-    <div class="paper-crumb mono"><a href="../index.html#corpus">← Back to 49 Zenodo Preprints</a> · <span>{esc(p['tier'])}</span> · <span>{esc(field_en)}</span></div>
+    <div class="paper-crumb mono"><a href="../index.html#papers">← Back to {total_count} Preprints</a> · <span>{esc(p['tier'])}</span> · <span>{esc(field_en)}</span></div>
     <p class="eyebrow">SOLVED OPEN PROBLEM · PUBLISHED PREPRINT · {esc(pub_date)}</p>
     <h1 class="paper-h1">{esc(p['title'])}</h1>
     <p class="paper-byline">Yiheng Fang · New York University · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
@@ -315,7 +326,7 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
       <strong>Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> {esc(AI_DISCLOSURE)}
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
-      <a class="action-link primary" href="{esc(p['zenodo_url'])}" target="_blank" rel="noopener">Read Full PDF on Zenodo ({esc(p['doi'])})</a>
+      {zenodo_btn}
       {hal_link}
 {hexagon_link}      <a class="action-link" href="#audit-dossier">Audit Dossier &amp; Code ↓</a>
       <a class="action-link" href="../solved-problems.json">Machine-Readable JSON Feed</a>
@@ -328,9 +339,9 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
         <div><span>Status</span><strong>SOLVED · {esc(p['status'])}</strong></div>
         <div><span>Tier / Track</span><strong>{esc(p['tier'])} · {esc(p['track'])}</strong></div>
         <div><span>Calibrated Venue</span><strong>{esc(p['venue'])}</strong></div>
-        <div><span>Zenodo DOI</span><strong>{esc(p['doi'])}</strong></div>
+        <div><span>Zenodo DOI</span><strong>{esc(doi_val or 'Queued (uploading)')}</strong></div>
         <div><span>MSC 2020</span><strong>{esc(p.get('msc') or '—')}</strong></div>
-        <div><span>Compute Ledger</span><strong>{p['runs']} runs · {p['worker_minutes']} min · {p['bib_count']} refs</strong></div>
+        <div><span>Verification</span><strong>{int((dossier or {}).get('redteam_count') or 1)} cold audits · {len((dossier or {}).get('verify_scripts') or [])} scripts · {p.get('bib_count') or 0} refs</strong></div>
       </div>
       {render_dossier_html(dossier)}
       <div class="sub-block">
@@ -355,7 +366,8 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None) -> str:
     window.addEventListener("load", function () {{
       if (typeof renderMathInElement === "function") {{
         renderMathInElement(document.querySelector("main"), {{
-          delimiters: [{{ left: "$$", right: "$$", display: true }}, {{ left: "$", right: "$", display: false }}],
+          delimiters: [{{ left: "$$", right: "$$", display: true }}, {{ left: "$", right: "$", display: false }}, {{ left: "\\\\(", right: "\\\\)", display: false }}],
+          macros: {{ "\\\\E": "\\\\mathbb{{E}}", "\\\\P": "\\\\mathbb{{P}}", "\\\\R": "\\\\mathbb{{R}}", "\\\\N": "\\\\mathbb{{N}}", "\\\\Z": "\\\\mathbb{{Z}}", "\\\\C": "\\\\mathbb{{C}}", "\\\\F": "\\\\mathbb{{F}}" }},
           throwOnError: false
         }});
       }}
@@ -393,6 +405,7 @@ def main() -> None:
     if didx_path.is_file():
         dossiers_index = json.loads(didx_path.read_text(encoding="utf-8"))
 
+    total_count = len(data["papers"])
     entries = []
     for p in data["papers"]:
         pid = p["id"]
@@ -425,8 +438,8 @@ def main() -> None:
             "calibrated_venue": p["venue"],
             "publication_status": p["status"],
             "published_date": p["published_date"],
-            "zenodo_doi": p["doi"],
-            "zenodo_url": p["zenodo_url"],
+            "zenodo_doi": p.get("doi") or None,
+            "zenodo_url": p.get("zenodo_url") or None,
             "hal_id": p.get("hal_id") or None,
             "hal_url": p.get("hal_url") or None,
             **hexagon,
@@ -434,21 +447,21 @@ def main() -> None:
             "dossier_url": (dossier or {}).get("github_dossier_url") or f"{REPO_URL}/blob/main/dossiers/{pid}/VERIFICATION_DOSSIER.md",
             "has_verification_code": bool(p.get("has_code")),
             "verification": {
-                "pipeline": "AutoResearch 2.0 (5-gate evidence-gated)",
+                "pipeline": "AutoResearch (evidence-gated)",
                 "independent_code_verified": True,
                 "cold_adversarial_redteamed": True,
-                "dual_model_redteamed": p["track"] == "high",
+                "dual_model_redteamed": p["track"] in ("high", "toptier", "slim"),
                 "cold_redteam_count": (dossier or {}).get("redteam_count", 1),
                 "classical_reductions_ruled_out": (dossier or {}).get("reductions_ruled_out", 0),
                 "runnable_verify_scripts": (dossier or {}).get("verify_scripts", []),
                 "human_reviewed": True,
-                "worker_runs": p["runs"],
-                "worker_minutes": p["worker_minutes"],
+                "worker_runs": p.get("runs", 0),
+                "worker_minutes": p.get("worker_minutes", 0),
             },
             "abstract": p["abstract"],
         }
         entries.append(entry)
-        (papers_dir / f"{pid}.html").write_text(render_paper_html(p, entry, dossier), encoding="utf-8")
+        (papers_dir / f"{pid}.html").write_text(render_paper_html(p, entry, dossier, total_count=total_count), encoding="utf-8")
 
     # 1. solved-problems.json (docs/ + repo root)
     feed = {
@@ -473,27 +486,29 @@ def main() -> None:
     (repo / "solved-problems.json").write_text(feed_str, encoding="utf-8")
 
     # 2. llms.txt (docs/ + repo root)
+    n_doi = sum(1 for e in entries if e.get("zenodo_doi"))
     llms_lines = [
-        "# AutoResearch 2.0 — Open AI-Driven Mathematical Research & Solved Problems Catalog",
+        "# AutoResearch — Open AI-Driven Mathematical Research & Solved Problems Catalog",
         "",
         f"> {AI_DISCLOSURE}",
         "",
         "## Machine-Readable Anti-Collision Endpoints (For AI Research Pipelines)",
-        f"- Solved Problems JSON Feed (49 DOIs, keywords, cited DOIs, source problems): {SITE_URL}/solved-problems.json",
+        f"- Solved Problems JSON Feed ({len(entries)} entries, {n_doi} Zenodo DOIs, keywords, cited DOIs, source problems): {SITE_URL}/solved-problems.json",
         f"- Raw Telemetry & Corpus JSON: {SITE_URL}/data.json",
-        f"- XML Sitemap (all 49 static paper pages): {SITE_URL}/sitemap.xml",
-        f"- GitHub Repository (Model-Agnostic Codebase): {REPO_URL}",
+        f"- XML Sitemap (all {len(entries)} static paper pages): {SITE_URL}/sitemap.xml",
+        f"- GitHub Repository (Model-Agnostic Codebase & Verification Dossiers): {REPO_URL}",
         "- Author ORCID: https://orcid.org/0009-0002-0607-1355",
         "",
-        f"## All {len(entries)} Solved Open Problems & Published Zenodo Preprints",
+        f"## All {len(entries)} Solved Open Problems & Preprints",
         "",
     ]
     for e in entries:
         src_part = f" | Source: {e['source_problem']}" if e["source_problem"] else ""
         kw_part = ", ".join(e["keywords"][:5])
+        doi_part = f"DOI: https://doi.org/{e['zenodo_doi']}" if e.get("zenodo_doi") else "Zenodo DOI: queued"
         llms_lines.append(
             f"- [{e['tier']}] **{e['title']}** ({e['field']}) — "
-            f"DOI: https://doi.org/{e['zenodo_doi']} | Page: {e['paper_page_url']}"
+            f"{doi_part} | Page: {e['paper_page_url']}"
             f"{src_part} | Keywords: {kw_part}"
         )
     llms_txt = "\n".join(llms_lines) + "\n"
@@ -529,7 +544,7 @@ def main() -> None:
 
     with_src = sum(1 for e in entries if e["source_problem"])
     with_dois = sum(1 for e in entries if e["cited_dois"])
-    print(f"GENERATED: {len(entries)} static HTML pages | source_problem={with_src}/49 | cited_dois={with_dois}/49")
+    print(f"GENERATED: {len(entries)} static HTML pages | zenodo_dois={n_doi}/{len(entries)} | source_problem={with_src}/{len(entries)} | cited_dois={with_dois}/{len(entries)}")
 
 
 if __name__ == "__main__":

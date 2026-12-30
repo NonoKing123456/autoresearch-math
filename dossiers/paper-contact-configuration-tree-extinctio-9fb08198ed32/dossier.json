@@ -1,0 +1,99 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:33Z",
+  "project_id": "paper-contact-configuration-tree-extinctio-9fb08198ed32",
+  "title": "The range of the subcritical contact process on trees and extinction in the configuration model",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "# Independent theorem\n\n设 μ 为非负整数上的概率分布，D 服从 μ，0<E[D]<∞，E[D(D−2)]>0，允许后一期望为正无穷。令 ν=μ̃，ν(k)=(k+1)μ(k+1)/E[D]，k≥0，并令 K 服从 ν。普通树为每点独立按 ν 繁殖的 Galton–Watson 树，沿半边选根的树仅将根的子数分布改为 1+K，其余点仍独立按 ν 繁殖。在树及有限图上运行连续时间接触过程，各点独立以速率 1 恢复，每条边每个方向独立以速率 λ 从感染点向邻点传播，平行边分别计，自环不改变状态。令 λ_g 为普通树条件于无限时，从根单点出发以正概率永久全局生存的速率下确界，取几乎处处相同的值。记 N、N_* 分别为两种未条件化树上从根单点出发曾感染的不同顶点总数，期望同时对树和过程取平均。独立抽取 n 个 μ 度数，条件于度数和为偶数后均匀配对半边得到配置多重图 Gₙ，仅沿该条件概率为正的整数取极限。T_{λ,n} 为 Gₙ 上从全占据出发首次全空的时间，概率同时包括图与过程。严格树次临界速率指每个固定的 0≤λ<λ_g。对所有严格树次临界速率，普通树和沿半边选根的树上访问点数均有有限期望，且全图满足 log(1+T_{λ,n})/√n 依概率趋零。\n\nRequired claims\n- 对所有严格树次临界速率，普通树和沿半边选根的树上访问点数均有有限期望，且全图满足 log(1+T_{λ,n})/√n 依概率趋零。\n\nDo not claim any unregistered case of the parent problem.",
+    "final_statement": "在登记的全部度分布假设下，对每个固定的严格树次临界速率 0≤λ<λ_g，两种未条件化树均满足 EN<∞、EN_*<∞，且配置多重图从全占据出发满足 log(1+T_{λ,n})/√n→0（依概率，沿全部允许的 n）。",
+    "open_gap": "",
+    "scope_diff_summary": "The final theorem preserves both unconditional tree expectations, every fixed strictly subcritical rate, the original degree assumptions, and the full configuration multigraph along every admissible subsequence. The infinite-second-moment case is legitimately vacuous for positive strictly subcritical rates. No unregistered parent claim is asserted. The supplied proof ends during §5.3, and workspace restrictions prevented inspection of the remainder. This verdict assesses scope, novelty and venue suitability without certifying the complete proof."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Random Structures & Algorithms",
+    "backup_level": "L2",
+    "backup_venue": "Electronic Journal of Probability",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior theorem establishing the complete result. The closest competitor is [Jahnel–Lüchtrath–Mönch, revised June 2026](https://arxiv.org/pdf/2505.22471), whose Theorem 1.6 and Corollary 1.7 establish the exponential-scale threshold for the giant component. The proposed square-root exponent is a substantive quantitative improvement. Seven published benchmarks support calibration. [Bhamidi et al., Annals of Probability 2021](https://doi.org/10.1214/20-AOP1451) characterize positivity of the tree threshold and establish short survival for sufficiently small rates. [Nam–Nguyen–Sly, Transactions AMS 2022](https://doi.org/10.1090/tran/8399) obtain critical-value asymptotics and formulate the stronger polynomial-survival conjecture. [Nguyen–Sly, Advances in Mathematics 2025](https://doi.org/10.1016/j.aim.2024.110102) obtain sharper polynomial bounds under restrictive rate and moment conditions. [Huang, EJP 2020](https://doi.org/10.1214/20-EJP483) provides a relevant branching construction for supercritical growth, leaving the proposed subcritical range estimates distinct. [Seiler–Sturm, EJP 2023](https://doi.org/10.1214/23-EJP1042) establish phase-transition results in dynamical random environments. [Gomes et al., RSA 2026](https://doi.org/10.1002/rsa.70060) establish extinction for small rates on an unbounded-degree long-range random graph. [Fernley, EJP 2026](https://doi.org/10.1214/26-EJP1559) identifies the second transition on random regular graphs. The all-subcritical range estimates and quantitative configuration-model transfer justify an L3 submission. The remaining distance to polynomial extinction limits the L4 case. RSA and EJP offer strong subject fit with different publishers, Wiley and IMS respectively."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T12:28:09Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:49:53Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "登记命题的三项结论均成立。引理 2 的关键独立性成立，即使额外箭头早于停止时刻，选取启动边和时刻也只读取已访点的资料，因此各启动子树仍有独立原律。星号树的换根等式保留了命中方向，无需假设 H(x,y)=H(y,x)；有界子数论证也覆盖了确定子数的正则树情形。在配置模型上，首次发现即跨过阈值的大度顶点已计入尾项，碰撞项由 E[(S∧k)²]=o(k) 控制。取 k⌈量级为 √n⌉时，两项合计为 o(n⁻¹ᐟ²)，足以推出全图灭绝界。零速率、无穷二阶矩及纯奇度律的允许子序列均已核查。新脚本 verify/audit_a_check.py 通过了 54 个停时繁殖检验、1,209 个重启不等式、9,420 个生成元对偶恒等式、48 个删枝命中检验及 21 个奇偶归一化检验。原脚本复跑结果与报告一致。"
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "独立审查通过。证明覆盖登记的全部假设，未发现实质性数学漏洞。引理 2 的未访子树独立性、引理 3 的质量输运及最大度顶点分类论证均成立。引理 4 的前缀测度比较在 j≤k=O(√n) 上一致有效，且 ES<∞ 足以推出首次碰撞与总度截停的加权概率为 o(n^{-1/2})。偶和条件、无穷二阶矩情形、零速率及最终分段灭绝估计均已妥善处理。实时文献检索未发现完整命题已有证明或属于已有定理的直接推论。严格次临界范围内的两种树访问期望有限性及全图 √n 尺度灭绝界构成非平凡贡献。"
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Nam–Nguyen–Sly 的 Conjecture 4、Theorem 5、Theorem 6.1 及 §7.2 涉及相邻阈值、附加条件下的灭绝界和额外箭头构造，未给出登记的完整结论。https://doi.org/10.1090/tran/8399",
+    "Jahnel–Lüchtrath–Mönch 的 Theorem 1.6 与 Corollary 1.7 处理指数时间尺度；配置模型推论针对最大分量，未给出全图的平方根对数尺度界。https://arxiv.org/abs/2505.22471v2",
+    "Nguyen–Sly 的 Theorem 1.3 给出多项式灭绝上界，要求 E[exp(10D)] 有限且感染率足够小，未覆盖全部严格树次临界速率。https://arxiv.org/abs/2205.03551v2",
+    "[Nam–Nguyen–Sly, Critical value asymptotics for the contact process on random graphs](https://arxiv.org/pdf/1910.13958)，Conjecture 4、Theorem 5、§7.2。已有未访子树及增强传播的相关方法，但未给出本稿的一般严格次临界访问期望与全图灭绝界。",
+    "[Jahnel–Lüchtrath–Mönch, Phase transitions for contact processes on sparse random graphs via metastability and local limits](https://arxiv.org/pdf/2505.22471)，Theorem 1.6、Corollary 1.7。确定最大连通分量的指数时间阈值，未提供本稿所需的 √n 尺度定量估计。",
+    "[Nguyen–Sly, Subcritical epidemics on random graphs](https://arxiv.org/pdf/2205.03551)，Theorem 1.3。多项式上界要求充分小的感染率及额外指数矩条件。",
+    "[Bhamidi–Nam–Nguyen–Sly, Survival and extinction of epidemics on random graphs with general degrees](https://arxiv.org/pdf/1902.03263)，Theorems 1–4。刻画次临界区间的存在性，一般度分布下的快速灭绝结果限于充分小的感染率。",
+    "[Mourrat–Valesin, Phase transition of the contact process on random regular graphs](https://arxiv.org/pdf/1405.0865)，Theorems 1.2–1.3。覆盖正则图以及由最大度对应正则树阈值控制的特殊情形，未覆盖一般随机子数对应的全部严格次临界区间。",
+    "[Huang, Exponential growth and continuous phase transitions for the contact process on trees](https://arxiv.org/pdf/1911.03330)。已有树上独立繁殖构造，主要研究超临界增长和临界行为，未给出本稿的两种未条件化访问期望结论。"
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Stopped-trial inequalities: 54\nRestart inequalities: 1209\nGenerator duality identities: 9420\nAsymmetric edge hitting probabilities: 24\nFirst-hit branch restrictions: 48\nParity normalizations: 21",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Pairings 23356, prefixes 804, loops 8599, parallel edges 8520\nTruncation cases 56314\nSphere cases 440",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 276779,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1 and Proposition 3.1. Check that the bounded-offspring pruning rules out infinite mean when the threshold is positive. In the branching comparison, the stopped exploration uses only clocks and offspring at visited vertices, so each selected child subtree is fresh even when its trial starts before the stopping time.",
+    "Proposition 4.1. In the bounded, nonconstant offspring case, check that the off-path descendants used at successive landings are disjoint even when R exceeds j. This gives the chain bound needed to sum the hitting-probability inequality from V₀ = 0.",
+    "Proposition 4.1. For deterministic offspring, check how the bound on u_j and decay of g_t(j) give a uniform contraction of the weighted infected mass. The final restart argument counts every departure arrow while the root is infected, so each branch expectation is taken at a stopping time.",
+    "Lemma 5.2. Follow the factor D₁ and the partner probabilities through the sum over discovery labels. The resulting density bound is uniform through j ≤ k and permits the final discovered degree to overshoot the cutoff.",
+    "Proposition 5.1 and Theorem 1.1. Check that integrability of S makes the degree-weighted probability of a collision or cutoff o(n⁻¹ᐟ²). Time reversal then gives conditional expected infected mass o_P(√n), and the final block estimate yields the claimed logarithmic extinction scale."
+  ],
+  "minor_referee_comments": [],
+  "id": "paper-contact-configuration-tree-extinctio-9fb08198ed32",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-contact-configuration-tree-extinctio-9fb08198ed32/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

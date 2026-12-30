@@ -1,0 +1,106 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:53Z",
+  "project_id": "kadec-fourier-multiblock-singular-values",
+  "title": "Small singular values of Fourier matrices with multiblock perturbations at the Kadec threshold",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix r≥1 and a union E of r disjoint half-open intervals in the unit circle, with all interval lengths and intervening gaps positive. For odd n, put α_n=1/4+τ/(2 log n), δ_j=α_n(2·1_E(j/n)−1), and F_n=(n^(−1/2) exp(2πi(j+δ_j)k/n))_{0≤j,k<n}. Write σ₁≤σ₂≤⋯ for its singular values. Let V_τ on L²(−1,1) be given by (V_τ f)(x)=∫_{−1}^x exp(τ(x−y))f(y)dy, with singular values s₁≥s₂≥⋯. Prove or disprove that for every fixed k≥1 and 1≤a≤r, (log n)σ_{r(k−1)+a}(F_n)→π/(√2 s_k(V_τ)), locally uniformly in real τ. At τ=0 the predicted limit is (2k−1)π²/(4√2), independently of the interval geometry.",
+    "final_statement": "For every fixed admissible union E of r intervals, k ≥ 1 and 1 ≤ a ≤ r, (log n)σ_{r(k−1)+a}(F_n) converges to π/(√2 s_k(V_τ)) locally uniformly in real τ. Each limiting value has multiplicity exactly r. At τ = 0 the limit is (2k−1)π²/(4√2), independently of the interval geometry.",
+    "open_gap": "None for the original problem. Optimization over arbitrary binary patterns remains a separate question.",
+    "scope_diff_summary": "The stated theorem preserves every original quantifier, the critical scaling, all fixed singular-value indices, arbitrary fixed admissible interval geometry, and local uniformity in τ. Exact limiting multiplicity is an additional conclusion. The discussion correctly separates optimization over arbitrary binary patterns. The supplied proof ends during Lemma 4, and workspace access was blocked, so this assessment does not certify the omitted convergence argument."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "BIT Numerical Mathematics",
+    "backup_level": "L2",
+    "backup_venue": "Electronic Transactions on Numerical Analysis",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no existing theorem covering the full multiblock critical window. [Chen, Lin and Zhang (2026)](https://arxiv.org/abs/2608.21960) establish inverse-norm bounds, while [Vellucci and Samad (2026)](https://arxiv.org/pdf/2610.31956) explicitly leave binary extremal questions open. [Eisler and Peschel (2018), §5.1](https://arxiv.org/pdf/1805.00078) anticipate the single-interval τ=0 spacing through a finite-ring ansatz, so novelty should emphasize the rigorous transition law and geometry-independent multiplicity. Five published benchmarks support the calibration. [Yu and Townsend, BIT (2023)](https://doi.org/10.1007/s10543-023-00965-z) establish broader subcritical stability and approximation consequences. The present theorem provides finer critical spectral information for a narrower perturbation family. [Bruni Bruno, De Marchi and Elefante, BIT (2026)](https://doi.org/10.1007/s10543-026-01128-6) develop interpolation stability for diffused data, with broader approximation applications. [Li, Mathematics of Computation (2025)](https://doi.org/10.1090/mcom/4034) gives multiscale Fourier conditioning estimates for substantially more general node configurations, illustrating the broader reach expected at L3. [Noschese, ETNA (2023)](https://doi.org/10.1553/etna_vol59s43) derives explicit structured distance-to-singularity formulas for tridiagonal Toeplitz matrices, comparable in specialization. [Adriani et al., ETNA (2025)](https://doi.org/10.1553/etna_vol63s424) develop general spectral approximation machinery, whereas this result resolves individual extreme singular values invisible to bulk distribution theory. The exact Volterra limit and orthogonal endpoint coupling justify a strong L2 submission. Limited perturbation generality and the absence of demonstrated numerical applications make L3 less reliable."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T16:07:52Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:12:12Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:15:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed limit for every fixed admissible E and fixed index, locally uniformly in τ. The discarded part of the inverse has norm O(1+√log n), so it vanishes after division by log n. The retained kernels admit a uniform integrable bound, which justifies taking the supremum over compact τ-intervals before integration. The signed endpoint matrix is orthogonal, giving r copies of Vτ/π. Simplicity of the Robin spectrum makes the limiting multiplicity exactly r, and the Fourier reduction gives the stated constant (2k−1)π²/(4√2) at τ=0. The new verify/audit_a_check.py passed 2,016 finite-grid checks, 906 independent weight bounds, and seven ordered continuum-mode checks, including the transition at τ=1/2. The existing check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the full claimed theorem. The compression identity, exact inverse, endpoint weight asymptotics, signed orthogonality identity, dyadic remainder estimates, and uniform Hilbert–Schmidt convergence all check out. The final spectral argument correctly establishes local uniformity, exact limiting multiplicity r, and the critical constant. Independent literature searches found related conditioning estimates and classical Cauchy–Toeplitz results, but no earlier proof or routine corollary yielding this multiblock critical-window spectrum. The logarithmic-coordinate operator limit and removal of geometry through orthogonal endpoint coupling constitute a substantial contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Yu and Townsend, Theorem 2.1 and Corollary 2.2, establish uniform conditioning for fixed perturbation bounds below 1/4. https://arxiv.org/abs/2202.04722",
+    "Asipchuk, De Carli and Li, Section 5, give a numerical critical-periodic example and ask whether its condition numbers diverge. https://arxiv.org/pdf/2404.05469",
+    "Chen, Lin and Zhang, Theorems 1.4 and 1.5, give a general inverse-norm upper bound and a single-step lower bound differing by a logarithmic factor. https://arxiv.org/pdf/2608.21960",
+    "Stepaniants, Theorem 1, proves the inverse-norm bound without logarithmic loss for fixed 1/4 < α < 1/2 and explicitly excludes the endpoint from that assertion. https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md",
+    "Vellucci and Samad, Theorem 3.1 and Sections 7.1–7.2, give the binary block-spectrum reduction and pose the balanced-pattern and critical-rate questions. The fixed-geometry theorem supplies an upper bound for their minimum along odd periods. https://arxiv.org/pdf/2610.31956",
+    "[Yu and Townsend (2023)](https://arxiv.org/abs/2202.04722) establish subcritical discrete Kadec stability.",
+    "[Asipchuk, De Carli and Li, Section 5](https://arxiv.org/pdf/2404.05469) discuss critical periodic perturbations and condition-number growth.",
+    "[Chen, Lin and Zhang, Theorems 1.4–1.5](https://arxiv.org/pdf/2608.21960) establish inverse-norm bounds with a logarithmic gap.",
+    "[Stepaniants, IE-26](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/README.md) resolves the fixed supercritical inverse-norm bound and explicitly excludes the critical endpoint.",
+    "[Vellucci and Samad, Sections 7.1–7.2](https://arxiv.org/pdf/2610.31956) formulate related binary-pattern extremal and critical-rate questions.",
+    "[Tyrtyshnikov (1992)](https://www.sciencedirect.com/science/article/pii/002437959290007W) and [Böttcher and Grudsky, Example 4.7](https://d-nb.info/1210930862/34) establish logarithmic conditioning for the related rational half-shift Cauchy–Toeplitz model.",
+    "[Roch and Silbermann (1998)](https://www.sciencedirect.com/science/article/pii/S0024379597100167) study small singular values of finite sections of fixed infinite Cauchy–Toeplitz matrices."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "2016 mixed grids: inverse error 2.66e-15, Gram error 1.89e-15\n906 independently computed log weights inside concavity bounds\n7 ordered continuum modes bracketed, including the Robin transition\nn=2^32+1: maximum sampled kernel error 0.172167, bound width 0.0012\nn=2^128+1: maximum sampled kernel error 0.0417702, bound width 8.4e-11\nn=2^512+1: maximum sampled kernel error 0.0105831, bound width unresolved in double precision",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Inverse and Fourier singular value checks passed for 24 small cases.\nOptional dense SVD and FFT experiments require NumPy and SciPy.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 293396,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 2.1–2.2. Check the order of the diagonal factors in C⁻¹ = diag(Q) Cᵀ diag(P). The row Gram eigenvalues 1 ± s_j(D) then give σ_m(F_n)/σ_m(C) → 1/√2 whenever σ_m(C) → 0.",
+    "Lemmas 3.1–3.2. The complementary-grid product supplies the sign in the endpoint weights. In the coupling matrix, retain the sign of sin(π(b_q−a_p)). Subtracting the cotangent expansion at two distinct zeros gives orthogonality of distinct columns, and differentiating at one zero gives unit column norm.",
+    "Lemma 4.1. For each fixed dyadic offset, the removed blocks have disjoint row sets and disjoint column sets. Their combined norm is bounded by the largest block norm. This keeps the localization error o(log n).",
+    "Lemma 5.1. Check that right input and left output give O exp(τ(x−y))/π, including when both endpoints belong to the same interval. The uniform cell bound permits dominated convergence for the supremum of the squared kernel error over |τ| ≤ T.",
+    "Theorem 1.1 and Corollary 1.2. Multiplication by Oᵀ on the positive half removes the coupling. The eigenvalues s_k(Vτ)⁻² solve −u″ + τ²u = λu with u(−1) = 0 and u′(1) = τu(1). This separated problem has simple eigenvalues, giving exactly r copies of each limit. At τ = 0 it gives s_k = 4/((2k−1)π), which checks both the theorem constant and the condition-number coefficient 8/π²."
+  ],
+  "minor_referee_comments": [
+    "Supply the closing pages for review of the final spectral argument, the discussion, and the AI-assistance disclosure. The mathematical conclusions follow from the visible lemmas, but the wording of those pages and the presence and accuracy of the disclosure remain unverified.",
+    "The linked Stepaniants proof states the quoted bound for fixed 1/4 < α < 1/2. The two versioned arXiv citations remain independently unverified. At sign-off, check Theorems 1.4–1.5 of Chen, Lin and Zhang for the normalization and exponents, and Sections 7.1–7.2 of Vellucci and Samad for the extremal questions attributed to them."
+  ],
+  "id": "kadec-fourier-multiblock-singular-values",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kadec-fourier-multiblock-singular-values/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

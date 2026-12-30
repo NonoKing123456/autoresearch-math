@@ -1,0 +1,96 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:57Z",
+  "project_id": "frank-wolfe-sharp-second-order-gap",
+  "title": "The Sharp Second-Order Term in the Worst-Case Objective Error of Frank–Wolfe",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For each N, let W_N be the supremum of f(x_N)−min_C f over all finite-dimensional Euclidean spaces, compact convex sets C of diameter at most one, convex functions f with globally 1-Lipschitz gradient, initial points x_0∈C, and admissible oracle choices s_k∈argmin_{s∈C}⟨∇f(x_{k−1}),s⟩, where x_k=(1−2/(k+1))x_{k−1}+2s_k/(k+1). Prove or disprove that W_N=1/N−c_FW/N^{3/2}+o(N^{−3/2}) for a universal constant 0<c_FW<∞, and determine c_FW exactly if it exists.",
+    "final_statement": "The original conjecture holds with c_FW = √2. Precisely, W_N = 1/N − √2/N^{3/2} + o(N^{−3/2}).",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original problem exactly, preserving the unrestricted finite dimension, diameter normalization, global smoothness, prescribed step sizes and arbitrary admissible oracle choices. The horizon-dependent lower construction and limiting diameter normalization are legitimate for the stated supremum. No substantive scope reduction or overclaim was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "SIAM Journal on Numerical Analysis",
+    "backup_level": "L2",
+    "backup_venue": "BIT Numerical Mathematics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "The supplied benchmark lists were empty, so I independently searched the literature and journal records. No prior proof of the claimed expansion was found through December 30, 2026. [Taylor–Hendrickx–Glineur](https://arxiv.org/pdf/1512.07516) obtained numerical worst-case guarantees through 100 iterations. [Luner–Grimmer](https://arxiv.org/pdf/2410.14811) investigated Frank–Wolfe through performance estimation. [He–Mo–Wang, December 2026](https://arxiv.org/abs/2612.33445) obtained leading constants approaching one for newly designed algorithms. The present theorem establishes both the exact leading constant for classical Frank–Wolfe and its first correction, a substantial advance. Six journal benchmarks support the calibration. In SINUM, [Sanz Serna–Zygalakis (2021)](https://epubs.siam.org/doi/10.1137/20M1364138) analytically characterize accelerated-method convergence through Lyapunov functions, a close methodological benchmark. [Ding et al. (2024)](https://epubs.siam.org/doi/10.1137/24M1657808) combine algorithm design, mean-field analysis and experiments, offering greater breadth. [Magueresse–Badia (2026)](https://epubs.siam.org/doi/abs/10.1137/25M1791470) establish explicit local convergence rates across several approximation settings. The present work is narrower but achieves exceptional sharpness and matching constructive bounds. In BIT, [Dobson–Sanz-Serna–Zygalakis (2026)](https://link.springer.com/article/10.1007/s10543-026-01131-x) develop accelerated non-Euclidean discretizations, [Nevanlinna (2026)](https://link.springer.com/article/10.1007/s10543-026-01112-0) derives robust Krylov convergence bounds using spectral polynomials, and [Wang et al. (2026)](https://link.springer.com/article/10.1007/s10543-025-01102-8) analyze deterministic and randomized Kaczmarz variants. The theorem compares favorably in analytical originality and precision. SINUM is a defensible L3 target under its [editorial policy](https://epubs.siam.org/journal/sinum/editorial-policy), with BIT a credible L2 fallback. The main editorial vulnerability is the proof note's lack of scholarly positioning and explanation of significance for numerical analysts. Novelty assessment remains subject to literature coverage and full independent proof verification."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:53:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes that N^{3/2}(1/N − W_N) converges to √2. The trace estimate gives a uniform upper bound before taking the supremum. In the lower bound, the tightest projection comparison is j=i−1. Its scaled margin tends to δ>0, and the remainder estimate remains valid at that single grid step. The oracle comparisons include the initial point and both sides of the height cutoff. The construction takes M→∞ at fixed N and δ, then N→∞, then δ↓0, as required. Both verification scripts passed. The new verify/audit_a_check.py checked 704 exact rational Frank–Wolfe prefixes and independently evaluated the projection margins using 120-digit geometric sums. At i=10^16 and δ=10^−7, the scaled j=i−1 margin was 0.0000001003. A negative control reversed its sign."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof rigorously establishes the claimed expansion with c_FW = √2. Independent verification confirms the upper-bound matrix identities, boundary estimates, uniform trace asymptotics, and the lower-bound projection construction, including the delicate adjacent-index expansion (13). The oracle initialization, finite-dimensional realization, diameter normalization, and order of limits are valid. The literature search found related numerical performance estimates and recent analytical results for other projection-free methods, but no prior proof or routine derivation of this second-order asymptotic. The contribution appears genuinely novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Taylor, Hendrickx and Glineur (2017), §4.4 and Figure 3(a), report numerical worst-case bounds for the same step schedule through N=100. https://doi.org/10.1137/16M108104X",
+    "Luner and Grimmer (2026) develop performance estimation for smooth and strongly convex sets, including Frank–Wolfe applications. Neither cited paper establishes the claimed second-order coefficient. https://doi.org/10.1007/s10107-026-02373-x",
+    "Taylor, Hendrickx and Glineur (2017), [Exact Worst-case Performance of First-order Methods for Composite Convex Optimization](https://arxiv.org/pdf/1512.07516), Section 4.4. Numerical performance estimation for precisely the stated Frank–Wolfe schedule through 100 iterations.",
+    "Luner and Grimmer (2024, updated 2026), [Performance Estimation for Smooth and Strongly Convex Sets](https://optimization-online.org/2024/10/performance-estimation-for-smooth-and-strongly-convex-sets/). Related interpolation and computational performance-estimation framework.",
+    "He, Mo and Wang (2026), [Performance Estimation for Horizon-Independent and Non-Euclidean Algorithm Design](https://arxiv.org/pdf/2612.33445), Section 1.1. Establishes leading constants approaching one for newly designed projection-free methods and discusses numerical evidence for classical Frank–Wolfe."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "704 exact FW prefixes passed the gap and variance checks\ndelta=0.000000100, scaled j=i-1 margin=0.0000001003\ndelta=0.080000000, scaled j=i-1 margin=0.0799999986\ndelta=0.176776595, scaled j=i-1 margin=0.1767765919\nProjection regimes, negative control, oracle switch and gap coefficient passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact rational matrix identities passed for n=3,...,14\nn=256, trace/sqrt(n)=1.21806570\nn=4096, trace/sqrt(n)=1.36285754\nn=65536, trace/sqrt(n)=1.40122973\nn=1048576, trace/sqrt(n)=1.41095856\ndelta=0.01, 15 projection indices, least scaled adjacent margin=0.01003165, N^1.5 ||p_N||^2=0.35354919\ndelta=0.08, 15 projection indices, least scaled adjacent margin=0.07801038, N^1.5 ||p_N||^2=0.35354933\ndelta=0.17, 15 projection indices, least scaled adjacent margin=0.16508909, N^1.5 ||p_N||^2=0.35354966",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 333699,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 2.1–2.3. Dropping the final residual square retains the penalty on g_{N−1}. The moving-center cross term then costs O(N^{1/4}√log N), and the row-sum deficits cancel to the required order, leaving −tr(M)/2 in the weighted error bound.",
+    "Lemma 2.4. The exponential test vector gives energy (1+o(1))√(2i) uniformly on the fixed bulk interval. Summing the reciprocal energies and then sending η to zero gives the required lower bound √2 for the normalized trace.",
+    "Lemma 3.2 and Proposition 3.3. The half-step grid cancels the odd first-order term even for m=−1. For that critical neighbor, the resulting inner product has leading term −2δ i^{-5/2}, which dominates the O(i^{-3}) lift error.",
+    "Lemmas 4.1 and 4.2. Check the transition at i=I, where the auxiliary coordinate vanishes, and the switch to q_i=B_i at i≥N^{3/4}, where even the most distant future vertices must have score at least B_i.",
+    "Lemma 3.1 and Theorem 1.1. The terminal squared-distance term contributes +1/(4λ) to the lower bound’s N^{-3/2} coefficient. Consequently the deficit coefficient is at most 4b−1/(4λ)=√2+4δ. Taking N to infinity for fixed δ before sending δ to zero closes the bounds."
+  ],
+  "minor_referee_comments": [
+    "The publisher record for Luner–Grimmer (2026) and the arXiv record for He–Mo–Wang (2026) could not be independently verified in this review. At sign-off, confirm both identifiers and the normalization of the 1+ε guarantee attributed to He–Mo–Wang."
+  ],
+  "id": "frank-wolfe-sharp-second-order-gap",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frank-wolfe-sharp-second-order-gap/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

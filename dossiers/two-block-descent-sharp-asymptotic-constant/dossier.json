@@ -1,0 +1,98 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:55Z",
+  "project_id": "two-block-descent-sharp-asymptotic-constant",
+  "title": "Worst-case rates for two-block cyclic coordinate descent under an initial distance bound",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "Let W_K be the supremum of f(x_K,y_K)−min f over all finite-dimensional Euclidean blocks, differentiable convex functions f whose two partial gradients are each 1-Lipschitz in their own block, and starting points within Euclidean distance 1 of a minimizer. Perform K cycles of x_{k+1}=x_k−∇_x f(x_k,y_k), followed by y_{k+1}=y_k−∇_y f(x_{k+1},y_k). Determine the sharp asymptotic behavior of W_K. Specifically, prove or refute the conjecture lim_{K→∞} K W_K=1/2, without assuming bounded level sets or a uniform bound on subsequent iterates.",
+    "final_statement": "The conjecture is refuted. For every integer K ≥ 2^50, floor(log₂ K)/(2.5 × 10^12 K) ≤ W_K ≤ 5e K^(-2√2/3). Consequently, lim K W_K = +∞. The exact quadratic supremum is (1−1/(2K))^(2K−1)/(4K).",
+    "open_gap": "The precise asymptotic order of W_K remains open because the upper and lower bounds do not match.",
+    "scope_diff_summary": "The conjecture is decisively refuted under the original assumptions, with the stronger conclusion that K W_K tends to infinity. The broader request for sharp asymptotic behavior remains unresolved because Ω(log K/K) and O(K^(-2√2/3)) do not match. The manuscript explicitly acknowledges this gap, correctly permits horizon-dependent dimensions and objectives, and confines its exact formula to quadratics. No substantive overclaim was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Mathematical Programming",
+    "backup_level": "L1",
+    "backup_venue": "Journal of Computational and Applied Mathematics",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of the central divergence theorem. [Kamri et al., revised August 2026](https://arxiv.org/html/2507.16675v2#S4) explicitly suggest O(1/K) from numerical fits under precisely Setting INIT. Refuting that extrapolation is a substantial contribution. The quadratic result requires qualification because [Evron et al., Lemma 9 and Theorem 10](https://arxiv.org/pdf/2205.09588) already obtain the same extremal scalar expression for two alternating orthogonal projections. The extension to general positive semidefinite contractions supplies additional content. Five journal benchmarks support the calibration. (1) [Rotaru, Glineur and Patrinos, Mathematical Programming, 2026](https://doi.org/10.1007/s10107-025-02313-1) achieve exact worst-case gradient bounds across all constant stepsizes, exceeding this manuscript in completeness. (2) [Exact worst-case convergence of ADMM, Mathematical Programming](https://doi.org/10.1007/s10107-023-02037-0) supplies matching examples for several performance measures, again stronger in sharpness. (3) [Altschuler and Parrilo, Silver Stepsize Schedule](https://doi.org/10.1007/s10107-024-02164-2) establish an unexpected improvement over classical gradient descent, comparable in conceptual surprise but broader in algorithmic impact. (4) [Bok and Altschuler, Mathematical Programming, 2026](https://doi.org/10.1007/s10107-026-02377-7) develop a reusable reduction framework with several applications, exceeding this paper in generality. (5) [Predicted and corrected proximal-gradient stepsizes, JCAM, 2026](https://doi.org/10.1016/j.cam.2026.117536) combines convergence analysis with computational experiments. The present construction is more distinctive theoretically, although the backup journal would benefit from stronger numerical illustrations. Mathematical Programming is an ambitious but defensible primary target. The unresolved exponent and narrow two-block setting materially increase editorial risk. This assessment is based on the supplied proof and targeted literature searches, without independent execution of the verification scripts."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:34:50Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:38:02Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:43:14Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes that K W_K tends to +∞. The construction gives the stated lower bound for every integer K ≥ 2^50, including horizons between powers of two. Its error budget follows from descent alone, so it requires no bound on subsequent iterates. The universal upper estimate and the exact quadratic supremum also hold, including at K = 1. The conjecture is refuted, while the sharp order of W_K remains open. I wrote a new independent verify/audit_a_check.py covering box optimality, dyadic endpoints, perturbation accumulation, the energy inequality, and quadratic attainment. Both verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed theorem is mathematically sound. I independently checked the convex construction, projection dynamics, accumulated perturbation bounds, dyadic window argument, normalization, universal upper estimate, and exact quadratic extremizer. The numerical constants hold at the stated threshold. The lower bound establishes divergence of K W_K along the full sequence of horizons without assuming bounded subsequent iterates. The construction appears genuinely novel and refutes the conjecture. The precise asymptotic order of W_K remains unresolved, as the proof explicitly acknowledges."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Kamri, Hendrickx and Glineur distinguish Setting INIT from Setting ALL in Section V, equations (14) and (18). ECC 2023, https://doi.org/10.23919/ECC57647.2023.10178198",
+    "Kamri, Glineur, Hendrickx and Necoara, Theorem 3.2, gives the comparison implying W_K ≥ 1/(4K+1). Section 4.2, Figure 2, presents the finite-horizon numerical fit suggesting O(1/K). The paper identifies the analytical rate under Setting INIT as unresolved. https://arxiv.org/html/2507.16675v2",
+    "[Beck and Tetruashvili (2013), Corollary 3.7](https://www.tau.ac.il/~becka/38.pdf) establishes an O(1/K) estimate involving a compact-level-set radius, which is not uniformly controlled here.",
+    "[Kamri, Hendrickx and Glineur (2022)](https://arxiv.org/abs/2211.17018) distinguishes initial-distance and all-iterate assumptions and provides numerical performance estimates.",
+    "[Kamri, Glineur, Hendrickx and Necoara (2025, revised 2026), Theorem 3.2 and Section 4.2](https://arxiv.org/html/2507.16675v2) provides the weaker analytical lower bound and numerical evidence suggesting O(1/K) under Setting INIT. The present construction overturns that extrapolation. Live searches found no prior proof of the claimed divergence."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Independent box, dyadic threshold, perturbed dynamics, energy and quadratic checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Rational constants, dyadic windows and scalar comparison passed.\nQuadratic norm bounds and attainment passed.\nK=    2 n= 1 M*Lx/n=0.00000 M*Ly/n=0.00000 M*diff/n=0.00000 K*f_normalized=0.0543213\nK=    3 n= 1 M*Lx/n=0.00000 M*Ly/n=0.00000 M*diff/n=0.00000 K*f_normalized=0.0539458\nK=    4 n= 2 M*Lx/n=0.05803 M*Ly/n=0.00000 M*diff/n=0.07154 K*f_normalized=0.0513834\nK=    8 n= 3 M*Lx/n=0.26635 M*Ly/n=0.00000 M*diff/n=0.41256 K*f_normalized=0.0329119\nK=   15 n= 3 M*Lx/n=0.40280 M*Ly/n=0.00000 M*diff/n=0.70167 K*f_normalized=0.00914954\nK=   16 n= 4 M*Lx/n=0.40678 M*Ly/n=0.00000 M*diff/n=0.71472 K*f_normalized=0.0233998\nK=   63 n= 5 M*Lx/n=0.52321 M*Ly/n=0.00000 M*diff/n=1.00990 K*f_normalized=0.00417499\nK=  128 n= 7 M*Lx/n=0.53846 M*Ly/n=0.00000 M*diff/n=1.05632 K*f_normalized=0.0125194\nK=  512 n= 9 M*Lx/n=0.56126 M*Ly/n=0.00000 M*diff/n=1.11417 K*f_normalized=0.00965832\nK= 1024 n=10 M*Lx/n=0.56767 M*Ly/n=0.00000 M*diff/n=1.12914 K*f_normalized=0.00868051\nK= 4097 n=12 M*Lx/n=0.57623 M*Ly/n=0.00000 M*diff/n=1.14789 K*f_normalized=0.00722366\nK= 8192 n=13 M*Lx/n=0.57928 M*Ly/n=0.00000 M*diff/n=1.15427 K*f_normalized=0.00666923",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 278550,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 2. Check the two operator inequalities leading to S^(2K−1)(I−S). In the scalar example, the first projection contributes the squared-norm factor 1−s, and the remaining 2K−1 projections each contribute s.",
+    "Lemmas 5 and 6. Check that projecting each error onto the active plane supplies a factor u_i. This cancels the geometric sum 1/u_i and keeps both cumulative deviations bounded by 2L+H.",
+    "Lemmas 4 and 7. Check the use of disjoint time intervals in the lower bound for L_x. Each interval contributes at least 1/20 before errors, and disjointness ensures each common error norm is charged at most once.",
+    "Proposition 8 and Theorem 1. Check the positive endpoint term in the sum for s_K and the normalization by √n. The objective error is divided by n, leaving n/(25000 M²K) for every eligible K.",
+    "Lemmas 9 and 10 and Theorem 1. Check the sign of the cross term in the bound on ‖a_j‖² and the product-space estimate for two consecutive steps. The identity c²/4 = 3−2√2 then gives the stated exponent through the recurrence for J_k."
+  ],
+  "minor_referee_comments": [
+    "The four references appear bibliographically credible, and the introduction distinguishes the published numerical rate fit from the conjectured constant 1/2. I did not independently verify the version-specific theorem and figure locators."
+  ],
+  "id": "two-block-descent-sharp-asymptotic-constant",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-block-descent-sharp-asymptotic-constant/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

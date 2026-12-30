@@ -1,0 +1,44 @@
+# Verification & Adversarial Audit Dossier
+## `schatten-hlawka-sharp-defects`
+
+> **Verification Status**: Automated Dual-Model Cold Audit (`gpt-6.2-astra` + `gpt-6.3-astra`) + Host LaTeX Build + Cold Referee (`MINOR_REVISION`) — **Pending Final Human Mathematician Sign-Off**.
+> **Target Calibration**: **L3 (Journal of Functional Analysis)** · Backup: **L2 (Journal of Functional Analysis)** · Desk-Reject Risk: `UNKNOWN`
+
+---
+
+## 1. Main Theorem & Scope Integrity
+- **Scope Narrowed from Motivating Problem**: `YES`
+- **Proved Theorem**: For all sufficiently large real p, the sharp complex two-column Schatten–Hlawka constant is determined by an explicit strictly convex two-parameter minimization, with complete extremizer classification, an all-orders expansion and sharp quantitative rigidity. Prescribed norm proportions admit exactly two ordered minimizing unitary orbits whenever min_i w_i ≥ p^(-η) for some absolute η > 0, together with a two-variable value approximation of absolute C² error at most p^(-1/3). Writing ℓ = log p and s = Σ_i 1/w_i, uniform contact rigidity under s ≤ S_p holds precisely when S_p = o((ℓ/log ℓ)²) for first-order equality and S_p = o(ℓ²) for prescribed-weight minimizers. Both critical error profiles are explicit. In arbitrary dimensions, the proof establishes exponentially accurate scalar comparison, quantitative simultaneous contact rigidity and the sharp dimensional threshold for operator-norm diagonal approximation.
+
+## 2. Adversarial Stress-Test Record (What Tried to Break This Proof)
+### Independent Cold-Review Clearances
+- **[Cold Audit A (gpt-6.2-astra, Adversarial + Code)] Verdict: PASS**: The decisive step for Theorem A is (7.5). It puts every competitor at or below the model value inside the convex neighborhood, including sequences with vanishing triangle loss. Ambient stationarity then gives global optimality and the complete orbit classification. The moving-weight proof supplies a separate coverage argument in §19, and the matching constructions in §§15–16 establish necessity at both contact thresholds. The first threshold uses the absolute error |J_p/log p − Γ(w)| in (13.2). I rate the exact two-column theorem and its rigidity theory L3. The unrestricted leading asymptotic already appears in the November 30 manuscript. The cited Formalpedia dependency is marked Open in the pinned export, and I did not independently verify the later reported exact unrestricted bound.
+- **[Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)] Verdict: PASS**: The main mathematical claims pass the independent audit of the supplied text. I found no fatal error in the contact reduction, singular-frame construction, growing-ball convexity, ambient stationarity, expansion coefficients, stability spectrum, moving-weight curvature, critical profiles, or unrestricted overlap absorption. The passage from subpower sequences to an absolute power range is logically valid. Live literature confirms that [Eriksson](https://airr.science/papers/ARR-2026-5ECQ232XSV82B96S/ARR-2026-5ECQ232XSV82B96S-v1.pdf) supplies the relevant boundary constructions, [Esa](https://github.com/savarin/hlawka-schatten/blob/1c4524705be5983e93fd4c519f6e1e536a54a282/README.md) establishes the diagonal theory, and the [November 30 manuscript](https://github.com/FlareZ123/sniper/blob/0686b06e01158b80ae802a36ef6a7b3d1fe1cac0/problems/schatten-hlawka/im-results/sharp-unrestricted-asymptotic-agent18.md) already states the unrestricted leading coefficient. I found no matching prior determination of the sharp complex two-column constant, its complete extremizer classification, or the prescribed-weight transition laws. These constitute a plausible L4 contribution. The verdict applies to the main results and available proof text, with the missing Appendix N ending and formal dependency status expressly unverified.
+
+## 4. Reproducible Computational Verification
+All verification scripts are bundled in `./verify/` and were executed by the host in isolation:
+
+| Script | Command | Exit | Key Output |
+|---|---|---:|---|
+| `audit_a_check.py` | `python3 verify/audit_a_check.py` | `0` | `cycle phase 0, k=0: constant-term error 8.64e-7 / cycle phase 0, k=0.125: constant-term error 8.74e-7 / cycle phase 0, k=1: constant-term er` |
+| `check_consolidation.py` | `python3 verify/check_consolidation.py` | `0` | `401206 bytes, 255 tags, 47 lossless sections verified / 44520 bytes, 13 tags, 4 lossless sections verified / 2001 three-point minima and ine` |
+| `check_contact_costs.py` | `python3 verify/check_contact_costs.py` | `0` | `p=10^10+0.5, 24 trials, pL in [0.0434294, 4.79853], max profile residual 1.41134e-7 / p=10^20+0.5, 24 trials, pL in [0.0217147, 6.78614], ma` |
+| `check_extremizers.py` | `python3 verify/check_extremizers.py` | `0` | `p=512.5, 2 rows, 8 null, 16 positive, least positive 7.50936e-05 / p=512.5, 3 rows, 12 null, 24 positive, least positive 7.50936e-05 / p=512` |
+| `check_main.py` | `python3 verify/check_main.py` | `0` | `scaled numerator [3887108556627690720812614600, 3887108556627690720812614618] denominator [3268707359891430429833106999, 3268707359891430429` |
+| `check_moving_weights.py` | `python3 verify/check_moving_weights.py` | `0` | `(5, 3, 2) value, first and second difference errors 8.27629e-23 3.06492e-23 9.24814e-23 / (120, 12, 1) value, first and second difference er` |
+| `check_normalized_spectrum.py` | `python3 verify/check_normalized_spectrum.py` | `0` | `p = 1000000000.5 normalized low spectrum ['3.081470748', '3.081470748', '5.882605542', '5.882605542', '12.20410209', '12.20410209'] next 1.4` |
+| `check_singular_coordinates.py` | `python3 verify/check_singular_coordinates.py` | `0` | `600 rectangular scalar, polar and rank-one loss decompositions passed / 16 prescribed-loss tests passed, including pL tending to zero and in` |
+| `top_audit_a.py` | `python3 verify/top_audit_a.py` | `0` | `225 weak-line checks of (U4.1) and (N.6) passed / p=12  measured cyclic ratio minus P* = 1.931622E-11 / p=23.5  measured cyclic ratio minus ` |
+
+## 5. Manuscript Build & Cold Referee Summary
+- **LaTeX Build**: `pdflatex + bibtex` passed (`main.pdf`: `689,783` bytes, `0` undefined citations, `0` undefined references, `1` severe overfull boxes).
+- **Cold Referee (`gpt-6.2-astra`)**: **`MINOR_REVISION`** — The large-p classification of all complex two-column maximizers, including their common two-dimensional range in arbitrary row dimension, merits JFA consideration. The prescribed-weight theorem and the sharp local stability coefficient give the classification further mathematical substance. I found no counterexample or fatal gap in the main reduction. The manuscript appropriately describes the stronger unrestricted cyclic result as reported and identifies the earlier scalar asymptotics. I have not independently verified the external 2026 records. The tone is scholarly, and the AI declaration explicitly covers assistance with derivations, exposition and reference checking and assigns responsibility to the author. A title mentioning large p and two columns would better convey the scope of exact sharpness. The build has no unresolved citations or references and one severe overfull box to repair.
+
+## 6. 20-Minute Human Expert Reading Map
+1. The decisive step in Theorem A is the passage from a stationary three-phase model to a global optimum. The fixed-subspace argument supplies stationarity in every matrix entry. Coverage of every competitor of comparable value by the frame coordinates, followed by strict convexity on the covering ball, supplies global minimality. The scalar Hessian alone would establish only optimality within the model.
+2. The estimates near L=0 address a genuine compactness problem. The lower bound on the smaller singular mass controls |log L| before the proof discards the secondary singular values of the sums. The Gram determinant bound establishes positive triangle area before the circumcenter enters the coordinates. Both steps are important to the uniformity claim.
+3. Clarify the zero endpoint in Theorem D. With S_p=9 and ε_p=0, the only weights are equal, and j_p(1/3,1/3,1/3)−log p tends to 2−log(3/2)>0. Thus no triple satisfies J_p=ℓΓ there for large p. The stated zero limit is valid under the empty-supremum convention. The exact-equality construction establishes attainability for positive limiting scale.
+4. Preserve the distinction between the two unrestricted error estimates. The explicit cyclic witness gives the much finer equivalent for R_cyc−P_*. The four-test argument gives an exponential upper bound for C_p−P_*. The finer equivalent for the unrestricted optimum does not follow from that bound.
+
+---
+_AI Assistance Transparency: This manuscript and verification dossier were developed with OpenAI Codex (`gpt-6.3-astra` / `gpt-6.2-astra`) under an isolated dual-model cold-audit pipeline. All artifacts are published openly for independent community inspection._

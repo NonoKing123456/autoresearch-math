@@ -1,0 +1,99 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:37Z",
+  "project_id": "pal-hausdorff-second-order-stability",
+  "title": "Sharp second-order Hausdorff stability for Pál's inequality in the plane",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a planar convex body K of minimum width 1, define α(K)=min_E d_H(K,E), where E ranges over equilateral triangles of altitude 1. Set F(ε)=inf{area(K)−1/√3 : w(K)=1, α(K)=ε}. Determine the sharp two-term asymptotic expansion of F as ε↓0. Specifically, prove or disprove F(ε)=2ε/(3√3)+64ε²/(9√3)+o(ε²).",
+    "final_statement": "For planar convex bodies of minimum width one, F(ε) = 2ε/(3√3) + 64ε²/(9√3) + o(ε²) as ε ↓ 0. Both coefficients are sharp, and every sufficiently small positive ε is feasible.",
+    "open_gap": "",
+    "scope_diff_summary": "The stated theorem answers the original problem exactly, retaining all planar convex bodies, minimum width one, optimization over rigid motions, and the prescribed-distance constraint. It establishes both requested coefficients and adds small-distance feasibility. The distinction between local asymptotics and the optimal global stability constant is explicit and appropriate. The supplied proof excerpt ends during Lemma 2, and workspace policy prevented access to the complete file. This verdict assesses scope, apparent novelty and publication potential, without certifying the entire proof."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Discrete & Computational Geometry",
+    "backup_level": "L2",
+    "backup_venue": "Proceedings of the American Mathematical Society",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh literature searches found no prior determination of either sharp coefficient. [Lucardesi and Zucco (2025)](https://doi.org/10.1007/s12220-025-01931-7) establish the sharp linear exponent with a nonoptimal constant. [Fodor and Sagmeister (2026)](https://arxiv.org/abs/2606.02882) establish optimal stability orders for ball convex bodies. Neither supplies the proposed expansion. Five independently retrieved journal benchmarks support the calibration. In Discrete & Computational Geometry, [Stability of Simplex Slicing](https://doi.org/10.1007/s00454-025-00758-x) has substantially greater dimensional breadth, while the present theorem offers finer asymptotic precision. [A Stability Version of the Jones Opaque Set Inequality](https://doi.org/10.1007/s00454-026-00835-9) is a particularly close precedent for a focused planar stability result. [Averkov and Soprunov's Bézout-type inequality for zonoids](https://doi.org/10.1007/s00454-025-00745-2) offers broader methodological connections, whereas this manuscript determines genuinely new extremal quantities. In Proceedings of the American Mathematical Society, [Planar radial mean bodies are convex](https://doi.org/10.1090/proc/17444) demonstrates the viability of a self-contained planar convexity theorem, and [A note on the convex body isoperimetric conjecture in the plane](https://doi.org/10.1090/proc/16555) provides a close precedent for local extremal analysis. The sharp leading coefficient, quadratic correction and matching construction justify a realistic L3 submission. The restricted dimensional scope and uncertain applicability of the method elsewhere limit the case for L4. The AMS backup is appropriate if the manuscript fits its short-paper format."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T13:21:44Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:25:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:28:52Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both sharp coefficients and feasibility for every sufficiently small positive ε. The cap estimate applies to every choice of deepest point, including a flat bottom. Taking the lower limit at fixed tilt before sending the tilt to one is valid. For the matching kites, inequalities (19)–(20) force every minimizing rotation to have angle O(t²), so optimizing over rigid motions preserves the quadratic coefficient. Continuity then realizes each prescribed distance without requiring monotonicity. The new verify/audit_a_check.py passed 24,321 exact cap configurations, including 1,457 positive-gain equality cases. Its high-precision kite calculation recovered the normalized coefficient 64/9. Both supplied verification scripts also passed when rerun."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes both sharp coefficients and feasibility for every sufficiently small positive distance. The concentration argument, tilted-width cap estimate, second-order Hausdorff comparison, and optimization over rigid motions all check out. The sequential lower-bound argument correctly handles asymptotic uniformity and passage to the infimum. Independent literature searches found no prior proof or routine corollary yielding this expansion. The sharp local coefficient and quadratic correction constitute a substantial novel contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality, J. Geom. Anal. 35, article 102 (2025). Theorem 1.2 and Remark 1.4 give 1/(25√5) as a nonoptimal Hausdorff coefficient. Section 6 proves sharpness of the exponent. https://doi.org/10.1007/s12220-025-01931-7",
+    "Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026). Theorem 1.2 and Section 5 establish the optimal Hausdorff stability order for r-ball convex bodies. https://arxiv.org/abs/2606.02882",
+    "[Lucardesi and Zucco, Three Quantitative Versions of the Pál Inequality (2025)](https://doi.org/10.1007/s12220-025-01931-7). Theorem 1.2 and Remark 1.4 establish linear stability with an explicitly nonoptimal constant. Section 6 establishes exponent sharpness.",
+    "[Fodor and Sagmeister, Optimal stability of Pál's isominwidth inequality for ball convex bodies in planes of constant curvature (2026)](https://arxiv.org/abs/2606.02882). Theorem 1.2 establishes optimal stability order without determining the claimed sharp coefficients.",
+    "[Ftouhi, Lucardesi and Saracco, A reverse isoperimetric inequality for the Cheeger constant under width constraint](https://arxiv.org/abs/2504.18848). Theorem 3.4 concerns a different deficit and invokes the earlier quantitative Pál inequality."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "24321 exact cap configurations passed; 1457 positive-gain equalities.\nz=1e-02: aligned normalized coefficient 7.1332555068512483987686\nz=1e-04: aligned normalized coefficient 7.1113296597441506933815\nz=1e-08: aligned normalized coefficient 7.1111111329629632641975\nz=1e-16: aligned normalized coefficient 7.1111111111111113296296\nz=1e-24: aligned normalized coefficient 7.1111111111111111111111\nz=1e-32: aligned normalized coefficient 7.1111111111111111111111",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Normal cone projection checks passed.\n5000 caps passed, including flat bottoms and endpoint limits.\n t        (D-t/3)/t^2    (rho-t/2)/t^2    (D-2rho/3)/rho^2\n 0.0200      1.6480136      -0.1744759        7.1568708\n 0.0100      1.6574634      -0.1700972        7.1318884\n 0.0050      1.6620970      -0.1683175        7.1211868\n 0.0020      1.6648466      -0.1674371        7.1154132\n 0.0010      1.6657579      -0.1670082        7.1131379\n 0.0005      1.6662126      -0.1667861        7.1119857\n 0.0002      1.6664851      -0.1666989        7.1114193\n 0.0001      1.6665759      -0.1666937        7.1112941",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 252522,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Proposition 2. Check the optimization over rigid motions. The bottom-vertex inequality first gives d′≥t/2−O(t²). Substitution into the two base-corner inequalities then forces θ=O(t²), making H sin θ negligible at quadratic order.",
+    "Lemma 3. Check equality in the support-function estimate for each sign of the support error. Every positive B_i requires the same limiting direction to lie in {n_i,−n_i}. These pairs are disjoint, forcing exactly one cap depth to be asymptotic to 2ε.",
+    "Lemma 4. Check that the determinant places each added triangle outside the original cap triangle and that their interiors are disjoint. The order of the argument matters. Using r=1/3 first proves p=o(1), which then permits every fixed r<1 in the estimate for s+e.",
+    "Lemma 6. Check both Hausdorff inclusions. The two outer-polygon vertices at height −t project inside the comparison base. In the reverse direction, the depth t²/3+o(t²) at each comparison base vertex gives distance at most d−t²/3+o(t²)=R+o(t²).",
+    "Corollary 5 and Theorem 1. Along a sequence within o(ε²) of the infimum, the kite upper bound permits application of Lemma 3. Subtracting two thirds of the Lemma 6 distance bound from the Corollary 5 area bound gives D−2ε/3≥(16/9)t²+o(t²). Using t∼2ε and dividing by √3 gives the claimed quadratic coefficient."
+  ],
+  "minor_referee_comments": [
+    "Supply the remainder of Lemma 6 and the closing proof of Theorem 1 for sign-off. The decisive reverse-inclusion calculation is that the segment from the deepest point to the base endpoint of sign σ has depth t(x−a−σh)/(x(1−σp)) at the corresponding comparison vertex. Since x−a=at/3+o(t), h=o(t), and p=o(1), this depth is t²/3+o(t²), as required.",
+    "Move the Fodor–Sagmeister preprint into refs.bib for consistency. The Pál and Lucardesi–Zucco citations have matching bibliography entries. I could not independently verify the preprint identifier and theorem attribution."
+  ],
+  "id": "pal-hausdorff-second-order-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/pal-hausdorff-second-order-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

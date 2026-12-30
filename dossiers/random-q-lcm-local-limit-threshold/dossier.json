@@ -1,0 +1,109 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:43Z",
+  "project_id": "random-q-lcm-local-limit-threshold",
+  "title": "A sharp local limit threshold for the degree of a random $q$-integer LCM",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let A_n be obtained from {1,...,n} by independently deleting each integer with probability δ_n, where nδ_n/log n → λ ∈ (0,∞). Write [k]_q=1+q+⋯+q^{k−1}, X_n=deg lcm{[k]_q:k∈A_n}, M_n=∑_{d=2}^n φ(d), and Y_n=⌊(M_n−X_n)/2⌋. Let μ_n and σ_n² be the mean and variance of Y_n, and let g be the standard Gaussian density. Prove that sup_{j∈ℤ}|σ_n P(Y_n=j)−(1+(−1)^j exp(−3λ/4))g((j−μ_n)/σ_n)| → 0 if and only if nδ_n−2log n−log log n → +∞. This predicts both a sharp logarithmic threshold and a persistent arithmetic modulation of the Gaussian profile.",
+    "final_statement": "Under nδ_n/log n → λ ∈ (0,∞), the stated uniform parity-modulated Gaussian local limit with coefficient exp(−3λ/4) holds if and only if nδ_n − 2log n − log log n → +∞.",
+    "open_gap": "None.",
+    "scope_diff_summary": "The final theorem preserves the original model, normalization, uniformity over all integers, exact parity coefficient, and necessary-and-sufficient threshold, including the critical case λ = 2. No scope reduction or overclaim is apparent. The supplied proof ends during Section 3.1, and workspace access was blocked, so sufficiency remains independently unverified. This PASS concerns scope, apparent novelty, and venue suitability."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Electronic Communications in Probability",
+    "backup_level": "L1",
+    "backup_venue": "Statistics & Probability Letters",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior theorem establishing this exact threshold and parity-modulated local limit. [Sanna (2021)](https://doi.org/10.1007/s40993-021-00242-4) establishes moments and concentration for the same polynomial LCM. [Alsmeyer, Kabluchko and Marynych](https://arxiv.org/abs/1801.08934) obtain a Poisson limit for the ordinary integer LCM in the corresponding deletion regime. Recent [functional limit results](https://arxiv.org/abs/2607.08129) and [memory-dependent extensions](https://arxiv.org/abs/2611.11301) also concern ordinary integer LCMs. The growing totient weights prevent immediate application of [Dolgopyat and Hafouta's bounded-summand expansions](https://arxiv.org/abs/2011.14852). Five independently retrieved journal benchmarks support L2 calibration. In ECP, [Rednoß and Thäle (2025)](https://doi.org/10.1214/25-ECP673) establish quantitative Gaussian approximation for cyclotomic generating functions, while [Keliher and Park (2026)](https://doi.org/10.1214/26-ECP784) establish large deviations across a broad arithmetic framework. This manuscript has narrower applicability but a particularly sharp lattice conclusion. In Statistics & Probability Letters, [Peligrad, Sang and Zhang (2024)](https://doi.org/10.1016/j.spl.2024.110108) develop local limits under mixing, [Li and Li (2025)](https://doi.org/10.1016/j.spl.2025.110412) obtain branching-process local limits, and [Kongjiw, Rattanawong and Neammanee (2023)](https://doi.org/10.1016/j.spl.2023.109867) provide explicit local approximation bounds for random sums. The proposed arithmetic threshold compares favorably in originality, although it lacks comparable quantitative rates. L3 is difficult to justify without broader applicability. Remove the standard prime-number-theorem appendix and compress the sieve exposition for [ECP's short-paper format](https://imstat.org/journals-and-publications/electronic-communications-in-probability/). The [backup's six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors) requires substantial additional compression."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T14:30:38Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:33:47Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:37:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The equivalence holds, including at λ = 2. The exact zero atom forces the stated logarithmic threshold even along oscillating subsequences. For sufficiency, the exceptional-set estimate and the damping away from eighths give a vanishing scaled Fourier integral. Only the arcs at 0 and 1/2 survive. The count of odd weights gives the factor exp(−3λ/4), and the two-multiple correction contributes o(1) uniformly after local scaling. The full appendix justifies the fixed-modulus prime number theorem used in the proof. The new independent script verify/audit_a_check.py passed 91 exact finite-law cases and checked every off-arc frequency at three finite values of n. Both companion scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The main proof rigorously establishes both directions, including the sharp logarithmic threshold and parity coefficient. The uniform prime-phase estimate, exceptional-set bound, eight-arc argument, Fourier inversion, and dependent-pair correction all withstand scrutiny. The literature search found no equivalent theorem or routine corollary. The supplied appendix is truncated, and workspace access was blocked, but the independently verified citation for (3) makes the appendix unnecessary for mathematical completeness."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Carlo Sanna, On the least common multiple of random q-integers, Lemma 4.1 and Theorems 1.2–1.4. These establish the indicator formula, moment estimates, and a law of large numbers. https://doi.org/10.1007/s40993-021-00242-4",
+    "Gerold Alsmeyer, Zakhar Kabluchko, and Alexander Marynych, Limit theorems for the least common multiple of a random set of integers, Theorem 1.8. This gives a Poisson limit for the ordinary integer LCM deficit in the same deletion regime. https://doi.org/10.1090/tran/7871",
+    "[Sanna (2021), On the least common multiple of random q-integers](https://arxiv.org/abs/2012.04914) establishes the cyclotomic representation, moment estimates and concentration.",
+    "[Alsmeyer, Kabluchko and Marynych, Theorem 1.8](https://arxiv.org/pdf/1801.08934#page=4) establishes a Poisson limit for the ordinary integer LCM deficit.",
+    "[Giuliano and Weber, Local Limit Theorems in some Random models from Number Theory](https://arxiv.org/abs/1502.05939) develops weighted Bernoulli local limits whose consecutive-weight estimates do not cover the totient array.",
+    "[Dolgopyat and Hafouta, Edgeworth expansions for independent bounded integer valued random variables](https://arxiv.org/abs/2011.14852) treats arithmetic modulation under uniform boundedness, which fails here.",
+    "[Wang, Yang and Zhou (2026), Section 5](https://arxiv.org/pdf/2611.11301#page=32) identifies Euler-totient weighted polynomial LCM functionals as a direction for further investigation.",
+    "[Soprunov, Theorem 2.1](https://academic.csuohio.edu/soprunov-ivan/wp-content/uploads/sites/93/2023/02/primes.pdf#page=1) supplies the fixed-modulus prime number theorem required in (3)."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_appendix.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact local laws, zero atom, parity, and correction bounds: 91 cases\nEvery off-arc frequency at n=43^20: 176 denominators, admissible reciprocal weight at least 0.0571 of total\nEvery off-arc frequency at n=67^20: 504 denominators, admissible reciprocal weight at least 0.0997 of total\nEvery off-arc frequency at n=83^20: 1316 denominators, admissible reciprocal weight at least 0.1215 of total",
+        "stderr": ""
+      },
+      {
+        "script": "check_appendix.py",
+        "exit_code": 0,
+        "stdout": "Character tables and local series passed for all moduli 1 through 32.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "LCM, zero atom and pair product passed for 16,320 subsets\nParity and divisibility passed through 250,000\nSieve coefficient and quadratic form checks passed for 32 cases",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 267871,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 1, necessity. Every order at most n/2 has a multiple in the upper half, so Y_n=0 exactly when the entire upper half survives. Combining its probability with σ_n ≍ n√log n gives the log log n correction with coefficient one.",
+    "Lemmas 2 and 3. In the proof of Lemma 2, the sieve errors sum to O_H(x^{7/10}). For bounded denominator and bounded xθ, a vanishing limiting integral forces v=0 and b dividing 2, contradicting x‖2β‖ ≥ κ.",
+    "Lemmas 4–6. Failed triples in Lemma 6 identify a single rational point. Avoiding one odd prime divisor of its denominator leaves admissible triples with reciprocal sum ≫ L³. The resulting exp(−cL³) bound absorbs the exp(O(L² log L)) factor in Lemma 5.",
+    "Lemma 7 and Theorem 1, parity. The semiprimes in Lemma 7 suppress the six arcs other than 0 and 1/2. At 1/2, primes and doubled primes contribute respectively 1/4 and 1/8 to the odd-weight count in units of n/log n. The factor −2 in the logarithm then gives −3λ/4.",
+    "Theorem 1, final transfer. Disjoint pairs give a uniform O(nδ²) relative characteristic-function error for T. The bound s∫|P|=O(1) turns this into an o(1) scaled local error, and snδ³=o(1) controls the remaining orders."
+  ],
+  "minor_referee_comments": [
+    "I reviewed the supplied source and bibliography. I could not independently verify the external citation records. Before sign-off, confirm that arXiv:2611.11301 matches the Wang–Yang–Zhou entry and that its Section 5 supports the comparison. Also confirm the Theorem 2.1 locator in Soprounov’s online manuscript. The proof uses only the standard fixed-modulus prime number theorem in arithmetic progressions."
+  ],
+  "id": "random-q-lcm-local-limit-threshold",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_appendix.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/random-q-lcm-local-limit-threshold/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

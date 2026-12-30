@@ -1,0 +1,100 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:49Z",
+  "project_id": "dynamical-percolation-optimal-bias",
+  "title": "Optimal bias for random walk on high-density dynamical percolation",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix d≥2 and k=2d−2. On Z^d, independently refresh each bond at rate μ to a Bernoulli(p) state, starting in equilibrium. A rate-one walker attempts nearest-neighbor jumps with weights e^λ, e^(−λ), and 1 in the forward, backward, and each transverse direction, respectively, moving only across open bonds. Write v(λ) for its limiting longitudinal speed. Set p=1−ε² and μ=c√(p(1−p)). Prove that for each fixed c>0 and all sufficiently small ε, v is strictly increasing on [0,∞) when c≥1, whereas for 0<c<1 it is strictly increasing up to a unique maximizer λ* and strictly decreasing thereafter, with λ*=log(k/((1−c)ε))+o(1) as ε→0. Target journal: Stochastic Processes and their Applications.",
+    "final_statement": "For every fixed d≥2 and c>0, with p=1−ε² and μ=c√(p(1−p)), the asserted global classification holds for all sufficiently small ε. For c≥1 the speed is strictly increasing. For 0<c<1 it increases strictly to a unique maximizer and decreases strictly thereafter, with λ*=log(k/((1−c)ε))+o(1) and v(λ*)=1−(2−c)ε+o(ε).",
+    "open_gap": "None for the original problem.",
+    "scope_diff_summary": "The final theorem retains every original quantifier, both monotonicity regimes, the critical case c=1, uniqueness of the maximizer and its location asymptotics. It additionally establishes the maximum-speed asymptotic. The manuscript appropriately limits its contribution to fixed c and sufficiently small ε. It does not claim to resolve the general monotonicity question for arbitrary p and μ."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Transactions of the American Mathematical Society",
+    "backup_level": "L1",
+    "backup_venue": "Statistics & Probability Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior theorem establishing this global classification. [Andres–Gantert–Schmid–Sousi (2024)](https://doi.org/10.1214/23-AOP1679) establish eventual monotonicity off the critical curve and global monotonicity under separate parameter restrictions. [Olzhabayev–Schmid (2025)](https://arxiv.org/abs/2502.08568) establish eventual critical-curve monotonicity. [Couillard (2025)](https://arxiv.org/abs/2508.13664) extends large-bias analysis to dynamical conductances. None supplies the required simultaneous high-density, slow-refresh, uniform-bias estimates. The new uniform C² approximation and resulting uniqueness theorem constitute substantive advances. Five published venue benchmarks support calibration. In Transactions, [Groathouse–Janjigian–Rassoul-Agha (2025)](https://doi.org/10.1090/tran/9452) develops substantially broader random-potential machinery, [Balister et al. (2025)](https://doi.org/10.1090/tran/9403) resolves a difficult enumeration asymptotic through integrated walks, and [Cygan et al. (2024)](https://doi.org/10.1090/tran/9238) develops multidimensional iterated-logarithm laws and a reusable zero–one principle. The submitted result is more specialized than these L3 benchmarks, making Transactions an ambitious submission. In Statistics & Probability Letters, [Betz–Meiners–Tomic (2023)](https://doi.org/10.1016/j.spl.2022.109765) derives a one-dimensional trapped-walk speed formula, while [Sharipov (2026)](https://doi.org/10.1016/j.spl.2025.110521) extends a random-scenery strong law. The proposed global classification exceeds both in technical scope, although the backup requires substantial compression under its [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors). Stochastic Processes and their Applications remains a natural subject-matter target but is absent from the supplied frozen ladder. The supplied proof excerpt ends during Lemma 3, and workspace policy prevented inspection of the complete file. This PASS concerns scope, apparent novelty and publishability, with full proof certification outstanding."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:22:45Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:24:57Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:30:23Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the global classification for every fixed d ≥ 2 and c > 0. The forgetting bound holds conditional on each direction string, which justifies differentiating the finite-history approximation twice. The single-closure estimate is uniform on the complex disks used for the Cauchy bounds, including at y = 0. At c = 1, the exact identity F′(0) = 0 and positive curvature on [0,2] settle the sign arbitrarily close to infinite bias. For c < 1, the unique zero of F′ converges to 1 − c, giving both claimed asymptotics. The new verify/audit_a_check.py passed 1,584 terminal coupling checks and 2,392 physical-environment parameter and direction cases. verify/check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed theorem. The history-forgetting coupling, differentiated truncation, single-closed-proposal approximation, complex derivative bounds, and exact endpoint cancellation all withstand scrutiny. The estimates are uniform over their stated ranges, including the critical case c=1. The global classification, uniqueness of the maximizer, and asymptotics of its location and height constitute a substantive advance over the prior results located in the literature search."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Andres, Gantert, Schmid and Sousi. Theorems 1.2–1.3, Propositions 4.1 and 5.2, and Question 1.7 match the manuscript’s account. Proposition 5.2 fixes μ before taking p close to one. https://doi.org/10.1214/23-AOP1679",
+    "Olzhabayev and Schmid. Theorems 1.3–1.4 establish the critical-curve expansion and strict increase above a bias threshold depending on p and d. https://arxiv.org/abs/2502.08568",
+    "Couillard. Theorem 33 gives eventual monotonicity for normalized walks among dynamical conductances when the leading coefficient is nonzero. Its conclusion covers only sufficiently large bias. https://arxiv.org/abs/2508.13664",
+    "[Andres, Gantert, Schmid and Sousi (2024), Biased random walk on dynamical percolation](https://arxiv.org/pdf/2301.05208), Theorems 1.2–1.3, Propositions 4.1 and 5.2, and Question 1.7. Establishes eventual monotonicity away from criticality and global monotonicity at sufficiently high density for fixed refresh rate. Its parameter-dependent estimates do not establish the proposed joint scaling result.",
+    "[Olzhabayev and Schmid (2025, revised 2026), Biased random walk on the critical curve of dynamical percolation](https://arxiv.org/pdf/2502.08568), Theorems 1.3–1.4. Establishes a second-order expansion and eventual strict increase on the critical curve. The estimates depend on p and d and do not give the claimed global classification.",
+    "[Couillard (2025), The speed of biased random walks among dynamical random conductances](https://arxiv.org/pdf/2508.13664), Theorem 33 and concluding open questions. Generalizes eventual monotonicity criteria to dynamical conductances while leaving the corresponding global monotonicity question open."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Good-block coupling passed at 1584 terminal transitions.\nPhysical environment operator passed for 2392 parameter/word cases.\nSigned losses, reflection, endpoint slope, score bound, and complex remainder passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Single-zero identity passed for 1225 histories.\nEndpoint recurrence passed through n=7, mu=3/20, V'(0)/k=243/250.\nEndpoint recurrence passed through n=7, mu=3/10, V'(0)/k=0.\nEndpoint recurrence passed through n=7, mu=3/5, V'(0)/k=-243/490.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 262370,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. Follow one good block with the directions fixed. The first H steps remove every pre-block entry on the stated lifetime event. In the next H steps both walks move identically, and each unmatched open entry disappears on deletion or becomes matched on query.",
+    "Lemma 2.2. Check that the coupling error holds for every direction string before differentiating its weight. This gives the summable dyadic bounds through two derivatives even at x=0. For the almost sure limit, the O(M^{3/2}) variance bound gives summable deviation probabilities along M=ℓ⁴.",
+    "Lemma 4.1. Trace the first transverse move after a failed forward attempt on a string with no backward or consecutive transverse attempts. The next forward move escapes the closed bond’s level. The exceptional strings and multiple zero proposals cost O(n²qs²+n²q²), small enough after two Cauchy derivatives.",
+    "Proposition 1.2. Compare Section 5 with an independent endpoint check. For forward-only attempts the limiting failure probability is h=q/(1−pr), where r=1/(1+μ). Inserting one transverse attempt gives V′(0)/k=−(1−h)+prh(1−rq)/(1−pr), which simplifies to p(pq−μ²)/(μ+q)².",
+    "Theorem 1.1. Check the derivative sign on all three ranges. Strict convexity on [0,2] resolves the zero endpoint derivative at c=1 and gives a single crossing for c<1. Positivity on [2,L¹²] and the outer estimate exclude further extrema. At the crossing, y tends to 1−c and the limiting loss is f_c(1−c)=2−c."
+  ],
+  "minor_referee_comments": [
+    "Before sign-off, inspect the closing pages of the compiled PDF and confirm that the AI-assistance statement accurately describes the assistance used and the verification performed by the human authors.",
+    "The bibliography supplies a DOI for AGSS and versioned arXiv identifiers for both preprints. I found no internal citation inconsistency. The external records and theorem numbers were not independently verified, particularly Theorem 33 in Couillard and Theorems 1.3–1.4 in Olzhabayev–Schmid."
+  ],
+  "id": "dynamical-percolation-optimal-bias",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/dynamical-percolation-optimal-bias/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

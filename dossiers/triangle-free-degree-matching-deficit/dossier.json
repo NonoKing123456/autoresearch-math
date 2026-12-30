@@ -1,0 +1,99 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:39Z",
+  "project_id": "triangle-free-degree-matching-deficit",
+  "title": "Degree deficits and extremal triangle-free graphs with bounded matching number",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let F(d,m) be the maximum number of edges in a finite simple triangle-free graph with maximum degree at most d and matching number at most m. Set Z(d)=⌊5d/4⌋ for even d and Z(d)=⌊5(d+1)/4⌋ for odd d. Prove that for every sufficiently large integer d and every integer d<m<Z(d), one has F(d,m)=dm+m−d+1. This would settle the large-degree regime of Ahanjideh–Ekim–Yıldız Conjecture 6.1 and, through their component-packing reduction, determine F(d,m) for arbitrary m and sufficiently large d.",
+    "final_statement": "For every integer d ≥ 10¹² and every integer d < m < Z(d), F(d,m) = dm + m − d + 1. More generally, writing m = kZ(d) + r with 0 ≤ r < Z(d), we prove F(d,m) = dm + k⌊d/2⌋ + max(0,r−d+1). The sharp even-degree vertex-deletion stability theorem is also proved.",
+    "open_gap": "None for the original sufficiently-large-degree problem. The explicit threshold 10¹² has not been optimized.",
+    "scope_diff_summary": "The explicit threshold d ≥ 10¹² satisfies the original sufficiently-large-degree quantifier. Both parities and the entire requested interval are covered. The arbitrary-m formula and even-degree deletion theorem extend the original objective. Fresh searches found no prior proof of the complete large-degree formula. [Ahanjideh–Ekim–Yıldız](https://arxiv.org/pdf/2207.02271) conjectured it, and [Banak–Ekim–Taşkın](https://arxiv.org/pdf/2304.01729) supplied the construction and computational cases. A [recent formal proof of Conjecture 6.5](https://www.trureturing.org/research/ahanjideh-ekim-yildiz-2022-z-of-d-conjecture-6-5/) overlaps the odd-degree threshold argument and merits citation. The supplied proof ends during §5.3, and workspace policy blocked retrieval of the complete note. This PASS concerns scope and apparent novelty, with full mathematical certification outstanding."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "European Journal of Combinatorics",
+    "backup_level": "L2",
+    "backup_venue": "Electronic Journal of Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Five verified benchmarks support L2. European Journal of Combinatorics published [Chakraborti–Chen (2024)](https://doi.org/10.1016/j.ejc.2024.103955), which obtains broader extremal classifications, [Fang–Zhu–Chen (2025)](https://doi.org/10.1016/j.ejc.2025.104137), which similarly resolves exact forbidden-subgraph problems for sufficiently large parameters, and [On hypergraph Turán problems with bounded matching number (2025)](https://doi.org/10.1016/j.ejc.2025.104155), a close methodological benchmark. Electronic Journal of Combinatorics published [Ma–Hou–Yin (2026)](https://doi.org/10.37236/13563), obtaining exact clique and star counts under matching restrictions, and [Wang–Wang–Yang (2026)](https://doi.org/10.37236/14444), combining an exact matching-constrained extremal result with a two-colored Mantel theorem and uniqueness. The present uniform formula and deletion stability are competitive at L2. The specialized deficit analysis, enormous threshold and reliance on an existing packing framework make L3 ambitions difficult to justify without broader structural consequences."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:44:21Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:01:19Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the formula for every integer d ≥ 10¹² and m ≥ 0. The deficit argument covers every parity and boundary case. In particular, both exceptional configurations at h = 1 or 3 force D ≥ B, including equality, which suffices to contradict D < B. The matching reduction and packing argument cover arbitrary m, and the blow-up at d = 4j, m = 5j − 1 proves sharpness of the uniform even-degree deletion threshold. Both scripts passed. The new independent script verify/audit_a_check.py certified 19 numerical margins uniformly for d ≥ 10¹², checked the matching reduction on all 33,868 labeled graphs through six vertices, and verified 314,729 small and 15,000 large five-class instances using cut bounds."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. The deficit estimates, five-class reduction, exceptional configurations, integer inequalities, constructions, matching reduction and packing argument all check out uniformly for d ≥ 10¹². The deletion threshold is sharp as a uniform statement. Live literature searches found no prior proof of the claimed large-degree formula or deletion theorem. A related result establishes the odd-degree value of Z(d), but the substantially stronger deficit bounds remain a genuine contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Ahanjideh, Ekim and Yıldız state the intermediate formula as Conjecture 6.1 and the arbitrary-m formula as Conjecture 6.4. https://arxiv.org/pdf/2207.02271",
+    "Banak, Ekim and Taşkın give the intermediate construction on pp. 12–13. Proposition 4.1 verifies its edge count and states extremality conditionally. https://arxiv.org/pdf/2304.01729",
+    "The separate formal result reported for Conjecture 6.5 concerns the odd-degree value of Z(d). https://www.trureturing.org/research/ahanjideh-ekim-yildiz-2022-z-of-d-conjecture-6-5/",
+    "[Ahanjideh, Ekim and Yıldız, Maximum size of a triangle-free graph with bounded maximum degree and matching number](https://arxiv.org/pdf/2207.02271), especially Conjectures 6.1, 6.4 and 6.5.",
+    "[Banak, Ekim and Taşkın, Constructing extremal triangle-free graphs using integer programming](https://arxiv.org/pdf/2304.01729), pp. 12–13, gives the intermediate construction and computational results through d = 10.",
+    "[Trureturing, The extremal matching number of almost regular triangle-free graphs](https://www.trureturing.org/research/ahanjideh-ekim-yildiz-2022-z-of-d-conjecture-6-5/), reports a formal proof of Conjecture 6.5 using related five-class missing-edge inequalities. Its scope is restricted to almost regular factor-critical graphs.",
+    "[Nistal, The minimum number of triangles in regular graphs of odd order below half density](https://aixiv.online/pdf/2612.04108), studies related vertex-deletion stability under exact regularity."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Uniform square-root margin certificates: 19\nMatching reductions on labeled graphs: 33868\nSmall five-class cut certificates: 314729\nLarge five-class cut certificates: 15000",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Graph constructions passed for d = 12..100\nPacking DP passed for d = 12..400 through 5Z\nClass-size vectors checked: 65505\nSingle-vertex cases checked: 605000",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 229785,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 1 and Corollary 4. In the endpoint construction for even b and odd d, check that the shifted matching avoids the previously deleted pairs and exposes exactly one vertex. The resulting edge count gives the strict inequality needed to force a perfect matching after any vertex deletion.",
+    "Lemma 3 and Theorem 1. Check that deleting a vertex covered by every maximum matching lowers the matching number by exactly one. In the packing step, check the case a+b−Z<d, where discarding the remainder still preserves the upper bound on excess.",
+    "Lemmas 5 and 6. In the even case with two mixed vertices, follow the bound of 10√d on the remaining deficit. It gives each mixed vertex a degree-d neighbor on each side, which yields D≥d−2 and contradicts D≤d−4.",
+    "Lemmas 7–9. Check how the disjoint 5-cycles exclude h≤−3. For positive h, verify the cancellation of the two neighbor counts in the unlabeled-vertex case and the deduction s₀≥1 in the incompatible-edge case.",
+    "Theorem 2, final odd-degree case. When h=3 and three entries equal one, the two nonconsecutive classes count disjoint sets of missing edges. Their contribution gives D≥2(Q*−2)−Q*=B, so equality suffices."
+  ],
+  "minor_referee_comments": [
+    "The citation to the online Conjecture 6.5 record is attributed as a reported result, and the manuscript proves its own threshold statement in Corollary 4. I found no internal citation inconsistency. The release identifier and its claimed range of odd degrees still merit an external check at author sign-off."
+  ],
+  "id": "triangle-free-degree-matching-deficit",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/triangle-free-degree-matching-deficit/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

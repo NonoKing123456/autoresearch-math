@@ -1,0 +1,135 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T22:59:14Z",
+  "project_id": "matthews-sumner-claw-free-hamiltonicity",
+  "title": "Two-tree shortfall and the Matthews–Sumner conjecture on Hamiltonicity of 4-connected claw-free graphs",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "Establish an L4-caliber resolution (or definitive structural breakthrough) for the Matthews-Sumner conjecture on 4-connected claw-free graphs, closing the residual objections raised by cold audit B against our 88 KB proof note.",
+    "final_statement": "The Petersen graph is the only connected reduced graph of minimum degree at least three with two-tree shortfall three. The computer-assisted proof establishes Catlin's Conjecture 4 as recorded by Chen, Chen and Lu. Furthermore, every minimum-order reduced counterexample to the Matthews–Sumner cover formulation excludes Petersen subgraphs, and every square-free reduced shortfall-five root satisfying (A1) has a cover missing at most one vertex if it contains Petersen or has a cut of size at most four with both shores of order at least four.",
+    "open_gap": "",
+    "scope_diff_summary": ""
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Journal of Combinatorial Theory, Series B",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Combinatorial Theory, Series B",
+    "desk_reject_risk": "UNKNOWN",
+    "benchmark_comparison": ""
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MAJOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T22:57:40Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The shortfall-three classification passes. The extremal partition gives the required direction constraint before parity correction, and the terminal-cut test certifies connectivity after switches in the original tree. This makes the finite computation applicable at arbitrary graph order. The classification resolves Catlin’s Conjecture 4 as recorded by Chen, Chen and Lu. Both cover consequences also pass. In particular, at shortfall five the two large shore values sum to at most seven, so one shore has value three. The degree and girth bounds force that shore to have at least six vertices, and the tight-set classification identifies it as Petersen. This is a substantial L3 result. The general shortfall-five joining problem and unrestricted Matthews–Sumner remain open."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The principal claims pass independent mathematical and computational scrutiny. I found no fatal gap in the square exclusion, rank obstructions, triple selection, extremal partition exchange, compressed-tree connectivity criterion, or Petersen replacement and lifting arguments. An independent in-memory implementation certified all 153,090 finite cases. A second traversal reproduced the manuscript's exact recursion counts, totaling 2,664,259 nodes and 87,957,487 tentative inclusions. Independent checks also reproduced Appendix C's 135,284 initial calls and 59,203 leaves, with zero possible unseen extensions, the rooted-path test totals, all 511 nonempty Petersen parity targets, and the four fragment circumference and multiplicity examples. Exhaustive testing found no counterexample to the six-terminal lemma. Live literature confirms the claimed conjecture in [Chen, Chen and Lu, Conjecture A](https://arxiv.org/pdf/1601.01365#page=6). [Catlin and Lai, Theorem 3.1](https://math.wvu.edu/~hlai2/Pdf/Catlin_Pdf/Catlin45.pdf#page=6) establishes partial structural restrictions, and [the subsequent small-order classification](https://doi.org/10.1080/09728600.2020.1832875) has bounded-order hypotheses. I found no prior unrestricted proof. Resolving this longstanding classification conjecture is independently L4-worthy. The manuscript does not resolve unrestricted Matthews–Sumner. This verdict covers the supplied principal claims and remains subject to the missing Appendix E ending and unresolved full-text priority check."
+      }
+    ]
+  },
+  "prior_work_checked": [],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_cubic.py",
+      "check_fragments.py",
+      "check_note.py",
+      "check_packing.py",
+      "check_shortfall.py",
+      "obstructions.py",
+      "top_audit_a.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Connected labeled triangle-free graphs through six vertices: 3801 reduced: 3701\nEligible single completions on labeled connected graphs through order six: 23019\nDeficit ten, girth at least five, order 10 {'histories': 4, 'eligible': 4, 'cycle misses 1': 4}\nDeficit ten, girth at least five, order 11 {}\nDeficit ten, girth at least five, order 12 {}\nDeficit ten, girth at least five, order 13 {'histories': 64, 'eligible': 64, 'cycle misses 1': 64}\nDeficit ten, girth at least five, order 14 {'histories': 552, 'eligible': 552, 'cycle misses 0': 552}\nStar-deletion cases through order six: {'all': 74276, 'partial': 27105, 'repair': 2232}",
+        "stderr": ""
+      },
+      {
+        "script": "check_cubic.py",
+        "exit_code": 0,
+        "stdout": "10 121 117 4 0\n12 1897 1897 0 0\n14 34730 34659 56 15",
+        "stderr": ""
+      },
+      {
+        "script": "check_fragments.py",
+        "exit_code": 0,
+        "stdout": "C3 24 23 12 48\nC4 32 30 64 256\nC5 40 37 320 1280\nK4-03 40 39 4 64",
+        "stderr": ""
+      },
+      {
+        "script": "check_note.py",
+        "exit_code": 0,
+        "stdout": "All five appendices and the end marker are present.\nBoth nine-cycle witnesses are valid.\nBoth pentagon lifts checked on 33 and 31 boundary states.\nAll 32 even sets have connected spanning witnesses.\nAll nine mask classes and fourteen chain cases are present.\nHourglass totals [135284, 59203, 0, 3793, 3791, 2, 0] maximum order 17\nAll cubic rows match [[10, 121, 117, 4, 0, 0], [12, 1897, 1897, 0, 0, 0], [14, 34730, 34659, 56, 15, 0]]",
+        "stderr": ""
+      },
+      {
+        "script": "check_packing.py",
+        "exit_code": 0,
+        "stdout": "All 32 even sets have connected spanning witnesses.\nBoth exceptional trails verified. Complete histories [((10, 10), 33), ((11, 10), 600), ((12, 10), 2993), ((12, 12), 53), ((13, 10), 114)]\nLeaves, extensions, complete, spanning, omit one, failures 59203 0 3793 3791 2 0\nSecond generator agrees on all entry counts and labeled leaves.\nSaturated leaves 11676 after exclusion 3069\nClasses by support size (zero denotes a small cut) [(0, 1), (7, 12), (8, 1), (9, 9), (10, 4), (11, 2), (12, 1)]\nPetersen is reduced; induced three-edge matchings 5 example ((1, 2), (4, 9), (5, 8))\nPetersen Appendix B tree trials (internal edges, success) [((0, False), 30), ((1, False), 60)]\nAll packing and reduction certificates verified.",
+        "stderr": ""
+      },
+      {
+        "script": "check_shortfall.py",
+        "exit_code": 0,
+        "stdout": "Six-terminal states 16929 connected by color count {3: 35, 4: 15, 5: 1}\nPetersen pair with five links d 3 base and reserve cases {0: 10, 1: 60, 2: 150}\nPetersen pair with five links d 3 base and reserve cases {0: 4, 1: 28, 2: 84}\nPetersen pair d 4 A1 True allowance 2 pairs 36 minimum choices 4 failed trials 0\nPetersen pair d 5 A1 False allowance 3 pairs 49 minimum choices 6 failed trials 0\nPetersen pair d 6 A1 False allowance 5 pairs 64 minimum choices 8 failed trials 0\n16-cycle with chords d 4 A1 True allowance 2 pairs 26 minimum choices 4 failed trials 0\n16-cycle with chords d 5 A1 True allowance 4 pairs 37 minimum choices 6 failed trials 0\n16-cycle with chords d 6 A1 True allowance 6 pairs 48 minimum choices 8 failed trials 0\nTight 16-vertex set d 4 A1 True allowance 2 pairs 36 minimum choices 5 failed trials 1",
+        "stderr": ""
+      },
+      {
+        "script": "obstructions.py",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "script": "top_audit_a.py",
+        "exit_code": 0,
+        "stdout": "P section 2, raw spanning parity tests {'P343': 64, 'P353': 128, 'P344': 256, 'E coincident': 32, 'E distinct': 64, 'I coincident': 448, 'I off-core': 448}\nP sections 3-5, all bases on the 13-vertex input {'cubic edges': 9, 'distant pairs': 9, 'cubics without distant partner': [4], 'spanning targets': 4096}\nP section 5 and T sections 3-4, Petersen lifts {'nonempty spanning targets': 511, 'possible single omissions': 10, 'two-factors': 6, 'exterior endpoint pairs': 45}\nF1, nine port divisions on doubled-edge K4 {'projected covers': 108, 'with split components': 9, 'with two-port crossing': 84, 'with exterior omission': 36}\nB section 3, all cubic-edge reserves (0, 2, 4, 1, 3) {0: 10, 1: 60, 2: 150}\nB section 3, all cubic-edge reserves (3, 5, 4, 6, 7) {0: 4, 1: 28, 2: 84}\nSquare boundary states {'ordinary': 40, 'omitted special': 6}\nD section 9.2 tested under the density theorem {'nonsingleton partitions': 3800, 'singleton partitions': 2128, 'disconnected parity corrections': 184, 'direct switch': 160, 'contracted component case': 24, 'distant bases': 20, 'minimum third choices': 4}\nIntroduction section 3 {'mixed triangles': [(0, 1, 6), (0, 2, 7), (0, 3, 8)], 'hourglasses by center': {0: 55}}",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 354913,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "The distant-cubic-pair argument contains a decisive equality case. For a witness of contribution two, the cut bounds give 5 ≤ |∂X_t| ≤ 3m−1+g−z ≤ 5. Equality forces m=c=2, so the omitted neighbor r is cubic with at most one neighbor in W. Deleting r then violates (B1) on at least four vertices. This step supports the extension to unbounded degree excess.",
+    "The distinction between D and D* is essential. The path in D* computes which spoke indices a switch toggles. Connectivity must then be tested in D because two terminals carrying the same label can occupy different core vertices. The appendix uses the two graphs in these respective roles and tests every nonempty symmetric difference of the chosen shores on the final mask.",
+    "Direct counting gives 29, 57, 84, 17 and 7 initially unattached admissible masks. Multiplication by the respective labelled-tree counts gives the stated 153,090 tests. The pruning argument uses failure of a necessary walk condition in the sound direction. I did not independently execute the recursive exhaustion. Only the primary verifier is supplied, so the second implementation’s call totals remain an author-reported cross-check.",
+    "The two-vertex Petersen replacement gives a separate, computer-independent result. After deletion of the added edge, a selected path still joins the two replacement vertices. Its restored endpoints determine two disjoint Petersen pentagons that the path connects. This resolves the empty-parity case when every vertex of the copy has an exterior attachment."
+  ],
+  "minor_referee_comments": [],
+  "id": "matthews-sumner-claw-free-hamiltonicity",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_cubic.py",
+    "check_fragments.py",
+    "check_note.py",
+    "check_packing.py",
+    "check_shortfall.py",
+    "obstructions.py",
+    "top_audit_a.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matthews-sumner-claw-free-hamiltonicity/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

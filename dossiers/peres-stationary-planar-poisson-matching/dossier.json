@@ -1,0 +1,118 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:11:31Z",
+  "project_id": "peres-stationary-planar-poisson-matching",
+  "title": "Stationary planar Poisson matching: Surviving displacement laws, escape under local optimality and the cost of near-full coverage",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "Establish an L4-caliber theorem on stationary matching of planar Poisson processes (Peres problem), closing the residual objections raised by cold audit B against our 72 KB proof note.",
+    "final_statement": "Every nonzero vague limit of displacement intensities of stationary noncrossing partial matchings approaching full coverage, normalized by its mass, is realizable by a stationary noncrossing perfect matching. The surviving mass satisfies both small-disk limit identities. For every strictly convex norm, asymptotic local optimality forces complete escape. Vanishing additive cost error additionally forces oriented alignment even allowing crossings. With crossings allowed, a stationary minimal perfect matching exists exactly when the norm's unit ball has a nontrivial flat face, and every such law admits a common affine calibration. Uniform stationary and finite-sample comparisons with balanced matching have bounded additive errors of 212c_g and 432c_g respectively, closing the intermediate static-surplus gap.",
+    "open_gap": "",
+    "scope_diff_summary": ""
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Annals of Applied Probability",
+    "backup_level": "L2",
+    "backup_venue": "Annals of Applied Probability",
+    "desk_reject_risk": "UNKNOWN",
+    "benchmark_comparison": ""
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The width weighting in (D.4) recovers the full surviving vector law. The diagonal extraction in §2.5 proves the lower-limit disk identity as well as the upper one. The local-optimality proof uses the full-section strip obstruction, and the additive-error proof controls residual cost along edges even when both endpoints escape. The common-face argument and the additive bounds of 212c_g and 432c_g hold under the stated hypotheses. Kanoria’s footnote confirms the intermediate range covered by Theorem 6. I extended verify/top_audit_a.py with 144 exact subsegment checks, including nine nearly opposite strict-norm cases with all endpoints outside the disk. All six scripts passed. The oriented escape and common-face classification warrant L3. Peres’s unrestricted existence question remains open, and the Euclidean leading constant remains conditional on (6.6)."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "I found no fatal mathematical gap in the supplied proof, including Appendices A–D. The strip disintegration has the correct width bias, both subsequential disk identities are justified, and the subsegment residual argument controls edges with both endpoints escaping. The deterministic trace inequality (6.3) and its centered extension support the random-boundary saturation argument. The perimeter sum gives 93.2014 c_g before rounding, and the subsequent comparisons correctly yield 212 c_g and 432 c_g. Live literature confirms that [Li](https://hexagonmath.org/pdf/2612.04622v1) already establishes Euclidean stationary minimal-perfect nonexistence and supplies much of the calibration machinery. [Huang et al., Proposition 5.1](https://arxiv.org/pdf/2610.21070#page=27) gives a related Gaussian comparison with growing error. The bounded empirical comparison is materially stronger in its stated setting. [Kanoria, footnote 3](https://arxiv.org/pdf/2105.07329#page=5) explicitly identifies the intermediate static range covered here. The normalization agrees with [Armegioiu et al., Theorem 1.1](https://arxiv.org/pdf/2609.08717#page=2), whose proof I did not independently verify. I found no prior proof of the full recovery, rigidity, oriented escape or uniform additive comparison results. These contributions collectively support L4 consideration, particularly at PTRF. Peres's unrestricted existence question remains unresolved, and the literature search cannot certify absolute priority."
+      }
+    ]
+  },
+  "prior_work_checked": [],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_consolidated.py",
+      "check_main.py",
+      "check_revision.py",
+      "round2_check.py",
+      "top_audit_a.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Feasible integer transport instances: 1316\nExact swept-square areas: 961\nMultilevel stopping and energy checks: 54\nFeasible quadtree patterns: 39203\nExact midpoint crossing checks: 640",
+        "stderr": ""
+      },
+      {
+        "script": "check_consolidated.py",
+        "exit_code": 0,
+        "stdout": "Manuscript has 7 theorems, 59 unique tags and 135 displays\nInjection duality and dummy rows passed for 4760 instances\nPolynomial moments, stopped gain and dyadic constants passed\nExact cardinality, base scales and merge regimes passed for 175575 triples\nNorm-distance boundary clipping passed for 1140 tests",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Angular intersection cases: 53136\nMesh gradients and exact hat integrals: {2: Fraction(1, 2), 4: Fraction(1, 5)}\nCost constants and path spectra for sides 1 through 64 passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "Matching and deletion patterns: 272\nOrdered transverse crossings and L1 ties: (8304, 1832)\nScale and parameter cases: 472\nRectangle and drift cases: 144",
+        "stderr": ""
+      },
+      {
+        "script": "round2_check.py",
+        "exit_code": 0,
+        "stdout": "Perimeter coefficient 93.201388 < 94. Comparison bounds 212, 432, 114.\nOrdered trace and perturbation tests 98000. Pooled-label changes 100352.\nExtreme secants 4376. Common-face assignments 816.",
+        "stderr": ""
+      },
+      {
+        "script": "top_audit_a.py",
+        "exit_code": 0,
+        "stdout": "Gap laws and failures of equal-gap weighting: 81 72\nPasted discrepancy bounds and cases requiring endpoint charges: 5026 3054\nPermutation/calibration equivalences: 24\nA planar matching for a nonsmooth strictly convex norm saves on a three-cycle only.\nClipped segment losses and near-opposite strict-norm cases: 144 9",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 448269,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "The recovery proof accounts for the width bias in selecting the strip containing the origin. Spreading each displacement test over the full strip width introduces the factor 1/W. The same incoming density appears after stacking independent copies. This identifies the entire normalized vector law, which is stronger than recovering a perfect matching with unspecified displacements.",
+    "The common-face theorem supplies the rigidity step needed for norms with corners. Slope saturation alone gives linearity along one direction. Conditional independence of the Poisson inputs from the transverse profile, followed by the red–blue flux balance across rational cuts, rules out every affine component with a finite endpoint. This justifies the common affine calibration.",
+    "The two escape arguments use their hypotheses correctly. Under local optimality, local finiteness of the surviving finite pairs controls the full transverse section of a selected strip, including its ends. Under additive optimality, distributing the assignment residual along each original edge controls observed subsegments even when both endpoints escape. An estimate on endpoint counts alone would miss those edges.",
+    "The clipping argument for prescribed traces gives the increment bound needed for perimeter chaining. The resulting O_g(1) error per unit area survives Poissonization and rounding of the effective side. In particular, at k=0 and M of order N/log N, the finite comparison gives expected total cost of order sqrt(N log log N). The Euclidean leading-constant implication also has the stated factor 1/sqrt(pi).",
+    "Before publication, give separate locators for Kanoria’s published theorem and preprint footnote. Confirm that the cited version of Armegioiu et al., Theorem 1.1, covers the expected bipartite average W₁ cost on the unit flat torus with the displayed normalization. That distinction determines whether the leading constant can be stated as a corollary. I could assess the scaling argument from the manuscript but could not independently verify the cited preprint versions."
+  ],
+  "minor_referee_comments": [],
+  "id": "peres-stationary-planar-poisson-matching",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_consolidated.py",
+    "check_main.py",
+    "check_revision.py",
+    "round2_check.py",
+    "top_audit_a.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/peres-stationary-planar-poisson-matching/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

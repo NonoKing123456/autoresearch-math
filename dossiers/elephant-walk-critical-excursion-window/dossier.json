@@ -1,0 +1,110 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:56Z",
+  "project_id": "elephant-walk-critical-excursion-window",
+  "title": "Exact first returns and excursions of the elephant random walk in the critical window",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "For even N, fix λ∈ℝ and put a_N=1/2+λ/(2 log N). Let S₀=0, S₁=1 and P(S_{k+1}=x±1 | S_k=x)=(1±a_N x/k)/2. Write τ=inf{k≥2:S_k=0} and Gλ(t)=∫₀ᵗ exp(−λu)du. Prove, locally uniformly in λ, that N(log N)^{3/2}P(τ=N) → (2√2/π)exp(−λ)Gλ(1)^{−3/2}. Moreover, conditional on τ=N, prove that the process obtained by linearly interpolating S_k/√(k log N) at times log k/log N converges in C[0,1] to exp(λt/2)√Gλ(1) e(Gλ(t)/Gλ(1)), where e is a standard normalized Brownian excursion.",
+    "final_statement": "For the Markov elephant walk, locally uniformly in λ, N(log N)^{3/2}P(τ=N) → (2√2/π)e^{−λ}Gλ(1)^{−3/2}. Conditional on τ=N, the specified interpolated process converges in C[0,1] to e^{λt/2}√Gλ(1) e(Gλ(t)/Gλ(1)), locally uniformly in bounded Lipschitz distance.",
+    "open_gap": "None under the standard Markov interpretation. Section 8 gives a counterexample if only adjacent two-time conditional distributions are prescribed.",
+    "scope_diff_summary": "The full asymptotic constant, critical window, conditional functional limit and compact-parameter uniformity are preserved. The sole qualification is the explicit Markov assumption. This is conventional for the elephant walk but logically stronger than prescribing adjacent conditional distributions alone. Section 8 honestly resolves that ambiguity with a counterexample changing the return constant by a factor of 172/175."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Annals of Probability",
+    "backup_level": "L1",
+    "backup_venue": "Applied Mathematics Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of the combined theorem. [Bertoin (2022)](https://doi.org/10.1090/tran/8622) studies diffusive zeros and return tails. [Fang (2024)](https://doi.org/10.1214/24-ECP636) establishes the critical survival tail, which cannot simply be differenced to establish this local asymptotic. [Iba and Tokumitsu (2026)](https://arxiv.org/abs/2607.28728) obtain the forward conditioned Bessel limit at fixed parameters. [Murahara and Tokumitsu (2026)](https://arxiv.org/abs/2610.35019) obtain unrestricted local expansions. [Trinas (2026)](https://arxiv.org/abs/2611.01279) treats superdiffusive last returns. The new contribution is the two-sided critical-window analysis under exact first-return conditioning. Five candidate-journal benchmarks inform calibration. In Annals of Probability, [Qin (2025)](https://doi.org/10.1214/24-AOP1728) resolves a broader multidimensional recurrence problem, [Disertori, Merkl and Rolles (2025)](https://doi.org/10.1214/24-AOP1739) establish transience through substantial reinforced-process machinery, and [Kosenko (2026)](https://doi.org/10.1214/25-AOP1773) connects sharp passage estimates to singularity of hitting measures. [Cygan et al. (accepted 2026)](https://research.manchester.ac.uk/en/publications/stable-random-walks-in-cones/) provide an especially relevant comparison through harmonic functions, exit tails and conditional functional convergence across a broader class. In Applied Mathematics Letters, [Zhu and Feng (2024)](https://doi.org/10.1016/j.aml.2024.109064) study survival-conditioned diffusion laws and [Wei, Wang and Nane (2025)](https://doi.org/10.1016/j.aml.2025.109573) develop a probabilistic representation for general switching diffusions. This manuscript has a compelling exact result and an elegant proof, but its demonstrated generality falls below the typical L4 benchmark. My intrinsic assessment is strong L2 to borderline L3. The supplied unsaturated ladder contains no suitable specialist journal at those levels. The IMS primary is therefore a high-risk stretch, and the Elsevier backup is viable only after substantial compression to its [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). Neither is an ideal submission target under the imposed restrictions."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T16:41:04Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:44:48Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:55:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "Both conclusions hold for the stated Markov walk. The reverse boundary estimate controls the discarded paths, and log-concavity controls the inverse-square weight at small split heights. The parity lattice contributes the factor of two in the return constant. Tightness of both path segments covers the endpoints, and the argument along every convergent parameter sequence proves local uniformity. The new verify/audit_a_check.py independently reproduced the weighted excursion mass at every split height for nine rational parameters and six even horizons. All three scripts passed. The cited results were verified directly. The broader literature search was inconclusive."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous for the stated Markov model. I independently checked both transforms, reverse boundary control, stopped-process convergence, lattice log-concavity, local profile estimates, parity normalization, conditional tightness, bridge identification and compact-parameter uniformity. The return constant is correct. Section 8 also correctly establishes why the Markov assumption matters. The literature search found related survival and Bessel-limit results, but no existing proof or routine corollary covering the exact-return asymptotic and conditioned excursion limit throughout the critical window. The backward transform and combination of two lattice profiles constitute a substantive contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Fang, Theorem 1.2, gives the critical first-return survival tail. Its leading asymptotic alone does not determine individual return probabilities. https://arxiv.org/abs/2406.02399",
+    "Iba and Tokumitsu, Theorems 1.4 and 1.9, give the forward transform and its fixed-critical Bessel limit under avoidance of zero. The present theorem conditions on an exact return time and varies the parameter with N. https://arxiv.org/abs/2607.28728",
+    "Pitman and Yor, §7.1, printed p. 47, following equation (92), identify the normalized Brownian excursion with the three-dimensional Bessel bridge from zero to zero. https://arxiv.org/abs/1802.09679",
+    "[Fang, How often does a critical elephant random walk return to origin, Theorem 1.2](https://arxiv.org/pdf/2406.02399) establishes the critical survival tail. That asymptotic alone does not justify taking discrete differences.",
+    "[Iba and Tokumitsu, Elephant Random Walk Conditioned to Avoid Zero, Theorems 1.4 and 1.9](https://arxiv.org/pdf/2607.28728) establish the forward transform and fixed-parameter Bessel scaling limit under indefinite avoidance conditioning.",
+    "[Bertoin, Counting the zeros of an elephant random walk](https://arxiv.org/pdf/2105.09569) establishes related first-return tail estimates in the diffusive regime.",
+    "[Caravenna and Chaumont, An invariance principle for random walk bridges conditioned to stay positive, Hypothesis 2.1 and Theorem 2.4](https://arxiv.org/pdf/1204.6148) require independent identically distributed increments, excluding this elephant walk.",
+    "[Murahara and Tokumitsu, Optimal Rates in Local and Central Limit Theorems for the Elephant Random Walk](https://arxiv.org/pdf/2610.35019) study unrestricted endpoint probabilities for fixed parameters. Their results do not directly supply the killed-path profiles required here.",
+    "[Pitman and Yor, A guide to Brownian motion and related stochastic processes, §7.1](https://arxiv.org/pdf/1802.09679) confirms the standard excursion and three-dimensional Bessel bridge identity used in Section 7."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_bridge.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Signed reflection agrees at every split height for 9 parameters and six horizons.\nBoth square-increment moments agree exactly, including active sites near the reverse boundary.\nAll 800 randomized affine log-concavity checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_bridge.py",
+        "exit_code": 0,
+        "stdout": "Both bridge weightings, total mass and mixed fourth moments passed.\nGrid identities and interpolation bounds passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "a=2/5: all exact checks passed\na=1/2: all exact checks passed\na=3/5: all exact checks passed",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 317355,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "In Lemma 3.1, check the backward drift with departure index j and kernel index j−1. The first-order drift cancels after scaling, and a visit to the moving boundary forces the scaled square above cm/log N, giving freezing probability O((log N)/m).",
+    "In Lemmas 4.1 and 4.2, check that log-concavity applies to the killed arrays after the height factor is removed. The positive and negative logarithmic secants then give the bounds near zero and at infinity used in Proposition 4.3.",
+    "For the mass assertion of Theorem 1.1, follow the parity mesh h=2/d through the join. The sum is exactly 2I_N/d³. Combining the last-step probability, Γ(3/2), and I=√(2/π)T^(−3/2) gives the stated constant.",
+    "For the path assertion of Theorem 1.1, check the two distinct uses of the split. One split at θ=1/2 gives tightness of the entire path. Identification uses the forward prefix at every θ<1, with the normalized weight equal to the three-dimensional Brownian bridge density ratio."
+  ],
+  "minor_referee_comments": [
+    "The host build reports one severe overfull box. Inspect the affected line in the PDF and adjust the break before sign-off.",
+    "The cited results are consistent with their uses in the text. I could not independently verify the two 2026 arXiv records. Check their identifiers and titles, and confirm the references to Theorems 1.4 and 1.9 of Iba and Tokumitsu."
+  ],
+  "id": "elephant-walk-critical-excursion-window",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_bridge.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/elephant-walk-critical-excursion-window/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}
