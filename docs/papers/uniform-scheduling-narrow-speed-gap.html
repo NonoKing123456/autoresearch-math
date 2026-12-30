@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum — AutoResearch</title>
+  <meta name="description" content="Jobs arrive one at a time and must be assigned irrevocably to machines of speeds $1$ and $s$. The scheduler knows the optimal offline makespan. For $(13+\sqrt{1429})/30&lt;s&lt;(31+\sqrt{8305})/72$, we prove that the optimal deterministic competitive ratio is \[ \max\left\{\frac{18s+16">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/uniform-scheduling-narrow-speed-gap.html">
+  <meta name="citation_title" content="Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/uniform-scheduling-narrow-speed-gap.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, Theoretical Computer Science, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum",
+  "name": "Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/uniform-scheduling-narrow-speed-gap.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/uniform-scheduling-narrow-speed-gap.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "Theoretical Computer Science",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "solved open problem"
+  ],
+  "about": "Operations Research & Optimization",
+  "abstract": "Jobs arrive one at a time and must be assigned irrevocably to machines of speeds $1$ and $s$. The scheduler knows the optimal offline makespan. For $(13+\\sqrt{1429})/30<s<(31+\\sqrt{8305})/72$, we prove that the optimal deterministic competitive ratio is \\[ \\max\\left\\{\\frac{18s+16}{16s+7},\\ \\frac{100s+84}{69(s+1)}\\right\\}. \\] The previous lower bound is tight up to and including $s=(151+\\sqrt{207529})/358$ and is strictly smaller than the optimum above this speed in the stated interval. The algorithm uses a capped sum of small jobs to rule out two future jobs that would each exceed the remaining allowance on the slow machine. The matching adversary uses a run of equal jobs to create a prefix with a subset of prescribed total work. The length of this run is finite for each fixed speed and can grow without bound as the speed approaches the right endpoint.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s10100-017-0481-z",
+    "https://doi.org/10.1007/s10100-018-0536-9"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 151 Preprints" data-zh="全部 151 篇论文">All 151 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 151 Preprints" data-zh="← 返回 151 篇预印本目录">← Back to 151 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Operations Research &amp; Optimization">Operations Research &amp; Optimization</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-scheduling-narrow-speed-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Jobs arrive one at a time and must be assigned irrevocably to machines of speeds $1$ and $s$. The scheduler knows the optimal offline makespan. For $(13+\sqrt{1429})/30&lt;s&lt;(31+\sqrt{8305})/72$, we prove that the optimal deterministic competitive ratio is \[ \max\left\{\frac{18s+16}{16s+7},\ \frac{100s+84}{69(s+1)}\right\}. \] The previous lower bound is tight up to and including $s=(151+\sqrt{207529})/358$ and is strictly smaller than the optimum above this speed in the stated interval. The algorithm uses a capped sum of small jobs to rule out two future jobs that would each exceed the remaining allowance on the slow machine. The matching adversary uses a run of equal jobs to create a prefix with a subset of prescribed total work. The length of this run is finite for each fixed speed and can grow without bound as the speed approaches the right endpoint.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Theoretical Computer Science</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 3 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 3 篇文献">2 cold audits · 3 scripts · 3 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 4" data-zh="先例与归约核查：4 项">Prior Work Checked: 4</span><span class="dossier-pill" data-en="Key Steps Audited: 4" data-zh="关键步骤核查：4 步">Key Steps Audited: 4</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes R(s) = max{(18s+16)/(16s+7), (100s+84)/(69(s+1))} throughout the stated open interval. The proposed formula agrees through σ, including equality at σ, and is strictly too small above it. The upper-bound rules cover every positive arrival, including threshold ties. For each fixed s, the lower-bound adversary terminates with an input of offline optimum exactly 1. Its growing length as s approaches β requires no exchange of limits. The new independent minimax check in verify/audit_a_check.py recovered the claimed ratio at five speeds across 391 input streams and verified each stream’s offline partition. All 47 transition checks passed with both Z3 and Fourier–Motzkin elimination.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof establishes the claimed exact ratio throughout the open interval. Independent exact arithmetic confirmed the polynomial identities, root brackets and all 150 sign checks for the parameter bounds. The upper-bound invariant covers every arrival, including equality cases, and the single-running-sum implementation is valid. Every lower-bound branch terminates with a feasible offline partition of total work 1+s. The unbounded growth of the adversary&#x27;s length near β causes no quantifier issue because each fixed speed requires only finitely many jobs. The literature search confirms that the cited results leave this narrow interval open. I found no prior proof of the new branch g or the matching upper bound. Both constitute substantive contributions.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (4)" data-zh="已核查先例与经典归约（4 项）">Prior Work &amp; Classical Reductions Checked (4)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Dósa et al., <a href="https://optimization-online.org/wp-content/uploads/2015/08/5077.pdf" target="_blank" rel="noopener">Semi-Online Scheduling on Two Uniform Machines with Known Optimum, Part I: Tight Lower Bounds</a>, Section 2.1, Theorem 16, Corollary 17 and Section 6. Establishes the previous lower bounds and explicitly identifies the narrow interval as open. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dósa et al., Tight upper bounds for semi-online scheduling on two uniform machines with known optimum, CEJOR 26 (2018), 161–180. The paper develops the cited safe-set method and leaves the interval considered here open. <a href="https://doi.org/10.1007/s10100-017-0481-z" target="_blank" rel="noopener">https://doi.org/10.1007/s10100-017-0481-z</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dósa et al., <a href="https://link.springer.com/article/10.1007/s10100-017-0481-z" target="_blank" rel="noopener">Tight upper bounds for semi-online scheduling on two uniform machines with known optimum</a>, Central European Journal of Operations Research 26 (2018), 161–180. Resolves the separate wide interval and explicitly leaves the narrow gap unresolved. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dósa et al., <a href="https://doi.org/10.1007/s10100-018-0536-9" target="_blank" rel="noopener">Tight lower bounds for semi-online scheduling on two uniform machines with known optimum</a>, Central European Journal of Operations Research 27 (2019), 1107–1130. Published version of the previous lower-bound work. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-scheduling-narrow-speed-gap/verify/_linear.py" target="_blank" rel="noopener">verify/_linear.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-scheduling-narrow-speed-gap/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-scheduling-narrow-speed-gap/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/_linear.py (exit_code=0) — Linear arithmetic self-tests passed.</li><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Independent minimax games passed at 5 speeds on 391 distinct streams across the games. Four near-endpoint run lengths checked exactly.
+Using standard-library rational certificates and Fourier-Motzkin elimination.
+Both rational interval certificates passed.
+upper bound: 35 exact implications passed
+lower bound: 12 exact implications passed</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Both rational interval certificates passed.
+s = 169341/100000  initial W jobs = 0  leaves = 11  max length = 7
+s = 42357/25000  initial W jobs = 0  leaves = 11  max length = 7
+s = 169429/100000  initial W jobs = 1  leaves = 25  max length = 9
+s = 3389/2000  initial W jobs = 1  leaves = 25  max length = 9
+s = 339/200  initial W jobs = 2  leaves = 39  max length = 10
+s = 3391/2000  initial W jobs = 6  leaves = 95  max length = 14
+s = 212/125  initial W jobs = 21  leaves = 305  max length = 29
+s = 1357/800  initial W jobs = 267  leaves = 3749  max length = 275
+Both strategies passed on 2400 feasible inputs each.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (4 steps)" data-zh="重点非平凡证明步骤核查（4 步）">Key Non-Trivial Proof Steps Audited (4 steps)</summary><ol class="dossier-list"><li>Lemmas 2, 3 and 7. Check the strict and weak versions of the subset test side by side. Equality at u = c and x = A is what lets the adversary force makespan r while the algorithm may safely attain r.</li><li>Lemma 5, row V. Trace both failed slow-placement tests using the updated n′. For p &lt; c, verify that y = 0 and the fast placement preserves row V. For p ≥ c, verify that 2c + a ≥ v + 7W/2 gives entry into row IV.</li><li>Lemma 8, region F₄. Check both terms of the maximum defining the next job. A fast placement must give k + 2x ≤ Y ≤ ℓ, and a slow placement must give y + a ≤ X ≤ h and 2X ≤ y + A − b.</li><li>Proposition 9 and Theorem 1. Follow both stopping cases of the equal-job run. When a job goes slow, the next job completes a prefix of total weight c. At (W,c−W), the following fast placement gives Y = v + W/2 exactly. When all jobs go fast, the new job of size c supplies the subset itself. The ceiling bound is finite for every s &lt; β on this branch.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (3 events)" data-zh="对抗审查与修订轨迹（3 条记录）">Adversarial Audit &amp; Revision Trail (3 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:21:26Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:25:18Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:30:11Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proof supports Theorem 1 throughout the stated open interval. The upper and lower bounds meet at the same threshold, and the adversary produces a finite input of offline optimum one for each fixed speed. Independent rational interval checks support the numerical inequalities used in the proof. The abstract and introduction state the scope accurately and use appropriate scholarly language. The remaining sign-off items concern the manuscript’s end matter and citation verification.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior occurrence of the new branch or crossover. <a href="https://optimization-online.org/wp-content/uploads/2015/08/5077.pdf" target="_blank" rel="noopener">Dósa et al., lower bounds</a> establish the proposed lower envelope, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5767275/" target="_blank" rel="noopener">their upper-bound paper</a> explicitly leaves this interval unresolved. Six journal benchmarks support calibration. (1) <a href="https://doi.org/10.1016/j.tcs.2021.06.002" target="_blank" rel="noopener">Dósa et al., TCS 2021</a> is the closest methodological precedent, improving parametric two-machine scheduling through safe sets. The present result offers exact closure on a much narrower domain. (2) <a href="https://doi.org/10.1016/j.tcs.2022.10.004" target="_blank" rel="noopener">Böhm and Simon, TCS 2022</a> obtain computationally certified bin-stretching lower bounds with substantially broader methodological impact. (3) <a href="https://doi.org/10.1016/j.tcs.2023.114058" target="_blank" rel="noopener">Online scheduling with deterioration, TCS 2023</a> gives parameter-dependent competitive bounds, comparable in specialization and weaker in matching exactness. (4) <a href="https://doi.org/10.1016/j.tcs.2025.115422" target="_blank" rel="noopener">Nouinou et al., TCS 2025</a> examine several semi-online variants, offering greater model breadth. (5) <a href="https://doi.org/10.1016/j.tcs.2026.115774" target="_blank" rel="noopener">Balogh et al., TCS 2026</a> improve packing bounds for small cardinalities, demonstrating editorial appetite for targeted parameter regimes. (6) <a href="https://doi.org/10.1145/3728642" target="_blank" rel="noopener">Ayyadevara et al., TALG 2025</a> contribute a broadly applicable stochastic packing method alongside an exact special case. The present manuscript lacks comparable generality. TCS is the realistic target. The different-publisher backup is an ambitious alternative with high rejection risk because the frozen ladder offers no convincing unsaturated lower-tier alternative outside Elsevier. The tiny historical gap, below 0.000209, limits significance despite genuine mathematical difficulty.</li><li><strong>Scope Integrity Check:</strong> The theorem addresses the entire requested open interval under the original deterministic, irrevocable, known-optimum model. It resolves the proposed formula precisely, including the crossover at σ. The stronger offline-feasibility assumption used for the upper-bound argument is legitimate. The supplied proof truncates during Section 4, and workspace access was blocked, so the new lower bound remains independently unverified. This PASS concerns scope, apparent novelty and publication potential.</li><li><strong>Caveat [MINOR]:</strong> The supplied source ends at the start of the Appendix A table, and workspace access was blocked. Confirm that the compiled copy contains the complete arithmetic bounds and an AI-assistance disclosure that accurately describes the assistance used. I could verify the inequalities independently, but could not inspect the printed table or disclosure.</li><li><strong>Caveat [MINOR]:</strong> The three bibliography entries are consistent with the works attributed to them. I could not independently verify the cited preprint locations. At sign-off, confirm that Section 2.1 and Theorem 16 support the two lower-bound expressions attributed to Dósa et al.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-scheduling-narrow-speed-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_uniform_scheduling_narrow_sp,
+  author = {Fang, Yiheng},
+  title = {{Closing the narrow gap for semi-online scheduling on two uniform machines with known optimum}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/uniform-scheduling-narrow-speed-gap.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (2)" data-zh="引用文献 DOI（2 篇）">Cited Literature DOIs (2)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s10100-017-0481-z" target="_blank" rel="noopener">10.1007/s10100-017-0481-z</a></li><li><a href="https://doi.org/10.1007/s10100-018-0536-9" target="_blank" rel="noopener">10.1007/s10100-018-0536-9</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

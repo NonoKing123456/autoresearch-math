@@ -1,0 +1,191 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:44Z",
+  "project_id": "subcubic-tree-maximal-independent-set-period",
+  "title": "The two largest numbers of maximal independent sets in subcubic trees of order $96k+2302$",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let m(T) count inclusion-maximal independent sets of T. For rooted trees, let U(X) add a new root above X, let [X,Y] join a new root to the roots of disjoint copies of X and Y, and put S(X)=[X,X]. Starting with a singleton x, define A=U²(S(U(x))), B=S(A), D=[B,S(B)], E=S(D), G=[E,S(E)], H=S(G), I=S(H), J=[G,H]. Thus E,I,J have respectively 95,1151,863 vertices. Let L_k(X,Y) join the roots of X and Y by a path with k new internal vertices, attaching one copy of E by an edge to each internal vertex. Prove or disprove that, for every sufficiently large k, among trees of maximum degree at most three on 96k+2302 vertices, the unique maximizer of m is L_k(I,I), and the unique second-largest configuration is L_{k+3}(I,J), up to isomorphism.",
+    "final_statement": "For every sufficiently large integer k, among subcubic trees on 96k+2302 vertices, L_k(I,I) uniquely maximizes the number of maximal independent sets, and L_{k+3}(I,J) uniquely attains the second-largest value, up to isomorphism.",
+    "open_gap": "None for the stated theorem. The smallest valid threshold k remains undetermined.",
+    "scope_diff_summary": "The final theorem exactly matches the original problem, including the order progression, degree restriction, eventual quantifier, both extremal configurations and uniqueness up to isomorphism. The unknown smallest threshold is outside the requested scope. The supplied proof ends mid-sentence and the local appendix was inaccessible, but independent rational computations verified all 377 required strict transitions and the stated numerical bounds."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Discrete Applied Mathematics",
+    "backup_level": "L1",
+    "backup_venue": "Graphs and Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the stated theorem. The closest precedent is [Oyewumi, Roux and Wagner (2026)](https://doi.org/10.1016/j.disc.2025.114911), which characterizes the two largest counts for binary trees whose internal vertices all have degree three. Allowing degree-two vertices changes the extremal problem substantially. [Rosenfeld](https://arxiv.org/abs/2004.06508) establishes the broader bilinear growth-rate methodology, so the manuscript's distinctive contribution is the strict finite certificate and its conversion into exact eventual uniqueness. Four recent Discrete Applied Mathematics benchmarks support the primary choice. [Gu et al. (2026)](https://doi.org/10.1016/j.dam.2025.12.057) maximize the same statistic across three graph families with prescribed matching number. [Tian and Tu (2025)](https://doi.org/10.1016/j.dam.2025.02.027) establish lower bounds for the same statistic under independence-number constraints. [Zhang and Xu (2026)](https://doi.org/10.1016/j.dam.2026.06.011) characterize extremal trees for maximum dissociation-set counts. [Sui and Li (2025)](https://doi.org/10.1016/j.dam.2025.08.016) characterize extremal trees for average maximal-matching size under order and diameter constraints. In Graphs and Combinatorics, [Murakami (2024)](https://doi.org/10.1007/s00373-024-02812-6) proves a broader conjecture for a degree-restricted tree class. The present proof is technically competitive with these papers, although its restriction to one residue class modulo 96 limits its general significance. L1 is a defensible calibration. The primary editorial risk is insufficient motivation for this particular progression."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:39:49Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both uniqueness claims for every sufficiently large k. The path substitution forces a strict loss in each block lacking an E-run. The end comparison is uniform over all branches, so h can be fixed before k grows. The strict product bound then excludes every end pair except I,I and I,J up to extension, and the vertex count fixes the path length in each case. Both checkers passed. The new verify/audit_a_check.py independently certified all 377 strict transitions using 51 supporting planes, checked the counting formulas on 398 rooted shapes and 3,200 edge cuts, and bounded the error in (6) by 10^-8 for every h ≥ 64. It also confirmed the exceptional ranking at k = 0."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes both uniqueness claims. Independent exact-integer recomputation reproduced all 377 domination tests, the stated first-success counts, the spectral-root enclosure, the functional bounds, and the small-order comparison signs. The branch induction, repeated path substitution, uniform convergence, and final exclusion argument are valid. The literature search found related extremal results and methodological precedents, but no existing theorem implying this classification. The strict loss certificate and structural classification constitute a substantial original contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Wilf (1986) determines the maximum over unrestricted trees. https://doi.org/10.1137/0607015",
+    "Taletskii and Malyshev (2022) fix the number of leaves and explicitly identify the degree-restricted classification as open at publication. https://doi.org/10.1016/j.dam.2022.03.012",
+    "Oyewumi, Roux and Wagner (2026) classify the first two counts when every internal vertex has degree three. The proposed extremizers here contain degree-two vertices. https://doi.org/10.1016/j.disc.2025.114911",
+    "Oyewumi, Roux and Wagner, [Binary trees with extremal number of maximal independent sets](https://doi.org/10.1016/j.disc.2025.114911), Discrete Mathematics 349 (2026), 114911. Determines both leading configurations under the stricter requirement that every internal vertex have degree three. The proposed extremizers contain degree-two vertices.",
+    "[Trees with the second largest number of maximal independent sets](https://doi.org/10.1016/j.disc.2009.02.007), Discrete Mathematics 309 (2009), 4469–4474. Treats unrestricted trees and forests.",
+    "Rosenfeld, [The growth rate over trees of any family of set defined by a monadic second order formula is semi-computable](https://arxiv.org/abs/2004.06508). Provides methodological precedent for bilinear-system growth bounds, without deriving this structural classification.",
+    "Mohr and Rautenbach, [On the maximum number of maximum independent sets](https://arxiv.org/abs/1805.02519). Studies maximum-cardinality independent sets in subcubic trees, a different counting parameter."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Subset enumeration: 398 rooted shapes, 3200 edge cuts\nStrict transitions: [22, 355], using 51 exact supporting planes\nDyadic root bracket, functional gaps and exception transitions verified\nUniform error below 10^-8 for every h >= 64, with C > 1/10\nCandidate orders, all spine cuts and strict rankings verified for k=0,...,16",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Weights: [2, 3, 6, 7, 8, 12, 16, 17, 18, 26, 32, 36, 48, 80, 96, 128, 192, 208, 288, 576, 608, 864, 1152, 1248, 1344, 960, 1056]\nRoot bracket verified\nLeft eigenvector comparisons verified\nFirst successful triple counts: [92, 89, 43, 42, 26, 18, 11, 9, 9, 8, 5, 5, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1]\nAll 22 unary and 355 binary inequalities verified.\nInitial comparisons verified for k = 0, 1, 2, 3.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 271265,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2. Check the 26 nonempty table tuples and the two additional exceptions. The other 377 outputs lie in K_θ. The largest P-value for indices 0 through 20 occurs at index 19 and is below 0.999973777.",
+    "Lemmas 3 and 4. In the domination argument, each fixed operand is a branch vector or a nonnegative sum of branch vectors. In the classification, every exceptional tuple involving an index at least 21 pairs it with index 14, exactly the operation R.",
+    "Lemma 5. After 1152 path steps, each substituted output is larger than I. Its path child is too large to be E, and the undecorated final vertex excludes E as the other child. This gives the factor θ for every generator and makes the loss repeatable.",
+    "Lemma 6 and Theorem 1. Uniformity over both ends permits h to be fixed before k. The strict inequality P(z(X))P(z(Y)) > θ then forces two extension ends, and β² < θ excludes the J,J pair. Absorbing the extensions into the path forces lengths k and k+3."
+  ],
+  "minor_referee_comments": [
+    "The supplied excerpt ends midway through the appendix. I verified Lemma 2 directly from the branch table and integer enclosures. The remainder of the printed verifier still needs a source-level check at sign-off.",
+    "The citations appear consistent with their uses in the text. I did not independently verify the DOI metadata against publisher records."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both uniqueness claims for every sufficiently large k. The path substitution forces a strict loss in each block lacking an E-run. The end comparison is uniform over all branches, so h can be fixed before k grows. The strict product bound then excludes every end pair except I,I and I,J up to extension, and the vertex count fixes the path length in each case. Both checkers passed. The new verify/audit_a_check.py independently certified all 377 strict transitions using 51 supporting planes, checked the counting formulas on 398 rooted shapes and 3,200 edge cuts, and bounded the error in (6) by 10^-8 for every h ≥ 64. It also confirmed the exceptional ranking at k = 0."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both uniqueness claims. Independent exact-integer recomputation reproduced all 377 domination tests, the stated first-success counts, the spectral-root enclosure, the functional bounds, and the small-order comparison signs. The branch induction, repeated path substitution, uniform convergence, and final exclusion argument are valid. The literature search found related extremal results and methodological precedents, but no existing theorem implying this classification. The strict loss certificate and structural classification constitute a substantial original contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Wilf (1986) determines the maximum over unrestricted trees. https://doi.org/10.1137/0607015",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Taletskii and Malyshev (2022) fix the number of leaves and explicitly identify the degree-restricted classification as open at publication. https://doi.org/10.1016/j.dam.2022.03.012",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Oyewumi, Roux and Wagner, [Binary trees with extremal number of maximal independent sets](https://doi.org/10.1016/j.disc.2025.114911), Discrete Mathematics 349 (2026), 114911. Determines both leading configurations under the stricter requirement that every internal vertex have degree three. The proposed extremizers contain degree-two vertices.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Trees with the second largest number of maximal independent sets](https://doi.org/10.1016/j.disc.2009.02.007), Discrete Mathematics 309 (2009), 4469–4474. Treats unrestricted trees and forests.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Rosenfeld, [The growth rate over trees of any family of set defined by a monadic second order formula is semi-computable](https://arxiv.org/abs/2004.06508). Provides methodological precedent for bilinear-system growth bounds, without deriving this structural classification.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Mohr and Rautenbach, [On the maximum number of maximum independent sets](https://arxiv.org/abs/1805.02519). Studies maximum-cardinality independent sets in subcubic trees, a different counting parameter.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Subset enumeration: 398 rooted shapes, 3200 edge cuts\nStrict transitions: [22, 355], using 51 exact supporting planes\nDyadic root bracket, functional gaps and exception transitions verified\nUniform error below 10^-8 for every h >= 64, with C > 1/10\nCandidate orders, all spine cuts and strict rankings verified for k=0,...,16"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Weights: [2, 3, 6, 7, 8, 12, 16, 17, 18, 26, 32, 36, 48, 80, 96, 128, 192, 208, 288, 576, 608, 864, 1152, 1248, 1344, 960, 1056]\nRoot bracket verified\nLeft eigenvector comparisons verified\nFirst successful triple counts: [92, 89, 43, 42, 26, 18, 11, 9, 9, 8, 5, 5, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1]\nAll 22 unary and 355 binary inequalities verified.\nInitial comparisons verified for k = 0, 1, 2, 3."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:39:49Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes both rankings and uniqueness up to isomorphism for all sufficiently large k. I independently verified all 377 inclusions in Lemma 2 with exact integer arithmetic, its functional bounds, and the sign table in Proposition 8. The growth claim in Corollary 7 covers every residue class. The manuscript leaves the exact threshold open, uses appropriate scholarly language, and explicitly discloses AI assistance.",
+  "calibration_summary": "Fresh searches found no prior proof of the stated theorem. The closest precedent is [Oyewumi, Roux and Wagner (2026)](https://doi.org/10.1016/j.disc.2025.114911), which characterizes the two largest counts for binary trees whose internal vertices all have degree three. Allowing degree-two vertices changes the extremal problem substantially. [Rosenfeld](https://arxiv.org/abs/2004.06508) establishes the broader bilinear growth-rate methodology, so the manuscript's distinctive contribution is the strict finite certificate and its conversion into exact eventual uniqueness. Four recent Discrete Applied Mathematics benchmarks support the primary choice. [Gu et al. (2026)](https://doi.org/10.1016/j.dam.2025.12.057) maximize the same statistic across three graph families with prescribed matching number. [Tian and Tu (2025)](https://doi.org/10.1016/j.dam.2025.02.027) establish lower bounds for the same statistic under independence-number constraints. [Zhang and Xu (2026)](https://doi.org/10.1016/j.dam.2026.06.011) characterize extremal trees for maximum dissociation-set counts. [Sui and Li (2025)](https://doi.org/10.1016/j.dam.2025.08.016) characterize extremal trees for average maximal-matching size under order and diameter constraints. In Graphs and Combinatorics, [Murakami (2024)](https://doi.org/10.1007/s00373-024-02812-6) proves a broader conjecture for a degree-restricted tree class. The present proof is technically competitive with these papers, although its restriction to one residue class modulo 96 limits its general significance. L1 is a defensible calibration. The primary editorial risk is insufficient motivation for this particular progression.",
+  "scope_audit": "The final theorem exactly matches the original problem, including the order progression, degree restriction, eventual quantifier, both extremal configurations and uniqueness up to isomorphism. The unknown smallest threshold is outside the requested scope. The supplied proof ends mid-sentence and the local appendix was inaccessible, but independent rational computations verified all 377 required strict transitions and the stated numerical bounds.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The supplied excerpt ends midway through the appendix. I verified Lemma 2 directly from the branch table and integer enclosures. The remainder of the printed verifier still needs a source-level check at sign-off."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citations appear consistent with their uses in the text. I did not independently verify the DOI metadata against publisher records."
+    }
+  ],
+  "id": "subcubic-tree-maximal-independent-set-period",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/subcubic-tree-maximal-independent-set-period/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

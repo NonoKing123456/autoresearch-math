@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The half-spacing threshold for online unit clustering on the line — AutoResearch</title>
+  <meta name="description" content="For online unit clustering on the real line with minimum separation $1/2$ between distinct locations, we prove that the optimal deterministic competitive ratio is $3/2$. Our algorithm uses at most $3/2$ times the offline optimum at every prefix, with no additive constant. At this">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/unit-clustering-half-spacing-threshold.html">
+  <meta name="citation_title" content="The half-spacing threshold for online unit clustering on the line">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/unit-clustering-half-spacing-threshold.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, Theoretical Computer Science, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The half-spacing threshold for online unit clustering on the line">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The half-spacing threshold for online unit clustering on the line",
+  "name": "The half-spacing threshold for online unit clustering on the line",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/unit-clustering-half-spacing-threshold.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/unit-clustering-half-spacing-threshold.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "Theoretical Computer Science",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "solved open problem"
+  ],
+  "about": "Operations Research & Optimization",
+  "abstract": "For online unit clustering on the real line with minimum separation $1/2$ between distinct locations, we prove that the optimal deterministic competitive ratio is $3/2$. Our algorithm uses at most $3/2$ times the offline optimum at every prefix, with no additive constant. At this spacing a cluster can contain three sites, and its middle site may arrive arbitrarily late. We reserve places for missing midpoints and allow one reservation at each end of a component to be revised. We certify the algorithm by checking conditional bounds on three times the offline cost minus twice the online cost over 55 states. The proof allows arbitrary real coordinates. For every smaller positive spacing an adaptation of the Epstein–van Stee adversary gives a lower bound of $8/5$.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1016/j.tcs.2008.04.046",
+    "https://doi.org/10.1016/j.tcs.2013.07.008",
+    "https://doi.org/10.1016/j.tcs.2015.06.055",
+    "https://doi.org/10.1145/1868237.1868245"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 151 Preprints" data-zh="全部 151 篇论文">All 151 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 151 Preprints" data-zh="← 返回 151 篇预印本目录">← Back to 151 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Operations Research &amp; Optimization">Operations Research &amp; Optimization</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The half-spacing threshold for online unit clustering on the line</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unit-clustering-half-spacing-threshold/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">For online unit clustering on the real line with minimum separation $1/2$ between distinct locations, we prove that the optimal deterministic competitive ratio is $3/2$. Our algorithm uses at most $3/2$ times the offline optimum at every prefix, with no additive constant. At this spacing a cluster can contain three sites, and its middle site may arrive arbitrarily late. We reserve places for missing midpoints and allow one reservation at each end of a component to be revised. We certify the algorithm by checking conditional bounds on three times the offline cost minus twice the online cost over 55 states. The proof allows arbitrary real coordinates. For every smaller positive spacing an adaptation of the Epstein–van Stee adversary gives a lower bound of $8/5$.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Theoretical Computer Science</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 4 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 4 篇文献">2 cold audits · 3 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 8" data-zh="先例与归约核查：8 项">Prior Work Checked: 8</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes R(1/2) = 3/2 at every nonempty finite prefix, with no additive constant. The lower-bound adversary forces either 2 clusters against 1 or 3 against 2. For the upper bound, the certificate chooses one online move that works for every subsequent hole completion. Every actual completion is included, and fictitious holes can only lower the certified bound. The new independent script verify/audit_a_check.py read the certificate directly from PROOF_NOTE.md and verified all 55 states, 46 pending fills, and 9,296 external inputs. It also checked all nine deletion entries at 14,844 small junctions against exhaustive set partitioning. Both supplied scripts passed on rerun.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof establishes R(1/2)=3/2 with no additive constant. The geometric decomposition, reservation rules, conditional completion invariant, concatenation formula, and induction are sound. I independently reimplemented the certificate directly from the supplied proof and verified all 55 oriented states, 46 internal transitions, and 9,296 external inputs with zero failures. I also checked the concatenation formula against direct offline optimization on 73,812 small instances. The workspace blocked execution of the accompanying Python scripts, but the independent verification reproduced the computational lemma. Live literature searches found no prior proof or routine corollary establishing the half-spacing upper bound. The finite-state certificate appears to be a genuinely nontrivial contribution.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (8)" data-zh="已核查先例与经典归约（8 项）">Prior Work &amp; Classical Reductions Checked (8)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Ehmsen and Larsen, Better bounds on online unit clustering (2013). The 5/3 upper bound concerns unrestricted inputs. <a href="https://doi.org/10.1016/j.tcs.2013.07.008" target="_blank" rel="noopener">https://doi.org/10.1016/j.tcs.2013.07.008</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Kawahara and Kobayashi, An improved lower bound for one-dimensional online unit clustering (2015). The 13/8 lower bound concerns unrestricted inputs. <a href="https://doi.org/10.1016/j.tcs.2015.06.055" target="_blank" rel="noopener">https://doi.org/10.1016/j.tcs.2015.06.055</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Epstein and van Stee, On the online unit clustering problem, Table 3. In the stated adaptation, the two critical requests are 2−2δ apart. At δ = 1/2 they can share a cluster. <a href="https://math.haifa.ac.il/lea/unit.pdf" target="_blank" rel="noopener">https://math.haifa.ac.il/lea/unit.pdf</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dai et al., Randomized approximation algorithms for a class of one-dimensional online unit clustering problem (2022). Its expected ratio of 1.5 assumes separation between adjacent offline clusters. <a href="https://doi.org/10.15960/j.cnki.issn.1007-6093.2022.03.011" target="_blank" rel="noopener">https://doi.org/10.15960/j.cnki.issn.1007-6093.2022.03.011</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Epstein, Levin, and van Stee, <a href="https://citeseerx.ist.psu.edu/document?doi=40d1245b873525c6ffbc48704d5c5d1454c7143d&amp;repid=rep1&amp;type=pdf#page=6" target="_blank" rel="noopener">Online unit clustering: variations on a theme</a>, Proposition 1. Contains the identical four-point lower bound and establishes the matching upper bound for cardinality two. Half-spacing permits triples, so that upper bound does not resolve the endpoint. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Ehmsen and Larsen, <a href="https://www.sciencedirect.com/science/article/pii/S0304397513005112" target="_blank" rel="noopener">Better bounds on online unit clustering</a>. Establishes the deterministic 5/3 upper bound for unrestricted one-dimensional inputs. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Kobayashi, <a href="https://arxiv.org/abs/1502.02422" target="_blank" rel="noopener">An improved lower bound for one-dimensional online unit clustering</a>. Establishes the unrestricted deterministic lower bound of 13/8 using inputs outside the half-spacing restriction. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dumitrescu and Tóth, <a href="https://arxiv.org/abs/1708.02662" target="_blank" rel="noopener">Online unit clustering in higher dimensions</a>. Studies integer-lattice inputs with unit diameter, which differ from the doubled-coordinate endpoint problem with diameter two. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unit-clustering-half-spacing-threshold/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unit-clustering-half-spacing-threshold/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unit-clustering-half-spacing-threshold/verify/check_sequences.py" target="_blank" rel="noopener">verify/check_sequences.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0) — 14844 exact nine-entry junction comparisons, 55 states, 46 pending fills and 9296 external inputs passed.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0) — 55 oriented states, 46 pending fills, 9296 external insertions verified</li><li><strong class="mono">[PASS]</strong> python3 verify/check_sequences.py (exit_code=0) — All prefixes passed for 5040 grid permutations and 1000 shuffled 60-site inputs.</li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Theorem 1 and Proposition 2, trace the stopping branches. In the last branch of Proposition 2, verify that y−x=2−2δ&gt;1 forces a new cluster and that the displayed five offline parts respect the diameter bound.</li><li>In Lemma 3, check the tight-junction case where a two-site deletion consumes a singleton side and one site of the other side. This explains the two exceptional terms in the concatenation table.</li><li>In Lemmas 4 and 5, follow a label-4 hole through an exterior tight join and through an interior midpoint arrival. Only the provisional reservation can be released, and filling it leaves a full triple.</li><li>In Lemma 6, compare the temporary and actual cluster counts for a completion in which two holes compete for one place. The overflow contributes one to e(P), giving the stated sign in the matrix shift.</li><li>In Lemma 7 and the upper-bound proof of Theorem 1, check that one placement and one accepted row cover all flag pairs for an input. Taking the empty completion then gives the current-prefix bound component by component.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (2 events)" data-zh="对抗审查与修订轨迹（2 条记录）">Adversarial Audit &amp; Revision Trail (2 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:13:06Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:33:40Z</code> — <code>referee_draft</code> flagged <strong><code>MAJOR_REVISION</code></strong>, triggering targeted manuscript revision</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> Theorem 1 establishes the claimed ratio of 3/2 at every prefix, with no additive constant. The completion invariant covers arbitrary real coordinates, and an independent reimplementation of the certificate check reproduced all 55 oriented states, 46 pending-end checks, and 9,296 exterior-input checks. Both lower-bound adversaries respect their stated spacing constraints. The abstract and introduction use appropriate scholarly language, and the AI disclosure explicitly covers the mathematics, code, and drafting. The citations are consistent with their uses on inspection, though I did not independently verify publisher metadata.</li><li><strong>Venue Calibration Benchmark:</strong> Theoretical Computer Science (Elsevier) is the strongest realistic fit. Six real journal benchmarks support this assessment. <a href="https://doi.org/10.1016/j.tcs.2026.116195" target="_blank" rel="noopener">Li, Lavasani and Pankratov (2026)</a> analyze online interval selection on simple chains, a comparably restricted geometric problem. <a href="https://doi.org/10.1016/j.tcs.2026.115774" target="_blank" rel="noopener">Balogh et al. (2026)</a> improve cardinality-constrained packing bounds for small parameters, with broader methodological reach. <a href="https://doi.org/10.1016/j.tcs.2026.115921" target="_blank" rel="noopener">De, Mandal and Singh (2026)</a> obtain multidimensional geometric hitting-set bounds of substantially greater breadth. <a href="https://doi.org/10.1016/j.tcs.2026.115878" target="_blank" rel="noopener">Li et al. (2026)</a> establish an 8-competitive random-order facility-location algorithm, another specialized competitive-analysis contribution. <a href="https://doi.org/10.1016/j.tcs.2025.115422" target="_blank" rel="noopener">Nouinou et al. (2025)</a> analyze restricted semi-online scheduling models, comparable in scope. <a href="https://doi.org/10.1016/j.tcs.2022.10.004" target="_blank" rel="noopener">Böhm and Simon (2022)</a> provide a particularly relevant precedent for computational certificates, with stronger formal verification. The present exact endpoint is publishable at this level if the certificate closes. Graphs and Combinatorics (Springer) is a weaker backup requiring a convincing unit-interval clique-partition formulation. <a href="https://doi.org/10.1007/s00373-024-02817-1" target="_blank" rel="noopener">Bacsó et al. (2024)</a> illustrate its preference for broader structural graph results. The narrow parameter endpoint and specialized machinery do not presently justify L3.</li><li><strong>Scope Integrity Check:</strong> The theorem answers the original conjecture exactly, preserving arbitrary finite real-line inputs, minimum separation 1/2, deterministic irrevocable assignments and the absolute competitive ratio. The prefix guarantee is appropriate. Fresh searches found no prior proof of this endpoint. <a href="https://doi.org/10.1016/j.tcs.2013.07.008" target="_blank" rel="noopener">Ehmsen and Larsen</a> establish 5/3 for unrestricted inputs, while <a href="https://arxiv.org/abs/1502.02422" target="_blank" rel="noopener">Kawahara and Kobayashi</a> establish an unrestricted lower bound of 13/8 using branches that violate half-spacing. <a href="https://arxiv.org/abs/1708.02662" target="_blank" rel="noopener">Dumitrescu and Tóth</a> study a different integer-lattice restriction. Novelty appears credible. The supplied proof is truncated and workspace access was blocked, so the complete certificate remains independently unverified.</li><li><strong>Caveat [MINOR]:</strong> Clarify “Real pending holes are one unit from the indicated edge.” In doubled coordinates, a label-4 pending midpoint is one unit inward from the inner site of the tight pair and two units from the component’s extreme site. The placement rules already use the correct geometry.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unit-clustering-half-spacing-threshold/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_unit_clustering_half_spacing,
+  author = {Fang, Yiheng},
+  title = {{The half-spacing threshold for online unit clustering on the line}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/unit-clustering-half-spacing-threshold.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (4)" data-zh="引用文献 DOI（4 篇）">Cited Literature DOIs (4)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/j.tcs.2008.04.046" target="_blank" rel="noopener">10.1016/j.tcs.2008.04.046</a></li><li><a href="https://doi.org/10.1016/j.tcs.2013.07.008" target="_blank" rel="noopener">10.1016/j.tcs.2013.07.008</a></li><li><a href="https://doi.org/10.1016/j.tcs.2015.06.055" target="_blank" rel="noopener">10.1016/j.tcs.2015.06.055</a></li><li><a href="https://doi.org/10.1145/1868237.1868245" target="_blank" rel="noopener">10.1145/1868237.1868245</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

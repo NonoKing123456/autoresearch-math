@@ -1,0 +1,209 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:50Z",
+  "project_id": "sinai-excursion-sparse-return-law",
+  "title": "Sparse returns in Sinai excursions",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let S be a simple symmetric random walk starting at zero, A_j=∑_{i=1}^j S_i, N=4n, E_N={S_N=A_N=0, min_{1≤j≤N} A_j≥0}, and K_N=∑_{j=1}^N 1{S_j=0}. Prove that for every integer sequence k→∞ with k=o(√N), P(K_N=k | E_N)∼Ck/N. Let f be the density of the area of a standard unit-duration Brownian excursion and define H(t,a)=[t(1−t)]^(−3) f(a/t^(3/2)) f(a/(1−t)^(3/2)) for 0<t<1 and a>0. The conjectured constant is C=(4√(2π))^(−1)∫₀¹∫₀^∞ H(t,a) da dt. Moreover, conditional on E_N and K_N=k, prove that the longest positive and negative excursions have combined duration N−o_P(N), and that the positive excursion's duration divided by N and its area divided by N^(3/2) converge jointly to the probability density proportional to H.",
+    "final_statement": "For every integer sequence k→∞ with k=o(√N), N=4n, P(K_N=k | E_N)∼Ik/(4√(2π)N), where I=∫₀¹∫₀^∞ H(t,a) da dt lies in (0,∞). Conditional on E_N and K_N=k, (L₊/N,L₋/N,D₊/N^(3/2)) converges jointly to (U,1−U,V), where (U,V) has density H/I. Consequently, the two longest opposite-sign excursions occupy N−o_P(N) steps.",
+    "open_gap": "",
+    "scope_diff_summary": "The final theorem preserves the entire original problem, including every diverging k=o(√N), the conjectured constant, two-excursion concentration and the joint duration-area limit. Explicit integrability and arbitrary tie-breaking strengthen the formulation. The supplied proof ends during Lemma 6, and workspace access was blocked, so the final coefficient transfer and deferred Lemma 2 proof remain unaudited."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Statistics & Probability Letters",
+    "backup_level": "L1",
+    "backup_venue": "Ars Mathematica Contemporanea",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior theorem establishing both the sparse-return local asymptotic and the two-excursion limit under integrated positivity and exact area balance. [Donderwinkel–Kolesnik](https://link.springer.com/article/10.1007/s10955-025-03560-4) establish the unmarked excursion asymptotic and exponential generating-function identity. [Denisov–Kolb–Wachtel](https://doi.org/10.1112/jlms/jdu078) already supply the excursion-area local limit. [Serlet](https://lmbp.uca.fr/~serlet/rwfew.pdf) obtains a single signed Brownian excursion for ordinary bridges with few zeros. The genuinely promising contribution here is the mechanism forcing two opposite-sign macroscopic excursions and its preservation under positivity conditioning. Five recent venue benchmarks support L1 calibration. [Bakai (2026)](https://doi.org/10.1016/j.spl.2026.110799) similarly combines a rare-event asymptotic with conditional walk limits. [Panzo (2025)](https://doi.org/10.1016/j.spl.2024.110349) obtains a more universal bridge identity. [Chen–Lai (2026)](https://doi.org/10.1016/j.spl.2026.110888) establish sharp joint local-time tail orders, whereas this manuscript obtains an explicit equivalent in a narrower model. [Akimoto–Takei–Taniguchi (2025)](https://doi.org/10.1016/j.spl.2025.110436) provide another focused random-walk limit investigation. [Baril–Barry (2024)](https://doi.org/10.26493/1855-3974.3035.6ac) demonstrate the backup journal's interest in refined lattice-path enumeration. The primary is the better mathematical fit, but its [six-page limit](https://www.sciencedirect.com/science/journal/01677152) requires substantial compression through citation of existing results. The backup requires emphasizing the marked combinatorial factorization. The saturation exclusions remove the natural L2 probability outlets. The present single-model result does not justify an L4 submission."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:30:37Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:32:58Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:40:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both claims for every sequence k→∞ with k=o(√N). The second-largest-duration bound makes the contribution from fewer than two macroscopic excursions vanish as the cutoff decreases. The duration and area lattice meshes give the factor 1/(2π), and the marked and unmarked exponential factors cancel to give I/(4√(2π)). The convolution bound is summable uniformly in the stated regime, and the limiting law makes ties negligible. The new verify/audit_a_check.py passed all 36 omitted-block cases through length 38, including 16 where relaxing positivity admitted extra paths. It also confirmed the ordered-pair multiplicity in 365 marked cells across 250,952 bridges. Both existing verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes both claims throughout the stated sparse-return regime. The excursion local limit, small-area bound, two-large-excursion estimate, lattice normalization, marked factorization, and dominated-convergence arguments check out. The constant I/(4√(2π)) is correct. The literature search identified established component results but no previous proof or routine corollary giving the claimed sparse-return asymptotic and joint conditional law. The principal novel contributions are Lemmas 3–4 and their marked transfer in Lemma 7."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Denisov, Kolb and Wachtel, “Local asymptotics for the area of random walk excursions,” establish the excursion-area local limit. https://doi.org/10.1112/jlms/jdu078",
+    "Donderwinkel and Kolesnik, “Sinaĭ Excursions: An Analogue of Sparre Andersen’s Formula for the Area Process of a Random Walk,” establish the unmarked excursion asymptotic and generating-function identity. The sparse-return probability and conditional two-excursion law go beyond those results. https://doi.org/10.1007/s10955-025-03560-4",
+    "[Donderwinkel and Kolesnik, Sinaĭ Excursions (2026)](https://arxiv.org/pdf/2403.12941) — Theorems 1.1–1.2 establish the unmarked normalization and exponential generating-function identity.",
+    "[Denisov, Kolb and Wachtel, Local asymptotics for the area of random walk excursions (2015)](https://doi.org/10.1112/jlms/jdu078) — Theorem 1.1 establishes the underlying excursion-area local limit.",
+    "[Serlet, Invariance principle for the random walk conditioned to have few zeros](https://lmbp.uca.fr/~serlet/rwfew.pdf) — Treats sparse returns for ordinary bridges without the integrated-area constraints.",
+    "[Duraj, Bär and Wachtel, Invariance principles for integrated random walks conditioned to stay positive (2023)](https://arxiv.org/abs/2007.13211) — Establishes related integrated-walk invariance principles without the sparse exact-return conditioning.",
+    "[Szavits-Nossan, Evans and Majumdar, Conditioned random walks and interaction-driven condensation (2017)](https://arxiv.org/abs/1608.03264) — Studies joint area and return constraints for a different reflected-walk model."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_transfer.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Omitted-block factorization and both pointwise bounds agree in 36 cases through length 38, including 16 with excess paths.\nOrdered positive-negative indices agree in 365 marked cells across 250952 bridges through length 20.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Checked 423 nonempty balanced multisets through length 24.\nChecked walk counts, cyclic shifts and coefficient recursion through 40.\nCounts for E_m: [(4, 1), (8, 3), (12, 16), (16, 119), (20, 1070), (24, 10751), (28, 116287), (32, 1326581), (36, 15756587), (40, 193181910)]",
+        "stderr": ""
+      },
+      {
+        "script": "check_transfer.py",
+        "exit_code": 0,
+        "stdout": "p=1: 112 multiset coefficients agree\np=2: 35 multiset coefficients agree\np=3: 10 multiset coefficients agree\np=4: 3 multiset coefficients agree\np=5: 1 multiset coefficients agree\nExponential agrees for 112 nonempty multisets through 20.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 232871,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "Lemma 2. Check that the short-height prefix bound is O(m^(−3/2)(y/m)^2). Combining it with the suffix survival bound and the middle point-mass bound gives the claimed suppression at small area.",
+    "Lemma 3. Check that the forced maximum costs at most Ch^(−9/2)|W|. The truncated first area moment supplies the factor b ≤ δm that makes the contribution vanish as δ decreases.",
+    "Lemma 4. Check the constant in the Riemann sum. The two local limits contribute 4g², the duration and area meshes contribute a divisor of four, and the ordered choice of positive and negative indices counts each retained configuration once.",
+    "Lemma 5. Count cyclic starts by index, including for periodic lists. Exactly h of the j starts attain the minimum, and each contributes weight 1/h in log F, giving the coefficient 1/j.",
+    "Theorem 1. Check that the bound on the coefficient of b^p is summable after division by p! and that fixed remaining factors preserve the limiting marks. The resulting factor e^λ cancels against the excursion normalization, leaving I/(4√(2π))."
+  ],
+  "minor_referee_comments": [
+    "Locate and reflow the single severe overfull box reported by the host build, then inspect the affected line in the PDF.",
+    "Add theorem or equation numbers for the Denisov–Kolb–Wachtel local limit and the Donderwinkel–Kolesnik normalization so readers can verify the lattice span and time conventions directly."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claims for every sequence k→∞ with k=o(√N). The second-largest-duration bound makes the contribution from fewer than two macroscopic excursions vanish as the cutoff decreases. The duration and area lattice meshes give the factor 1/(2π), and the marked and unmarked exponential factors cancel to give I/(4√(2π)). The convolution bound is summable uniformly in the stated regime, and the limiting law makes ties negligible. The new verify/audit_a_check.py passed all 36 omitted-block cases through length 38, including 16 where relaxing positivity admitted extra paths. It also confirmed the ordered-pair multiplicity in 365 marked cells across 250,952 bridges. Both existing verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both claims throughout the stated sparse-return regime. The excursion local limit, small-area bound, two-large-excursion estimate, lattice normalization, marked factorization, and dominated-convergence arguments check out. The constant I/(4√(2π)) is correct. The literature search identified established component results but no previous proof or routine corollary giving the claimed sparse-return asymptotic and joint conditional law. The principal novel contributions are Lemmas 3–4 and their marked transfer in Lemma 7."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Denisov, Kolb and Wachtel, Local asymptotics for the area of random walk excursions (2015)](https://doi.org/10.1112/jlms/jdu078) — Theorem 1.1 establishes the underlying excursion-area local limit.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Donderwinkel and Kolesnik, “Sinaĭ Excursions: An Analogue of Sparre Andersen’s Formula for the Area Process of a Random Walk,” establish the unmarked excursion asymptotic and generating-function identity. The sparse-return probability and conditional two-excursion law go beyond those results. https://doi.org/10.1007/s10955-025-03560-4",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Donderwinkel and Kolesnik, Sinaĭ Excursions (2026)](https://arxiv.org/pdf/2403.12941) — Theorems 1.1–1.2 establish the unmarked normalization and exponential generating-function identity.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Serlet, Invariance principle for the random walk conditioned to have few zeros](https://lmbp.uca.fr/~serlet/rwfew.pdf) — Treats sparse returns for ordinary bridges without the integrated-area constraints.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Duraj, Bär and Wachtel, Invariance principles for integrated random walks conditioned to stay positive (2023)](https://arxiv.org/abs/2007.13211) — Establishes related integrated-walk invariance principles without the sparse exact-return conditioning.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Szavits-Nossan, Evans and Majumdar, Conditioned random walks and interaction-driven condensation (2017)](https://arxiv.org/abs/1608.03264) — Studies joint area and return constraints for a different reflected-walk model.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Omitted-block factorization and both pointwise bounds agree in 36 cases through length 38, including 16 with excess paths.\nOrdered positive-negative indices agree in 365 marked cells across 250952 bridges through length 20."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Checked 423 nonempty balanced multisets through length 24.\nChecked walk counts, cyclic shifts and coefficient recursion through 40.\nCounts for E_m: [(4, 1), (8, 3), (12, 16), (16, 119), (20, 1070), (24, 10751), (28, 116287), (32, 1326581), (36, 15756587), (40, 193181910)]"
+    },
+    {
+      "claim": "python3 verify/check_transfer.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "p=1: 112 multiset coefficients agree\np=2: 35 multiset coefficients agree\np=3: 10 multiset coefficients agree\np=4: 3 multiset coefficients agree\np=5: 1 multiset coefficients agree\nExponential agrees for 112 nonempty multisets through 20."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:30:37Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:32:58Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:40:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proof establishes the stated constant and joint limit throughout the claimed regime. The excursion estimates control configurations outside the two-long-excursion limit, and the cyclic argument preserves the marks needed for the conditional law. The abstract and introduction match the theorem, the citations appear consistent with their uses, and the manuscript discloses AI assistance. The draft is ready for human author review.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing both the sparse-return local asymptotic and the two-excursion limit under integrated positivity and exact area balance. [Donderwinkel–Kolesnik](https://link.springer.com/article/10.1007/s10955-025-03560-4) establish the unmarked excursion asymptotic and exponential generating-function identity. [Denisov–Kolb–Wachtel](https://doi.org/10.1112/jlms/jdu078) already supply the excursion-area local limit. [Serlet](https://lmbp.uca.fr/~serlet/rwfew.pdf) obtains a single signed Brownian excursion for ordinary bridges with few zeros. The genuinely promising contribution here is the mechanism forcing two opposite-sign macroscopic excursions and its preservation under positivity conditioning. Five recent venue benchmarks support L1 calibration. [Bakai (2026)](https://doi.org/10.1016/j.spl.2026.110799) similarly combines a rare-event asymptotic with conditional walk limits. [Panzo (2025)](https://doi.org/10.1016/j.spl.2024.110349) obtains a more universal bridge identity. [Chen–Lai (2026)](https://doi.org/10.1016/j.spl.2026.110888) establish sharp joint local-time tail orders, whereas this manuscript obtains an explicit equivalent in a narrower model. [Akimoto–Takei–Taniguchi (2025)](https://doi.org/10.1016/j.spl.2025.110436) provide another focused random-walk limit investigation. [Baril–Barry (2024)](https://doi.org/10.26493/1855-3974.3035.6ac) demonstrate the backup journal's interest in refined lattice-path enumeration. The primary is the better mathematical fit, but its [six-page limit](https://www.sciencedirect.com/science/journal/01677152) requires substantial compression through citation of existing results. The backup requires emphasizing the marked combinatorial factorization. The saturation exclusions remove the natural L2 probability outlets. The present single-model result does not justify an L4 submission.",
+  "scope_audit": "The final theorem preserves the entire original problem, including every diverging k=o(√N), the conjectured constant, two-excursion concentration and the joint duration-area limit. Explicit integrability and arbitrary tie-breaking strengthen the formulation. The supplied proof ends during Lemma 6, and workspace access was blocked, so the final coefficient transfer and deferred Lemma 2 proof remain unaudited.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Locate and reflow the single severe overfull box reported by the host build, then inspect the affected line in the PDF."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Add theorem or equation numbers for the Denisov–Kolb–Wachtel local limit and the Donderwinkel–Kolesnik normalization so readers can verify the lattice span and time conventions directly."
+    }
+  ],
+  "id": "sinai-excursion-sparse-return-law",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_transfer.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

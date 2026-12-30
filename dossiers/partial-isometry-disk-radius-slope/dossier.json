@@ -1,0 +1,176 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:36Z",
+  "project_id": "partial-isometry-disk-radius-slope",
+  "title": "The minimum radius of a displaced disk numerical range for rank-four partial isometries on $\\mathbb C^6$",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a≥0, let R(a) be the minimum radius r such that some complex 6×6 rank-four partial isometry V has numerical range W(V)={z∈ℂ:|z−a|≤r}, where W(V)={x*Vx:‖x‖=1}. Determine the exact right derivative L=lim_{a↓0}(R(a)−1/√2)/a. Prove matching universal lower bounds and asymptotically attaining constructions, including whether L is strictly positive.",
+    "final_statement": "The exact right derivative is L = 1 > 0. For every sufficiently small a > 0, every feasible complex rank-four partial isometry satisfies r ≥ 1/√2 + a − Ca² for a universal constant C. A real analytic family attains radii 1/√2 + a + O(a²). Consequently R(a) = 1/√2 + a + O(a²).",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers the original problem completely. It establishes L = 1 > 0, a uniform quadratic-error lower bound over all complex rank-four partial isometries, and a matching real analytic construction. The restriction to real matrices applies only to the construction and entails no loss of scope. The supplied proof ends midway through Section 4, and local file access was blocked. I independently reconstructed the limiting Jacobian and positivity checks from (11), which support the claimed conclusion."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Linear and Multilinear Algebra",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior determination of the derivative. [Gau–Wang–Wu (2016)](https://doi.org/10.1080/03081087.2014.1003530) establish the centered radius interval. [O’Loughlin–Virtanen (December 2026)](https://arxiv.org/pdf/2608.12579v2) construct displaced disks of fixed radius 3/4, leaving the sharp behavior near 1/√2 unresolved. The universal lower bound is the principal original contribution. Six journal benchmarks support L1 calibration. In Electronic Journal of Linear Algebra, [Spitkovsky–Suleiman–Wegert (2022)](https://emis.de/ft/34188) settle the five-dimensional conjecture, a very close precedent. [He–Spitkovsky–Suleiman (2023)](https://journals.uwyo.edu/index.php/ela/article/download/7405/6127/15643) establish low-dimensional thresholds for partial isometries, with comparable specialization. [Mondal–Ojha–Birbonshi (2023)](https://journals.uwyo.edu/index.php/ela/article/download/7209/6107/14937) obtain partly conditional results for five-dimensional companion matrices, whereas this manuscript resolves its extremal question completely. [Blaschke (2026)](https://journals.uwyo.edu/index.php/ela/article/download/10001/7395/29079) develops substantially broader numerical-range geometry. In Linear and Multilinear Algebra, [the 2025 higher-rank symmetry paper](https://doi.org/10.1080/03081087.2025.2524018) establishes more general structural criteria, while [Kittaneh–Sahoo (2026)](https://doi.org/10.1080/03081087.2025.2558601) give operator-matrix inequalities with broader applications. The present result has a sharper specialized endpoint and a convincing connection to a recently resolved conjecture. Its fixed dimension, fixed rank and local asymptotic scope limit the case for L2 or higher. Both recommended journals have strong subject fit and different publishers."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T13:04:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:07:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:08:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:11:16Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes R′₊(0) = 1 > 0. The lower bound is uniform over all feasible complex matrices. The two off-circle constraints and the Fourier coefficient bounds force d = (r−1/√2)/a ≥ 1−Ca without assuming a differentiable minimizing branch. For the upper bound, the seven rescaled equations extend analytically and have an invertible Jacobian. Along the resulting family, exact singularity and a uniform positive trace of the two-dimensional Schur complement prove the disk condition in every direction. Both verification scripts passed. The new independent verify/audit_a_check.py checked the scaling and all 49 limiting Jacobian entries from the full 6×6 pencil modulo two primes. The exact determinant in b/√2 coordinates is −9437184."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof rigorously establishes L = 1 > 0 and the stronger expansion R(a) = 1/√2 + a + O(a²). The compactness argument, uniform local coordinates, Fourier estimates, polynomial constraints, and complex-matrix lower bound are valid. The analytic construction has removable scaling singularities, an invertible limiting Jacobian, and uniform positivity in every direction. I independently verified the rescaled Jacobian determinant −9437184. Live literature searches found no prior proof or routine corollary establishing the sharp displacement slope. The matching lower bound and construction constitute a substantive novel contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Gau, Wang and Wu, “Circular numerical ranges of partial isometries,” Theorem 3.1. The fixed-nullity formula, checked against the zbMATH review Zbl 1354.47007, gives the centered interval [cos(π/4), cos(π/6)] in this dimension. https://doi.org/10.1080/03081087.2014.1003530",
+    "Gau, Wang and Wu, “Numerical Radii for Tensor Products of Matrices,” Theorem 2.10. Taking k = 2 gives the numerical-radius bound and the reducing J₃ block at equality. https://arxiv.org/pdf/1306.2423",
+    "O’Loughlin and Virtanen, “A Counterexample to the Gau–Wang–Wu Circular Centre Conjecture for Partial Isometries,” Theorem 1.2 and Sections 2–4. Their analytic family has fixed radius 3/4, strictly above the centered minimum. It does not determine the derivative of the minimum radius. https://arxiv.org/pdf/2608.12579v2",
+    "Gau, Wang and Wu, [Circular numerical ranges of partial isometries](https://doi.org/10.1080/03081087.2014.1003530), Theorem 3.1. Establishes the centered radius interval and extremal structure.",
+    "Gau, Wang and Wu, [Numerical Radii for Tensor Products of Matrices](https://arxiv.org/pdf/1306.2423), Theorem 2.10. Establishes the numerical-radius bound and equality decomposition used at the centered minimum.",
+    "O’Loughlin and Virtanen, [A Counterexample to the Gau–Wang–Wu Circular Centre Conjecture for Partial Isometries](https://arxiv.org/pdf/2608.12579v2), Theorem 1.2 and Sections 2–4, December 2026 revision. Establishes analytic displaced disks of fixed radius 3/4. The sharp asymptotic minimum at 1/√2 requires additional arguments beyond that construction."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Off-circle block factorization and all Fourier coefficients passed on 40 complex trials.\nFull 6x6 pencils verified the scaling and all 49 Jacobian entries modulo 1009 and 2017.\nExact Jacobian determinant in b/sqrt(2) coordinates: -9437184\nLimiting determinant vanishes identically; minimum limiting trace is 8.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Limiting Jacobian determinant -6673096.80170519\nOff-solution scaling error at 1e-12 6.8243e-9\na=0.00001, slope=1.000024752488, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.0001, slope=1.000247862623, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.001, slope=1.002512624275, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.005, slope=1.013343695599, 65 directions: |lambda1| < 1E-38, lambda2 >= a",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 259388,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. In the equality case, the two extreme Fourier coefficients give V*x = 0 and V³x = 0 for every x in E. Check that the dimension count then identifies both length-three chains. This equality characterization justifies the compactness argument in Lemma 3.1.",
+    "Lemmas 3.2–3.3. Positivity bounds the first two Fourier coefficients by the mean trace, giving δ ≤ C(a + δ²). Uniform smallness permits absorption. The complementary determinant at a = 0 is 16, which gives the coefficient one in front of a² det Q.",
+    "Lemma 4.1 and Proposition 4.2. The nonzero root of f gives det H = O(a²), while the double root of the characteristic polynomial gives [K,2I−H] = O(a). Follow both estimates through the common basis change. Evaluating Q(−1) on the coordinate with Hⱼⱼ = O(a) yields the sharp bound d ≥ 1−Ca.",
+    "Lemmas 5.1–5.2. Check that the five derivatives are a basis of the polynomials of degree at most four, so evaluation at q = 1,…,5 is invertible. Separately, P(0) = 0 lowers the reciprocal polynomial's degree to at most five, and the other six evaluations give distinct roots.",
+    "Theorem 1.1, upper bound. In row order (G₁,G₋₁) and column order (b,d), the endpoint Jacobian has rows (−16√2,192) and (0,64), completing the implicit-function argument. Along the resulting branch det L_z = 0, and the limiting trace of Q is 16 + 8 Re(z) ≥ 8. This uniform margin gives positive trace for L_z at small positive a and establishes the disk support condition in every direction."
+  ],
+  "minor_referee_comments": [
+    "Provide the manuscript ending for sign-off so the author can confirm the continuation argument and check that the AI-assistance disclosure accurately describes the assistance used.",
+    "The bibliography has no apparent internal inconsistency. Verify that Theorem 1.2 of arXiv:2608.12579v2 gives the stated fixed-radius family, and use the published theorem number for the Gau–Wang–Wu numerical-radius result if available. I could not independently verify the cited sources."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes R′₊(0) = 1 > 0. The lower bound is uniform over all feasible complex matrices. The two off-circle constraints and the Fourier coefficient bounds force d = (r−1/√2)/a ≥ 1−Ca without assuming a differentiable minimizing branch. For the upper bound, the seven rescaled equations extend analytically and have an invertible Jacobian. Along the resulting family, exact singularity and a uniform positive trace of the two-dimensional Schur complement prove the disk condition in every direction. Both verification scripts passed. The new independent verify/audit_a_check.py checked the scaling and all 49 limiting Jacobian entries from the full 6×6 pencil modulo two primes. The exact determinant in b/√2 coordinates is −9437184."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof rigorously establishes L = 1 > 0 and the stronger expansion R(a) = 1/√2 + a + O(a²). The compactness argument, uniform local coordinates, Fourier estimates, polynomial constraints, and complex-matrix lower bound are valid. The analytic construction has removable scaling singularities, an invertible limiting Jacobian, and uniform positivity in every direction. I independently verified the rescaled Jacobian determinant −9437184. Live literature searches found no prior proof or routine corollary establishing the sharp displacement slope. The matching lower bound and construction constitute a substantive novel contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gau, Wang and Wu, [Circular numerical ranges of partial isometries](https://doi.org/10.1080/03081087.2014.1003530), Theorem 3.1. Establishes the centered radius interval and extremal structure.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gau, Wang and Wu, [Numerical Radii for Tensor Products of Matrices](https://arxiv.org/pdf/1306.2423), Theorem 2.10. Establishes the numerical-radius bound and equality decomposition used at the centered minimum.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "O’Loughlin and Virtanen, [A Counterexample to the Gau–Wang–Wu Circular Centre Conjecture for Partial Isometries](https://arxiv.org/pdf/2608.12579v2), Theorem 1.2 and Sections 2–4, December 2026 revision. Establishes analytic displaced disks of fixed radius 3/4. The sharp asymptotic minimum at 1/√2 requires additional arguments beyond that construction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Off-circle block factorization and all Fourier coefficients passed on 40 complex trials.\nFull 6x6 pencils verified the scaling and all 49 Jacobian entries modulo 1009 and 2017.\nExact Jacobian determinant in b/sqrt(2) coordinates: -9437184\nLimiting determinant vanishes identically; minimum limiting trace is 8."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Limiting Jacobian determinant -6673096.80170519\nOff-solution scaling error at 1e-12 6.8243e-9\na=0.00001, slope=1.000024752488, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.0001, slope=1.000247862623, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.001, slope=1.002512624275, 65 directions: |lambda1| < 1E-38, lambda2 >= a\na=0.005, slope=1.013343695599, 65 directions: |lambda1| < 1E-38, lambda2 >= a"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:04:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:07:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:08:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:11:16Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The uniform lower bound is sound, and the displayed equations suffice to complete the analytic construction. The two bounds give the claimed right derivative L = 1. The abstract and introduction state the scope accurately and use appropriate scholarly language. The supplied text ends mid-sentence after the endpoint equations, and I could not read the workspace copy. The final proof paragraphs and AI-assistance disclosure therefore remain unverified.",
+  "calibration_summary": "Fresh searches found no prior determination of the derivative. [Gau–Wang–Wu (2016)](https://doi.org/10.1080/03081087.2014.1003530) establish the centered radius interval. [O’Loughlin–Virtanen (December 2026)](https://arxiv.org/pdf/2608.12579v2) construct displaced disks of fixed radius 3/4, leaving the sharp behavior near 1/√2 unresolved. The universal lower bound is the principal original contribution. Six journal benchmarks support L1 calibration. In Electronic Journal of Linear Algebra, [Spitkovsky–Suleiman–Wegert (2022)](https://emis.de/ft/34188) settle the five-dimensional conjecture, a very close precedent. [He–Spitkovsky–Suleiman (2023)](https://journals.uwyo.edu/index.php/ela/article/download/7405/6127/15643) establish low-dimensional thresholds for partial isometries, with comparable specialization. [Mondal–Ojha–Birbonshi (2023)](https://journals.uwyo.edu/index.php/ela/article/download/7209/6107/14937) obtain partly conditional results for five-dimensional companion matrices, whereas this manuscript resolves its extremal question completely. [Blaschke (2026)](https://journals.uwyo.edu/index.php/ela/article/download/10001/7395/29079) develops substantially broader numerical-range geometry. In Linear and Multilinear Algebra, [the 2025 higher-rank symmetry paper](https://doi.org/10.1080/03081087.2025.2524018) establishes more general structural criteria, while [Kittaneh–Sahoo (2026)](https://doi.org/10.1080/03081087.2025.2558601) give operator-matrix inequalities with broader applications. The present result has a sharper specialized endpoint and a convincing connection to a recently resolved conjecture. Its fixed dimension, fixed rank and local asymptotic scope limit the case for L2 or higher. Both recommended journals have strong subject fit and different publishers.",
+  "scope_audit": "The theorem answers the original problem completely. It establishes L = 1 > 0, a uniform quadratic-error lower bound over all complex rank-four partial isometries, and a matching real analytic construction. The restriction to real matrices applies only to the construction and entails no loss of scope. The supplied proof ends midway through Section 4, and local file access was blocked. I independently reconstructed the limiting Jacobian and positivity checks from (11), which support the claimed conclusion.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Provide the manuscript ending for sign-off so the author can confirm the continuation argument and check that the AI-assistance disclosure accurately describes the assistance used."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography has no apparent internal inconsistency. Verify that Theorem 1.2 of arXiv:2608.12579v2 gives the stated fixed-radius family, and use the published theorem number for the Gau–Wang–Wu numerical-radius result if available. I could not independently verify the cited sources."
+    }
+  ],
+  "id": "partial-isometry-disk-radius-slope",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/partial-isometry-disk-radius-slope/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

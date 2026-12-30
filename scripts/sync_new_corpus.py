@@ -36,6 +36,7 @@ ACCENTS = {
 }
 
 MACRO_SUBS = [
+    (r"\\Sinai\{\}", "Sinai"),
     (r"\\normalfont\\normalsize\s*", ""),
     (r"\\selectfont\s*", ""),
     (r"\\fl\{([^}]*)\}", r"\\lfloor \1 \\rfloor"),
@@ -139,6 +140,28 @@ BUCKET_OVERRIDES = {
     "three-type-chore-efx-first-obstruction": ("博弈/社会选择", "Game Theory & Social Choice"),
     "machine-covering-finite-size-anarchy": ("运筹/优化", "Operations Research & Optimization"),
     "bin-packing-recursive-clustering-price": ("运筹/优化", "Operations Research & Optimization"),
+    "lpt-three-extra-jobs-sharp-ratio": ("运筹/优化", "Operations Research & Optimization"),
+    "selfish-bin-packing-size-diversity": ("运筹/优化", "Operations Research & Optimization"),
+    "uniform-scheduling-narrow-speed-gap": ("运筹/优化", "Operations Research & Optimization"),
+    "unit-clustering-half-spacing-threshold": ("运筹/优化", "Operations Research & Optimization"),
+    "frog-model-critical-extinction-law": ("概率/统计", "Probability & Statistics"),
+    "sinai-excursion-sparse-return-law": ("概率/统计", "Probability & Statistics"),
+    "fractional-doublet-shrinking-gap": ("分析/特殊函数", "Analysis & PDE"),
+    "paley-wiener-sharp-large-p-correction": ("分析/特殊函数", "Analysis & Special Functions"),
+    "cyclic-triple-product-sharp-norm-asymptotics": ("数值", "Matrix Analysis"),
+    "hermitian-four-frame-commutator-maximum": ("数值", "Matrix Analysis"),
+    "partial-isometry-disk-radius-slope": ("数值", "Matrix Analysis"),
+    "zhang-four-matrix-sharp-rigidity": ("数值", "Matrix Analysis"),
+    "signed-cycle-square-single-defect": ("组合/图论", "Combinatorics & Graph Theory"),
+    "consecutive-cycle-saturation-four-seven": ("组合/图论", "Combinatorics & Graph Theory"),
+    "heawood-matching-coefficients-through-mean": ("组合/图论", "Combinatorics & Graph Theory"),
+    "huffman-tree-tied-histories-uniqueness": ("组合/图论", "Combinatorics & Graph Theory"),
+    "kunz-joint-invariant-local-expansion": ("数论", "Number Theory & Combinatorics"),
+    "matching-sumset-three-missing-residues": ("数论", "Additive Combinatorics & Number Theory"),
+    "outerplanar-induced-four-path-exact": ("组合/图论", "Combinatorics & Graph Theory"),
+    "paper-gerzon-equiangular-lines-dimension-1-cc0eea7a21f7": ("几何", "Discrete & Convex Geometry"),
+    "paper-petrusevski-skrekovski-planar-odd-fi-b8ccd306fc1a": ("组合/图论", "Combinatorics & Graph Theory"),
+    "subcubic-tree-maximal-independent-set-period": ("组合/图论", "Combinatorics & Graph Theory"),
 }
 
 
@@ -333,7 +356,7 @@ def main() -> int:
                 continue
             cal = json.loads((d / "calibration.json").read_text(encoding="utf-8")) if (d / "calibration.json").exists() else {}
             lvl = (cal.get("primary_level") or "L1").upper()
-            if lvl not in ("L4", "L3", "L2"):
+            if lvl not in ("L4", "L3", "L2", "L1"):
                 continue
             ref = json.loads((d / "referee_draft.json").read_text(encoding="utf-8")) if (d / "referee_draft.json").exists() else {}
             tex = (d / "main.tex").read_text(encoding="utf-8", errors="replace")

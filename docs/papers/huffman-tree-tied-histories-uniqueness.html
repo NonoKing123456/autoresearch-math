@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Huffman trees maximize the number of histories with a fixed number of events — AutoResearch</title>
+  <meta name="description" content="A history of a rooted tree partitions its internal vertices into a sequence of nonempty events, with every internal vertex preceding its ancestors. Incomparable vertices may occur in the same event. For full rooted $r$-ary trees with $n$ leaves, we prove that the uniform-weight H">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/huffman-tree-tied-histories-uniqueness.html">
+  <meta name="citation_title" content="Huffman trees maximize the number of histories with a fixed number of events">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/huffman-tree-tied-histories-uniqueness.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, Discrete Applied Mathematics, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Huffman trees maximize the number of histories with a fixed number of events">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Huffman trees maximize the number of histories with a fixed number of events",
+  "name": "Huffman trees maximize the number of histories with a fixed number of events",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/huffman-tree-tied-histories-uniqueness.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/huffman-tree-tied-histories-uniqueness.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "Discrete Applied Mathematics",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "A history of a rooted tree partitions its internal vertices into a sequence of nonempty events, with every internal vertex preceding its ancestors. Incomparable vertices may occur in the same event. For full rooted $r$-ary trees with $n$ leaves, we prove that the uniform-weight Huffman tree maximizes the number of histories for each prescribed number $z$ of events. This proves a conjecture of Dickey and Rosenberg. The maximizing shape is unique whenever $z>\\lceil\\log_r n\\rceil$ and $z$ is feasible. At the minimum event count we characterize all maximizing shapes by counting ancestors of the deepest internal vertices at each level. The proof compares two branches by replacing their sets of internal addresses with their union and intersection. The number of histories never decreases under this operation, even when the size of every event is prescribed.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": []
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 151 Preprints" data-zh="全部 151 篇论文">All 151 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 151 Preprints" data-zh="← 返回 151 篇预印本目录">← Back to 151 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Huffman trees maximize the number of histories with a fixed number of events</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">A history of a rooted tree partitions its internal vertices into a sequence of nonempty events, with every internal vertex preceding its ancestors. Incomparable vertices may occur in the same event. For full rooted $r$-ary trees with $n$ leaves, we prove that the uniform-weight Huffman tree maximizes the number of histories for each prescribed number $z$ of events. This proves a conjecture of Dickey and Rosenberg. The maximizing shape is unique whenever $z&gt;\lceil\log_r n\rceil$ and $z$ is feasible. At the minimum event count we characterize all maximizing shapes by counting ancestors of the deepest internal vertices at each level. The proof compares two branches by replacing their sets of internal addresses with their union and intersection. The number of histories never decreases under this operation, even when the size of every event is prescribed.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Discrete Applied Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 4 scripts · 4 refs" data-zh="2 轮独立冷审 · 4 份脚本 · 4 篇文献">2 cold audits · 4 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 6" data-zh="先例与归约核查：6 项">Prior Work Checked: 6</span><span class="dossier-pill" data-en="Key Steps Audited: 4" data-zh="关键步骤核查：4 步">Key Steps Audited: 4</span><span class="dossier-pill" data-en="Runnable Scripts: 4" data-zh="可运行脚本：4 份">Runnable Scripts: 4</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the inequality for every h ≤ z ≤ m and uniqueness for every h &lt; z ≤ m. Lemma 1 preserves the exact number of realizations of each input data set, including prescribed label multiplicities. Lemma 2 constructs output-only data for every claimed z, and Lemma 3 ensures that the last compression has output height h, where strictness is needed. The new independent verifier in verify/audit_a_check.py passed 25,341 extremal comparisons and 29,760 embedded compressions. It also confirmed that exactly two unordered binary shapes attain E(T,4) = 2 at n = 13. All three other verification scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes a genuinely nontrivial strengthening of the Dickey–Rosenberg conjectures. Lemma 1 correctly counts realizations within each fixed collection of paired labels, including zero entries and unequal external bounds. Lemma 2 constructs valid strictness witnesses for every asserted event count. Both termination arguments in Lemma 3 are sound, and applying strictness to the final compression correctly establishes uniqueness for z&gt;h. The Huffman identification, rounding correction, boundary cases and sharpness example also check out. Independent enumeration of 13,065 unordered tree shapes across r=2 through 5 confirmed the claim in all 115,900 tested tree/event-count combinations. Live literature searches found no prior proof of the full statement.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (6)" data-zh="已核查先例与经典归约（6 项）">Prior Work &amp; Classical Reductions Checked (6)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Dickey and Rosenberg, Conjecture 20(ii) states the fixed-event inequality, and Theorem 19 establishes the untied case. The floor typo in Proposition 17 and Theorem 19 is present in v1, and the proof note gives the correct ceiling. <a href="https://arxiv.org/pdf/2602.07426v1" target="_blank" rel="noopener">https://arxiv.org/pdf/2602.07426v1</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dickey and Rosenberg, Conjecture 14(ii) states the binary inequality. Theorem 7 gives the binary split, and Figure 4 records the two maximizers at (n,z) = (13,4). <a href="https://arxiv.org/pdf/2511.16799" target="_blank" rel="noopener">https://arxiv.org/pdf/2511.16799</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Lam and Pylyavskyy, Theorem 3.6 and Proposition 3.7 support the coefficientwise sibling comparison. The proof note supplies the unequal-depth comparison and strictness argument. <a href="https://arxiv.org/pdf/math/0505273" target="_blank" rel="noopener">https://arxiv.org/pdf/math/0505273</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2602.07426v1#page=11" target="_blank" rel="noopener">Dickey and Rosenberg, Maximally probable tree topologies with r-furcation, Theorem 19 and Conjecture 20(ii)</a>. Establishes the untied case and explicitly conjectures the fixed-event inequality. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2511.16799#page=11" target="_blank" rel="noopener">Dickey and Rosenberg, Labeled histories and maximally probable labeled topologies with multifurcation, Conjecture 14(ii) and Figure 4</a>. States the binary conjecture and supplies the acknowledged sharpness example. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math/0505273#page=7" target="_blank" rel="noopener">Lam and Pylyavskyy, Cell transfer and monomial positivity, Theorem 3.6 and Proposition 3.7</a>. Provides the established cell-transfer framework underlying the sibling comparison. The global compression argument and event-specific strictness require additional substantive reasoning. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)" data-zh="独立计算与符号验算（4 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/verify/check_compressions.py" target="_blank" rel="noopener">verify/check_compressions.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/verify/check_topology.py" target="_blank" rel="noopener">verify/check_topology.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">r=2, m=1..12: 14911 extremal comparisons passed
+r=3, m=1..10: 6372 extremal comparisons passed
+r=4, m=1..9: 2811 extremal comparisons passed
+r=12, m=1..8: 1247 extremal comparisons passed
+r=2, m&lt;= 7: 4866 embedded moves, 6508 strict comparisons passed
+r=3, m&lt;= 6: 24894 embedded moves, 29430 strict comparisons passed</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_compressions.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">r=2, combined branch size &lt;= 6: 10551 data comparisons, 1261 strict inequalities passed
+r=3, combined branch size &lt;= 5: 12097 data comparisons, 1571 strict inequalities passed</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">n=13, r=2, z=4: 2 shapes attain 2
+r=2, m=1..15: 19766 shapes, 220911 comparisons passed
+r=3, m=1..13: 12813 shapes, 132113 comparisons passed
+r=4, m=1..12: 6852 shapes, 63951 comparisons passed
+r=5, m=1..12: 7479 shapes, 69908 comparisons passed</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_topology.py (exit_code=0) — 1760 topology comparisons passed for r=2..12 and m=1..160</li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (4 steps)" data-zh="重点非平凡证明步骤核查（4 步）">Key Non-Trivial Proof Steps Audited (4 steps)</summary><ol class="dossier-list"><li>Lemma 4. For a fixed record, an edge with t_v ≤ s_w forces matching signs. Check that the occupied addresses and the external parent bound pin the same components before and after compression. Each free component then contributes exactly two realizations.</li><li>Lemma 5. When splitting preliminary label classes, placing the a-branch last preserves f(bv) ≤ f(aw) and, at unequal depths, f(q) ≤ f(a). These inequalities keep the sign graph connected and force the conflicting prescriptions on the original tree.</li><li>Lemma 6 and Theorem 1. The depth sum decreases in the first phase, and the sum of squared prefix counts increases in the second. The last compression outputs a tree of height h, so Lemma 5 gives strictness for every z &gt; h even if earlier trees were taller.</li><li>Proposition 8. Check the truncated ending against the independent product count: each of the r a_{j−1} − a_j unmarked branches at depth j contributes F_{D−j}. For 1 ≤ j &lt; D, the resulting factor per unit of a_j is F_{D−j−1}^r/F_{D−j} &lt; 1. Since H attains every prefix-count lower bound simultaneously, equality requires every bound to be tight.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (3 events)" data-zh="对抗审查与修订轨迹（3 条记录）">Adversarial Audit &amp; Revision Trail (3 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:27:14Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:30:21Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:35:20Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> Theorem 1 proves the fixed-event inequality and uniqueness throughout the stated range. Corollary 7 correctly extends the inequality to prescribed event sizes. An independent count over all 983 unordered full binary shapes with 13 leaves confirms that exactly two attain the maximum of two histories at four events. The abstract and introduction state the scope accurately and use appropriate scholarly language. The supplied text ends mid-proof in Proposition 8, and workspace reads were blocked, so the printed conclusion and AI-assistance disclosure still require confirmation.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh literature searches found no prior proof of the complete theorem. <a href="https://arxiv.org/pdf/2602.07426#page=11" target="_blank" rel="noopener">Dickey and Rosenberg, Conjecture 20(ii)</a> explicitly leaves the fixed-event inequality open. Their untied theorem and the previously published 13-leaf counterexample must receive credit. <a href="https://arxiv.org/pdf/math/0505273#page=7" target="_blank" rel="noopener">Lam and Pylyavskyy</a> already supply the underlying cell-transfer machinery, potentially including unequal bounds by adjoining a fixed auxiliary parent. The substantive contribution is the global extremal argument and sharp strictness theorem. Five journal benchmarks support L1. (1) <a href="https://doi.org/10.1016/j.dam.2026.04.032" target="_blank" rel="noopener">Dickey and Rosenberg, DAM 391 (2026)</a> develops broader enumeration and poses the binary conjecture resolved here, making DAM an exceptionally direct fit. (2) <a href="https://doi.org/10.1016/j.dam.2025.10.053" target="_blank" rel="noopener">Shiff and Rosenberg, DAM 380 (2026)</a> combines enumeration, generating functions and asymptotics, offering greater methodological breadth. (3) <a href="https://doi.org/10.1016/j.dam.2026.02.042" target="_blank" rel="noopener">Simultaneous separation in bounded degree trees, DAM 387 (2026)</a> establishes sharp phylogenetic extremal bounds of comparable ambition. (4) <a href="https://doi.org/10.1007/s00373-026-03026-8" target="_blank" rel="noopener">Cambie and Groenland, Graphs and Combinatorics 42 (2026)</a> similarly resolves a focused extremal problem in strengthened form. (5) <a href="https://doi.org/10.1007/s00373-026-03054-4" target="_blank" rel="noopener">Bautista-Ramos et al., Graphs and Combinatorics 42 (2026)</a> develops structural recurrences for tree-polynomial counterexamples, with comparable specialization. This is a credible, focused conjecture-resolution paper. The existing transfer machinery and narrow application limit the case for L3.</li><li><strong>Scope Integrity Check:</strong> The final theorem matches the original problem exactly, including arbitrary r, the complete event-count range, unordered-tree uniqueness above h, and sharpness at h. No weakening is apparent. The supplied proof excerpt ends during Lemma 2, and workspace access was blocked, so the complete manuscript could not be audited. The remaining argument appears independently recoverable.</li><li><strong>Caveat [MINOR]:</strong> Check the final PDF for a disclosure that accurately describes the AI assistance used. Its presence and wording could not be verified from the excerpt.</li><li><strong>Caveat [MINOR]:</strong> The bibliography is internally consistent. Verify the Dickey–Rosenberg conjecture numbers, figure attribution, and version-specific rounding correction against the cited v1 preprints. The reported build confirms that the citation keys resolve.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/huffman-tree-tied-histories-uniqueness/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_huffman_tree_tied_histories_,
+  author = {Fang, Yiheng},
+  title = {{Huffman trees maximize the number of histories with a fixed number of events}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/huffman-tree-tied-histories-uniqueness.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

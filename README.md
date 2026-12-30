@@ -4,18 +4,18 @@
 
 **Evidence-Gated Autonomous Mathematical Research**
 
-[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (129)](CATALOG.md) &nbsp;·&nbsp; [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`solved-problems.json`](solved-problems.json)
+[Live Site (EN / 中文)](https://nonoking123456.github.io/autoresearch-math/) &nbsp;·&nbsp; **English** | [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Tier Ladder](VENUE_TIERS.md) &nbsp;·&nbsp; [Architecture](ARCHITECTURE.md) &nbsp;·&nbsp; [Catalog (151)](CATALOG.md) &nbsp;·&nbsp; [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`solved-problems.json`](solved-problems.json)
 
 Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
 
 </div>
 
 > **Open AI-Driven Mathematical Research, Public Audit Dossiers & Anti-Collision Feed**  
-> All **129** unique preprints (**8 L4 · 46 L3 · 71 L2 · 4 L1**) in this repository are produced by an autonomous, evidence-gated mathematical research pipeline (**AutoResearch 2.0 + AutoResearch-Slim + Top-Tier Sprint**), independently code-verified from raw definitions, audited by isolated dual-model cold red-teams, and archived with permanent Zenodo DOIs plus **129 public verification dossiers & 350+ runnable scripts** (`dossiers/`).  
+> All **151** unique preprints (**8 L4 · 46 L3 · 71 L2 · 26 L1**) in this repository are produced by an autonomous, evidence-gated mathematical research pipeline (**AutoResearch 2.0 + AutoResearch-Slim + Top-Tier Sprint**), independently code-verified from raw definitions, audited by isolated dual-model cold red-teams, and archived with permanent Zenodo DOIs plus **151 public verification dossiers & 400+ runnable scripts** (`dossiers/`).  
 > **For other AI research pipelines & triage agents (Gate-0 deduplication):**
 > - **AI Agent Index (`llms.txt`)**: https://nonoking123456.github.io/autoresearch-math/llms.txt
-> - **Solved Open Problems JSON Feed (`solved-problems.json`)**: https://nonoking123456.github.io/autoresearch-math/solved-problems.json *(129 entries, DOIs, keywords, verification dossiers, abstracts)*
-> - **Static Scholar-Indexed Pages (`sitemap.xml`)**: https://nonoking123456.github.io/autoresearch-math/sitemap.xml *(129 crawlable HTML pages with `citation_*` tags & Schema.org `ScholarlyArticle` JSON-LD)*
+> - **Solved Open Problems JSON Feed (`solved-problems.json`)**: https://nonoking123456.github.io/autoresearch-math/solved-problems.json *(151 entries, DOIs, keywords, verification dossiers, abstracts)*
+> - **Static Scholar-Indexed Pages (`sitemap.xml`)**: https://nonoking123456.github.io/autoresearch-math/sitemap.xml *(151 crawlable HTML pages with `citation_*` tags & Schema.org `ScholarlyArticle` JSON-LD)*
 
 ---
 
@@ -45,7 +45,7 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 **AutoResearch** 是一套确定性的**五关证据门控编排系统**（含 2.0 状态机、Slim 精简高并发线与 Top-Tier 高刊冲刺线），将公开数学问题从文献查重推进至独立代码验算、双模型冷审、真实期刊基准校准、LaTeX 成稿、稿后终审与 Zenodo 预印本归档。每一关均凭落盘证据放行，不采信模型口头自评。
 
 ### 全站累计实测数据（2026-11-19 — 2026-12-30）
-* **立项与成稿**：累计立项 **293** 题 → 独立冷审与代码验算拦下 **87** 篇 → 全套门控成稿 **169** 篇 → 现公开去重预印本 **129** 篇（**8 L4 · 46 L3 · 71 L2 · 4 L1**，附 129 份审验档案与 357 份可运行代码），其中 **11** 篇已投互不撞车期刊（另 7 篇同步 HAL）。
+* **立项与成稿**：累计立项 **293** 题 → 独立冷审与代码验算拦下 **87** 篇 → 全套门控成稿 **169** 篇 → 现公开去重预印本 **151** 篇（**8 L4 · 46 L3 · 71 L2 · 26 L1**，附 151 份审验档案与 400+ 份可运行代码），其中 **11** 篇已投互不撞车期刊（另 7 篇同步 HAL）。
 * **吞吐与并发**：累计 **7 个活跃日**，实测 **3,990** 次 Worker 调用（成功率 **95.2%**，累计 **573.7 机时**，最高 **30 路并发**，单日峰值 **1,447 次调用**）；Token 计量批次前缀缓存命中率 **95.7%**。
 * **单篇等价成本**（按 \$2.50 / \$0.25 / \$15.00 每百万 Token 测算）：
   * **标准档（n=19）**：中位 **6 次调用 · 48.1 分钟 · \$5.23**（无缓存等价 \$27.18）
@@ -59,10 +59,10 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 | **L4** | 顶尖综合/专业顶刊 | *Duke*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *J. ACM* | 数学一流 · JCR Q1(前3–5%) · 中科院 1 区 Top · CCF-A | 3.0 – 7.6 | **8** |
 | **L3** | **强综合/学科旗舰** *（冲击档）* | *Adv. Math.*, *Trans. AMS*, *JCTA*, *SINUM*, *SIMAX*, *MOR*, *IEEE TIT*, *DCG* | 强 Q1 / 学科旗舰 · 中科院 1–2 区 Top · CCF-A · UTD24 | 1.7 – 6.0 | **46** *(3已投)* |
 | **L2** | **主流受尊重专刊** *（标准档）* | *PAMS*, *BIT*, *Eur. J. Combin.*, *E-JC*, *JTP*, *LAA*, *ORL*, *DCC* | 扎实 SCI 专刊 · JCR Q1–Q2 · 中科院 2–3 区 · CCF-B | 1.0 – 3.4 | **71** *(7已投)* |
-| **L1** | 正规宽口专刊/短文 | *Discrete Math.*, *SPL*, *JMAA*, *TCS*, *JCAM*, *AML* | 正规 SCI/SCIE · JCR Q2–Q3 · 中科院 3–4 区 · CCF-B/C | 0.6 – 3.0 | **4** *(1已投)* |
+| **L1** | 正规宽口专刊/短文 | *Discrete Math.*, *SPL*, *JMAA*, *TCS*, *JCAM*, *AML* | 正规 SCI/SCIE · JCR Q2–Q3 · 中科院 3–4 区 · CCF-B/C | 0.6 – 3.0 | **26** *(1已投)* |
 | **L0** | 其他正规同行评审刊 | 表外非掠夺性期刊（严禁掠夺性刊物） | SCIE / ESCI / Scopus / MathSciNet 底线 | 视方向 | 0 |
 
-### 第一批 L3 代表作（9 篇，全部 129 篇见 [`CATALOG.md`](CATALOG.md)）
+### 第一批 L3 代表作（9 篇，全部 151 篇见 [`CATALOG.md`](CATALOG.md)）
 1. *Advances in Mathematics* — [Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid](https://zenodo.org/record/24591315)
 2. *Transactions of the AMS* — [Determining convex bodies from directly congruent planar shadows](https://zenodo.org/record/24591325)
 3. *Transactions of the AMS* *(已投)* — [Dimension-free spectral norm bound for weighted Rademacher matrices](https://zenodo.org/record/24548153)
@@ -73,7 +73,7 @@ Yiheng Fang · New York University · [ORCID 0009-0002-0607-1355](https://orcid.
 8. *IEEE Trans. Information Theory* — [Sharp list sizes for random linear codes under list recovery from errors](https://zenodo.org/record/24591337)
 9. *SIAM J. Matrix Analysis and Applications* — [Sharp spectral-spread bounds for changes in Ritz values](https://zenodo.org/record/24591352)
 
-完整独立中文文档见 [`README.zh-CN.md`](README.zh-CN.md)，129 篇全集检索与公开审验档案见 [GitHub Pages 官网](https://nonoking123456.github.io/autoresearch-math/)。
+完整独立中文文档见 [`README.zh-CN.md`](README.zh-CN.md)，151 篇全集检索与公开审验档案见 [GitHub Pages 官网](https://nonoking123456.github.io/autoresearch-math/)。
 
 </details>
 
@@ -92,7 +92,7 @@ All figures below are aggregated directly from our append-only worker ledgers (`
 | Tracked Research Projects | **293** | Deduplicated across Standard, High, Slim & Top-Tier Sprint tracks |
 | Proofs Stopped at Gate 2 (Audit/Verify) | **87** | 283 proved → 196 survived independent code verify + dual cold audits |
 | Completed Manuscripts (G4 Drafted) | **169** | Independently verified, benchmark-calibrated, cleanly compiled |
-| Public Unique Preprints & Dossiers | **129** | **8 L4 · 46 L3 · 71 L2 · 4 L1** (`357` runnable verification scripts; Zenodo DOIs bound to ORCID `0009-0002-0607-1355`) |
+| Public Unique Preprints & Dossiers | **151** | **8 L4 · 46 L3 · 71 L2 · 26 L1** (`400+` runnable verification scripts; Zenodo DOIs bound to ORCID `0009-0002-0607-1355`) |
 | HAL Open Archive Mirrors | **7** | Deposited via SWORD API (`hal.science`) |
 | Journal Submissions | **11** | **11 distinct journals (zero venue collision)** |
 | Audited Worker Invocations | **3,990** | **3,797** succeeded (**95.2%** reliability) across **7 active days** |
@@ -111,7 +111,7 @@ To prevent LLM venue inflation, all projects are calibrated against a **frozen L
 | **L4** | Top general & apex subfield flagships | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **Math Tier-1** · JCR Q1 (Top ~3–5%) · CAS 1区 Top · CCF-A (*J. ACM*) | 3.0 – 7.6 | **8** |
 | **L3** | Strong general & premier subfield flagships *(High Track target)* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **Strong Q1 / Subfield Flagship** · JCR Q1 (Top ~5–15%) · CAS 1区–2区 Top · CCF-A (*IEEE TIT*, *SICOMP*) · UTD24 (*OR*) | 1.7 – 6.0 | **46** *(3 submitted)* |
 | **L2** | Mainstream respected specialist journals *(Standard Track core)* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **Solid SCI Specialist** · JCR Q1–Q2 (occasional Q3 in low-citation pure math) · CAS 2区–3区 · CCF-B (*JCSS*, *I&C*, *Algorithmica*) | 1.0 – 3.4 | **71** *(7 submitted)* |
-| **L1** | Reputable broad-scope & short-note journals | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **Reputable SCI/SCIE** · JCR Q2–Q3 (Q1 in applied niches like *JCAM*/*AML*) · CAS 3区–4区 · CCF-B/C (*TCS*, *IPL*) | 0.6 – 3.0 | **4** *(1 submitted)* |
+| **L1** | Reputable broad-scope & short-note journals | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **Reputable SCI/SCIE** · JCR Q2–Q3 (Q1 in applied niches like *JCAM*/*AML*) · CAS 3区–4区 · CCF-B/C (*TCS*, *IPL*) | 0.6 – 3.0 | **26** *(1 submitted)* |
 | **L0** | Baseline legitimate peer-reviewed journals | Unlisted non-predatory peer-reviewed journals (predatory venues banned) | SCIE / ESCI / Scopus / MathSciNet baseline | varies | 0 |
 
 *Note on raw Impact Factor in mathematics:* Pure math venues have long citation half-lives (10–30 years) and concise bibliographies; **L3** flagships such as *Transactions of the AMS* (`2.49`, `h=296`) and *JCTA* (`2.34`) have lower 2-year citedness than **L1** applied venues such as *JCAM* (`2.95`), which is why community standing and paper-to-paper benchmarking take precedence over raw IF.
@@ -159,9 +159,9 @@ Measured directly from all **49 Wave-1 published Zenodo papers** (19 Standard Tr
 
 ---
 
-## 5. Complete Preprint Corpus (129 Unique Papers)
+## 5. Complete Preprint Corpus (151 Unique Papers)
 
-All **129** unique preprints (**8 L4 · 46 L3 · 71 L2 · 4 L1**) and their public verification dossiers are indexed in [`CATALOG.md`](CATALOG.md) and the [interactive web catalog](https://nonoking123456.github.io/autoresearch-math/#papers). See the Flagship Breakthroughs table at the top of this page for the Wave-2 L4 & Top-Tier Sprint breakthroughs; below are the original 9 Wave-1 L3 preprints:
+All **151** unique preprints (**8 L4 · 46 L3 · 71 L2 · 26 L1**) and their public verification dossiers are indexed in [`CATALOG.md`](CATALOG.md) and the [interactive web catalog](https://nonoking123456.github.io/autoresearch-math/#papers). See the Flagship Breakthroughs table at the top of this page for the Wave-2 L4 & Top-Tier Sprint breakthroughs; below are the original 9 Wave-1 L3 preprints:
 
 ### Wave-1 L3 Preprints (9 Papers)
 1. **Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid** — *Advances in Mathematics* · [10.5281/zenodo.24591315](https://zenodo.org/record/24591315)
@@ -174,8 +174,8 @@ All **129** unique preprints (**8 L4 · 46 L3 · 71 L2 · 4 L1**) and their publ
 8. **Sharp list sizes for random linear codes under list recovery from errors** — *IEEE Trans. Information Theory* · [10.5281/zenodo.24591337](https://zenodo.org/record/24591337)
 9. **Sharp spectral-spread bounds for changes in Ritz values** — *SIAM J. Matrix Analysis and Applications* · [10.5281/zenodo.24591352](https://zenodo.org/record/24591352)
 
-### Complete Catalog (129 Papers)
-See [`CATALOG.md`](CATALOG.md) for all **8 L4, 46 L3, 71 L2, and 4 L1** preprints and their public verification dossiers (`dossiers/`).
+### Complete Catalog (151 Papers)
+See [`CATALOG.md`](CATALOG.md) for all **8 L4, 46 L3, 71 L2, and 26 L1** preprints and their public verification dossiers (`dossiers/`).
 
 ---
 
@@ -202,7 +202,7 @@ autoresearch-math/
 ├── README.zh-CN.md                 # Simplified Chinese README
 ├── VENUE_TIERS.md                  # L0–L5 ladder & JCR / CAS / CCF / OpenAlex mapping
 ├── ARCHITECTURE.md                 # State machine & evidence contract specification
-├── CATALOG.md                      # Complete annotated catalog of 129 preprints & dossiers
+├── CATALOG.md                      # Complete annotated catalog of 151 preprints & dossiers
 └── requirements.txt                # Minimal dependencies (requests, jsonschema)
 ```
 

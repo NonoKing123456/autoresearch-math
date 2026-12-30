@@ -1,15 +1,15 @@
 # AutoResearch — 证据门控的自主数学研究流水线
 
-[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [129 篇预印本总目](CATALOG.md) · [`llms.txt`](llms.txt) · [`solved-problems.json`](solved-problems.json)
+[English](README.md) · **简体中文** · [期刊分级标准与学术指标对照](VENUE_TIERS.md) · [完整架构](ARCHITECTURE.md) · [151 篇预印本总目](CATALOG.md) · [`llms.txt`](llms.txt) · [`solved-problems.json`](solved-problems.json)
 
 **在线交互式报告与预印本目录（GitHub Pages）：** https://nonoking123456.github.io/autoresearch-math/  
 **作者：** 方奕恒（Yiheng Fang），纽约大学（New York University）· [ORCID 0009-0002-0607-1355](https://orcid.org/0009-0002-0607-1355)
 
 > **明牌 AI 科研、公开审验档案与防撞题机器接口**  
-> 本库全部 **129** 篇去重预印本（**8 篇 L4 · 46 篇 L3 · 71 篇 L2 · 4 篇 L1**）均由 **AutoResearch** 自主数学研究流水线（2.0 + Slim + Top-Tier 高刊冲刺线）产出，经独立代码验算与双模型冷红队审查，全部公开 **129 份审验档案及 350+ 份可运行验算代码**（`dossiers/`），并批量归档永久 Zenodo DOI：
+> 本库全部 **151** 篇去重预印本（**8 篇 L4 · 46 篇 L3 · 71 篇 L2 · 26 篇 L1**）均由 **AutoResearch** 自主数学研究流水线（2.0 + Slim + Top-Tier 高刊冲刺线）产出，经独立代码验算与双模型冷红队审查，全部公开 **151 份审验档案及 400+ 份可运行验算代码**（`dossiers/`），并批量归档永久 Zenodo DOI：
 > - **AI Agent 索引（`llms.txt`）**：https://nonoking123456.github.io/autoresearch-math/llms.txt
 > - **已解公开问题 JSON 清单（`solved-problems.json`）**：https://nonoking123456.github.io/autoresearch-math/solved-problems.json
-> - **129 篇静态学术爬虫落地页（`sitemap.xml`）**：https://nonoking123456.github.io/autoresearch-math/sitemap.xml
+> - **151 篇静态学术爬虫落地页（`sitemap.xml`）**：https://nonoking123456.github.io/autoresearch-math/sitemap.xml
 
 ---
 
@@ -44,7 +44,7 @@ AutoResearch 是一套确定性的**五关证据门控编排系统**（含 2.0 �
 | 累计立项追踪 | **293** | 去重涵盖标准档、冲击档、Slim 高并发线与高刊冲刺线 |
 | 第二关（验算/冷审）拦下 | **87** | 283 篇初证 → 仅 196 篇通过独立代码验算与双模型冷审 |
 | 已完成全套门控成稿 | **169** | 全部通过独立验证、基准校准与零错 LaTeX 编译 |
-| 公开去重预印本与审验档案 | **129** | **8 篇 L4 · 46 篇 L3 · 71 篇 L2 · 4 篇 L1**（附 **357 份可运行验算脚本**，绑定 ORCID `0009-0002-0607-1355`） |
+| 公开去重预印本与审验档案 | **151** | **8 篇 L4 · 46 篇 L3 · 71 篇 L2 · 26 篇 L1**（附 **400+ 份可运行验算脚本**，绑定 ORCID `0009-0002-0607-1355`） |
 | HAL 开放档案馆同步镜像 | **7** | 通过 SWORD API 推送至 `hal.science` |
 | 已投稿学术期刊 | **11** | 投向 **11 本互不撞车期刊**（0 同刊冲突） |
 | 累计 Worker 调用次数 | **3,990** | **3,797** 次成功（**95.2%**），跨 **7 个活跃日** |
@@ -63,7 +63,7 @@ AutoResearch 是一套确定性的**五关证据门控编排系统**（含 2.0 �
 | **L4** | 顶尖综合刊 / 各方向最高专业顶刊 | *Duke Math. J.*, *CPAM*, *JEMS*, *GAFA*, *JCTB*, *Ann. Probab.*, *PTRF*, *J. ACM* | **数学一流 / 顶刊** · JCR Q1（前 ~3–5%）· 中科院 1 区 Top · CCF-A（*J. ACM*） | 3.0 – 7.6 | **8 篇** |
 | **L3** | **强综合刊 / 各方向公认一流专业旗舰** *（冲击档目标）* | *Adv. Math.*, *Trans. AMS*, *Math. Ann.*, *JCTA*, *Combinatorica*, *SINUM*, *SIMAX*, *Math. Comp.*, *MOR*, *Math. Program.*, *IEEE TIT*, *SICOMP*, *DCG*, *GEB* | **强 Q1 / 学科旗舰** · JCR Q1（数学/运筹/信息论前 ~5–15%）· 中科院 1 区–2 区 Top · CCF-A（*IEEE TIT*, *SICOMP*）· UTD24（*OR*） | 1.7 – 6.0 | **46 篇** *（3 篇已投）* |
 | **L2** | **各方向主流、受尊重的专业刊** *（标准档主力）* | *PAMS*, *BIT Numer. Math.*, *Eur. J. Combin.*, *E-JC*, *J. Theor. Probab.*, *LAA*, *ORL*, *SIDMA*, *Algorithmica*, *DCC*, *BLMS* | **扎实 SCI 专业刊** · JCR Q1–Q2（部分低引纯数刊 Q3）· 中科院 2 区–3 区 · CCF-B（*JCSS*, *I&C*, *Algorithmica*） | 1.0 – 3.4 | **71 篇** *（7 篇已投）* |
-| **L1** | 有声誉、接收面较宽的正规专业刊 / 短文刊 | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **正规 SCI/SCIE** · JCR Q2–Q3（数值/应用类如 *JCAM*/*AML* 可达 Q1）· 中科院 3 区–4 区 · CCF-B/C（*TCS*, *IPL*） | 0.6 – 3.0 | **4 篇** *（1 篇已投）* |
+| **L1** | 有声誉、接收面较宽的正规专业刊 / 短文刊 | *Discrete Math.*, *Stat. Probab. Lett.*, *JMAA*, *TCS*, *JCAM*, *Appl. Math. Lett.*, *Arch. Math.* | **正规 SCI/SCIE** · JCR Q2–Q3（数值/应用类如 *JCAM*/*AML* 可达 Q1）· 中科院 3 区–4 区 · CCF-B/C（*TCS*, *IPL*） | 0.6 – 3.0 | **26 篇** *（1 篇已投）* |
 | **L0** | 其他正规同行评审期刊 | 表外非掠夺性同行评审期刊（严格禁投掠夺性/收费即发刊物） | SCIE / ESCI / Scopus / MathSciNet 同行评审底线 | 视方向而定 | 0 |
 
 > **为什么不能只看影响因子（IF）判断数学期刊？** 纯数学引用半衰期长达 10–30 年且参考文献偏少：例如公认 **L3** 旗舰 *Transactions of the AMS*（2年均引 `2.49`，`h=296`）与 *JCTA*（`2.34`）的短期均引反而低于 **L1** 应用数值刊 *JCAM*（`2.95`）或 *Applied Mathematics Letters*（`2.86`）。因此数学界以同行声誉、编辑部门槛、MathSciNet MCQ 与真论文直接比对为准。
@@ -101,7 +101,7 @@ AutoResearch 是一套确定性的**五关证据门控编排系统**（含 2.0 �
 
 ---
 
-## 五、完整预印本目录（129 篇，详见 [`CATALOG.md`](CATALOG.md)）
+## 五、完整预印本目录（151 篇，详见 [`CATALOG.md`](CATALOG.md)）
 
 第二批 11 篇 L4 与高刊冲刺代表作已置顶于本页顶部；下方为第一批 9 篇 L3 旗舰预印本：
 
@@ -116,7 +116,7 @@ AutoResearch 是一套确定性的**五关证据门控编排系统**（含 2.0 �
 8. **Sharp list sizes for random linear codes under list recovery from errors** — *IEEE Trans. Information Theory* · [10.5281/zenodo.24591337](https://zenodo.org/record/24591337)
 9. **Sharp spectral-spread bounds for changes in Ritz values** — *SIAM J. Matrix Analysis and Applications* · [10.5281/zenodo.24591352](https://zenodo.org/record/24591352)
 
-完整 **129 篇去重预印本**（8 L4 · 46 L3 · 71 L2 · 4 L1）及公开审验档案请见 [`CATALOG.md`](CATALOG.md) 或[在线交互总表](https://nonoking123456.github.io/autoresearch-math/#papers)。
+完整 **151 篇去重预印本**（8 L4 · 46 L3 · 71 L2 · 26 L1）及公开审验档案请见 [`CATALOG.md`](CATALOG.md) 或[在线交互总表](https://nonoking123456.github.io/autoresearch-math/#papers)。
 
 ---
 

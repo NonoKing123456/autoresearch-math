@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Saturation by cycles of lengths four through seven — AutoResearch</title>
+  <meta name="description" content="Let $\mathbb{F}=\{C_4,C_5,C_6,C_7\}$. We prove that the minimum number of edges in an $n$-vertex $\mathbb{F}$-saturated graph is $\ceil{(5n-8)/4}$ for every $n\ge 8$, attaining the upper bound of Liu, Wang and Gong. If such a graph contains a cycle of length at least eight, then ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/consecutive-cycle-saturation-four-seven.html">
+  <meta name="citation_title" content="Saturation by cycles of lengths four through seven">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/consecutive-cycle-saturation-four-seven.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, Discrete Mathematics, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Saturation by cycles of lengths four through seven">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Saturation by cycles of lengths four through seven",
+  "name": "Saturation by cycles of lengths four through seven",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/consecutive-cycle-saturation-four-seven.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/consecutive-cycle-saturation-four-seven.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "Discrete Mathematics",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "Let $\\mathbb{F}=\\{C_4,C_5,C_6,C_7\\}$. We prove that the minimum number of edges in an $n$-vertex $\\mathbb{F}$-saturated graph is $\\ceil{(5n-8)/4}$ for every $n\\ge 8$, attaining the upper bound of Liu, Wang and Gong. If such a graph contains a cycle of length at least eight, then one block contains all such cycles. If this block is triangle-free and the graph has $t$ triangles, we also prove the lower bound $\\ceil{(4n-8-t)/3}$. For each bound we give infinitely many examples in which it is attained and strictly exceeds the other. The proof replaces triangles by weighted stars and bounds the total weight of unions of shortest cycles in terms of their rank in the binary cycle space.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": []
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 151 Preprints" data-zh="全部 151 篇论文">All 151 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 151 Preprints" data-zh="← 返回 151 篇预印本目录">← Back to 151 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Saturation by cycles of lengths four through seven</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $\mathbb{F}=\{C_4,C_5,C_6,C_7\}$. We prove that the minimum number of edges in an $n$-vertex $\mathbb{F}$-saturated graph is $\ceil{(5n-8)/4}$ for every $n\ge 8$, attaining the upper bound of Liu, Wang and Gong. If such a graph contains a cycle of length at least eight, then one block contains all such cycles. If this block is triangle-free and the graph has $t$ triangles, we also prove the lower bound $\ceil{(4n-8-t)/3}$. For each bound we give infinitely many examples in which it is attained and strictly exceeds the other. The proof replaces triangles by weighted stars and bounds the total weight of unions of shortest cycles in terms of their rank in the binary cycle space.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Discrete Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 4 scripts · 2 refs" data-zh="2 轮独立冷审 · 4 份脚本 · 2 篇文献">2 cold audits · 4 scripts · 2 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 2" data-zh="先例与归约核查：2 项">Prior Work Checked: 2</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 4" data-zh="可运行脚本：4 份">Runnable Scripts: 4</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes sat(n,{C4,C5,C6,C7}) = ⌈(5n−8)/4⌉ for every n≥8. The cycle-group rank bound, simultaneous spoke transfers, and residual rank count cover the exceptional cases. The triangle-dependent inequality also holds, with equality for every stated pair p≥2 and t≥0 when all leaves are present. The new independent script in verify/audit_a_check.py confirmed exact minima 8, 10, 11, 12, 13, 15 for orders 8 through 13. It also checked all 256 ways to attach triangles along a single 8-cycle, 30 equality examples, and 400 saturated graphs of orders 13 through 32. All three other verification scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof establishes both claimed inequalities and the equality constructions. The block reduction, weighted cycle-space lemma, simultaneous redistribution, exceptional diameter argument, and residual rank accounting are mathematically sound. An independent enumeration of all 6,561 singleton-cycle words also confirmed the numerical accounting. The literature search found the known upper bound and the exact result for r=6, but no previous proof of the matching lower bound for r=7 or the triangle-dependent refinement. These constitute a nontrivial contribution.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (2)" data-zh="已核查先例与经典归约（2 项）">Prior Work &amp; Classical Reductions Checked (2)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Yue Ma, <a href="https://arxiv.org/pdf/2503.16839" target="_blank" rel="noopener">Minimum saturated graphs without 4-cycles and 5-cycles</a>, Discrete Mathematics 348 (2025), 114690. Theorem 1.2 and Conjecture 3.1 establish the preceding result and conjectural context. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Qi Liu, Dijian Wang and Shicai Gong, [Minimizing the number of edges in C[4,6]-saturated graphs](<a href="https://arxiv.org/pdf/2608.18551" target="_blank" rel="noopener">https://arxiv.org/pdf/2608.18551</a>), arXiv:2608.18551 (2026). Theorems 1.2 and 1.3 establish the general upper bound and equality for r=6. Sections 2 and 4 provide the related constructions. The manuscript appropriately credits these results. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)" data-zh="独立计算与符号验算（4 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/verify/check_accounting.py" target="_blank" rel="noopener">verify/check_accounting.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/verify/check_constructions.py" target="_blank" rel="noopener">verify/check_constructions.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/verify/check_cores.py" target="_blank" rel="noopener">verify/check_cores.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">n=8: exact minimum 8 (23 free trees)
+n=9: exact minimum 10 (47 free trees)
+n=10: exact minimum 11 (106 free trees)
+n=11: exact minimum 12 (235 free trees)
+n=12: exact minimum 13 (551 free trees)
+n=13: exact minimum 15 (1301 free trees)
+256 triangle placements and 30 equality instances passed.
+400 saturated samples on 13..32 vertices: {&#x27;triangle-free long block&#x27;: 80, &#x27;triangles and bridges&#x27;: 81, &#x27;mixed long block&#x27;: 239}</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_accounting.py (exit_code=0) — All 6561 words and intersection checks passed.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_constructions.py (exit_code=0) — All construction checks passed.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_cores.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">2 2 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 2, &#x27;max_score&#x27;: 11}
+3 2 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 14}
+3 3 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 3, &#x27;max_score&#x27;: 13}
+3 4 {&#x27;kernels&#x27;: 2, &#x27;weights&#x27;: 21, &#x27;max_score&#x27;: 14}
+4 2 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 17}
+4 3 {&#x27;kernels&#x27;: 2, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 16}
+4 4 {&#x27;kernels&#x27;: 5, &#x27;weights&#x27;: 21, &#x27;max_score&#x27;: 18}
+4 5 {&#x27;kernels&#x27;: 4, &#x27;weights&#x27;: 27, &#x27;max_score&#x27;: 16}
+4 6 {&#x27;kernels&#x27;: 5, &#x27;weights&#x27;: 103, &#x27;max_score&#x27;: 17}
+5 2 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 20}
+5 3 {&#x27;kernels&#x27;: 3, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 19}
+5 4 {&#x27;kernels&#x27;: 13, &#x27;weights&#x27;: 31, &#x27;max_score&#x27;: 20}
+5 5 {&#x27;kernels&#x27;: 24, &#x27;weights&#x27;: 83, &#x27;max_score&#x27;: 21}
+5 6 {&#x27;kernels&#x27;: 38, &#x27;weights&#x27;: 304, &#x27;max_score&#x27;: 21}
+5 7 {&#x27;kernels&#x27;: 23, &#x27;weights&#x27;: 177, &#x27;max_score&#x27;: 19}
+5 8 {&#x27;kernels&#x27;: 16, &#x27;weights&#x27;: 601, &#x27;max_score&#x27;: 20}
+6 2 {&#x27;kernels&#x27;: 1, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 23}
+6 3 {&#x27;kernels&#x27;: 4, &#x27;weights&#x27;: 1, &#x27;max_score&#x27;: 22}
+6 4 {&#x27;kernels&#x27;: 26, &#x27;weights&#x27;: 21, &#x27;max_score&#x27;: 23}
+6 5 {&#x27;kernels&#x27;: 84, &#x27;weights&#x27;: 150, &#x27;max_score&#x27;: 24}
+6 6 {&#x27;kernels&#x27;: 216, &#x27;weights&#x27;: 859, &#x27;max_score&#x27;: 26}
+6 7 {&#x27;kernels&#x27;: 314, &#x27;weights&#x27;: 1883, &#x27;max_score&#x27;: 25}
+6 8 {&#x27;kernels&#x27;: 325, &#x27;weights&#x27;: 2866, &#x27;max_score&#x27;: 24}
+6 9 {&#x27;kernels</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 2.1 and Theorem 1. Check why a witnessing path between the ends of two incident plain edges must avoid their common vertex. This forces an 8-cycle and also gives a quick check on saturation of the n = 9 construction.</li><li>Lemma 4.1. In the quotient by the current span, the j selected cycles gain exactly j−1 in rank. Their nonzero sum accounts for at least eight units of old edge weight, and each new edge occurs an even number of times.</li><li>Lemma 5.1. Focus on the singleton gap with one shared edge, one triangle step and exactly two marked vertices. A competing request would put z at distance four from both ends of the six-edge private path, forcing its midpoint to be at distance seven from z.</li><li>Lemmas 6.1–6.3 and Proposition 3.3. Trace a type (B) group through the incidence count. Its two closing-step endpoints give one incidence, restoring its private path adds seven edges and five vertices, and the diameter argument forces degree-two group nodes to have intersecting neighbor sets.</li><li>Lemma 7.1 and Theorem 2. With multiple groups, the shared edges in each union have minimum degree two and hence contain at least eight edges. Check the two strict comparisons after rounding using G_{p,t,0} with p ≥ 6 and G_{2,t,3} with t ≥ 2.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (4 events)" data-zh="对抗审查与修订轨迹（4 条记录）">Adversarial Audit &amp; Revision Trail (4 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:32:51Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:35:22Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:37:40Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:43:18Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes the formula for every n ≥ 8, including the separate construction for n = 9. The triangle-free block refinement and both claims of strict sharpness hold after rounding. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh literature searches found no prior proof of the r=7 equality or the stated triangle-dependent refinement. <a href="https://arxiv.org/abs/2608.18551" target="_blank" rel="noopener">Liu, Wang and Gong (2026)</a> establish the general upper bound and equality for r=6. Their result does not imply the new lower bound, since saturation is not monotone under enlarging the forbidden family. Six published benchmarks support L1 calibration. (1) <a href="https://doi.org/10.1016/j.disc.2025.114690" target="_blank" rel="noopener">Ma (2025)</a> determines the exact r=5 case, the closest direct precedent. (2) <a href="https://doi.org/10.1016/j.disc.2025.114504" target="_blank" rel="noopener">Lan et al. (2025)</a> establish additive-constant bounds for C6 saturation, whereas this manuscript obtains exact equality for a restricted cycle family. (3) <a href="https://doi.org/10.1016/j.disc.2025.114418" target="_blank" rel="noopener">Ma (2025)</a> determines both the minimum and spectrum for two disjoint cycles, a broader structural conclusion. (4) <a href="https://doi.org/10.1016/j.disc.2026.115107" target="_blank" rel="noopener">Song et al. (2026)</a> determine W4 saturation and classify all extremizers, exceeding the present classification scope. (5) <a href="https://doi.org/10.1016/j.disc.2025.114802" target="_blank" rel="noopener">Xu, He and Lu (2026)</a> obtain asymptotically tight bounds and exact cases for partite cycle saturation across a broader parameter range. (6) <a href="https://doi.org/10.1002/jgt.23052" target="_blank" rel="noopener">Gould, Kündgen and Kang (2024)</a> determine the complete C5 spectrum and substantial odd-cycle generalizations, illustrating a stronger L2 benchmark. The weighted cycle-space argument provides genuine methodological novelty, but the principal contribution remains one additional fixed endpoint. L1 is realistic. Venue constraint exception: both recommended journals appear on the avoid list. The supplied ladder ends mid-entry and contains no realistic unsaturated graph-theory pair from different publishers. These are conditional recommendations using verified frozen tiers and distinct publishers, Elsevier and Springer. Discussiones Mathematicae Graph Theory is a plausible alternative whose frozen tier was unavailable. The empty supplied benchmark arrays were independently supplemented through literature searches.</li><li><strong>Scope Integrity Check:</strong> The main theorem resolves the original problem for every n≥8, with the exact proposed formula. The triangle-dependent inequality is a genuine additional result whose structural hypothesis is stated explicitly. The manuscript correctly attributes the upper bound and construction to Liu, Wang and Gong. No material scope reduction or overclaim was identified.</li><li><strong>Caveat [MINOR]:</strong> The citation statements are internally consistent. I could not independently verify the bibliographic records or theorem numbers against the cited preprints. Those locators merit a check at author sign-off.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/consecutive-cycle-saturation-four-seven/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_consecutive_cycle_saturation,
+  author = {Fang, Yiheng},
+  title = {{Saturation by cycles of lengths four through seven}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/consecutive-cycle-saturation-four-seven.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

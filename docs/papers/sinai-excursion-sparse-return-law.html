@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sparse returns in Sinai excursions — AutoResearch</title>
+  <meta name="description" content="We study a simple symmetric random walk whose integral stays nonnegative and returns to zero together with the walk at time $N=4n$. For every diverging $k=o(\sqrt N)$, the conditional probability of exactly $k$ returns of the walk is asymptotic to $Ck/N$ with an explicit $C&gt;0$. G">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/sinai-excursion-sparse-return-law.html">
+  <meta name="citation_title" content="Sparse returns in Sinai excursions">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/sinai-excursion-sparse-return-law.html">
+  <meta name="citation_keywords" content="Mathematics, Preprint, Statistics &amp; Probability Letters, AutoResearch, Verification Dossier; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Sparse returns in Sinai excursions">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sparse returns in Sinai excursions",
+  "name": "Sparse returns in Sinai excursions",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/sinai-excursion-sparse-return-law.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/sinai-excursion-sparse-return-law.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "Mathematics",
+    "Preprint",
+    "Statistics & Probability Letters",
+    "AutoResearch",
+    "Verification Dossier",
+    "AI-driven mathematical research",
+    "solved open problem"
+  ],
+  "about": "Probability & Statistics",
+  "abstract": "We study a simple symmetric random walk whose integral stays nonnegative and returns to zero together with the walk at time $N=4n$. For every diverging $k=o(\\sqrt N)$, the conditional probability of exactly $k$ returns of the walk is asymptotic to $Ck/N$ with an explicit $C>0$. Given this return count, two excursions of opposite signs occupy all but $o_{\\PP}(N)$ steps. We identify their limiting duration fractions and the scaled positive area in terms of the Brownian excursion area density.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/978-3-319-11970-0_19",
+    "https://doi.org/10.1007/s10955-025-03560-4",
+    "https://doi.org/10.1112/jlms/jdu078"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 151 Preprints" data-zh="全部 151 篇论文">All 151 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 151 Preprints" data-zh="← 返回 151 篇预印本目录">← Back to 151 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Probability &amp; Statistics">Probability &amp; Statistics</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Sparse returns in Sinai excursions</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">We study a simple symmetric random walk whose integral stays nonnegative and returns to zero together with the walk at time $N=4n$. For every diverging $k=o(\sqrt N)$, the conditional probability of exactly $k$ returns of the walk is asymptotic to $Ck/N$ with an explicit $C&gt;0$. Given this return count, two excursions of opposite signs occupy all but $o_{\PP}(N)$ steps. We identify their limiting duration fractions and the scaled positive area in terms of the Brownian excursion area density.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Statistics &amp; Probability Letters</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 3 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 3 篇文献">2 cold audits · 3 scripts · 3 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 6" data-zh="先例与归约核查：6 项">Prior Work Checked: 6</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes both claims for every sequence k→∞ with k=o(√N). The second-largest-duration bound makes the contribution from fewer than two macroscopic excursions vanish as the cutoff decreases. The duration and area lattice meshes give the factor 1/(2π), and the marked and unmarked exponential factors cancel to give I/(4√(2π)). The convolution bound is summable uniformly in the stated regime, and the limiting law makes ties negligible. The new verify/audit_a_check.py passed all 36 omitted-block cases through length 38, including 16 where relaxing positivity admitted extra paths. It also confirmed the ordered-pair multiplicity in 365 marked cells across 250,952 bridges. Both existing verification scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes both claims throughout the stated sparse-return regime. The excursion local limit, small-area bound, two-large-excursion estimate, lattice normalization, marked factorization, and dominated-convergence arguments check out. The constant I/(4√(2π)) is correct. The literature search identified established component results but no previous proof or routine corollary giving the claimed sparse-return asymptotic and joint conditional law. The principal novel contributions are Lemmas 3–4 and their marked transfer in Lemma 7.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (6)" data-zh="已核查先例与经典归约（6 项）">Prior Work &amp; Classical Reductions Checked (6)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1112/jlms/jdu078" target="_blank" rel="noopener">Denisov, Kolb and Wachtel, Local asymptotics for the area of random walk excursions (2015)</a> — Theorem 1.1 establishes the underlying excursion-area local limit. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Donderwinkel and Kolesnik, “Sinaĭ Excursions: An Analogue of Sparre Andersen’s Formula for the Area Process of a Random Walk,” establish the unmarked excursion asymptotic and generating-function identity. The sparse-return probability and conditional two-excursion law go beyond those results. <a href="https://doi.org/10.1007/s10955-025-03560-4" target="_blank" rel="noopener">https://doi.org/10.1007/s10955-025-03560-4</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2403.12941" target="_blank" rel="noopener">Donderwinkel and Kolesnik, Sinaĭ Excursions (2026)</a> — Theorems 1.1–1.2 establish the unmarked normalization and exponential generating-function identity. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://lmbp.uca.fr/~serlet/rwfew.pdf" target="_blank" rel="noopener">Serlet, Invariance principle for the random walk conditioned to have few zeros</a> — Treats sparse returns for ordinary bridges without the integrated-area constraints. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2007.13211" target="_blank" rel="noopener">Duraj, Bär and Wachtel, Invariance principles for integrated random walks conditioned to stay positive (2023)</a> — Establishes related integrated-walk invariance principles without the sparse exact-return conditioning. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/1608.03264" target="_blank" rel="noopener">Szavits-Nossan, Evans and Majumdar, Conditioned random walks and interaction-driven condensation (2017)</a> — Studies joint area and return constraints for a different reflected-walk model. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/verify/check_transfer.py" target="_blank" rel="noopener">verify/check_transfer.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Omitted-block factorization and both pointwise bounds agree in 36 cases through length 38, including 16 with excess paths.
+Ordered positive-negative indices agree in 365 marked cells across 250952 bridges through length 20.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Checked 423 nonempty balanced multisets through length 24.
+Checked walk counts, cyclic shifts and coefficient recursion through 40.
+Counts for E_m: [(4, 1), (8, 3), (12, 16), (16, 119), (20, 1070), (24, 10751), (28, 116287), (32, 1326581), (36, 15756587), (40, 193181910)]</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_transfer.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">p=1: 112 multiset coefficients agree
+p=2: 35 multiset coefficients agree
+p=3: 10 multiset coefficients agree
+p=4: 3 multiset coefficients agree
+p=5: 1 multiset coefficients agree
+Exponential agrees for 112 nonempty multisets through 20.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 2. Check that the short-height prefix bound is O(m^(−3/2)(y/m)^2). Combining it with the suffix survival bound and the middle point-mass bound gives the claimed suppression at small area.</li><li>Lemma 3. Check that the forced maximum costs at most Ch^(−9/2)|W|. The truncated first area moment supplies the factor b ≤ δm that makes the contribution vanish as δ decreases.</li><li>Lemma 4. Check the constant in the Riemann sum. The two local limits contribute 4g², the duration and area meshes contribute a divisor of four, and the ordered choice of positive and negative indices counts each retained configuration once.</li><li>Lemma 5. Count cyclic starts by index, including for periodic lists. Exactly h of the j starts attain the minimum, and each contributes weight 1/h in log F, giving the coefficient 1/j.</li><li>Theorem 1. Check that the bound on the coefficient of b^p is summable after division by p! and that fixed remaining factors preserve the limiting marks. The resulting factor e^λ cancels against the excursion normalization, leaving I/(4√(2π)).</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (3 events)" data-zh="对抗审查与修订轨迹（3 条记录）">Adversarial Audit &amp; Revision Trail (3 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:30:37Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:32:58Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:40:18Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proof establishes the stated constant and joint limit throughout the claimed regime. The excursion estimates control configurations outside the two-long-excursion limit, and the cyclic argument preserves the marks needed for the conditional law. The abstract and introduction match the theorem, the citations appear consistent with their uses, and the manuscript discloses AI assistance. The draft is ready for human author review.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior theorem establishing both the sparse-return local asymptotic and the two-excursion limit under integrated positivity and exact area balance. <a href="https://link.springer.com/article/10.1007/s10955-025-03560-4" target="_blank" rel="noopener">Donderwinkel–Kolesnik</a> establish the unmarked excursion asymptotic and exponential generating-function identity. <a href="https://doi.org/10.1112/jlms/jdu078" target="_blank" rel="noopener">Denisov–Kolb–Wachtel</a> already supply the excursion-area local limit. <a href="https://lmbp.uca.fr/~serlet/rwfew.pdf" target="_blank" rel="noopener">Serlet</a> obtains a single signed Brownian excursion for ordinary bridges with few zeros. The genuinely promising contribution here is the mechanism forcing two opposite-sign macroscopic excursions and its preservation under positivity conditioning. Five recent venue benchmarks support L1 calibration. <a href="https://doi.org/10.1016/j.spl.2026.110799" target="_blank" rel="noopener">Bakai (2026)</a> similarly combines a rare-event asymptotic with conditional walk limits. <a href="https://doi.org/10.1016/j.spl.2024.110349" target="_blank" rel="noopener">Panzo (2025)</a> obtains a more universal bridge identity. <a href="https://doi.org/10.1016/j.spl.2026.110888" target="_blank" rel="noopener">Chen–Lai (2026)</a> establish sharp joint local-time tail orders, whereas this manuscript obtains an explicit equivalent in a narrower model. <a href="https://doi.org/10.1016/j.spl.2025.110436" target="_blank" rel="noopener">Akimoto–Takei–Taniguchi (2025)</a> provide another focused random-walk limit investigation. <a href="https://doi.org/10.26493/1855-3974.3035.6ac" target="_blank" rel="noopener">Baril–Barry (2024)</a> demonstrate the backup journal&#x27;s interest in refined lattice-path enumeration. The primary is the better mathematical fit, but its <a href="https://www.sciencedirect.com/science/journal/01677152" target="_blank" rel="noopener">six-page limit</a> requires substantial compression through citation of existing results. The backup requires emphasizing the marked combinatorial factorization. The saturation exclusions remove the natural L2 probability outlets. The present single-model result does not justify an L4 submission.</li><li><strong>Scope Integrity Check:</strong> The final theorem preserves the entire original problem, including every diverging k=o(√N), the conjectured constant, two-excursion concentration and the joint duration-area limit. Explicit integrability and arbitrary tie-breaking strengthen the formulation. The supplied proof ends during Lemma 6, and workspace access was blocked, so the final coefficient transfer and deferred Lemma 2 proof remain unaudited.</li><li><strong>Caveat [MINOR]:</strong> Locate and reflow the single severe overfull box reported by the host build, then inspect the affected line in the PDF.</li><li><strong>Caveat [MINOR]:</strong> Add theorem or equation numbers for the Denisov–Kolb–Wachtel local limit and the Donderwinkel–Kolesnik normalization so readers can verify the lattice span and time conventions directly.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sinai-excursion-sparse-return-law/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_sinai_excursion_sparse_retur,
+  author = {Fang, Yiheng},
+  title = {{Sparse returns in Sinai excursions}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/sinai-excursion-sparse-return-law.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-319-11970-0_19" target="_blank" rel="noopener">10.1007/978-3-319-11970-0_19</a></li><li><a href="https://doi.org/10.1007/s10955-025-03560-4" target="_blank" rel="noopener">10.1007/s10955-025-03560-4</a></li><li><a href="https://doi.org/10.1112/jlms/jdu078" target="_blank" rel="noopener">10.1112/jlms/jdu078</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

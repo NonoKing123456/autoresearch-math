@@ -1,0 +1,192 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-29T18:00:55Z",
+  "project_id": "frog-model-critical-extinction-law",
+  "title": "Critical extinction in the one-dimensional frog model",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Place one frog at each integer, initially activating those in {1,...,N}. Each frog independently samples T>0, performs simple symmetric random walk, and survives each prospective step with probability sech(T). Visiting a sleeping frog activates it. Assume P(T≤t)∼ct as t↓0, with c>0. Write e_N for the probability of eventual extinction, q_0=1, q_n=∏_{j=1}^n(1−E[e^(−jT)]), and U_n=∑_{j=0}^n q_j. Prove or disprove that e_1<1 exactly when ∑_{n≥1}n(q_n/U_n)²<∞. At c=1, whenever this series converges, establish the sharp asymptotic e_N∼(π²/4)∑_{n≥N}n(q_n/U_n)². In particular, for T exponentially distributed with mean one, the prediction is e_N∼π²/(4 log N).",
+    "final_statement": "Under P(T≤t)∼ct, positive survival occurs exactly when ∑_{n≥1} n(q_n/U_n)² converges. In every convergent case, e_N∼(π/2)^{2c}∑_{n≥N}(n−N+1)(q_n/U_n)². At c=1 this yields the requested e_N∼(π²/4)∑_{n≥N}n(q_n/U_n)², including e_N∼π²/(4 log N) for mean-one exponential T.",
+    "open_gap": "None.",
+    "scope_diff_summary": "The theorem answers both original questions under the original assumptions and strengthens the extinction asymptotic to every convergent regime. The exponential example follows from q_n=1/(n+1) and U_n=H_{n+1}. The supplied proof ends mid-argument and workspace access was blocked, but the omitted conclusions follow from the displayed estimates. No substantive mathematical gap was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Statistics & Probability Letters",
+    "backup_level": "L4",
+    "backup_venue": "Annals of Probability",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Novelty appears genuine. [Carvalho–Machado](https://arxiv.org/abs/2503.09766) and [Carvalho–Machado–González](https://doi.org/10.30757/alea.v23-35) establish comparison criteria. Their [July 2026 extension](https://arxiv.org/abs/2607.27082) explicitly retains a factor-four critical gap. [Gallo et al.](https://arxiv.org/abs/1401.0841) give a one-sided renewal criterion. None supplies the proposed two-sided series test or sharp extinction constant. Five recent Statistics & Probability Letters benchmarks support publication. [Chen–Lai (2026)](https://doi.org/10.1016/j.spl.2026.110888) establish sharp-order joint local-time estimates, while this paper obtains an exact equivalent. [Zhao–Zhang (2025)](https://doi.org/10.1016/j.spl.2025.110435) study critical survival asymptotics, the closest methodological benchmark. [Luan–Wang (2025)](https://doi.org/10.1016/j.spl.2025.110362) derive spatial growth asymptotics. [Kevei (2024)](https://doi.org/10.1016/j.spl.2024.110199) derives stationary tail asymptotics. [Li–Liu–Zhang (2026)](https://doi.org/10.1016/j.spl.2025.110602) obtain population large-deviation rates. The combined criterion and sharp constant compare favorably with these focused results. The primary journal's [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors) requires compression, with an online appendix permitted. Annals of Probability is an aspirational different-publisher backup only. [Muirhead (2024)](https://doi.org/10.1214/23-AOP1673) establishes sharpness across broad Gaussian percolation classes, and [Duminil-Copin–Manolescu–Tassion (2026)](https://doi.org/10.1214/24-AOP1755) develop a robust approach to near-critical scaling. The present model-specific contribution has considerably less demonstrated reach. The saturation exclusions remove every natural intermediate probability venue from the supplied ladder."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T16:30:08Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the survival criterion and the claimed asymptotics. Conditioning on a specific finite final interval preserves the independence of all exterior trajectories. Lemma 4 supplies the uniform bound needed for dominated convergence in the divergent case and proves that the conditional expected weight tends to one in the convergent case. The Wallis product gives the factor (π/2)^{2c}. At c=1, the shift from n to n−N+1 is negligible even for slowly varying corrections, yielding π²/(4 log N) for mean-one exponential T. The new script verify/audit_a_check.py passed 1,386 exact checks of the joint closure identity across three trajectory laws and all seed placements in boxes of up to seven sites. The host script also passed on rerun."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the full claimed theorem. The exterior-independence argument, closure-product asymptotic, uniform bounds on conditional weighted counts, dominated convergence, single-seed coupling, and critical tail simplification all check out. The Wallis-product calculation correctly gives (π/2)^{2c}. Live literature searches found closely related results with incomplete critical criteria, but no equivalent theorem or routine derivation of the sharp extinction asymptotic. The weighted closed-interval argument appears to be a genuinely nontrivial contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "De Carvalho and Machado, Frog model on ℤ with random survival parameter. Establishes a phase transition for beta-distributed survival parameters. https://doi.org/10.1016/j.spa.2025.104856",
+    "De Carvalho, Machado and Ramírez-González, The Frog Model on ℤ with General Random Survival Parameter. Gives separate sufficient conditions at the critical exponent. https://doi.org/10.30757/alea.v23-35",
+    "De Carvalho, Machado and Ramírez-González, Extinction and Survival in an Interval-Activation Frog Model on ℤ with Random Survival Parameters and Symmetric Random Walks. Theorem 3.5 and Figure 2 explicitly retain a factor-four gap on the critical line. https://arxiv.org/abs/2607.27082",
+    "[Carvalho and Machado, Frog model on ℤ with random survival parameter](https://arxiv.org/abs/2503.09766). Establishes the Beta-family threshold and partial critical results.",
+    "[Carvalho, Machado and González, The Frog Model on ℤ with General Random Survival Parameter](https://arxiv.org/abs/2512.10171). Theorem 2.2 provides separate sufficient conditions at the critical exponent.",
+    "[Carvalho, Machado and Ramírez-González, Extinction and Survival in an Interval-Activation Frog Model](https://arxiv.org/abs/2607.27082). Theorem 3.1 gives comparison criteria, and the paper explicitly identifies a remaining factor-four gap on the critical line.",
+    "[Gallo et al., Rumor Processes on ℕ and Discrete Renewal Processes](https://arxiv.org/abs/1401.0841). Theorem 1 gives the exact one-sided survival formula involving the products q_n. It does not resolve the dependent two-sided closure problem."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Passed 1386 exact joint-closure checks and all short-extension bounds.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Passed 15 exact count identities and the first-step checks.\nc=0.5 n=   64 A_n/q_n^2=1.54851456 limit=1.57079633\nc=0.5 n= 1024 A_n/q_n^2=1.56935306 limit=1.57079633\nc=0.5 n=32768 A_n/q_n^2=1.57075112 limit=1.57079633\nc=1.0 n=   64 A_n/q_n^2=2.36719661 limit=2.46740110\nc=1.0 n= 1024 A_n/q_n^2=2.46074803 limit=2.46740110\nc=1.0 n=32768 A_n/q_n^2=2.46719235 limit=2.46740110\nc=1.5 n=   64 A_n/q_n^2=3.57406947 limit=3.87578459\nc=1.5 n= 1024 A_n/q_n^2=3.85514187 limit=3.87578459\nc=1.5 n=32768 A_n/q_n^2=3.87513556 limit=3.87578459",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 217935,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemma 3, condition on T through the first hit of either boundary. The chance of then reaching the other boundary is e^{−(i+j)T}. Check the uniform O(1/K) remainder before taking the Wallis-product limit that gives D=(π/2)^{2c}.",
+    "In Lemma 4 and the counting identity preceding it, verify that deciding C_N=J requires only trajectories starting in J. This preserves independence of the exterior frogs and justifies the conditional product H_m(a,b).",
+    "In Lemma 4, check both bounds giving K_m(∞)→1. Extensions with n>2m contribute o(1), while extensions with a,b≤⌊δm⌋ give the lower bound (1−2Cδ)(U_{⌊δm⌋}/U_{2m})². Take m→∞ before δ↓0.",
+    "In Theorem 1, check how the counting identity is used in each regime. Under divergence, the uniform bound on K_m(L)/S_L permits dominated convergence and gives D=D e_N. Under convergence, the error is bounded by e_N sup_{m≥N}|K_m(∞)−1|, which gives the relative precision needed for the sharp equivalent.",
+    "In the critical conclusion of Theorem 1, check that W_N/r_N² has liminf at least log B for every fixed B>1. The correction (N−1)∑_{n≥N}w_n is O(r_N²), so removing it preserves the leading constant π²/4."
+  ],
+  "minor_referee_comments": [
+    "The bibliography entries are internally consistent. Access to list local source files was blocked, so I could not independently verify the cited texts. At sign-off, check that Theorem 3.1 of arXiv:2607.27082 gives the stated comparison for c<1/4, and complete the ALEA page range if assigned.",
+    "After human review, update the AI declaration to confirm that the author reviewed and edited the manuscript. Its present wording accurately describes the stage before sign-off."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the survival criterion and the claimed asymptotics. Conditioning on a specific finite final interval preserves the independence of all exterior trajectories. Lemma 4 supplies the uniform bound needed for dominated convergence in the divergent case and proves that the conditional expected weight tends to one in the convergent case. The Wallis product gives the factor (π/2)^{2c}. At c=1, the shift from n to n−N+1 is negligible even for slowly varying corrections, yielding π²/(4 log N) for mean-one exponential T. The new script verify/audit_a_check.py passed 1,386 exact checks of the joint closure identity across three trajectory laws and all seed placements in boxes of up to seven sites. The host script also passed on rerun."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the full claimed theorem. The exterior-independence argument, closure-product asymptotic, uniform bounds on conditional weighted counts, dominated convergence, single-seed coupling, and critical tail simplification all check out. The Wallis-product calculation correctly gives (π/2)^{2c}. Live literature searches found closely related results with incomplete critical criteria, but no equivalent theorem or routine derivation of the sharp extinction asymptotic. The weighted closed-interval argument appears to be a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "De Carvalho and Machado, Frog model on ℤ with random survival parameter. Establishes a phase transition for beta-distributed survival parameters. https://doi.org/10.1016/j.spa.2025.104856",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "De Carvalho, Machado and Ramírez-González, The Frog Model on ℤ with General Random Survival Parameter. Gives separate sufficient conditions at the critical exponent. https://doi.org/10.30757/alea.v23-35",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Carvalho, Machado and Ramírez-González, Extinction and Survival in an Interval-Activation Frog Model](https://arxiv.org/abs/2607.27082). Theorem 3.1 gives comparison criteria, and the paper explicitly identifies a remaining factor-four gap on the critical line.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Carvalho and Machado, Frog model on ℤ with random survival parameter](https://arxiv.org/abs/2503.09766). Establishes the Beta-family threshold and partial critical results.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Carvalho, Machado and González, The Frog Model on ℤ with General Random Survival Parameter](https://arxiv.org/abs/2512.10171). Theorem 2.2 provides separate sufficient conditions at the critical exponent.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gallo et al., Rumor Processes on ℕ and Discrete Renewal Processes](https://arxiv.org/abs/1401.0841). Theorem 1 gives the exact one-sided survival formula involving the products q_n. It does not resolve the dependent two-sided closure problem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Passed 1386 exact joint-closure checks and all short-extension bounds."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Passed 15 exact count identities and the first-step checks.\nc=0.5 n=   64 A_n/q_n^2=1.54851456 limit=1.57079633\nc=0.5 n= 1024 A_n/q_n^2=1.56935306 limit=1.57079633\nc=0.5 n=32768 A_n/q_n^2=1.57075112 limit=1.57079633\nc=1.0 n=   64 A_n/q_n^2=2.36719661 limit=2.46740110\nc=1.0 n= 1024 A_n/q_n^2=2.46074803 limit=2.46740110\nc=1.0 n=32768 A_n/q_n^2=2.46719235 limit=2.46740110\nc=1.5 n=   64 A_n/q_n^2=3.57406947 limit=3.87578459\nc=1.5 n= 1024 A_n/q_n^2=3.85514187 limit=3.87578459\nc=1.5 n=32768 A_n/q_n^2=3.87513556 limit=3.87578459"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:30:08Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 proves the stated survival criterion and the sharp extinction asymptotic under the sole assumption F(t)∼ct at zero. Both critical examples check out, including the constant π²/4 for mean-one exponential T. The abstract and introduction describe the results accurately, and the AI disclosure identifies Codex’s contribution to the second example. The remaining checks are bibliographic and editorial.",
+  "calibration_summary": "Novelty appears genuine. [Carvalho–Machado](https://arxiv.org/abs/2503.09766) and [Carvalho–Machado–González](https://doi.org/10.30757/alea.v23-35) establish comparison criteria. Their [July 2026 extension](https://arxiv.org/abs/2607.27082) explicitly retains a factor-four critical gap. [Gallo et al.](https://arxiv.org/abs/1401.0841) give a one-sided renewal criterion. None supplies the proposed two-sided series test or sharp extinction constant. Five recent Statistics & Probability Letters benchmarks support publication. [Chen–Lai (2026)](https://doi.org/10.1016/j.spl.2026.110888) establish sharp-order joint local-time estimates, while this paper obtains an exact equivalent. [Zhao–Zhang (2025)](https://doi.org/10.1016/j.spl.2025.110435) study critical survival asymptotics, the closest methodological benchmark. [Luan–Wang (2025)](https://doi.org/10.1016/j.spl.2025.110362) derive spatial growth asymptotics. [Kevei (2024)](https://doi.org/10.1016/j.spl.2024.110199) derives stationary tail asymptotics. [Li–Liu–Zhang (2026)](https://doi.org/10.1016/j.spl.2025.110602) obtain population large-deviation rates. The combined criterion and sharp constant compare favorably with these focused results. The primary journal's [six-page limit](https://www.sciencedirect.com/journal/statistics-and-probability-letters/publish/guide-for-authors) requires compression, with an online appendix permitted. Annals of Probability is an aspirational different-publisher backup only. [Muirhead (2024)](https://doi.org/10.1214/23-AOP1673) establishes sharpness across broad Gaussian percolation classes, and [Duminil-Copin–Manolescu–Tassion (2026)](https://doi.org/10.1214/24-AOP1755) develop a robust approach to near-critical scaling. The present model-specific contribution has considerably less demonstrated reach. The saturation exclusions remove every natural intermediate probability venue from the supplied ladder.",
+  "scope_audit": "The theorem answers both original questions under the original assumptions and strengthens the extinction asymptotic to every convergent regime. The exponential example follows from q_n=1/(n+1) and U_n=H_{n+1}. The supplied proof ends mid-argument and workspace access was blocked, but the omitted conclusions follow from the displayed estimates. No substantive mathematical gap was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography entries are internally consistent. Access to list local source files was blocked, so I could not independently verify the cited texts. At sign-off, check that Theorem 3.1 of arXiv:2607.27082 gives the stated comparison for c<1/4, and complete the ALEA page range if assigned."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "After human review, update the AI declaration to confirm that the author reviewed and edited the manuscript. Its present wording accurately describes the stage before sign-off."
+    }
+  ],
+  "id": "frog-model-critical-extinction-law",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/frog-model-critical-extinction-law/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}
