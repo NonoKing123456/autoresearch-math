@@ -144,8 +144,20 @@
       stats: [
         [PAPERS.length, `preprints (${nDoi} live Zenodo DOIs)`],
         [tierCount("L4"), `L4 top-tier breakthroughs · ${tierCount("L3")} L3`],
+        [OV.audit_revise_events || 360, `cold-audit REVISE bounces (${OV.audit_bounced_projects || 172} drafts repaired · ${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]} killed)`],
         [totalScripts, `runnable verify scripts across ${PAPERS.length} dossiers`],
       ],
+      ribbon: [
+        ["crimson", OV.audit_revise_events || 360, "Cold-audit REVISE bounces", `${OV.audit_bounced_projects || 172} initial proofs forced back to repair`],
+        ["amber", F["G1 Proved"] - F["G2 Verified & Red-Teamed"], "Proofs permanently killed", "Eliminated at Gate 2 — never drafted"],
+        ["", OV.referee_major_revisions || 48, "Drafts sent to major revision", "Intercepted by post-LaTeX mock referees"],
+        ["slate", OV.narrowed_projects || 18, "Honest scope narrowings", "Downgraded when full conjecture stalled"],
+      ],
+      step_kpis: {
+        1: `<b>${OV.narrowed_projects || 18}</b> honest scope narrowings · no bluffing`,
+        2: `<b>${OV.audit_revise_events || 360}</b> REVISE bounces (<b>${OV.audit_bounced_projects || 172}</b> drafts) · <b>${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]}</b> killed`,
+        4: `<b>${OV.referee_major_revisions || 48}</b> post-draft major revisions caught`,
+      },
       feat_title: "Flagship breakthroughs",
       feat_note: "Headline L4 and Top-Tier Sprint results—each backed by dual-model isolated cold audits, prior-work checks, and runnable verification code.",
       feat_more_lbl: "More L4 & under-review highlights:",
@@ -222,8 +234,20 @@
       stats: [
         [PAPERS.length, `篇公开预印本（${nDoi} 篇已有 Zenodo DOI）`],
         [tierCount("L4"), `篇 L4 顶刊级突破 · ${tierCount("L3")} 篇 L3`],
+        [OV.audit_revise_events || 360, `次独立冷审 REVISE 打回（${OV.audit_bounced_projects || 172} 篇初稿返工 · ${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]} 篇彻底淘汰）`],
         [totalScripts, `份可运行验算脚本（覆盖全部 ${PAPERS.length} 份审验档案）`],
       ],
+      ribbon: [
+        ["crimson", OV.audit_revise_events || 360, "次冷审 REVISE 打回", `${OV.audit_bounced_projects || 172} 篇初稿被当场拦回修补`],
+        ["amber", F["G1 Proved"] - F["G2 Verified & Red-Teamed"], "篇证明彻底淘汰", "止步第二关 · 永不进入成稿阶段"],
+        ["", OV.referee_major_revisions || 48, "次成稿退回大修", "LaTeX 稿后独立模拟盲审拦截"],
+        ["slate", OV.narrowed_projects || 18, "题主动诚实收窄", "攻不下原猜想即降级 · 绝不硬编"],
+      ],
+      step_kpis: {
+        1: `<b>${OV.narrowed_projects || 18}</b> 题诚实收窄 · 绝不硬编送审`,
+        2: `<b>${OV.audit_revise_events || 360}</b> 次 REVISE 打回（<b>${OV.audit_bounced_projects || 172}</b> 篇返工）· <b>${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]}</b> 篇淘汰`,
+        4: `<b>${OV.referee_major_revisions || 48}</b> 次稿后盲审大修拦截`,
+      },
       feat_title: "重磅核心成果",
       feat_note: "最重量级的 L4 与高刊冲刺代表作——每篇均附独立双模型冷审记录、先例核查清单与可运行验算代码。",
       feat_more_lbl: "更多 L4 与在审代表作：",
@@ -406,17 +430,33 @@
     typeset($("featured-hero"));
     typeset($("featured"));
 
-    // steps with pass counts
+    // adversarial audit scoreboard ribbon
+    const ribbonEl = $("audit-ribbon");
+    if (ribbonEl && L.ribbon) {
+      ribbonEl.innerHTML = L.ribbon
+        .map(
+          ([tone, num, lbl, sub]) =>
+            `<div class="audit-cell ${esc(tone)}">` +
+            `<span class="audit-cell-num">${Number(num).toLocaleString("en-US")}</span>` +
+            `<span class="audit-cell-lbl">${esc(lbl)}</span>` +
+            `<span class="audit-cell-sub">${esc(sub)}</span>` +
+            `</div>`
+        )
+        .join("");
+    }
+
+    // steps with pass counts & bold audit KPI callouts
     const max = OV.total_projects;
     $("steps").innerHTML = L.steps
       .map(
         ([h, p, n, r], i) => {
           const prev = i ? L.steps[i - 1][2] : max;
           const cut = i === 2 && prev > n;
+          const kpi = L.step_kpis && L.step_kpis[i];
           return `<li class="step ${cut ? "cut" : ""}">
           <span class="step-n">${i + 1}</span>
           <strong>${esc(h)}</strong><p>${esc(p)}</p>
-          ${cut ? `<span class="cut-note">${esc(L.cut(prev - n))}</span>` : ""}
+          ${kpi ? `<div class="step-kpi">${kpi}</div>` : ""}
           <div class="pass">
             <span class="pass-n"><b>${n}</b>/${max}</span>
             <span class="track"><i style="width:${(n / max) * 100}%"></i></span>
