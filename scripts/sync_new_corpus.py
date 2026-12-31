@@ -544,6 +544,7 @@ def main() -> int:
     flagship_defs = [
         ("harary-kainen-schwenk-toroidal-grid-crossing", "L4 · Top-Tier", "Proves cr(C_m × C_n) = (m−2)n for all 3 ≤ m ≤ n (1973 HKS conjecture)", "解决 1973 年 HKS 猜想：任意环面网格图交叉数精确等于 (m−2)n"),
         ("wielandt-homogeneous-injectivity-extremum", "L4 · Top-Tier", "Proves optimal homogeneous Wielandt injectivity exponent D²−D+1 & extremizers", "证明齐次 Wielandt 单射指数精确极值 D²−D+1 并刻画全部极值结构"),
+        ("torus-nearest-neighbor-coalescent-above-six", "L4 · Top-Tier", "High-dimensional torus critical percolation (d > 6) & multiplicative coalescent scaling limit", "高维环面（d > 6）临界渗流与乘性凝聚过程标度极限（77 页）"),
         ("saint-venant-sharp-planar-asymptotics", "L4", "Sharp planar Saint-Venant constant π²/(4π+8 log 2−π²) near the disk", "求出平面 Saint-Venant 扭转刚度最优二次稳定常数 π²/(4π+8 log 2−π²)"),
         ("paper-cubic-saw-power-saving-dda6678ea5cc", "L4", "Polynomial decay O(N^{−κ}) of length-averaged critical 3D SAW bridge mass", "证明三维立方格临界自回避桥平均质量多项式衰减 O(N^{−κ})"),
         ("matthews-sumner-claw-free-hamiltonicity", "L3 · Audit B: L4", "Establishes Catlin's Conjecture 4 (unique shortfall-3 reduced graph is Petersen; 153,090 cases)", "无限制证明 Catlin 猜想 4（Petersen 为唯一短缺度 3 约化图，153,090 情形复现）"),

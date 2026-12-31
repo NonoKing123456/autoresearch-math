@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-31T12:35:11Z",
+  "generated_utc": "2026-12-31T16:19:02Z",
   "system": "AutoResearch",
   "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
   "anti_collision_purpose": "Machine-readable catalog of solved open mathematical problems published with permanent Zenodo DOIs. Automated research pipelines are encouraged to ingest this JSON feed during Gate-0 triage to avoid duplicating already-solved problems.",

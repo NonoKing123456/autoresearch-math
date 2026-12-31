@@ -47,3 +47,19 @@ Because iterative proof refinement, independent verification, and LaTeX compilat
 2. **Zero Conference Routing**: Journals only across all fields.
 3. **Per-Journal Cap**: At most 2 in-flight manuscripts per primary journal; all 11 submitted papers went to **11 distinct journals**.
 4. **Honest Separation of Internal Audit and External Writing**: Internal files (`redteam.json`, `calibration.json`, `referee_report.json`) remain ruthlessly skeptical and are strictly excluded from submission bundles and Zenodo exports.
+
+---
+
+## 5. Production Engines & Distribution Stack (Wave-2 Evolution)
+
+Building on the Wave-1 5-gate state machine (`autoresearch/`), Wave 2 introduced two streamlined high-throughput engines plus hardened publishing pipelines—all included in this repository:
+
+| Module | Role | Key Engineering Guarantees |
+|---|---|---|
+| **`slim/engine.py`** *(AutoResearch-Slim)* | Single-loop, strict reverse-priority (`DRAFT > CALIBRATE > AUDIT > PROVE > SCOUT`) engine scaling to **30 concurrent workers** | Zero-queue isolated Codex runner (`slim/codex.py`), `MAX_AUDIT_REVISES = 3`, `--no-scout` backlog drain mode, full untruncated `PROOF_NOTE.md` / `main.tex` audits, honest `NARROWED_PROVED` scope-narrowing |
+| **`slim/tools.py`** | Host-verified literature search (OpenAlex + arXiv + Crossref + DataCite), journal benchmarking, isolated `verify/*.py` runner, and LaTeX compiler | `build_ok` strictly enforces `all(rc == 0)`, `undefined_references == 0`, `undefined_citations == 0`, and `not has_undef_summary` |
+| **`slim/dossier.py`** | Automatic public Verification Dossier generator (`VERIFICATION_DOSSIER.md` + `dossier.json` + bundled `verify/*.py`) | Reconstructs full bounce/revision trail from `events.jsonl` and embeds exact script exit codes & outputs |
+| **`toptier/sprint.py` & `sprint_w2.py`** *(Top-Tier Sprint)* | Dedicated L4 breakthrough engine running **3 parallel `xhigh` specialists per project** (Route A + orthogonal Route B + Adversarial Attack → Consolidator) | Dual-model cold audits (`Audit A` + `Audit B`) with full untruncated 500 KB `referee_draft` inspection; 6/6 completion rate (`HKS`, `Wielandt`, `Torus d>6`, `Matthews–Sumner`, `Peres`, `Schatten–Hlawka`) |
+| **`slim/clean_preprints.py`** | Zero-damage preprint sanitizer rebuilding clean `ready_to_submit/` bundles from intact originals | Strict explicit AI-disclosure heading allowlist, decimal-safe sentence splitter, hard invariants refusing any dropped non-AI section, paragraph, math environment, or `\label`; atomic promotion only after `build_ok == True` |
+| **`slim/zenodo_batch.py`** | Official Zenodo REST API publisher supporting both fresh v1 deposits and `/actions/newversion` v2 updates under the same Concept DOI | Local vs. remote MD5 checksum & byte-size verification on every file, idempotent draft resume & publish-timeout recovery, immutable v1/v2 receipts |
+| **`autoresearch/upload_hexagon.py` & `hexagon_daily.py`** | Automated Hexagon (`hexagonmath.org`) preprint publisher & daily scheduler (`--count 25`) | Requires BOTH server-side `pdflatex` preview success AND `gate.allowed == True`; supports `/corrections` + `/revise` same-identifier revisions; cross-process file lock & structured HTTP 429 quota stopping |
