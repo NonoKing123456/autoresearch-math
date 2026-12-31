@@ -13,16 +13,16 @@
     "calendar_end": "2026-12-30",
     "calendar_days": 8,
     "total_projects": 293,
-    "completed_manuscripts": 240,
+    "completed_manuscripts": 248,
     "zenodo_published": 151,
     "hal_deposited": 7,
     "submitted_journals": 11,
     "l3_zenodo": 46,
     "l2_zenodo": 71,
     "l1_zenodo": 26,
-    "total_worker_runs": 4469,
-    "ok_worker_runs": 4244,
-    "success_rate_pct": 95.0,
+    "total_worker_runs": 4491,
+    "ok_worker_runs": 4272,
+    "success_rate_pct": 95.1,
     "sol_runs": 1872,
     "astra_runs": 231,
     "total_input_tokens": 6635746122,
@@ -31,19 +31,19 @@
     "cache_hit_pct": 95.7,
     "output_tokens": 40910842,
     "reasoning_tokens": 16535638,
-    "total_worker_hours": 622.0,
+    "total_worker_hours": 624.2,
     "max_parallel_workers": 30,
     "wip_limit": 30,
-    "total_papers": 220,
-    "zenodo_queued": 69,
+    "total_papers": 228,
+    "zenodo_queued": 77,
     "l4_count": 22,
-    "l3_count": 67,
-    "l2_count": 101,
+    "l3_count": 70,
+    "l2_count": 106,
     "l1_count": 30,
-    "dossiers_count": 220,
-    "total_verify_scripts": 605,
+    "dossiers_count": 228,
+    "total_verify_scripts": 641,
     "l4_zenodo": 8,
-    "core_role_runs": 4290
+    "core_role_runs": 4312
   },
   "funnel": [
     {
@@ -52,19 +52,19 @@
     },
     {
       "stage": "G1 Proved",
-      "count": 281
+      "count": 283
     },
     {
       "stage": "G2 Verified & Red-Teamed",
-      "count": 263
+      "count": 265
     },
     {
       "stage": "G3 Venue Calibrated",
-      "count": 249
+      "count": 252
     },
     {
       "stage": "G4 Drafted & Bundled",
-      "count": 238
+      "count": 246
     },
     {
       "stage": "Zenodo Published (DOI)",
@@ -106,7 +106,7 @@
     },
     {
       "date": "2026-12-31",
-      "runs": 479
+      "runs": 501
     }
   ],
   "role_stats": [
@@ -126,10 +126,10 @@
     },
     {
       "role": "prove",
-      "runs": 1138,
-      "ok_rate": 89.3,
+      "runs": 1141,
+      "ok_rate": 89.4,
       "avg_minutes": 13.3,
-      "total_hours": 252.4
+      "total_hours": 253.1
     },
     {
       "role": "weigh",
@@ -147,24 +147,24 @@
     },
     {
       "role": "redteam",
-      "runs": 618,
+      "runs": 622,
       "ok_rate": 96.1,
-      "avg_minutes": 5.4,
-      "total_hours": 56.1
+      "avg_minutes": 5.5,
+      "total_hours": 56.5
     },
     {
       "role": "redteam2",
-      "runs": 530,
+      "runs": 534,
       "ok_rate": 97.4,
       "avg_minutes": 4.3,
-      "total_hours": 37.9
+      "total_hours": 38.1
     },
     {
       "role": "calibrate",
-      "runs": 256,
+      "runs": 258,
       "ok_rate": 96.9,
       "avg_minutes": 4.6,
-      "total_hours": 19.7
+      "total_hours": 19.9
     },
     {
       "role": "referee",
@@ -175,17 +175,17 @@
     },
     {
       "role": "draft",
-      "runs": 336,
-      "ok_rate": 88.4,
+      "runs": 339,
+      "ok_rate": 89.4,
       "avg_minutes": 10.5,
-      "total_hours": 58.7
+      "total_hours": 59.3
     },
     {
       "role": "referee_draft",
-      "runs": 227,
-      "ok_rate": 98.7,
+      "runs": 233,
+      "ok_rate": 99.6,
       "avg_minutes": 2.0,
-      "total_hours": 7.4
+      "total_hours": 7.6
     }
   ],
   "unit_economics": {
@@ -1712,6 +1712,40 @@
       }
     },
     {
+      "id": "lp-slicing-fixed-angle-stability",
+      "wave": 2,
+      "title": "Fixed-angle stability for hyperplane sections of $\\ell_p$ balls",
+      "tier": "L3",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "几何",
+      "domain": "Discrete & Convex Geometry",
+      "venue": "Discrete & Computational Geometry",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 7,
+      "msc": "",
+      "keywords": [],
+      "runs": 15,
+      "worker_minutes": 63.0,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "We determine the largest central hyperplane section of the unit ball of $\\ell_p^n$ among normals making a prescribed angle $\\arctan(t/p)$ with $(e_1+e_2)/\\sqrt2$. For every $T>0$ the result holds simultaneously for $n\\ge3$, $0<t\\le T$ and all sufficiently large real $p$ depending only on $T$. The maximizing normals have equal first two coordinates and equal absolute values in the remaining coordinates. We give an explicit dimension-free lower bound for the volume deficit in terms of the imbalance of the first two coordinates and the dispersion of the remaining squared coordinates. The proof approximates a rescaled section integral through four derivatives by an expectation of $\\log\\cosh$ against a sum of independent uniforms. We also identify the Gaussian limit of the optimal deficit over dimensions and characterize all asymptotically minimizing perturbations.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 2,
+        "referee": "ACCEPT"
+      }
+    },
+    {
       "id": "regular-graph-flooding-marked-extremes",
       "wave": 2,
       "title": "Flooding fluctuations and hopcounts of the last arrivals on random regular graphs",
@@ -2338,11 +2372,11 @@
       "domain": "Coding, Designs & Finite Fields",
       "venue": "IEEE Transactions on Information Theory",
       "status": "Preprint",
-      "published_date": "2026-12-30",
-      "doi": "10.5281/zenodo.25780878",
-      "concept_doi": "",
-      "zenodo_version": "1.0",
-      "zenodo_url": "https://zenodo.org/record/25780878",
+      "published_date": "2026-12-31",
+      "doi": "10.5281/zenodo.25824023",
+      "concept_doi": "10.5281/zenodo.25780877",
+      "zenodo_version": "2.0",
+      "zenodo_url": "https://zenodo.org/record/25824023",
       "zenodo_pending": false,
       "has_code": true,
       "bib_count": 6,
@@ -2364,6 +2398,40 @@
         "redteams": 2,
         "reductions": 10,
         "scripts": 2,
+        "referee": "ACCEPT"
+      }
+    },
+    {
+      "id": "three-dimensional-lens-stability-exponent",
+      "wave": 2,
+      "title": "Sharp Hausdorff stability for three-dimensional lenses",
+      "tier": "L3",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "几何",
+      "domain": "Discrete & Convex Geometry",
+      "venue": "Discrete & Computational Geometry",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 4,
+      "msc": "",
+      "keywords": [],
+      "runs": 13,
+      "worker_minutes": 48.4,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "Among intersections of unit balls in three dimensions with prescribed surface area, the lens minimizes both volume and inradius. We prove that each deficit is at least $c\\,d^{3/2}$, where $d$ is the Hausdorff distance to the family of congruent minimizing lenses. The positive constant $c$ can be chosen uniformly on compact subintervals of the surface area range $(0,4\\pi)$. The proof uses a containing lens determined by a farthest pair of ball centers. We combine the area and volume losses in this lens and estimate the resulting integral along meridians through its circular rim. A third ball cutting the rim, followed by an adjustment of the lens parameter, shows that both exponents are optimal.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 3,
         "referee": "ACCEPT"
       }
     },
@@ -3095,6 +3163,40 @@
       },
       "hexagon_id": "hexagon:2612.00548",
       "hexagon_url": "https://hexagonmath.org/abs/2612.00548"
+    },
+    {
+      "id": "pentagon-self-chebyshev-perimeter",
+      "wave": 2,
+      "title": "The Minimum Perimeter of a Pentagon with Prescribed Boundary Self-Chebyshev Radius",
+      "tier": "L3",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "几何",
+      "domain": "Discrete & Convex Geometry",
+      "venue": "Discrete & Computational Geometry",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 5,
+      "msc": "",
+      "keywords": [],
+      "runs": 13,
+      "worker_minutes": 67.3,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "Let $\\delta(P)$ be the least radius of a disk that covers a convex pentagon $P$ and has its center on $\\partial P$. We prove that the perimeter $L(P)$ is at least $10\\tan(\\pi/10)\\,\\delta(P)$, with equality exactly for regular pentagons. This settles the pentagonal case of the conjecture on odd polygons reported by Nikitenko and Nikonorov. We also prove that if the minimum width of $P$ is less than $\\delta(P)$, then its perimeter exceeds $13\\delta(P)/4$. The key step is a computer-assisted proof that whenever $L(P)\\le 13\\delta(P)/4$, for each side line there is a vertex that is uniquely farthest from its own orthogonal projection onto that line. This property forces the minimum width to equal $\\delta(P)$.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 3,
+        "scripts": 3,
+        "referee": "ACCEPT"
+      }
     },
     {
       "id": "nash-welfare-item-cap-transition",
@@ -4885,6 +4987,40 @@
       }
     },
     {
+      "id": "planar-resetting-range-lattice-fluctuations",
+      "wave": 2,
+      "title": "Gaussian range fluctuations and lattice oscillations for planar resetting walks",
+      "tier": "L2",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "概率/统计",
+      "domain": "Probability & Statistics",
+      "venue": "Electronic Journal of Probability",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 4,
+      "msc": "",
+      "keywords": [],
+      "runs": 12,
+      "worker_minutes": 58.0,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "A simple random walk on the square lattice resets to the origin at each step with fixed probability $p\\in(0,1)$. We prove a central limit theorem for the number $V_n$ of distinct sites visited by time $n$. Let $h_p(z)$ be the probability of hitting $z$ before the first reset. We show that $\\mathbb{E} V_n\\sim |K_p|(\\log n)^2$ and $\\operatorname{Var} V_n\\sim 2|K_p|\\log n\\sum_{z\\in\\Z^2}\\log(1+h_p(z))$. Here $K_p$ is the unit ball of the norm governing the exponential decay of the killed Green function. Its area strictly exceeds the continuum prediction $\\pi(1-p)/(4p)$. We expand the mean through order $\\sqrt{\\log n}$, the scale of the Gaussian fluctuations. The term at this order involves a nonconstant uniformly almost periodic function of the effective radius. Omitting it from the centering gives distinct subsequential Gaussian limits. The proof uses a two-site hitting identity, localization of the excursion paths near the boundary of the visited region, and Poisson summation for a boundary profile given by the Gumbel distribution.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 6,
+        "scripts": 3,
+        "referee": "MINOR_REVISION"
+      }
+    },
+    {
       "id": "cubic-halving-chord-stability",
       "wave": 2,
       "title": "Global quartic stability for the third moment of halving chords",
@@ -5368,6 +5504,74 @@
         "reductions": 5,
         "scripts": 2,
         "referee": "ACCEPT"
+      }
+    },
+    {
+      "id": "rainbow-five-cycle-sharp-density",
+      "wave": 2,
+      "title": "Rainbow saturation and semisaturation of the five-cycle",
+      "tier": "L2",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "组合/图论",
+      "domain": "Combinatorics & Graph Theory",
+      "venue": "Journal of Graph Theory",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 3,
+      "msc": "",
+      "keywords": [],
+      "runs": 17,
+      "worker_minutes": 161.2,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "An edge-colored graph is rainbow-$C_5$-saturated if it contains no rainbow five-cycle and adding any missing edge in any prescribed color creates one. We prove that the minimum number of edges in such a graph on $n$ vertices is $(9/5+o(1))n$, matching the construction of Xu, He and Lu to first order. If rainbow five-cycles are allowed initially and the new cycle must contain the added edge, the resulting rainbow semisaturation number is $7n/4+O(1)$. For the sharp saturation lower bound we show that a linear deficit would force a single vertex whose neighborhood, together with a set of sublinear size, meets every remaining neighborhood at least twice. We then use color avoidance on four-edge paths to redistribute the contributions of degree-two vertices among small tree components of this neighborhood.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 5,
+        "scripts": 10,
+        "referee": "ACCEPT"
+      }
+    },
+    {
+      "id": "lyapunov-symmetric-maximizer-rank-threshold",
+      "wave": 2,
+      "title": "Rank thresholds for symmetric maximizers of Lyapunov operators",
+      "tier": "L2",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "组合/图论",
+      "domain": "Combinatorics & Graph Theory",
+      "venue": "Linear Algebra and its Applications",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 7,
+      "msc": "",
+      "keywords": [],
+      "runs": 18,
+      "worker_minutes": 117.6,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "Let $L_A(X)=AX+XA\\T$ for a real square matrix $A$. For every skew-symmetric $X$ of rank at most four, we construct a symmetric $S$ with $SS\\T=XX\\T$ such that $\\nf{L_{A+tI}(S)}\\ge \\nf{L_{A+tI}(X)}$ for all real $t$. If $s(A)$ denotes the induced Frobenius norm on symmetric matrices, the least rank of a skew-symmetric $X$ satisfying $\\nf{L_A(X)}>s(A)\\nf{X}$, over all $A$ and all orders, is six. Sharpness follows from the order-seven example of Kressner and Vandereycken. For the map $X\\mapsto AXB\\T+BXA\\T$, a symmetric maximizer exists for every $B$ if $A$ is a scaled partial isometry of rank at most four. For an explicit rank-five projection and a suitable $B$, the skew-symmetric norm strictly exceeds the symmetric norm. For the ordinary operator, we reduce the comparison to a quadratic form on two matrices of order $\\rank A$. This yields sufficient conditions including $\\rank(A^2)\\le 1$ and cases with four distinct positive singular values and $\\rank(A^2)=4$.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 8,
+        "scripts": 10,
+        "referee": "MINOR_REVISION"
       }
     },
     {
@@ -5873,6 +6077,40 @@
       }
     },
     {
+      "id": "matrix-spread-sharp-stability-envelope",
+      "wave": 2,
+      "title": "Sharp stability for the spread of symmetric interval matrices",
+      "tier": "L2",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "组合/图论",
+      "domain": "Combinatorics & Graph Theory",
+      "venue": "SIAM Journal on Discrete Mathematics",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 4,
+      "msc": "",
+      "keywords": [],
+      "runs": 13,
+      "worker_minutes": 61.8,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "A real symmetric matrix of order $n$ with entries in $[0,1]$ has spectral spread at most $2n/\\sqrt{3}$. When $3\\mid n$, equality holds precisely for matrices with all entries one except for a zero principal block of order $n/3$. We determine the infimum of the loss in normalized spread at mean absolute entry distance at least $r$ from this family, allowing all such orders. For every sufficiently small $r>0$, the loss equals a constrained minimum over three block proportions and is $(135\\sqrt{3}/176)r^2+O(r^3)$. The optimal proportions assign a positive mass of order $r$ to a third class. We prove the lower bound in each dimension by classifying all maximizers of a penalized spread. A single row and column replacement controls every exceptional row, and a cubic expansion selects between two perturbations with the same quadratic cost. Rounding the proportions gives a finite-dimensional error of order $r/n+1/n^2$.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 4,
+        "scripts": 3,
+        "referee": "ACCEPT"
+      }
+    },
+    {
       "id": "signed-graph-below-minus2",
       "title": "Signed dumbbells and large-order attachments below the least-eigenvalue threshold $-2$",
       "tier": "L2",
@@ -6143,6 +6381,40 @@
         "reductions": 13,
         "scripts": 3,
         "referee": "MINOR_REVISION"
+      }
+    },
+    {
+      "id": "renyi-parking-small-gap-poisson-transition",
+      "wave": 2,
+      "title": "The Poisson approximation transition for small gaps in stationary Rényi parking",
+      "tier": "L2",
+      "audit_b_tier": "",
+      "track": "slim",
+      "bucket": "概率/统计",
+      "domain": "Probability & Statistics",
+      "venue": "Journal of Theoretical Probability",
+      "status": "Preprint",
+      "published_date": "2026-12-30",
+      "doi": "",
+      "concept_doi": "",
+      "zenodo_version": "",
+      "zenodo_url": "",
+      "zenodo_pending": true,
+      "has_code": true,
+      "bib_count": 7,
+      "msc": "",
+      "keywords": [],
+      "runs": 13,
+      "worker_minutes": 50.2,
+      "uncached_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "abstract": "In stationary Rényi parking on the line, we consider the left endpoints in $[0,L]$ of gaps of length at most $\\varepsilon$ at saturation. We express the total variation distance from a Poisson process of the same intensity $q(\\varepsilon)$ in terms of the overlap of two Poisson count measures, with uniform error $O(\\varepsilon+Lq(\\varepsilon)^2)$ for $L\\ge 2$. If $\\varepsilon\\downarrow0$ and $L\\varepsilon\\to\\tau\\in[0,\\infty]$, the distance converges to $1-\\exp\\{-2e^{-2\\gamma}(\\log 2)\\tau\\}$, where $\\gamma$ is Euler's constant. The transition arises from cars that create two small gaps at once. We group gaps by the car that created them and prove a Poisson approximation for the resulting marked insertions. The main estimate controls the second factorial moment of distinct such insertions between two cars that separate the parking process. We also obtain a Poisson limit in total variation for the locations of cars creating two small gaps and the lengths of both gaps.",
+      "audit_stats": {
+        "redteams": 2,
+        "reductions": 9,
+        "scripts": 2,
+        "referee": "ACCEPT"
       }
     },
     {

@@ -33577,7 +33577,14 @@
       "bundled_scripts": [
         "chord.py"
       ],
-      "runs": []
+      "runs": [
+        {
+          "script": "chord.py",
+          "exit_code": 0,
+          "stdout": "edge 1 residual terms 0\nedge 2 residual terms 0\nedge 3 residual terms 0\nedge 4 residual terms 0\nm (273, -4, 3)\nn (87, -10, 6)\nB4 (252, -8, 4)\ntriangle (0, 1) (175, -4, 3)\ntriangle (2, 1) (175, -4, 3)\ntriangle (0, -1) (175, -4, 3)\ntriangle (2, -1) (175, -4, 3)\ntriangle (1, 1) (102, -5, 5)\ntriangle (3, 1) (102, -5, 5)\ntriangle (1, -1) (102, -5, 5)\ntriangle (3, -1) (102, -5, 5)\nfour-cycle identity residual terms 0\nALL CHECKS PASSED",
+          "stderr": ""
+        }
+      ]
     },
     "latex_build": {
       "build_ok": true,
@@ -33672,7 +33679,14 @@
       }
     ],
     "reductions_ruled_out": 0,
-    "verify_verdict": "UNVERIFIED",
+    "verify_checks": [
+      {
+        "claim": "python3 verify/chord.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "edge 1 residual terms 0\nedge 2 residual terms 0\nedge 3 residual terms 0\nedge 4 residual terms 0\nm (273, -4, 3)\nn (87, -10, 6)\nB4 (252, -8, 4)\ntriangle (0, 1) (175, -4, 3)\ntriangle (2, 1) (175, -4, 3)\ntriangle (0, -1) (175, -4, 3)\ntriangle (2, -1) (175, -4, 3)\ntriangle (1, 1) (102, -5, 5)\ntriangle (3, 1) (102, -5, 5)\ntriangle (1, -1) (102, -5, 5)\ntriangle (3, -1) (102, -5, 5)\nfour-cycle identity residual terms 0\nALL CHECKS PASSED"
+      }
+    ],
+    "verify_verdict": "PASS",
     "revisions_triggered": [
       "`2026-12-29T12:37:08Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
       "`2026-12-29T12:47:01Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
@@ -34275,7 +34289,26 @@
         "geometry.py",
         "one_edge.py"
       ],
-      "runs": []
+      "runs": [
+        {
+          "script": "algebra.py",
+          "exit_code": 0,
+          "stdout": "B3-B4/C2a: resolvent, contraction, tangent remainder, moment and density identities exact\nC1/C3: diagonal and unordered pair derivatives, axis, diagonal and k-support formulas exact\nz=3/4 m=1+h h>=0 log sign=+1 degrees=3/4 positive constants, nonnegative coefficients\nz=3/4 m=1+h h>=0 reciprocal sign=-1 degrees=2/3 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 log sign=-1 degrees=3/4 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 reciprocal sign=+1 degrees=2/3 positive constants, nonnegative coefficients\nALL CHECKS PASSED",
+          "stderr": ""
+        },
+        {
+          "script": "geometry.py",
+          "exit_code": 0,
+          "stdout": "box=(3, 3) rising=False cases=53 minimum cut=2 all square-connected\nbox=(2, 2, 2) rising=False cases=63 minimum cut=3 all square-connected\nbox=(6, 3) rising=True cases=4202 minimum cut=3 all square-connected\nheight=(1, 1) strict records by length=[2, 4, 16, 48, 192] fresh and translated correctly\nheight=(3, -2) strict records by length=[2, 5, 18, 60, 222] fresh and translated correctly\nheight=(2, 0, -2) strict records by length=[2, 8, 40, 208, 1120] fresh and translated correctly\nheight=(1, 1, 1) strict records by length=[3, 9, 54, 243, 1458] fresh and translated correctly\nALL CHECKS PASSED",
+          "stderr": ""
+        },
+        {
+          "script": "one_edge.py",
+          "exit_code": 0,
+          "stdout": "exp(lambda*u)=(2, 1) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(3, Fraction(1, 2)) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2, 1) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(Fraction(1, 3), 2, 3) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nALL CHECKS PASSED",
+          "stderr": ""
+        }
+      ]
     },
     "latex_build": {
       "build_ok": true,
@@ -34373,7 +34406,24 @@
       }
     ],
     "reductions_ruled_out": 0,
-    "verify_verdict": "UNVERIFIED",
+    "verify_checks": [
+      {
+        "claim": "python3 verify/algebra.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "B3-B4/C2a: resolvent, contraction, tangent remainder, moment and density identities exact\nC1/C3: diagonal and unordered pair derivatives, axis, diagonal and k-support formulas exact\nz=3/4 m=1+h h>=0 log sign=+1 degrees=3/4 positive constants, nonnegative coefficients\nz=3/4 m=1+h h>=0 reciprocal sign=-1 degrees=2/3 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 log sign=-1 degrees=3/4 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 reciprocal sign=+1 degrees=2/3 positive constants, nonnegative coefficients\nALL CHECKS PASSED"
+      },
+      {
+        "claim": "python3 verify/geometry.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "box=(3, 3) rising=False cases=53 minimum cut=2 all square-connected\nbox=(2, 2, 2) rising=False cases=63 minimum cut=3 all square-connected\nbox=(6, 3) rising=True cases=4202 minimum cut=3 all square-connected\nheight=(1, 1) strict records by length=[2, 4, 16, 48, 192] fresh and translated correctly\nheight=(3, -2) strict records by length=[2, 5, 18, 60, 222] fresh and translated correctly\nheight=(2, 0, -2) strict records by length=[2, 8, 40, 208, 1120] fresh and translated correctly\nheight=(1, 1, 1) strict records by length=[3, 9, 54, 243, 1458] fresh and translated correctly\nALL CHECKS PASSED"
+      },
+      {
+        "claim": "python3 verify/one_edge.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "exp(lambda*u)=(2, 1) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(3, Fraction(1, 2)) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2, 1) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(Fraction(1, 3), 2, 3) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nALL CHECKS PASSED"
+      }
+    ],
+    "verify_verdict": "PASS",
     "revisions_triggered": [
       "`2026-12-29T12:34:56Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
       "`2026-12-29T12:44:47Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
@@ -40177,6 +40227,1842 @@
       "check_splits.py"
     ],
     "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "lp-slicing-fixed-angle-stability": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T08:01:19Z",
+    "project_id": "lp-slicing-fixed-angle-stability",
+    "title": "Fixed-angle stability for hyperplane sections of $\\ell_p$ balls",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "Write A_p(a)=vol_{n−1}(B_p^n∩a⊥)/vol_{n−1}(B_p^{n−1}), b=(e₁+e₂)/√2, u=(e₁−e₂)/√2 and m=n−2. For h²+‖z‖₂²=t², with z∈span(e₃,…,eₙ), set a(h,z)=(b+(hu+z)/p)/√(1+t²/p²) and z*=t(e₃+⋯+eₙ)/√m. Prove or disprove that for every T>0 there exist p_T and c_T>0 such that, simultaneously for n≥3, p≥p_T and 0<t≤T, p[A_p(a(0,z*))−A_p(a(h,z))] ≥ c_T[h²+∑_{j=3}^n(z_j²−‖z‖₂²/m)²]. Thus the largest section at prescribed angle arctan(t/p) from Ball’s normal has equal first two coordinates and equally distributed remaining squared coordinates, uniquely up to tail signs.",
+      "final_statement": "For every T>0, the original fixed-angle inequality holds uniformly for all n≥3, sufficiently large real p≥p_T, and 0<t≤T, with c_T=(√2/1440)sech²(2T)tanh(2T)/(2T). The maximizing normals are exactly those with h=0 and |z_j|=t/√m.",
+      "open_gap": "None. The threshold p_T is established existentially.",
+      "scope_diff_summary": "The proved theorem matches every original quantifier, including dimension uniformity, real p, arbitrarily small positive t, both deficit terms and the complete equality classification. The explicit positive c_T strengthens the requested conclusion. An existential p_T fully satisfies the problem. No substantive proof gap was identified in the supplied note."
+    },
+    "venue_calibration": {
+      "primary_level": "L3",
+      "primary_venue": "Discrete & Computational Geometry",
+      "backup_level": "L2",
+      "backup_venue": "Proceedings of the American Mathematical Society",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no prior theorem establishing this same-angle quantitative comparison. [Eskenazis–Nayar–Tkocz, Duke Math. J. (2024)](https://arxiv.org/abs/2211.01986), [Brazitikos–Eskenazis (2026)](https://arxiv.org/abs/2611.07619) and [Hernanz (2026)](https://github.com/marcoshernanz/lp-ball-projections-sections/blob/main/paper-sections/sec-intro.tex) address global maximizers. Their conclusions do not order competing normals at a prescribed positive angle. An important missing citation is [Jakimiuk–Tang–Tkocz (2026), Theorem 2](https://link.springer.com/article/10.1007/s00209-026-04016-5), which already establishes the analogous squared-coefficient deficit for spherical power moments. The dimension-uniform fourth-derivative approximation and its transfer to finite-p sections remain substantial contributions. Five independently retrieved venue benchmarks support calibration. (1) [Stability of Simplex Slicing, DCG (2026)](https://link.springer.com/article/10.1007/s00454-025-00758-x) is the closest precedent, with comparable dimension-free geometric stability and broader global applicability. (2) [Shadow Systems, Decomposability and Isotropic Constants, DCG (2026)](https://link.springer.com/article/10.1007/s00454-026-00829-7) develops a broader structural theory of local extremizers. (3) [Equality Conditions for the Fractional Superadditive Volume Inequalities, DCG (2025)](https://link.springer.com/article/10.1007/s00454-024-00672-8) treats a wider class of bodies, while this manuscript supplies stronger quantitative control in its specialized setting. (4) [Freyer–Henk, Proc. AMS (2024)](https://repositum.tuwien.at/handle/20.500.12708/209052) achieves a more conspicuous exponential-to-polynomial improvement in discrete slicing. (5) [Artstein-Avidan–Putterman, Proc. AMS (2025)](https://arxiv.org/abs/2412.05308) proves consequences of a longstanding mixed-volume conjecture, with broader motivation. Overall, L3 is defensible and L2 realistic after compression. L4 would overstate the present result's reach. Both venue choices are conditional exceptions to the saturation preference because every fully specified L1–L4 journal in the supplied ladder is saturated. The selected publishers are Springer and AMS, respectively."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T16:34:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:36:41Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T16:37:43Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T16:42:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:46:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:30:51Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-31T07:39:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-31T07:42:26Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes the stated constant and the claimed equality cases uniformly for all n ≥ 3, real p ≥ p_T, and 0 < t ≤ T. The critical step is (17). Tail permutation symmetry makes the gradient difference vanish at equal squares, and the dimension-independent fourth-derivative estimate bounds its error by O_T(|y_i−y_j|/p), even when a square vanishes. Integrating (18) therefore retains the claimed deficit for arbitrarily small t. The m = 1 case and the Gaussian infimum and sequence characterization also hold. The new verify/audit_a_check.py passed 36 finite-angle and 36 tiny-angle comparisons, including t = 10⁻¹³ and relative square perturbations of 10⁻⁷. The existing check_main.py also passed."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous, and the stated constant is correct. I verified the squared-coordinate derivatives at boundary faces, the convolution and gradient inequalities, the section normalization, the uniform fourth-order kernel approximation, the dimension-independent moment estimates, and the transfer through coinciding tail squares. The argument handles real p, arbitrarily small positive t, zero coordinates, and m=1. The Gaussian infimum and minimizing-sequence characterization also follow. The literature search found no prior theorem establishing the fixed-angle comparison or making it a routine corollary. The principal novel contribution is the quantitative comparison between competing normals at the same angle, supported by the dimension-uniform derivative approximation."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Chasapis, Nayar and Tkocz, Theorem 2, establishes dimension-free cube slicing stability. https://arxiv.org/abs/2109.05645",
+      "Eskenazis, Nayar and Tkocz establish unrestricted maximality of Ball’s section for sufficiently large finite p. https://arxiv.org/abs/2211.01986",
+      "Brazitikos and Eskenazis establish the sharp dimension-free threshold for unrestricted maximality. https://arxiv.org/abs/2611.07619",
+      "Hernanz, Part II, Theorems 1.3–1.5, claims unrestricted maximizers in every dimension n ≥ 3. https://github.com/marcoshernanz/lp-ball-projections-sections/blob/main/paper-sections/sec-intro.tex#L50-L70",
+      "Eskenazis, Nayar and Tkocz, Theorem 6, gives the qualitative Gaussian comparison at h = 0. Its reverse inequality applies because (log cosh)‴ is nonpositive on the positive half-line. https://webusers.imj-prg.fr/~alexandros.eskenazis/khintchBpn.pdf#page=5",
+      "[Chasapis, Nayar and Tkocz, Slicing ℓp-balls reloaded](https://arxiv.org/abs/2109.05645) establishes stability for cube slicing.",
+      "[Eskenazis, Nayar and Tkocz, Resilience of cube slicing in ℓp](https://arxiv.org/abs/2211.01986) establishes global maximality for sufficiently large p.",
+      "[Brazitikos and Eskenazis, The dimension-free threshold for maximal sections of ℓp](https://arxiv.org/abs/2611.07619) identifies the sharp global threshold.",
+      "[Hernanz, Maximal hyperplane sections of ℓp balls](https://github.com/marcoshernanz/lp-ball-projections-sections/blob/main/paper-sections/sec-intro.tex#L50-L70) addresses global maximizers and dimension-dependent thresholds.",
+      "[Eskenazis, Nayar and Tkocz, Sharp comparison of moments and the log-concave moment problem, Theorem 6](https://webusers.imj-prg.fr/~alexandros.eskenazis/khintchBpn.pdf#page=5) implies the qualitative Gaussian comparison acknowledged in the proof.",
+      "[Tang and Tkocz, Szarek and Ball made simple, equation (14)](https://arxiv.org/pdf/2610.28384#page=9) recalls related Schur convexity for first moments of spherical sums. This provides qualitative precedent for the limiting tail comparison without establishing the quantitative finite-p result."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_main.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "36 finite-angle comparisons passed, minimum gap/penalty 0.0011182746\n36 tiny-angle comparisons passed, minimum gap/penalty 0.0036735403",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "Gaussian deficit (21) passed 48 comparisons\np= 48.5  min gap/penalty=0.0009382  max p*error=17.646707  max scaled quadrature change=3.23e-14\np= 96.0  min gap/penalty=0.0009395  max p*error=18.183586  max scaled quadrature change=6.39e-14\np=192.5  min gap/penalty=0.0009400  max p*error=18.469796  max scaled quadrature change=3.42e-13\np=   48.5  origin quotient=0.007490665  limit=0.007856742\np=  192.5  origin quotient=0.007759586  limit=0.007856742\np= 1000.0  origin quotient=0.007837785  limit=0.007856742\np=10000.0  origin quotient=0.007854841  limit=0.007856742",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 324034,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "4 minutes — Lemmas 4.1–4.3. Trace the graph factor D and the two half-line contributions to K. In Lemma 4.3, the split at |s|=p/4 determines where the single-profile estimate applies and where the reflected profile near −2p must also be retained.",
+      "3 minutes — Lemma 5.1 and Proposition 1.3. Check that the tenth moment controls the fifth-power kernel error by Cauchy–Schwarz. The product estimate uses at most four factors and allows repeated indices, which gives the same derivative bound in every dimension.",
+      "5 minutes — Lemma 3.1 and Proposition 3.2. Follow the factor 1/2 from the event R≤T and the factor 8/45 from E[(V²−U²)²]. Together with the symmetrized integration-by-parts identity, these give β_T=√2 L_T/360.",
+      "5 minutes — Lemmas 2.1–2.2 and Theorem 1.1. Check the squared-coordinate formulas at zero and the cancellation at y_i=y_j. Transferring the tail derivative gap costs a factor of two, and integrating along the segment to the equal tail costs another, giving c_T=β_T/4.",
+      "3 minutes — Proposition 6.1 and Theorem 1.2. Appending zeros preserves the deficit and changes the dispersion to ∑z_j⁴−‖z‖₂⁴/N. Sending N to infinity gives the two-sided gap, while Gaussian replacement on the equal tail identifies its limiting value."
+    ],
+    "minor_referee_comments": [
+      "Theorems 1.3–1.5 of the cited Hernanz preprint support the stated range 2<p≤26.3 for classification of all maximizers. Pinning the bibliography link to the reviewed revision would preserve those theorem references if the preprint changes."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes the stated constant and the claimed equality cases uniformly for all n ≥ 3, real p ≥ p_T, and 0 < t ≤ T. The critical step is (17). Tail permutation symmetry makes the gradient difference vanish at equal squares, and the dimension-independent fourth-derivative estimate bounds its error by O_T(|y_i−y_j|/p), even when a square vanishes. Integrating (18) therefore retains the claimed deficit for arbitrarily small t. The m = 1 case and the Gaussian infimum and sequence characterization also hold. The new verify/audit_a_check.py passed 36 finite-angle and 36 tiny-angle comparisons, including t = 10⁻¹³ and relative square perturbations of 10⁻⁷. The existing check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous, and the stated constant is correct. I verified the squared-coordinate derivatives at boundary faces, the convolution and gradient inequalities, the section normalization, the uniform fourth-order kernel approximation, the dimension-independent moment estimates, and the transfer through coinciding tail squares. The argument handles real p, arbitrarily small positive t, zero coordinates, and m=1. The Gaussian infimum and minimizing-sequence characterization also follow. The literature search found no prior theorem establishing the fixed-angle comparison or making it a routine corollary. The principal novel contribution is the quantitative comparison between competing normals at the same angle, supported by the dimension-uniform derivative approximation."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Chasapis, Nayar and Tkocz, Slicing ℓp-balls reloaded](https://arxiv.org/abs/2109.05645) establishes stability for cube slicing.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Eskenazis, Nayar and Tkocz, Resilience of cube slicing in ℓp](https://arxiv.org/abs/2211.01986) establishes global maximality for sufficiently large p.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Brazitikos and Eskenazis, The dimension-free threshold for maximal sections of ℓp](https://arxiv.org/abs/2611.07619) identifies the sharp global threshold.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Hernanz, Maximal hyperplane sections of ℓp balls](https://github.com/marcoshernanz/lp-ball-projections-sections/blob/main/paper-sections/sec-intro.tex#L50-L70) addresses global maximizers and dimension-dependent thresholds.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Eskenazis, Nayar and Tkocz, Sharp comparison of moments and the log-concave moment problem, Theorem 6](https://webusers.imj-prg.fr/~alexandros.eskenazis/khintchBpn.pdf#page=5) implies the qualitative Gaussian comparison acknowledged in the proof.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Tang and Tkocz, Szarek and Ball made simple, equation (14)](https://arxiv.org/pdf/2610.28384#page=9) recalls related Schur convexity for first moments of spherical sums. This provides qualitative precedent for the limiting tail comparison without establishing the quantitative finite-p result.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 6,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "36 finite-angle comparisons passed, minimum gap/penalty 0.0011182746\n36 tiny-angle comparisons passed, minimum gap/penalty 0.0036735403"
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Gaussian deficit (21) passed 48 comparisons\np= 48.5  min gap/penalty=0.0009382  max p*error=17.646707  max scaled quadrature change=3.23e-14\np= 96.0  min gap/penalty=0.0009395  max p*error=18.183586  max scaled quadrature change=6.39e-14\np=192.5  min gap/penalty=0.0009400  max p*error=18.469796  max scaled quadrature change=3.42e-13\np=   48.5  origin quotient=0.007490665  limit=0.007856742\np=  192.5  origin quotient=0.007759586  limit=0.007856742\np= 1000.0  origin quotient=0.007837785  limit=0.007856742\np=10000.0  origin quotient=0.007854841  limit=0.007856742"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:34:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:36:41Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:37:43Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:42:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:46:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:30:51Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T07:39:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T07:42:26Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "Theorem 1.1 proves the requested inequality with the stated constant and characterizes every maximizer, including when n=3. The decisive step is permutation symmetry in the squared tail coordinates. It makes the derivative error proportional to |y_i−y_j|, so the comparison remains strict for arbitrarily small imbalances and arbitrarily small positive t. The estimates are uniform in dimension. The Gaussian limit and the characterization of minimizing sequences in Theorem 1.2 also follow. The abstract and introduction accurately describe the scope and use appropriate scholarly language.",
+    "calibration_summary": "Fresh searches found no prior theorem establishing this same-angle quantitative comparison. [Eskenazis–Nayar–Tkocz, Duke Math. J. (2024)](https://arxiv.org/abs/2211.01986), [Brazitikos–Eskenazis (2026)](https://arxiv.org/abs/2611.07619) and [Hernanz (2026)](https://github.com/marcoshernanz/lp-ball-projections-sections/blob/main/paper-sections/sec-intro.tex) address global maximizers. Their conclusions do not order competing normals at a prescribed positive angle. An important missing citation is [Jakimiuk–Tang–Tkocz (2026), Theorem 2](https://link.springer.com/article/10.1007/s00209-026-04016-5), which already establishes the analogous squared-coefficient deficit for spherical power moments. The dimension-uniform fourth-derivative approximation and its transfer to finite-p sections remain substantial contributions. Five independently retrieved venue benchmarks support calibration. (1) [Stability of Simplex Slicing, DCG (2026)](https://link.springer.com/article/10.1007/s00454-025-00758-x) is the closest precedent, with comparable dimension-free geometric stability and broader global applicability. (2) [Shadow Systems, Decomposability and Isotropic Constants, DCG (2026)](https://link.springer.com/article/10.1007/s00454-026-00829-7) develops a broader structural theory of local extremizers. (3) [Equality Conditions for the Fractional Superadditive Volume Inequalities, DCG (2025)](https://link.springer.com/article/10.1007/s00454-024-00672-8) treats a wider class of bodies, while this manuscript supplies stronger quantitative control in its specialized setting. (4) [Freyer–Henk, Proc. AMS (2024)](https://repositum.tuwien.at/handle/20.500.12708/209052) achieves a more conspicuous exponential-to-polynomial improvement in discrete slicing. (5) [Artstein-Avidan–Putterman, Proc. AMS (2025)](https://arxiv.org/abs/2412.05308) proves consequences of a longstanding mixed-volume conjecture, with broader motivation. Overall, L3 is defensible and L2 realistic after compression. L4 would overstate the present result's reach. Both venue choices are conditional exceptions to the saturation preference because every fully specified L1–L4 journal in the supplied ladder is saturated. The selected publishers are Springer and AMS, respectively.",
+    "scope_audit": "The proved theorem matches every original quantifier, including dimension uniformity, real p, arbitrarily small positive t, both deficit terms and the complete equality classification. The explicit positive c_T strengthens the requested conclusion. An existential p_T fully satisfies the problem. No substantive proof gap was identified in the supplied note.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "Theorems 1.3–1.5 of the cited Hernanz preprint support the stated range 2<p≤26.3 for classification of all maximizers. Pinning the bibliography link to the reviewed revision would preserve those theorem references if the preprint changes."
+      }
+    ],
+    "id": "lp-slicing-fixed-angle-stability",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/lp-slicing-fixed-angle-stability/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "lyapunov-symmetric-maximizer-rank-threshold": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T08:35:17Z",
+    "project_id": "lyapunov-symmetric-maximizer-rank-threshold",
+    "title": "Rank thresholds for symmetric maximizers of Lyapunov operators",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": true,
+      "original_problem": "For real n×n matrices A, define L_A(X)=AX+XAᵀ and let s(A) and k(A) denote its Frobenius-induced operator norms restricted to symmetric and skew-symmetric matrices, respectively. Determine whether k(A)≤s(A) whenever rank(A)≤4. Equivalently, determine whether the minimum rank of a counterexample is four or five. A negative answer should include an exact algebraic certificate of strict inequality.",
+      "final_statement": "For every real A and skew X of rank at most four, there exists symmetric S with SSᵀ=XXᵀ and ‖L_{A+tI}(S)‖_F≥‖L_{A+tI}(X)‖_F for every real t. The minimum rank of a violating skew input is exactly six. The generalized comparison also holds for every B when A is a scaled partial isometry of rank at most four, with sharp failure at rank five.",
+      "open_gap": "The ordinary comparison for arbitrary coefficient matrices A of rank four remains unresolved. The input-rank theorem and generalized rank-five certificate do not determine the minimum counterexample rank of A.",
+      "scope_diff_summary": "The original rank-four coefficient problem remains unresolved. The paper instead establishes a sharp rank-six threshold for violating skew inputs, a sharp rank-five threshold for scaled partial isometries in the generalized problem, and substantial sufficient conditions for the ordinary comparison. The proof explicitly distinguishes these results and correctly identifies the remaining gap. This is publishable partial progress."
+    },
+    "venue_calibration": {
+      "primary_level": "L2",
+      "primary_venue": "Linear Algebra and its Applications",
+      "backup_level": "L1",
+      "backup_venue": "Electronic Journal of Linear Algebra",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no exact prior statement of the combined results. [Chen and Tian (2015)](https://doi.org/10.1137/140974031) established the ordinary comparison through order five. Their full proof was inaccessible, so the originality of the two-plane argument requires confirmation. [Chen and Tian (2016)](https://files.ele-math.com/articles/oam-10-35.pdf) treated the generalized problem through order three. [Kressner and Vandereycken (2026)](https://arxiv.org/abs/2608.20875) supplied the ordinary counterexample, and [Jin (2026)](https://aixiv.online/pdf/2611.02471) established the dimension threshold. The strongest independent contribution here is the generalized partial-isometry threshold. Five recent journal benchmarks support L2 calibration. [Fang and Cheng (2025)](https://doi.org/10.1016/j.laa.2025.03.015) proved rank-one cases of weighted commutator conjectures, a close precedent for partial resolution. [Nobori (2025)](https://doi.org/10.1016/j.laa.2025.07.005) generalized a Frobenius commutator inequality to three rectangular matrices. [Teng Zhang (2025)](https://doi.org/10.1016/j.laa.2025.07.017) supplied a shorter proof of an established sharp inequality. The present paper offers comparable or greater structural content but needs tighter organization. [Zhang and Jing (2025)](https://doi.org/10.13001/ela.2025.9201) developed block positivity and singular-value inequalities, while [Feng Zhang (2024)](https://doi.org/10.13001/ela.2024.8823) extended concave-function norm inequalities. The sharp thresholds compare favorably with both L1 papers. All suitable matrix-analysis journals on the supplied ladder are marked saturated, so both recommendations are explicit saturation exceptions with different publishers. The unresolved coefficient threshold and potential overlap with Chen and Tian make L3 premature."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "MINOR_REVISION",
+      "revisions_triggered": [
+        "`2026-12-29T15:36:05Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-29T15:39:10Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T15:39:20Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T15:52:25Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-29T15:56:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T15:57:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:31:49Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-31T07:36:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-31T07:45:09Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-31T07:54:24Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-31T08:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-31T08:14:40Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The claimed partial theorem is sound. In Theorem 3, diagonalizing the block between the two active planes cancels the mixed trace terms. The remaining gain is a sum of squares independent of t, so the same symmetric S works for every shift. The ordinary certificate has rank(A)=5, rank(X)=6 and exact margin 208, proving that six is the minimum violating input rank. For Theorem 2, the common involution preserves the bilinear objective for every B, and the rank-five projection example has exact margin 46 at the squared-norm separator 153/4. The original question for arbitrary rank-four A remains open. I added 1,890 exact coefficient checks of the all-shift identity and four exact tests covering every B for the selected frame pairs in verify/audit_a_check.py. All ten verification scripts passed."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The claimed partial theorem is mathematically sound and contains a genuinely nontrivial contribution. I independently verified both exact certificates, including all determinant blocks, all 28 pivot floors, the matrix ranks, and the strict margins of 46 and 208. The simultaneous Gram-preserving comparison and the generalized partial-isometry threshold follow from the supplied arguments. I found no fatal gap in the auxiliary results. The original unrestricted coefficient-rank-four problem remains unresolved, as the manuscript correctly acknowledges."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Kressner and Vandereycken, Theorem 2 and matrix (4), supply the ordinary rank-five example and separator 1196. The note credits both. https://arxiv.org/abs/2608.20875",
+      "Chen and Tian (2015) establish the ordinary comparison through order five. I verified the stated scope from the publisher-deposited abstract. https://doi.org/10.1137/140974031",
+      "Chen and Tian (2016), Theorems 2.3 and 2.5 and Example 2.7, support the generalized background. Their order-four example uses the discrete form and transfers to the continuous form by the paper’s change of factors. https://files.ele-math.com/articles/oam-10-35.pdf",
+      "Kalantarova and Tunçel, Theorem 4, requires both factors to be symmetric or both skew-symmetric, with one of rank at most two. https://arxiv.org/abs/1805.09737v3",
+      "Jin, Theorem 1 and §4 equation (2), states the order-six comparison and zero-padding formulas. The note correctly makes its reduction of the open range conditional on that preprint. https://aixiv.online/pdf/2611.02471",
+      "Feng, Lam, Yang and Li (2015). I verified the bibliographic record and corroborated the three stated matrix classes from Kressner and Vandereycken’s account. https://doi.org/10.1016/j.laa.2014.09.019",
+      "[Chen and Tian (2015)](https://doi.org/10.1137/140974031) establish the ordinary comparison through order five. Their accessible preview includes the pointwise symmetric-replacement criterion. The full proof was unavailable for comparison, leaving some uncertainty about methodological overlap with Theorem 3.",
+      "[Chen and Tian (2016), Theorems 2.3 and 2.5](https://files.ele-math.com/articles/oam-10-35.pdf) establish related generalized comparisons and use an analogous rank-two skew-input construction. Their stated results do not establish the arbitrary-order rank-four partial-isometry threshold.",
+      "[Kalantarova and Tunçel, Theorem 4](https://arxiv.org/pdf/1805.09737v3) establish related interlacing results under different rank and transpose-symmetry hypotheses.",
+      "[Kressner and Vandereycken, Theorem 2](https://arxiv.org/pdf/2608.20875) already supply the ordinary rank-five coefficient example and a rank-six violating skew witness. I independently verified that their witness has leading six-dimensional Pfaffian −217058. The new input-rank contribution is the universal lower bound.",
+      "[Jin, Theorem 1](https://aixiv.online/pdf/2611.02471) reports the ordinary comparison through order six. This dimension-based result does not imply the claimed arbitrary-dimensional input-rank comparison."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_generalized.py",
+        "check_input_rank.py",
+        "check_overlap.py",
+        "check_reduction.py",
+        "check_two_values.py",
+        "curvature.py",
+        "find_example.py",
+        "search.py",
+        "smooth.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "All 1890 polarized coefficient checks for the all-shift identity passed.\nBoth bilinear objectives agree for all B in four exact dense-frame tests.\n36 exact full-space versus exchanged-form inertia checks passed, including 4 singular and 11 negative-index cases.\nBoth full characteristic-polynomial separators, all symmetric block minors, ranks, and the skew witness passed.\nThe phase zeta_j * conjugate(zeta_k) agrees in all 64 products. Reversing it fails in 32 invertible blocks.\nEight exact two-image tests passed, including repeated, imaginary and canceled roots.\nDirect numerical restricted norms passed at zero rank, repeated singular values, and zero, interior and unit overlaps.",
+          "stderr": ""
+        },
+        {
+          "script": "check_generalized.py",
+          "exit_code": 0,
+          "stdout": "1 [89, 12282, 2972244, 152402888, 20593226192, 3500848452640, 250238332784160, 40538609911033920, 2523011715690883200, 69660225108973497600, 13252820175937537344000, 2027681486918443213632000, 299646264177947719347840000, 34816260653622691339993344000, 1932000937299840492205779456000, 2738701173084245058713651712000, 46263123675647875189327647744000, 6908533239248145295443452027289600, 80503311696067136247490142521344000, 9374373872560853112678322713838387200, 1434279202501810526239783375217273241600]\n-1 [202, 48884, 6730504, 928809552, 217341435168, 66506479161408, 6236219112110208, 1177975420001752320, 159282763313280422400, 28352331869763915187200, 4220484241739293586073600, 668579885717949924442214400, -3033981268165850587381555200, -604456218348526874086514933760, -159669434908372406585622483271680]\n[11, 15, 26, 46, 55] [89, 12026, 2287940, 341661096, 3981286440]\n[12, 14, 25, 36, 45] [138, 7076, 195368, 10841232, 183133984]\n[13, 22, 24, 35, 44] [242, 17298, 1076580, 125089128, 177319656]\n[16, 56] [170, 19796]\n[23, 34] [162, 23940]\n[33] [153]\n[66] [153]",
+          "stderr": ""
+        },
+        {
+          "script": "check_input_rank.py",
+          "exit_code": 0,
+          "stdout": "Ordinary certificate passed. Rank(A) = 5, rank(X) = 6, margin 208.\nIdentity (8) passed on 162 plane and shift tests.\nBlock rank formula and (10) passed on 36 exact tests.",
+          "stderr": ""
+        },
+        {
+          "script": "check_overlap.py",
+          "exit_code": 0,
+          "stdout": "Both families passed for all 54 block permutations.\nAll 1296 ordered pairs of surjective support assignments passed.\nDense Gram, Cauchy inverse and polynomial identities passed.",
+          "stderr": ""
+        },
+        {
+          "script": "check_reduction.py",
+          "exit_code": 0,
+          "stdout": "Exact rational column minima and completions passed for both signs.\nAll Schur, Cauchy, and restricted norm checks passed.",
+          "stderr": ""
+        },
+        {
+          "script": "check_two_values.py",
+          "exit_code": 0,
+          "stdout": "Exact inverse pencil and kernel checks passed, including 1 vs i, repeats and b=0.\nComplex two-by-two group replacements passed for all three cross-block ranks.\nBoth conditions, congruences, strict cases and effective orders 7 and 8 passed.\nTheorem 1f passed with distinct singular values, both signs and complex congruences.",
+          "stderr": ""
+        },
+        {
+          "script": "curvature.py",
+          "exit_code": 0,
+          "stdout": "31 1 [-1.18616696e-12 -5.59297744e-13 -1.53167027e-13 -4.80067933e-14\n  4.41116021e-15  1.55471263e-13  5.47365094e-13  1.91662640e-12\n  3.15729469e-05  1.36278863e-03  5.08219119e-03  1.60551433e-01\n  7.04735979e-01  4.90908040e+00  1.00355420e+01  3.13840021e+04]\n33 2 [-1.96668557e-14 -8.27252622e-15 -2.86874545e-15  1.28858763e-15\n  2.07003888e-15  3.09196280e-15  7.52844389e-15  3.30979153e-14\n  2.04736409e-03  1.68295523e-02  2.69480309e-01  7.88551940e-01\n  5.05575151e+00  7.44412896e+00  9.94729724e+01  3.85784886e+02]\n57 3 [-6.52657357e-14 -2.36708077e-14 -7.08791133e-15  2.28684335e-15\n  7.54302385e-15  1.07905204e-14  2.27497811e-14  2.32382804e-13\n  5.16895470e-04  4.91338904e-03  1.42130883e-02  7.59174470e-02\n  1.54096547e+00  6.15497128e+00  6.94913694e+01  1.56845434e+03]\n152 4 [-9.44846687e-14 -6.09286118e-14 -3.08155061e-14 -1.21147714e-14\n  3.93098476e-15  1.46886817e-14  5.62666434e-14  2.03852285e-13\n  3.41712977e-05  6.40465202e-04  5.74884027e-03  9.32497353e-03\n  4.24033004e-01  7.98358767e+00  2.76866459e+02  3.80445808e+03]\n249 7",
+          "stderr": ""
+        },
+        {
+          "script": "find_example.py",
+          "exit_code": 0,
+          "stdout": "7 -1.1071926677264088e-05\nbest 0 -0.0597084210813017\n3.100000000000002 27.709098010482776 27.733827147573066 [[ 0  0  0  0  0  0  0]\n [ 2  0  0  0  0  0  0]\n [ 0  3  0  1  0  0  0]\n [ 0  0  0  0  2  0  0]\n [ 0  0  0  0  0  2 -2]\n [ 0  0  0  3  0  0  0]\n [ 2  0  0  0 -2  0  0]]\n6 0.001217362799408872\nbest 1 -0.00011479988180562728\n21.000000000000018 1051.9215418343615 1052.2410378113598 [[  0   0   0   0   0  16]\n [ 12   0   0   0 -12   0]\n [  0  18   0   1   0   0]\n [ 10   0   0   0  11   0]\n [  0   0   0   0   0  16]\n [  0   0   0  21   0   0]]",
+          "stderr": ""
+        },
+        {
+          "script": "search.py",
+          "exit_code": 0,
+          "stdout": "Both squared-norm gradients checked in orders seven and eight.\nrelative gaps 1.2178009343166707e-06 1.403207439132359e-09 0.19734926780409623 singular values [0.66811618 0.61470267 0.36550017 0.18298229] skew [0.67324678 0.21614501 0.00411042 0.00179051]\nrelative gaps 7.855926545274894e-05 1.2970654472699295e-07 0.4078752807086464 singular values [0.61723615 0.5881069  0.30801907 0.22630777] skew [6.99818759e-01 1.01109061e-01 5.53730436e-03 7.48047892e-06]\nrelative gaps 2.849407735205922e-06 7.323725599306385e-07 0.6847952930441021 singular values [0.52597461 0.52331533 0.14095617 0.09871732] skew [7.06766255e-01 2.19421605e-02 4.55920643e-05 2.01432039e-06]",
+          "stderr": ""
+        },
+        {
+          "script": "smooth.py",
+          "exit_code": 0,
+          "stdout": "0 -4.4408920444946386e-16 [0.63702735 0.52598933 0.52330983 0.20899328]\n1 -5.551114255310691e-16 [0.62155383 0.52507634 0.49572534 0.30368085]",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 343377,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 1
+    },
+    "human_reading_map": [
+      "Theorem 1. After diagonalizing the block A₁₂, check that M₁₂ anticommutes with diag(1,−1). This cancels both mixed traces and leaves the same symmetric replacement valid for every shift.",
+      "Lemma 5 and Theorem 2. Trace how the common involution makes both column compressions symmetric. Lemma 4 then gives completions of no greater norm, while D = dI preserves the bilinear objective for every B.",
+      "Proposition 6. Check the constrained column minimum and the zero-compression case. Uniqueness of the zero minimizer there is what preserves the strict positive-definiteness test used in later theorems.",
+      "Theorem 16. In the case a < b, verify the positive index r², the r-dimensional totally isotropic lift, and the dimension r²−r of ker F. Equality in the dimension bound justifies the projection that preserves the exceptional image without increasing cost."
+    ],
+    "minor_referee_comments": [
+      "Add one sentence to the introduction stating that the ordinary comparison for an arbitrary rank-four coefficient remains open. The discussion states this clearly, but readers encounter two different rank-four results before reaching it.",
+      "Before sign-off, verify the Kressner–Vandereycken attribution against Theorem 2 and matrix (4) of the cited preprint, and the order-six assertion against Theorem 1 of Jin. I could verify the sharpness calculation from the manuscript but could not independently authenticate those source records. The discussion appropriately makes its use of Jin conditional.",
+      "Inspect the single severe overfull box reported by the host build and reflow it if it crosses the margin. Its location was unavailable in the supplied build summary."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The claimed partial theorem is sound. In Theorem 3, diagonalizing the block between the two active planes cancels the mixed trace terms. The remaining gain is a sum of squares independent of t, so the same symmetric S works for every shift. The ordinary certificate has rank(A)=5, rank(X)=6 and exact margin 208, proving that six is the minimum violating input rank. For Theorem 2, the common involution preserves the bilinear objective for every B, and the rank-five projection example has exact margin 46 at the squared-norm separator 153/4. The original question for arbitrary rank-four A remains open. I added 1,890 exact coefficient checks of the all-shift identity and four exact tests covering every B for the selected frame pairs in verify/audit_a_check.py. All ten verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The claimed partial theorem is mathematically sound and contains a genuinely nontrivial contribution. I independently verified both exact certificates, including all determinant blocks, all 28 pivot floors, the matrix ranks, and the strict margins of 46 and 208. The simultaneous Gram-preserving comparison and the generalized partial-isometry threshold follow from the supplied arguments. I found no fatal gap in the auxiliary results. The original unrestricted coefficient-rank-four problem remains unresolved, as the manuscript correctly acknowledges."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Kressner and Vandereycken, Theorem 2 and matrix (4), supply the ordinary rank-five example and separator 1196. The note credits both. https://arxiv.org/abs/2608.20875",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Chen and Tian (2015)](https://doi.org/10.1137/140974031) establish the ordinary comparison through order five. Their accessible preview includes the pointwise symmetric-replacement criterion. The full proof was unavailable for comparison, leaving some uncertainty about methodological overlap with Theorem 3.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Chen and Tian (2016), Theorems 2.3 and 2.5](https://files.ele-math.com/articles/oam-10-35.pdf) establish related generalized comparisons and use an analogous rank-two skew-input construction. Their stated results do not establish the arbitrary-order rank-four partial-isometry threshold.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Kalantarova and Tunçel, Theorem 4, requires both factors to be symmetric or both skew-symmetric, with one of rank at most two. https://arxiv.org/abs/1805.09737v3",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Jin, Theorem 1](https://aixiv.online/pdf/2611.02471) reports the ordinary comparison through order six. This dimension-based result does not imply the claimed arbitrary-dimensional input-rank comparison.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Feng, Lam, Yang and Li (2015). I verified the bibliographic record and corroborated the three stated matrix classes from Kressner and Vandereycken’s account. https://doi.org/10.1016/j.laa.2014.09.019",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Kalantarova and Tunçel, Theorem 4](https://arxiv.org/pdf/1805.09737v3) establish related interlacing results under different rank and transpose-symmetry hypotheses.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Kressner and Vandereycken, Theorem 2](https://arxiv.org/pdf/2608.20875) already supply the ordinary rank-five coefficient example and a rank-six violating skew witness. I independently verified that their witness has leading six-dimensional Pfaffian −217058. The new input-rank contribution is the universal lower bound.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 8,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "All 1890 polarized coefficient checks for the all-shift identity passed.\nBoth bilinear objectives agree for all B in four exact dense-frame tests.\n36 exact full-space versus exchanged-form inertia checks passed, including 4 singular and 11 negative-index cases.\nBoth full characteristic-polynomial separators, all symmetric block minors, ranks, and the skew witness passed.\nThe phase zeta_j * conjugate(zeta_k) agrees in all 64 products. Reversing it fails in 32 invertible blocks.\nEight exact two-image tests passed, including repeated, imaginary and canceled roots.\nDirect numerical restricted norms passed at zero rank, repeated singular values, and zero, interior and unit overlaps."
+      },
+      {
+        "claim": "python3 verify/check_generalized.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "1 [89, 12282, 2972244, 152402888, 20593226192, 3500848452640, 250238332784160, 40538609911033920, 2523011715690883200, 69660225108973497600, 13252820175937537344000, 2027681486918443213632000, 299646264177947719347840000, 34816260653622691339993344000, 1932000937299840492205779456000, 2738701173084245058713651712000, 46263123675647875189327647744000, 6908533239248145295443452027289600, 80503311696067136247490142521344000, 9374373872560853112678322713838387200, 1434279202501810526239783375217273241600]\n-1 [202, 48884, 6730504, 928809552, 217341435168, 66506479161408, 6236219112110208, 1177975420001752320, 159282763313280422400, 28352331869763915187200, 4220484241739293586073600, 668579885717949924442214400, -3033981268165850587381555200, -604456218348526874086514933760, -159669434908372406585622483271680]\n[11, 15, 26, 46, 55] [89, 12026, 2287940, 341661096, 3981286440]\n[12, 14, 25, 36, 45] [138, 7076, 195368, 10841232, 183133984]\n[13, 22, 24, 35, 44] [242, 17298, 1076580, 125089128, 177319656]\n[16, 56] [170, 19796]\n[23, 34] [162, 23940]\n[33] [153]\n[66] [153]"
+      },
+      {
+        "claim": "python3 verify/check_input_rank.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Ordinary certificate passed. Rank(A) = 5, rank(X) = 6, margin 208.\nIdentity (8) passed on 162 plane and shift tests.\nBlock rank formula and (10) passed on 36 exact tests."
+      },
+      {
+        "claim": "python3 verify/check_overlap.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Both families passed for all 54 block permutations.\nAll 1296 ordered pairs of surjective support assignments passed.\nDense Gram, Cauchy inverse and polynomial identities passed."
+      },
+      {
+        "claim": "python3 verify/check_reduction.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Exact rational column minima and completions passed for both signs.\nAll Schur, Cauchy, and restricted norm checks passed."
+      },
+      {
+        "claim": "python3 verify/check_two_values.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Exact inverse pencil and kernel checks passed, including 1 vs i, repeats and b=0.\nComplex two-by-two group replacements passed for all three cross-block ranks.\nBoth conditions, congruences, strict cases and effective orders 7 and 8 passed.\nTheorem 1f passed with distinct singular values, both signs and complex congruences."
+      },
+      {
+        "claim": "python3 verify/curvature.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "31 1 [-1.18616696e-12 -5.59297744e-13 -1.53167027e-13 -4.80067933e-14\n  4.41116021e-15  1.55471263e-13  5.47365094e-13  1.91662640e-12\n  3.15729469e-05  1.36278863e-03  5.08219119e-03  1.60551433e-01\n  7.04735979e-01  4.90908040e+00  1.00355420e+01  3.13840021e+04]\n33 2 [-1.96668557e-14 -8.27252622e-15 -2.86874545e-15  1.28858763e-15\n  2.07003888e-15  3.09196280e-15  7.52844389e-15  3.30979153e-14\n  2.04736409e-03  1.68295523e-02  2.69480309e-01  7.88551940e-01\n  5.05575151e+00  7.44412896e+00  9.94729724e+01  3.85784886e+02]\n57 3 [-6.52657357e-14 -2.36708077e-14 -7.08791133e-15  2.28684335e-15\n  7.54302385e-15  1.07905204e-14  2.27497811e-14  2.32382804e-13\n  5.16895470e-04  4.91338904e-03  1.42130883e-02  7.59174470e-02\n  1.54096547e+00  6.15497128e+00  6.94913694e+01  1.56845434e+03]\n152 4 [-9.44846687e-14 -6.09286118e-14 -3.08155061e-14 -1.21147714e-14\n  3.93098476e-15  1.46886817e-14  5.62666434e-14  2.03852285e-13\n  3.41712977e-05  6.40465202e-04  5.74884027e-03  9.32497353e-03\n  4.24033004e-01  7.98358767e+00  2.76866459e+02  3.80445808e+03]\n249 7"
+      },
+      {
+        "claim": "python3 verify/find_example.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "7 -1.1071926677264088e-05\nbest 0 -0.0597084210813017\n3.100000000000002 27.709098010482776 27.733827147573066 [[ 0  0  0  0  0  0  0]\n [ 2  0  0  0  0  0  0]\n [ 0  3  0  1  0  0  0]\n [ 0  0  0  0  2  0  0]\n [ 0  0  0  0  0  2 -2]\n [ 0  0  0  3  0  0  0]\n [ 2  0  0  0 -2  0  0]]\n6 0.001217362799408872\nbest 1 -0.00011479988180562728\n21.000000000000018 1051.9215418343615 1052.2410378113598 [[  0   0   0   0   0  16]\n [ 12   0   0   0 -12   0]\n [  0  18   0   1   0   0]\n [ 10   0   0   0  11   0]\n [  0   0   0   0   0  16]\n [  0   0   0  21   0   0]]"
+      },
+      {
+        "claim": "python3 verify/search.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Both squared-norm gradients checked in orders seven and eight.\nrelative gaps 1.2178009343166707e-06 1.403207439132359e-09 0.19734926780409623 singular values [0.66811618 0.61470267 0.36550017 0.18298229] skew [0.67324678 0.21614501 0.00411042 0.00179051]\nrelative gaps 7.855926545274894e-05 1.2970654472699295e-07 0.4078752807086464 singular values [0.61723615 0.5881069  0.30801907 0.22630777] skew [6.99818759e-01 1.01109061e-01 5.53730436e-03 7.48047892e-06]\nrelative gaps 2.849407735205922e-06 7.323725599306385e-07 0.6847952930441021 singular values [0.52597461 0.52331533 0.14095617 0.09871732] skew [7.06766255e-01 2.19421605e-02 4.55920643e-05 2.01432039e-06]"
+      },
+      {
+        "claim": "python3 verify/smooth.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "0 -4.4408920444946386e-16 [0.63702735 0.52598933 0.52330983 0.20899328]\n1 -5.551114255310691e-16 [0.62155383 0.52507634 0.49572534 0.30368085]"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T15:36:05Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:39:10Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:39:20Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:52:25Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:56:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:57:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:31:49Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T07:36:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:45:09Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T07:54:24Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T08:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T08:14:40Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "MINOR_REVISION",
+    "referee_summary": "The proofs support both sharp thresholds. Six is the minimum rank of a violating skew input for the ordinary operator, and five is the first rank at which a scaled partial-isometry factor can fail for the generalized operator. I independently reproduced both witnesses’ squared norms, all 28 pivot floors in Theorem 1, and every block determinant and off-block zero in Theorem 2. The manuscript correctly leaves the ordinary rank-four coefficient question open. I found no mathematical blocker or internal audit language in the abstract or introduction.",
+    "calibration_summary": "Fresh searches found no exact prior statement of the combined results. [Chen and Tian (2015)](https://doi.org/10.1137/140974031) established the ordinary comparison through order five. Their full proof was inaccessible, so the originality of the two-plane argument requires confirmation. [Chen and Tian (2016)](https://files.ele-math.com/articles/oam-10-35.pdf) treated the generalized problem through order three. [Kressner and Vandereycken (2026)](https://arxiv.org/abs/2608.20875) supplied the ordinary counterexample, and [Jin (2026)](https://aixiv.online/pdf/2611.02471) established the dimension threshold. The strongest independent contribution here is the generalized partial-isometry threshold. Five recent journal benchmarks support L2 calibration. [Fang and Cheng (2025)](https://doi.org/10.1016/j.laa.2025.03.015) proved rank-one cases of weighted commutator conjectures, a close precedent for partial resolution. [Nobori (2025)](https://doi.org/10.1016/j.laa.2025.07.005) generalized a Frobenius commutator inequality to three rectangular matrices. [Teng Zhang (2025)](https://doi.org/10.1016/j.laa.2025.07.017) supplied a shorter proof of an established sharp inequality. The present paper offers comparable or greater structural content but needs tighter organization. [Zhang and Jing (2025)](https://doi.org/10.13001/ela.2025.9201) developed block positivity and singular-value inequalities, while [Feng Zhang (2024)](https://doi.org/10.13001/ela.2024.8823) extended concave-function norm inequalities. The sharp thresholds compare favorably with both L1 papers. All suitable matrix-analysis journals on the supplied ladder are marked saturated, so both recommendations are explicit saturation exceptions with different publishers. The unresolved coefficient threshold and potential overlap with Chen and Tian make L3 premature.",
+    "scope_audit": "The original rank-four coefficient problem remains unresolved. The paper instead establishes a sharp rank-six threshold for violating skew inputs, a sharp rank-five threshold for scaled partial isometries in the generalized problem, and substantial sufficient conditions for the ordinary comparison. The proof explicitly distinguishes these results and correctly identifies the remaining gap. This is publishable partial progress.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "Add one sentence to the introduction stating that the ordinary comparison for an arbitrary rank-four coefficient remains open. The discussion states this clearly, but readers encounter two different rank-four results before reaching it."
+      },
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "Before sign-off, verify the Kressner–Vandereycken attribution against Theorem 2 and matrix (4) of the cited preprint, and the order-six assertion against Theorem 1 of Jin. I could verify the sharpness calculation from the manuscript but could not independently authenticate those source records. The discussion appropriately makes its use of Jin conditional."
+      },
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "Inspect the single severe overfull box reported by the host build and reflow it if it crosses the margin. Its location was unavailable in the supplied build summary."
+      }
+    ],
+    "id": "lyapunov-symmetric-maximizer-rank-threshold",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_generalized.py",
+      "check_input_rank.py",
+      "check_overlap.py",
+      "check_reduction.py",
+      "check_two_values.py",
+      "curvature.py",
+      "find_example.py",
+      "search.py",
+      "smooth.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/lyapunov-symmetric-maximizer-rank-threshold/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "matrix-spread-sharp-stability-envelope": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T07:52:10Z",
+    "project_id": "matrix-spread-sharp-stability-envelope",
+    "title": "Sharp stability for the spread of symmetric interval matrices",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "For real symmetric A in [0,1]^{n×n}, with 3 dividing n and unrestricted diagonal, define Δ(A)=2/√3−(λ_max(A)−λ_min(A))/n and d(A)=n^{-2} min_{|I|=n/3} Σ_{i,j}|A_{ij}−(1−1_I(i)1_I(j))|. Put F(r)=inf{Δ(A): d(A)≥r}, allowing all such dimensions. Let P=[[1,1,0],[1,0,1],[0,1,0]], D=diag(√x,√y,√z), and s(Q)=λ_max(Q)−λ_min(Q). Prove that for every sufficiently small r>0, F(r)=min{2/√3−s(DPD): x,y,z≥0, x+y+z=1, y≥1/3, y²+2xz+z²−1/9=r}. In particular, establish the sharp expansion F(r)=(135√3/176)r²+O(r³).",
+      "final_statement": "For every sufficiently small r>0, F(r)=min{2/√3−s(DPD): x,y,z≥0, x+y+z=1, y≥1/3, y²+2xz+z²−1/9=r}. In particular, F(r)=(135√3/176)r²+O(r³).",
+      "open_gap": "",
+      "scope_diff_summary": "The proved theorem matches the original problem exactly, including unrestricted diagonals, all dimensions divisible by three, the distance constraint, the exact local envelope and the sharp quadratic coefficient. The uniform finite-dimensional bounds and cubic expansion strengthen the requested result. No material overclaim was identified. Independent exact-integer verification reproduced both appendix certificate totals and zero-face tests, and separate polynomial checks confirmed the cubic expansion and branch comparison. Workspace restrictions prevented execution of the supplied Python scripts themselves."
+    },
+    "venue_calibration": {
+      "primary_level": "L2",
+      "primary_venue": "SIAM Journal on Discrete Mathematics",
+      "backup_level": "L2",
+      "backup_venue": "Linear Algebra and its Applications",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no prior proof of the prescribed-distance envelope. [Breen et al.](https://arxiv.org/abs/2109.03129) established the global extremum and already used the three-part pattern. [Hou and Lu (2026)](https://arxiv.org/abs/2612.09339) established the weighted spectral boundary and looped-path regime. Neither determines the optimal deficit at prescribed edit distance. The genuinely new contribution is the dimension-uniform penalized reduction and exact local stability profile. Five published benchmarks support L2 calibration. [Liu, SIDMA (2024)](https://doi.org/10.1137/22M1508807) resolves two spectral extremal conjectures and has broader established motivation. [Lu and Urschel, LAA (2026)](https://doi.org/10.1016/j.laa.2025.11.012) extends the global spread bound to nonsymmetric matrices, whereas this manuscript obtains sharper local information. [Brooks, Linz and Lu, LAA (2026)](https://doi.org/10.1016/j.laa.2025.10.024) treats a broader family of eigenvalue gaps. [Wang and Wang, LAA (2026)](https://doi.org/10.1016/j.laa.2025.09.019) determines exact extremizers under forbidden-path constraints, with comparable structural complexity. [A Spectral Erdős–Faudree–Rousseau Theorem, JGT (2025)](https://doi.org/10.1002/jgt.23280) provides a comparable sharp spectral stability application. The manuscript merits specialist publication, but its dependence on existing structural ideas and narrowly specified distance weaken the L3 case. Both recommended journals are marked saturated. These are explicit exceptions to the avoidance preference because the supplied ladder is truncated and its remaining unsaturated L1–L4 journals lack a realistic subject fit. The publishers are distinct, SIAM and Elsevier."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T16:39:00Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:41:43Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T16:43:49Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T16:52:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:57:03Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:30:46Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes the exact envelope for every sufficiently small positive r. The row-replacement estimate is uniform in the row index and requires no relation between r and n. The penalized lower bound applies in every admissible dimension, and upward rounding preserves feasibility for the matching upper bound. All three verifiers passed, including all 93 leaves of the global certificate. A new exact check in verify/audit_a_check.py independently recovered the optimal ratio |y−1/3|:z = 5:3, the coefficient 135√3/176, and the strict cubic advantage of the positive branch."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous and establishes a genuinely nontrivial sharp stability result. The dimension-uniform penalization argument, moment-preserving localization, exact distance calculation, cubic branch comparison, and rounding argument all withstand scrutiny. An independent exact-integer implementation reproduced all 14 certificate trees, including every reported coefficient and zero-face count. The supplied Python verifiers were inaccessible under the workspace policy. Live literature searches identified closely related structural results, but no existing proof or routine corollary establishing this distance-constrained envelope or its sharp coefficient."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Breen, Riasanovsky, Tait and Urschel, Maximum spread of graphs and bipartite graphs, Theorem 5.1. This establishes the unconstrained graphon maximum and its unique split extremizer. https://arxiv.org/abs/2109.03129",
+      "Hou and Lu, Phase Transitions in Maximum Weighted Spectral Spread, Theorems 3.5 and 4.2. These give the positive-index bound and the two five-part templates for weighted spread. The distance-constrained envelope requires the additional localization and branch comparison proved here. https://arxiv.org/abs/2612.09339",
+      "Breen, Riasanovsky, Tait and Urschel, [Maximum spread of graphs and bipartite graphs](https://arxiv.org/abs/2109.03129), Theorem 5.1 and Lemmas 2.4 and 6.2. Establishes the global extremizer and related three-part structure for unconstrained maximizers.",
+      "Hou and Lu, [Phase Transitions in Maximum Weighted Spectral Spread](https://arxiv.org/abs/2612.09339), Theorems 1.1–1.2 and Sections 3–4. Establishes the looped-path pattern and joint spectral feasible region. The edit-distance constraint requires additional arguments.",
+      "Lu and Urschel, [On the maximum spread of non-negative matrices](https://doi.org/10.1016/j.laa.2025.11.012). Establishes the unrestricted maximum and equality characterization.",
+      "Lu, [Finite-step realizations of extremal graphon eigenvalues](https://arxiv.org/abs/2612.22504). Provides finite-step realizations for spectral objectives without establishing the prescribed-distance envelope."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_global.py",
+        "check_local.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "Exact squared-gap expansion and integer distance optimization recover the minimizing direction, sharp coefficient, and signed cubic difference.\nThreshold reduction checked on 863 connected profiles with distinct rows. All 726 outside the two patterns have at least three positive eigenvalues.\nAll 729 ternary matrices in dimension three passed the exact spread and distance check, including the 3 labelled equality cases.\nNonconstant within-block zero mode confirmed for n=3.\nExact squared-gap determinant agrees on 86 weighted supports.\nDiscrete distance oracle agrees on 1129 triples, including empty parts.\n27 exceptional-row slopes and both cubic branch coefficients agree.",
+          "stderr": ""
+        },
+        {
+          "script": "check_global.py",
+          "exit_code": 0,
+          "stdout": "1 1 (9, 95548, 16)\n1 2 (3, 31850, 6)\n1 3 (13, 138038, 19)\n1 4 (8, 84944, 13)\n1 5 (3, 31701, 11)\n1 6 (3, 31687, 11)\n1 7 (3, 31783, 9)\nTotals (42, 445551, 85)\n2 1 (15, 159248, 24)\n2 2 (8, 84729, 21)\n2 3 (2, 21173, 6)\n2 4 (8, 84639, 25)\n2 5 (6, 63518, 20)\n2 6 (7, 74280, 14)\n2 7 (5, 53015, 14)\nTotals (51, 540602, 124)",
+          "stderr": ""
+        },
+        {
+          "script": "check_local.py",
+          "exit_code": 0,
+          "stdout": "Split scores, row energy and exact row-replacement remainder passed.\nFull characteristic polynomials agree with padded quotients for 93 triples.\nUpward rounding preserves feasibility for 2790 exact rational cases.\nCharacteristic polynomial, cubic expansion and branch coefficients passed.\nDirect subset enumeration passed for 164 block triples.",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 316009,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "In Lemma 2.2, check that the mass reduction preserves the mean of ρ and the sign-fixing mean of g. These are what transfer the equality characterization in Lemma 2.1 back to the original eigenvectors.",
+      "In Proposition 3.1, check the sign of the bottom Rayleigh-quotient change under row replacement. After subtraction, the uniform gain bound gives J(a_i) ≥ K − o(1) even for a single exceptional row.",
+      "In Lemma 4.1, check the case y < 1/3 where the best comparison set exhausts Y and takes as much of Z as possible. The resulting term 2(a−z)₊² enters the cubic branch comparison.",
+      "In Lemma 4.2 and Proposition 5.1, follow the substitution from the middle eigenvalue expansion to the deficit at distance r. At the common quadratic minimizer, the cubic coefficients inside the brackets are −2448/ℓ³ and 612/ℓ³, which selects y > 1/3.",
+      "In Theorem 1.1, check that rounding both y and z upward preserves d ≥ r because both partial derivatives of the zero fraction are positive on the rounding rectangle. The vanishing gradient of the deficit at the split point then gives the stated O(r/n + 1/n²) error."
+    ],
+    "minor_referee_comments": [
+      "The citation roles are consistent with the argument. External bibliographic records were unavailable for independent verification, so the 2026 citation metadata and the Hou–Lu theorem numbers remain for author sign-off. The manuscript supplies its own proof of the weighted spread bound."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes the exact envelope for every sufficiently small positive r. The row-replacement estimate is uniform in the row index and requires no relation between r and n. The penalized lower bound applies in every admissible dimension, and upward rounding preserves feasibility for the matching upper bound. All three verifiers passed, including all 93 leaves of the global certificate. A new exact check in verify/audit_a_check.py independently recovered the optimal ratio |y−1/3|:z = 5:3, the coefficient 135√3/176, and the strict cubic advantage of the positive branch."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous and establishes a genuinely nontrivial sharp stability result. The dimension-uniform penalization argument, moment-preserving localization, exact distance calculation, cubic branch comparison, and rounding argument all withstand scrutiny. An independent exact-integer implementation reproduced all 14 certificate trees, including every reported coefficient and zero-face count. The supplied Python verifiers were inaccessible under the workspace policy. Live literature searches identified closely related structural results, but no existing proof or routine corollary establishing this distance-constrained envelope or its sharp coefficient."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Breen, Riasanovsky, Tait and Urschel, [Maximum spread of graphs and bipartite graphs](https://arxiv.org/abs/2109.03129), Theorem 5.1 and Lemmas 2.4 and 6.2. Establishes the global extremizer and related three-part structure for unconstrained maximizers.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Hou and Lu, [Phase Transitions in Maximum Weighted Spectral Spread](https://arxiv.org/abs/2612.09339), Theorems 1.1–1.2 and Sections 3–4. Establishes the looped-path pattern and joint spectral feasible region. The edit-distance constraint requires additional arguments.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Lu and Urschel, [On the maximum spread of non-negative matrices](https://doi.org/10.1016/j.laa.2025.11.012). Establishes the unrestricted maximum and equality characterization.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Lu, [Finite-step realizations of extremal graphon eigenvalues](https://arxiv.org/abs/2612.22504). Provides finite-step realizations for spectral objectives without establishing the prescribed-distance envelope.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 4,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Exact squared-gap expansion and integer distance optimization recover the minimizing direction, sharp coefficient, and signed cubic difference.\nThreshold reduction checked on 863 connected profiles with distinct rows. All 726 outside the two patterns have at least three positive eigenvalues.\nAll 729 ternary matrices in dimension three passed the exact spread and distance check, including the 3 labelled equality cases.\nNonconstant within-block zero mode confirmed for n=3.\nExact squared-gap determinant agrees on 86 weighted supports.\nDiscrete distance oracle agrees on 1129 triples, including empty parts.\n27 exceptional-row slopes and both cubic branch coefficients agree."
+      },
+      {
+        "claim": "python3 verify/check_global.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "1 1 (9, 95548, 16)\n1 2 (3, 31850, 6)\n1 3 (13, 138038, 19)\n1 4 (8, 84944, 13)\n1 5 (3, 31701, 11)\n1 6 (3, 31687, 11)\n1 7 (3, 31783, 9)\nTotals (42, 445551, 85)\n2 1 (15, 159248, 24)\n2 2 (8, 84729, 21)\n2 3 (2, 21173, 6)\n2 4 (8, 84639, 25)\n2 5 (6, 63518, 20)\n2 6 (7, 74280, 14)\n2 7 (5, 53015, 14)\nTotals (51, 540602, 124)"
+      },
+      {
+        "claim": "python3 verify/check_local.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Split scores, row energy and exact row-replacement remainder passed.\nFull characteristic polynomials agree with padded quotients for 93 triples.\nUpward rounding preserves feasibility for 2790 exact rational cases.\nCharacteristic polynomial, cubic expansion and branch coefficients passed.\nDirect subset enumeration passed for 164 block triples."
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:39:00Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:41:43Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:43:49Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:52:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:57:03Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:30:46Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "The proof establishes the exact profile for all sufficiently small positive r and the coefficient 135√3/176. The lower bound holds in every admissible dimension, and the rounding estimate gives the matching infimum over dimensions. I independently reproduced the integer certificate from the printed subdivision data, including all 93 leaves, every zero-face test, and every count in the table. The abstract and introduction state the scope accurately and use appropriate scholarly language.",
+    "calibration_summary": "Fresh searches found no prior proof of the prescribed-distance envelope. [Breen et al.](https://arxiv.org/abs/2109.03129) established the global extremum and already used the three-part pattern. [Hou and Lu (2026)](https://arxiv.org/abs/2612.09339) established the weighted spectral boundary and looped-path regime. Neither determines the optimal deficit at prescribed edit distance. The genuinely new contribution is the dimension-uniform penalized reduction and exact local stability profile. Five published benchmarks support L2 calibration. [Liu, SIDMA (2024)](https://doi.org/10.1137/22M1508807) resolves two spectral extremal conjectures and has broader established motivation. [Lu and Urschel, LAA (2026)](https://doi.org/10.1016/j.laa.2025.11.012) extends the global spread bound to nonsymmetric matrices, whereas this manuscript obtains sharper local information. [Brooks, Linz and Lu, LAA (2026)](https://doi.org/10.1016/j.laa.2025.10.024) treats a broader family of eigenvalue gaps. [Wang and Wang, LAA (2026)](https://doi.org/10.1016/j.laa.2025.09.019) determines exact extremizers under forbidden-path constraints, with comparable structural complexity. [A Spectral Erdős–Faudree–Rousseau Theorem, JGT (2025)](https://doi.org/10.1002/jgt.23280) provides a comparable sharp spectral stability application. The manuscript merits specialist publication, but its dependence on existing structural ideas and narrowly specified distance weaken the L3 case. Both recommended journals are marked saturated. These are explicit exceptions to the avoidance preference because the supplied ladder is truncated and its remaining unsaturated L1–L4 journals lack a realistic subject fit. The publishers are distinct, SIAM and Elsevier.",
+    "scope_audit": "The proved theorem matches the original problem exactly, including unrestricted diagonals, all dimensions divisible by three, the distance constraint, the exact local envelope and the sharp quadratic coefficient. The uniform finite-dimensional bounds and cubic expansion strengthen the requested result. No material overclaim was identified. Independent exact-integer verification reproduced both appendix certificate totals and zero-face tests, and separate polynomial checks confirmed the cubic expansion and branch comparison. Workspace restrictions prevented execution of the supplied Python scripts themselves.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "The citation roles are consistent with the argument. External bibliographic records were unavailable for independent verification, so the 2026 citation metadata and the Hou–Lu theorem numbers remain for author sign-off. The manuscript supplies its own proof of the weighted spread bound."
+      }
+    ],
+    "id": "matrix-spread-sharp-stability-envelope",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_global.py",
+      "check_local.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "pentagon-self-chebyshev-perimeter": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T07:53:09Z",
+    "project_id": "pentagon-self-chebyshev-perimeter",
+    "title": "The Minimum Perimeter of a Pentagon with Prescribed Boundary Self-Chebyshev Radius",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "For a convex Euclidean pentagon P, define δ(P)=min_{x∈∂P} max_{y∈∂P} |x−y| and let L(P) denote its perimeter. Prove that L(P) ≥ 10 tan(π/10) δ(P), with equality exactly for regular pentagons. As a quantitative strengthening, prove that the infimum of L(P)/δ(P) over pentagons whose minimum width is strictly smaller than δ(P) exceeds 10 tan(π/10).",
+      "final_statement": "Every convex Euclidean pentagon satisfies L(P) ≥ 10 tan(π/10) δ(P), with equality exactly for regular pentagons. Moreover, w(P) < δ(P) implies L(P) > 13δ(P)/4, so the restricted infimum is at least 13/4 > 10 tan(π/10).",
+      "open_gap": "",
+      "scope_diff_summary": "Both original assertions are established in full. The explicit bound 13/4 strengthens the requested qualitative separation. The manuscript correctly distinguishes the strict pointwise inequality from the non-strict lower bound on the restricted infimum. It makes no claim that 13/4 is optimal. An independent implementation of the supplied pseudocode reproduced all 363,234 visits, both depth profiles, every test count and both root volumes. Workspace restrictions prevented direct inspection of the supplied Python files."
+    },
+    "venue_calibration": {
+      "primary_level": "L3",
+      "primary_venue": "Discrete & Computational Geometry",
+      "backup_level": "L2",
+      "backup_venue": "Proceedings of the American Mathematical Society",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh literature searches found no prior proof of either assertion. [Nikitenko and Nikonorov](https://arxiv.org/pdf/2301.03218#page=39) solve the quadrilateral problem and explicitly conjecture regularity for odd n. [Audet, Hansen and Messine](https://doi.org/10.1007/s00454-008-9103-9) establish the width inequality, which leaves the essential w<δ case unresolved. The new contribution is substantial but specialized. Five recent benchmarks support calibration. (1) [Kobos and Varivoda, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolve two low-dimensional Banach–Mazur conjectures and obtain additional planar results, exceeding this manuscript in breadth. (2) [Lavollée and Swanepoel, DCG](https://doi.org/10.1007/s00454-023-00530-z) settle the matchstick graph conjecture for every n using a geometric inequality, a substantially broader achievement. (3) [Packing Disks into Disks with Optimal Worst-Case Density, DCG 2023](https://doi.org/10.1007/s00454-022-00422-8) provides a relevant precedent for computer-assisted geometric inequalities, with greater algorithmic reach. (4) [Wang and Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) establish two special cases of a planar isoperimetric conjecture, comparable in editorial scope. (5) [Pan, Yao and Zhang, PAMS 2026](https://doi.org/10.1090/proc/17686) establish sharp Reuleaux-polygon extremal results across a family of side counts, broader than the pentagonal theorem. Overall, solid L2 quality with a defensible L3 specialist submission. Springer and AMS are different publishers. Both recommendations are saturation exceptions because the only unsaturated L1–L4 journals on the supplied ladder are Journal of the ACM and Theory of Computing, neither a credible subject fit."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T16:26:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:33:15Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T16:39:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:58:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:32:39Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes both claims, including the equality classification. The decisive implication is that every pentagon with L ≤ 13δ/4 has w = δ. Both diameter normalizations cover their subdivision boundaries, and the corner checker verified all 181,618 leaves of the main computation. All three scripts passed on rerun and reproduced the reported counts. I added an independent exact disk-intersection test to verify/audit_a_check.py. It passed 443 cases, including 381 with w < δ, repeated vertices, and a three-way farthest-vertex tie tested on both sides of the width transition. The strict pointwise bound gives the claimed infimum bound of at least 13/4, which strictly exceeds 10 tan(π/10)."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous. The supporting-line argument, difference-polygon inequality, equality characterization, normalization, and four certification tests are valid. An independent exact-integer implementation reproduced all reported Section 4 counts, split-depth distributions, maximum depths, and full box volumes. The strict quantitative bound follows correctly. Live literature searches found the known width inequality and the odd-polygon conjecture, but no previous proof of the pentagonal result or its quantitative strengthening. Lemma 4 supplies a substantive new contribution."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Nikitenko and Nikonorov, Theorem 1 and §9. Theorem 1 solves the quadrilateral case. Section 9 reports regularity for odd-sided minimizers as a conjecture. https://arxiv.org/pdf/2301.03218#page=39",
+      "Audet, Hansen and Messine, Theorem 1. Its unit-perimeter width bound gives exactly Lemma 3 for five sides. https://doi.org/10.1007/s00454-008-9103-9",
+      "Hare and Mossinghoff, pp. 1–2. Their account of Reinhardt polygons confirms the width extremal result and uniqueness for a prime number of sides. https://arxiv.org/pdf/1203.4107#page=2",
+      "[Nikitenko and Nikonorov, The extreme polygons for the self Chebyshev radius of the boundary, §9](https://arxiv.org/pdf/2301.03218#page=39) establishes the quadrilateral result and records the odd-polygon conjecture.",
+      "[Audet, Hansen and Messine, Isoperimetric Polygons of Maximum Width, Theorem 1 (2009)](https://doi.org/10.1007/s00454-008-9103-9) establishes the width inequality used in Lemma 3.",
+      "[Hare and Mossinghoff, Sporadic Reinhardt Polygons, pp. 1–2](https://arxiv.org/pdf/1203.4107#page=2) discusses the classical width optimization and uniqueness for prime numbers of sides."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_corners.py",
+        "check_main.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "disk oracle cases=443 strict_width=381\nlattice pentagons=2556 redundant=1708 strict_width=2036 cutoff bracket=[1000611313546/1000000000000, 1000611313547/1000000000000]\ndirect cases=32 strict_width=7 below_cutoff=9\nd=1 splits=3900 leaves=[973, 0, 2928, 0] max_depth=23\nd=2 splits=143397 leaves=[22121, 0, 112335, 8942] max_depth=40",
+          "stderr": ""
+        },
+        {
+          "script": "check_corners.py",
+          "exit_code": 0,
+          "stdout": "corner audit passed 1 [5783, 1596, 5, 4183, 0] volume 1152921504606846976 depth 23\ncorner audit passed 2 [175833, 26034, 2, 137893, 11905] volume 1152921504606846976 depth 40",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "d = 1 counts = [5783, 1596, 5, 4183, 0] visited = 11567\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 112, 189, 299, 404, 537, 439, 563, 662, 891, 538, 631, 102, 102, 100, 63, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nd = 2 counts = [175833, 26034, 2, 137893, 11905] visited = 351667\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 114, 186, 324, 531, 876, 1215, 1843, 2539, 3240, 3924, 4468, 4173, 5720, 7154, 8448, 8858, 8465, 6293, 7981, 9111, 10452, 10467, 10550, 8155, 11360, 11967, 11459, 8141, 4522, 1384, 1370, 376, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 253192,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "Lemmas 2 and 3. Check the case where the perpendicular foot lies outside the side segment. Nearest-point projection gives R(q) ≥ δ there. The side half-planes of P−P then convert the five normal-width bounds into w ≥ δ.",
+      "Proposition 4. Trace equality through the perimeter bound to a regular difference decagon. Its ten distinct side normals force equal edge lengths in P. A mixed sign choice among the five alternate edge directions would give a zero sum of one or two nonopposite unit vectors, which is impossible.",
+      "Lemma 5, Test 3. Check that the same side parameter t works throughout a box and for all five vertices. The expansion combines the linear error terms before bounding them by J, and B₀ > 0 justifies passing from the squared inequality to WR(q) < F(p).",
+      "Lemma 5, Test 4 and exhaustion. Check that Dᵢ > 0 and the strict product inequalities force each required Dℓ > 0 before multiplying lower bounds. The two diameter placements cover all pentagons, and the closed children retain points on every splitting plane.",
+      "Theorem 1. Check that a side midpoint realizes δ = ρ + a for a regular pentagon. For the restricted class, the contrapositive of Lemmas 3 and 5 gives the strict pointwise bound L/δ > 13/4 and hence the stated infimum bound ≥ 13/4."
+    ],
+    "minor_referee_comments": [],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes both claims, including the equality classification. The decisive implication is that every pentagon with L ≤ 13δ/4 has w = δ. Both diameter normalizations cover their subdivision boundaries, and the corner checker verified all 181,618 leaves of the main computation. All three scripts passed on rerun and reproduced the reported counts. I added an independent exact disk-intersection test to verify/audit_a_check.py. It passed 443 cases, including 381 with w < δ, repeated vertices, and a three-way farthest-vertex tie tested on both sides of the width transition. The strict pointwise bound gives the claimed infimum bound of at least 13/4, which strictly exceeds 10 tan(π/10)."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous. The supporting-line argument, difference-polygon inequality, equality characterization, normalization, and four certification tests are valid. An independent exact-integer implementation reproduced all reported Section 4 counts, split-depth distributions, maximum depths, and full box volumes. The strict quantitative bound follows correctly. Live literature searches found the known width inequality and the odd-polygon conjecture, but no previous proof of the pentagonal result or its quantitative strengthening. Lemma 4 supplies a substantive new contribution."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Nikitenko and Nikonorov, The extreme polygons for the self Chebyshev radius of the boundary, §9](https://arxiv.org/pdf/2301.03218#page=39) establishes the quadrilateral result and records the odd-polygon conjecture.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Audet, Hansen and Messine, Isoperimetric Polygons of Maximum Width, Theorem 1 (2009)](https://doi.org/10.1007/s00454-008-9103-9) establishes the width inequality used in Lemma 3.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Hare and Mossinghoff, Sporadic Reinhardt Polygons, pp. 1–2](https://arxiv.org/pdf/1203.4107#page=2) discusses the classical width optimization and uniqueness for prime numbers of sides.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 3,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "disk oracle cases=443 strict_width=381\nlattice pentagons=2556 redundant=1708 strict_width=2036 cutoff bracket=[1000611313546/1000000000000, 1000611313547/1000000000000]\ndirect cases=32 strict_width=7 below_cutoff=9\nd=1 splits=3900 leaves=[973, 0, 2928, 0] max_depth=23\nd=2 splits=143397 leaves=[22121, 0, 112335, 8942] max_depth=40"
+      },
+      {
+        "claim": "python3 verify/check_corners.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "corner audit passed 1 [5783, 1596, 5, 4183, 0] volume 1152921504606846976 depth 23\ncorner audit passed 2 [175833, 26034, 2, 137893, 11905] volume 1152921504606846976 depth 40"
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "d = 1 counts = [5783, 1596, 5, 4183, 0] visited = 11567\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 112, 189, 299, 404, 537, 439, 563, 662, 891, 538, 631, 102, 102, 100, 63, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nd = 2 counts = [175833, 26034, 2, 137893, 11905] visited = 351667\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 114, 186, 324, 531, 876, 1215, 1843, 2539, 3240, 3924, 4468, 4173, 5720, 7154, 8448, 8858, 8465, 6293, 7981, 9111, 10452, 10467, 10550, 8155, 11360, 11967, 11459, 8141, 4522, 1384, 1370, 376, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:26:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:33:15Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:39:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:58:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:32:39Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "Theorem 1 proves both requested claims, including the regular-pentagon equality case. I independently reimplemented the two subdivisions from the manuscript and reproduced every leaf count and maximum depth in Tables 1 and 2, as well as every reported split count by depth for Lemma 5. I verified the computations from the printed specifications without running the accompanying Python files. The abstract and introduction accurately describe the scope and the computer-assisted step. I found no mathematical, citation, or scholarly-tone issue requiring revision.",
+    "calibration_summary": "Fresh literature searches found no prior proof of either assertion. [Nikitenko and Nikonorov](https://arxiv.org/pdf/2301.03218#page=39) solve the quadrilateral problem and explicitly conjecture regularity for odd n. [Audet, Hansen and Messine](https://doi.org/10.1007/s00454-008-9103-9) establish the width inequality, which leaves the essential w<δ case unresolved. The new contribution is substantial but specialized. Five recent benchmarks support calibration. (1) [Kobos and Varivoda, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolve two low-dimensional Banach–Mazur conjectures and obtain additional planar results, exceeding this manuscript in breadth. (2) [Lavollée and Swanepoel, DCG](https://doi.org/10.1007/s00454-023-00530-z) settle the matchstick graph conjecture for every n using a geometric inequality, a substantially broader achievement. (3) [Packing Disks into Disks with Optimal Worst-Case Density, DCG 2023](https://doi.org/10.1007/s00454-022-00422-8) provides a relevant precedent for computer-assisted geometric inequalities, with greater algorithmic reach. (4) [Wang and Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) establish two special cases of a planar isoperimetric conjecture, comparable in editorial scope. (5) [Pan, Yao and Zhang, PAMS 2026](https://doi.org/10.1090/proc/17686) establish sharp Reuleaux-polygon extremal results across a family of side counts, broader than the pentagonal theorem. Overall, solid L2 quality with a defensible L3 specialist submission. Springer and AMS are different publishers. Both recommendations are saturation exceptions because the only unsaturated L1–L4 journals on the supplied ladder are Journal of the ACM and Theory of Computing, neither a credible subject fit.",
+    "scope_audit": "Both original assertions are established in full. The explicit bound 13/4 strengthens the requested qualitative separation. The manuscript correctly distinguishes the strict pointwise inequality from the non-strict lower bound on the restricted infimum. It makes no claim that 13/4 is optimal. An independent implementation of the supplied pseudocode reproduced all 363,234 visits, both depth profiles, every test count and both root volumes. Workspace restrictions prevented direct inspection of the supplied Python files.",
+    "id": "pentagon-self-chebyshev-perimeter",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_corners.py",
+      "check_main.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/pentagon-self-chebyshev-perimeter/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "planar-resetting-range-lattice-fluctuations": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T07:54:40Z",
+    "project_id": "planar-resetting-range-lattice-fluctuations",
+    "title": "Gaussian range fluctuations and lattice oscillations for planar resetting walks",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "Fix p in (0,1). Start X at the origin of Z² and independently at each step reset to the origin with probability p or take a uniformly chosen nearest-neighbour step otherwise. Let V_n be the number of distinct sites visited through time n. Define h_p(z)=E_0[(1-p)^{T_z}], where T_z is the hitting time of z for ordinary simple random walk. Put τ_p(x)=sup{θ·x : (1-p)(cosh θ₁+cosh θ₂)≤2}, K_p={x : τ_p(x)≤1}, and let R_n solve R_n+(log R_n)/2=log(np). Prove that Var(V_n)∼σ_p²R_n and (V_n−E V_n)/√R_n converges in distribution to N(0,σ_p²), with σ_p²=2|K_p|Σ_{z∈Z²}log(1+h_p(z)). Moreover, determine explicitly a constant B_p and a nonconstant, mean-zero, uniformly almost periodic function F_p such that E V_n=|K_p|R_n²+B_pR_n+√R_n F_p(R_n)+o(√R_n). Here |K_p| denotes area. The oscillatory term would identify a deterministic lattice effect at precisely the Gaussian fluctuation scale.",
+      "final_statement": "For every fixed p in (0,1), Var(V_n) ∼ σ_p²R_n and (V_n−E V_n)/√R_n converges in distribution to N(0,σ_p²), where σ_p² = 2|K_p|Σ_z log(1+h_p(z)). Moreover, E V_n = |K_p|R_n² + B_pR_n + √R_n F_p(R_n) + o(√R_n), with explicit B_p and nonconstant, mean-zero, uniformly almost periodic F_p given in equation (1) of PROOF_NOTE.md.",
+      "open_gap": "",
+      "scope_diff_summary": "The proved theorem matches every original requirement for all fixed p in (0,1), including the exact variance constant, Gaussian limit, explicit linear correction, and nonconstant mean-zero uniformly almost periodic oscillation. No substantive proof gap emerged from the supplied note. Workspace access was blocked, so the separate supplement was not independently inspected."
+    },
+    "venue_calibration": {
+      "primary_level": "L2",
+      "primary_venue": "Electronic Journal of Probability",
+      "backup_level": "L2",
+      "backup_venue": "Journal of Theoretical Probability",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no prior proof of the complete theorem. [Biroli, Mori and Majumdar (2022)](https://arxiv.org/pdf/2202.04906) explicitly leave variance asymptotics open. Their equation (5) predicts the planar leading coefficient π(1−p)/(4p), which is strictly smaller than |K_p| by the strict quadratic lower bound on cosh. This discrepancy deserves prominent explanation. [Godrèche and Luck (2022)](https://arxiv.org/pdf/2203.01102) already obtain periodic corrections for one-dimensional resetting extremes, and [Michta and Slade (2022)](https://arxiv.org/abs/2101.04717) establish anisotropic massive Green-function asymptotics. The original contribution is the planar fluctuation theorem and its explicit oscillatory centering. Five independently verified journal benchmarks support L2. [Gilch, EJP 2024](https://doi.org/10.1214/24-EJP1086) proves a range-capacity CLT and analyticity on free products, with broader structural scope. [Chiclana and Peres, EJP 2024](https://doi.org/10.1214/24-EJP1149) obtain a quantitative local CLT on expanders, stronger in convergence precision. [Athreya, Mukherjee and Mukherjee, JTP 2025](https://doi.org/10.1007/s10959-025-01417-w) derive dependent coupon-collection asymptotics and a Gumbel limit, comparable in probabilistic substance. [Vilkas, JTP 2025](https://doi.org/10.1007/s10959-025-01440-x) studies hitting-time parity with narrower analytical scope. [Leppänen, JTP 2026](https://doi.org/10.1007/s10959-025-01478-x) establishes central and local limit theorems in intermittent environments, comparable in technical depth. The explicit lattice correction makes this a strong specialist paper, while the fixed model and established component techniques limit the L3 case. Both recommended journals are saturated, an unavoidable exception because the supplied ladder contains no suitable unsaturated probability journal. They have different publishers, IMS and Springer."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "MINOR_REVISION",
+      "revisions_triggered": [
+        "`2026-12-29T16:14:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:18:04Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T16:19:01Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T16:23:22Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:27:19Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-31T07:32:42Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes all three asymptotics for every fixed p in (0,1). The bound CRh(z) justifies summing the fixed-displacement covariance limits, including z=0. Excursion truncation gives the independence needed for the cumulant argument, and the deterministic-time coupling has squared L² error o(1). For the mean, the summable Fourier bound justifies passing from individual modes to the full expansion. The four axial modes have the same nonzero coefficient at the lowest frequency, so the oscillation survives. All supplied checks reproduced. The new verify/audit_a_check.py passed 135 exact vacancy-exponent comparisons and checked the Green-function prefactor at three reset probabilities, including directions approaching the axes and diagonals."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous and establishes all claimed conclusions. The uniform Green-function asymptotic, stationary-phase expansion, summable Fourier bounds, noncancellation of the lowest frequency, covariance calculation, dependency-graph CLT and deterministic-time coupling all withstand independent checking. The closest prior work explicitly leaves the asymptotic variance open. The exact fixed-p anisotropic mean, Gaussian fluctuations and explicit almost-periodic correction constitute a substantial contribution. No equivalent theorem or routine derivation from existing results was found."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Biroli, Mori and Majumdar, “Number of distinct sites visited by a resetting random walker” (2022). Section 4 leaves the variance asymptotics and higher-dimensional distribution open. Equation (81) uses the quadratic approximation in Appendix D, which gives a different leading area at fixed p. https://arxiv.org/abs/2202.04906",
+      "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This establishes the anisotropic leading Green-function decay. Lemma 1 independently derives the uniform relative error needed for the mean expansion. https://arxiv.org/abs/2101.04717",
+      "Smith, “Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2” (2025). The paper studies range deviations for ordinary walks without resetting. https://arxiv.org/abs/2506.11235",
+      "[Biroli, Mori and Majumdar (2022), Number of distinct sites visited by a resetting random walker](https://arxiv.org/pdf/2202.04906). Equation (81) gives a continuum-based leading mean approximation. The conclusion on page 34 explicitly leaves the long-time variance asymptotics open.",
+      "[Michta and Slade (2022), Asymptotic behaviour of the lattice Green function](https://arxiv.org/pdf/2101.04717). Definition 1.1 and Theorem 1.3 establish the relevant anisotropic Green-function framework. The submitted proof independently derives the quantitative estimate needed here.",
+      "[Godrèche and Luck (2022), Maximum and records of random walks with stochastic resetting](https://arxiv.org/pdf/2203.01102). Section 5 and Appendix D establish periodic lattice corrections for one-dimensional maxima. The planar range oscillations and their Gaussian-scale amplitude remain distinct contributions."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_joint_hits.py",
+        "check_main.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "p=0.015625, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.0071995, 0.00184404, 0.000463923, 0.000116165\np=0.5, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.00363373, 0.000873941, 0.000216457, 5.39894e-05\np=0.984375, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.130966, 0.0883219, 0.01651, 0.00390772\nPoisson vacancy exponent comparisons: 135 exact, including first dependence at the cutoff distance",
+          "stderr": ""
+        },
+        {
+          "script": "check_joint_hits.py",
+          "exit_code": 0,
+          "stdout": "Exact agreement through degree 14 for 169 ordered pairs, including 13 diagonal and 25 touching zero.",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "p=0.9  area=0.19924396  B=0.45421398\nm= 60  max sampled r |log(h/h_approx)|=10.62748\nm=120  max sampled r |log(h/h_approx)|=9.06742\nm=240  max sampled r |log(h/h_approx)|=8.56544\nR near 220  relative rms oscillation error=0.03959  mean remaining bias=0.12664\nR near 880  relative rms oscillation error=0.00985  mean remaining bias=0.12769\nR=220  truncated variance/R=0.3149883  prediction=0.3188822\nR=880  truncated variance/R=0.3224507  prediction=0.3188822",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 343270,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 1
+    },
+    "human_reading_map": [
+      "Lemma 4. Check the uniform saddle-point estimate through the axial and diagonal directions. The identity s₁²mD₂ = rW/d fixes the prefactor A(u), which enters both terms of the mean correction.",
+      "Proposition 5 and Lemma 6. Check the phase 3π/4 and the factor of two from the two stationary points. The summable bound O(√R |k|⁻⁵ᐟ²) justifies summation of the fixed-frequency asymptotics. The four unit lattice vectors have identical coefficients at the lowest frequency, proving noncancellation.",
+      "Lemmas 3 and 7. Check that the two covariance profiles differ by the constant shift log(1+h(z)), including z=0. After summation over the base point and division by R, the bound C h(z) justifies summing the limits over displacements.",
+      "Lemma 9. Check that truncation after first annulus entry gives an o(1) squared L² error. Each retained segment has diameter at most l_R, so Poisson splitting gives the independence used in the connected-cumulant count.",
+      "Theorem 1 and Corollary 2. Check that the deterministic excursion-count sandwich covers the unfinished excursion and gives E[(V_n−U_np)²]=o(1). For the corollary, the vanishing gaps between successive R_n and uniform continuity of F_p transfer both signs of the oscillation to subsequences."
+    ],
+    "minor_referee_comments": [
+      "The host build reports one severe overfull box. Locate it in the LaTeX log and reflow the affected passage before sign-off."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes all three asymptotics for every fixed p in (0,1). The bound CRh(z) justifies summing the fixed-displacement covariance limits, including z=0. Excursion truncation gives the independence needed for the cumulant argument, and the deterministic-time coupling has squared L² error o(1). For the mean, the summable Fourier bound justifies passing from individual modes to the full expansion. The four axial modes have the same nonzero coefficient at the lowest frequency, so the oscillation survives. All supplied checks reproduced. The new verify/audit_a_check.py passed 135 exact vacancy-exponent comparisons and checked the Green-function prefactor at three reset probabilities, including directions approaching the axes and diagonals."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous and establishes all claimed conclusions. The uniform Green-function asymptotic, stationary-phase expansion, summable Fourier bounds, noncancellation of the lowest frequency, covariance calculation, dependency-graph CLT and deterministic-time coupling all withstand independent checking. The closest prior work explicitly leaves the asymptotic variance open. The exact fixed-p anisotropic mean, Gaussian fluctuations and explicit almost-periodic correction constitute a substantial contribution. No equivalent theorem or routine derivation from existing results was found."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Biroli, Mori and Majumdar, “Number of distinct sites visited by a resetting random walker” (2022). Section 4 leaves the variance asymptotics and higher-dimensional distribution open. Equation (81) uses the quadratic approximation in Appendix D, which gives a different leading area at fixed p. https://arxiv.org/abs/2202.04906",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Michta and Slade, “Asymptotic behaviour of the lattice Green function,” Theorem 1.3(i). This establishes the anisotropic leading Green-function decay. Lemma 1 independently derives the uniform relative error needed for the mean expansion. https://arxiv.org/abs/2101.04717",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Smith, “Full distribution of the number of distinct sites visited by a random walker in dimension d ≥ 2” (2025). The paper studies range deviations for ordinary walks without resetting. https://arxiv.org/abs/2506.11235",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Biroli, Mori and Majumdar (2022), Number of distinct sites visited by a resetting random walker](https://arxiv.org/pdf/2202.04906). Equation (81) gives a continuum-based leading mean approximation. The conclusion on page 34 explicitly leaves the long-time variance asymptotics open.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Michta and Slade (2022), Asymptotic behaviour of the lattice Green function](https://arxiv.org/pdf/2101.04717). Definition 1.1 and Theorem 1.3 establish the relevant anisotropic Green-function framework. The submitted proof independently derives the quantitative estimate needed here.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Godrèche and Luck (2022), Maximum and records of random walks with stochastic resetting](https://arxiv.org/pdf/2203.01102). Section 5 and Appendix D establish periodic lattice corrections for one-dimensional maxima. The planar range oscillations and their Gaussian-scale amplitude remain distinct contributions.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 6,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "p=0.015625, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.0071995, 0.00184404, 0.000463923, 0.000116165\np=0.5, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.00363373, 0.000873941, 0.000216457, 5.39894e-05\np=0.984375, max absolute log-prefactor errors at m=(64, 256, 1024, 4096): 0.130966, 0.0883219, 0.01651, 0.00390772\nPoisson vacancy exponent comparisons: 135 exact, including first dependence at the cutoff distance"
+      },
+      {
+        "claim": "python3 verify/check_joint_hits.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Exact agreement through degree 14 for 169 ordered pairs, including 13 diagonal and 25 touching zero."
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "p=0.9  area=0.19924396  B=0.45421398\nm= 60  max sampled r |log(h/h_approx)|=10.62748\nm=120  max sampled r |log(h/h_approx)|=9.06742\nm=240  max sampled r |log(h/h_approx)|=8.56544\nR near 220  relative rms oscillation error=0.03959  mean remaining bias=0.12664\nR near 880  relative rms oscillation error=0.00985  mean remaining bias=0.12769\nR=220  truncated variance/R=0.3149883  prediction=0.3188822\nR=880  truncated variance/R=0.3224507  prediction=0.3188822"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:14:41Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:18:04Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:19:01Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:23:22Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:27:19Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:32:42Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "MINOR_REVISION",
+    "referee_summary": "The manuscript proves the stated variance asymptotic, central limit theorem, and mean expansion for every fixed p in (0,1). The Fourier estimates isolate the lattice oscillation at the Gaussian scale, and the coupling to deterministic time preserves that precision. The abstract and introduction accurately describe the results in scholarly terms. The four references are consistent with their uses. The paper is ready for human author review with one typesetting correction.",
+    "calibration_summary": "Fresh searches found no prior proof of the complete theorem. [Biroli, Mori and Majumdar (2022)](https://arxiv.org/pdf/2202.04906) explicitly leave variance asymptotics open. Their equation (5) predicts the planar leading coefficient π(1−p)/(4p), which is strictly smaller than |K_p| by the strict quadratic lower bound on cosh. This discrepancy deserves prominent explanation. [Godrèche and Luck (2022)](https://arxiv.org/pdf/2203.01102) already obtain periodic corrections for one-dimensional resetting extremes, and [Michta and Slade (2022)](https://arxiv.org/abs/2101.04717) establish anisotropic massive Green-function asymptotics. The original contribution is the planar fluctuation theorem and its explicit oscillatory centering. Five independently verified journal benchmarks support L2. [Gilch, EJP 2024](https://doi.org/10.1214/24-EJP1086) proves a range-capacity CLT and analyticity on free products, with broader structural scope. [Chiclana and Peres, EJP 2024](https://doi.org/10.1214/24-EJP1149) obtain a quantitative local CLT on expanders, stronger in convergence precision. [Athreya, Mukherjee and Mukherjee, JTP 2025](https://doi.org/10.1007/s10959-025-01417-w) derive dependent coupon-collection asymptotics and a Gumbel limit, comparable in probabilistic substance. [Vilkas, JTP 2025](https://doi.org/10.1007/s10959-025-01440-x) studies hitting-time parity with narrower analytical scope. [Leppänen, JTP 2026](https://doi.org/10.1007/s10959-025-01478-x) establishes central and local limit theorems in intermittent environments, comparable in technical depth. The explicit lattice correction makes this a strong specialist paper, while the fixed model and established component techniques limit the L3 case. Both recommended journals are saturated, an unavoidable exception because the supplied ladder contains no suitable unsaturated probability journal. They have different publishers, IMS and Springer.",
+    "scope_audit": "The proved theorem matches every original requirement for all fixed p in (0,1), including the exact variance constant, Gaussian limit, explicit linear correction, and nonconstant mean-zero uniformly almost periodic oscillation. No substantive proof gap emerged from the supplied note. Workspace access was blocked, so the separate supplement was not independently inspected.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "The host build reports one severe overfull box. Locate it in the LaTeX log and reflow the affected passage before sign-off."
+      }
+    ],
+    "id": "planar-resetting-range-lattice-fluctuations",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_joint_hits.py",
+      "check_main.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/planar-resetting-range-lattice-fluctuations/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "rainbow-five-cycle-sharp-density": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T08:59:01Z",
+    "project_id": "rainbow-five-cycle-sharp-density",
+    "title": "Rainbow saturation and semisaturation of the five-cycle",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "Let rsat(n,C₅) be the minimum number of edges in a simple n-vertex graph with an edge-coloring by positive integers containing no rainbow C₅, such that adding any missing edge in any prescribed color creates a rainbow C₅. Prove or disprove that rsat(n,C₅) = (9/5 + o(1))n. The proposed constant is attained by identifying one independent-set vertex from each of many copies of K₂ joined to an independent set of four vertices, then assigning distinct colors to all edges.",
+      "final_statement": "The conjecture holds: rsat(n,C₅) = (9/5 + o(1))n. Additionally, rssat(n,C₅) = 7n/4 + O(1).",
+      "open_gap": "None for the original problem.",
+      "scope_diff_summary": "The main theorem answers the original question in full, with identical coloring quantifiers and asymptotic precision. The semisaturation theorem is an additional contribution, establishing a strict separation between the two densities. The rooted finite inequality is appropriately qualified. No overclaim was identified."
+    },
+    "venue_calibration": {
+      "primary_level": "L2",
+      "primary_venue": "Journal of Graph Theory",
+      "backup_level": "L1",
+      "backup_venue": "Discrete Mathematics",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no prior proof of either claimed density. [Xu, He and Lu](https://arxiv.org/pdf/2501.06782v2), Theorem 1.2 and Problem 8.1, establish the coefficients 3/2 and 9/5 as lower and upper bounds and leave convergence open. [Qiu et al.](https://arxiv.org/pdf/2609.34898) give a general dichotomy and weight bound that does not yield either sharp coefficient. Five published benchmarks support L2 calibration. (1) [Gould et al., JGT 2024](https://doi.org/10.1002/jgt.23052) determine the complete ordinary C5 saturation spectrum and obtain broader odd-cycle results, exceeding this manuscript in structural coverage. (2) [Li, Ma and Xie, JGT 2025](https://doi.org/10.1002/jgt.23211) establish weak rainbow saturation limit existence for general graphs, substantially broader than the present result. (3) [Halfpap, Lidický and Masařík, Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115053) asymptotically determine proper rainbow C4 saturation and give C5 and C6 constructions, a close benchmark involving different coloring quantifiers. (4) [Lan et al., Discrete Mathematics 2025](https://doi.org/10.1016/j.disc.2025.114504) establish ordinary C6 saturation within an additive constant, stronger error control than the present main theorem. (5) [Song et al., Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115107) determine exact W4 saturation and characterize extremizers, exceeding the present finite precision. The two sharp densities and substantial color-sensitive transfer argument justify an L2 attempt. The single target graph, lengthy local case analysis and absence of an exact saturation formula limit the case for L3. Both recommendations are conditional exceptions to the saturation preference because every suitable graph-theory journal in the supplied ladder is marked saturated. The publishers are different, Wiley and Elsevier. This is an editorial assessment, not a complete proof certification."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T17:07:32Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-29T17:11:13Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T17:18:55Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+        "`2026-12-29T17:25:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T08:17:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-31T08:28:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-31T08:35:13Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes both claimed densities. In the sharp lower bound, a leaf’s choice is protected against an earlier transfer on the same link. This makes the successive transfers well-defined, and Section 13 accounts for the units lost at the receiving trees. The exceptional demand is o(n) for every fixed ε>0, which suffices for the claimed lower limit. The bounded-hub argument for semisaturation gives the stronger O(1) additive error stated there. I wrote and ran a new independent verify/audit_a_check.py. It checked 6,117 construction nonedges, all ten possible color equalities on the exceptional five-cycle in eight attachment configurations, and the exact minima through order five. All nine other verification scripts also passed."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "Both claimed asymptotic results withstand independent mathematical review. The common-hub reduction, exceptional-tree estimates, successive transfer invariants, and final accounting are valid. Independent enumeration reproduced the semisaturation construction's path table and verified edge avoidance for all 57 internal nonedges. The rooted consequence also follows correctly. Live literature searches found the known saturation upper bound and weaker lower bounds, but no prior proof of either claimed sharp density. The contribution appears genuinely nontrivial and novel."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Xu, He and Lu, The Rainbow Saturation Number of Cycles, Theorem 1.2, Proposition 4.1 and Problem 8.1. The paper gives the 9/5 upper construction, a lower bound of (3n−5)/2, and the open limit question. https://arxiv.org/pdf/2501.06782v2",
+      "Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, Section 1. The paper defines rainbow semisaturation and records the injective-coloring equivalence. https://arxiv.org/pdf/2212.04640#page=3",
+      "Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, Proposition 2.1. Its prescribed-color criterion specializes to the length-four path condition used here. https://arxiv.org/pdf/2609.34898#page=4",
+      "[Xu, He and Lu, The Rainbow Saturation Number of Cycles, arXiv:2501.06782v2](https://arxiv.org/pdf/2501.06782v2) — Theorem 1.2 gives the earlier bounds, Proposition 4.1 gives the construction, and Problem 8.1 asks about existence of the limiting density.",
+      "[Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, arXiv:2609.34898](https://arxiv.org/pdf/2609.34898) — Proposition 2.1 establishes the general color-avoidance criterion. Theorem 1.2 gives a weaker general lower bound.",
+      "[Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, arXiv:2212.04640](https://arxiv.org/pdf/2212.04640) — Introduces rainbow semisaturation and the injective-coloring equivalence."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_limit.py",
+        "check_linked_pairs.py",
+        "check_main.py",
+        "check_proof.py",
+        "check_semisaturation.py",
+        "check_sharp.py",
+        "check_transfers.py",
+        "search_blocks.py",
+        "search_first_witness.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "Construction nonedges checked: 6117\nFour-vertex exception color equalities excluded: 80\nPotential reversal paths tested: 4\nAdmissible K4 palettes and root route types: (10, 5)\nExact (rssat, rsat), orders 1 through 5: [(0, 0), (1, 1), (3, 3), (6, 6), (8, 9)]",
+          "stderr": ""
+        },
+        {
+          "script": "check_limit.py",
+          "exit_code": 0,
+          "stdout": "Indirect marks {'T only': 29588, 'D-leaf': 5173, 'D-center': 5010} minima in half units {'T only': 8, 'D-leaf': 8, 'D-center': 8}\nDirect marks {'T only': 8204, 'D-leaf': 1918, 'D-center': 1848} minima in half units {'T only': 8, 'D-leaf': 10, 'D-center': 8}\nJoined padding cliques: 15 vertices, passed\nAbstract cross-pair patterns: 27\nDistinct-source route cases: 10",
+          "stderr": ""
+        },
+        {
+          "script": "check_linked_pairs.py",
+          "exit_code": 0,
+          "stdout": "four 1 Counter({'representatives': 1, 'nodes': 1})\nfour 2 Counter({'nodes': 185, 'representatives': 5})\nfour 3 Counter({'nodes': 436, 'representatives': 16})\nthree 1 Counter({'representatives': 1, 'nodes': 1})\nthree 2 Counter({'representatives': 5, 'nodes': 5})\nthree 3 Counter({'representatives': 16, 'nodes': 16})",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "('ring',) (n,m,nonedges) = (13, 21, 57)\n('ring', 'ring') (n,m,nonedges) = (25, 42, 258)\n(4,) (n,m,nonedges) = (6, 9, 6)\n(4, 4) (n,m,nonedges) = (11, 18, 37)\n(4, 5, 6, 7, 8) (n,m,nonedges) = (36, 65, 565)\nLocal assignments with both cycles nonrainbow: 160",
+          "stderr": ""
+        },
+        {
+          "script": "check_proof.py",
+          "exit_code": 0,
+          "stdout": "check_single passed\ncheck_four passed\ncheck_accounts passed\ncheck_table passed",
+          "stderr": ""
+        },
+        {
+          "script": "check_semisaturation.py",
+          "exit_code": 0,
+          "stdout": "5 vertices: 1024 graphs, 41 satisfy (E)\n6 vertices: 32768 graphs, 3568 satisfy (E)",
+          "stderr": ""
+        },
+        {
+          "script": "check_sharp.py",
+          "exit_code": 0,
+          "stdout": "Route families checked {'reversal': 1024, 'leaf': 1344, 'center': 1920} and color implications passed",
+          "stderr": ""
+        },
+        {
+          "script": "check_transfers.py",
+          "exit_code": 0,
+          "stdout": "Shared choices: [((1, 2), (1, 2))]\nSingle leaf route cases: 36 forced S = Y\nTriples by center (bare, unreduced, reduced): [408, 2820, 2577]\nMinimum receipts: [20, 20, 20]",
+          "stderr": ""
+        },
+        {
+          "script": "search_blocks.py",
+          "exit_code": 0,
+          "stdout": "Leaf route configurations checked: 729\n[0, 2] [('0a', '1a')] 27 48 None\n[0, 2] [('0a', '1a'), ('0a', '1a')] 28 50 None\n[0, 2] [('0a', '1a'), ('0a', '0v'), ('1a', '1v')] 29 52 None\n[0] [('0a', '1a')] 19 34 None\n[1] [('0a', '1a')] 19 34 None",
+          "stderr": ""
+        },
+        {
+          "script": "search_first_witness.py",
+          "exit_code": 0,
+          "stdout": "15 {'templates': 1775, 'after_choices': 99, 'nodes': 469}\n20 {'templates': 318900, 'after_choices': 12199, 'nodes': 63079}",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 268499,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "Lemmas 3.1 and 3.2. Check why the comparison bound drops to at most 2|H| exceptional bare trees, and why a clean pair with fewer than two costly incidences must have three common neighbors in B. Both facts enter the semisaturation count.",
+      "Proposition 5.1. Follow the transition from one link whose endpoints have hub x to linearly many such links. Avoiding each edge at the ordinary vertex in turn is what forces both endpoints to have hub x.",
+      "Lemmas 6.2 and 7.1. For an external choice v,b,t, check how the path from w to b excludes both link colors for C(a). The absence of a rainbow cycle x,a,v,b,t,x then forces C(t) = C(a).",
+      "Lemma 7.2 and Proposition 7.3. Check that a leaf which has already lost a unit can claim its remaining choice while preserving (II). In the internal-link case, verify that the two units on the internal link and the opposite leaf’s claim are permanent.",
+      "Lemmas 8.1 and 8.2. Trace the one-loss case at a leaf and the forced equality χ(st) = χ(sz) = C(v) at a center. These are the last cases needed to show that transfers leave every eligible tree fully paid."
+    ],
+    "minor_referee_comments": [
+      "In Lemma 7.4, add that the candidate routes through ux and tx are excluded because both edges have the prescribed color C(a). The preceding sentence gives the equality, but stating its consequence would make the deduction t = u easier to follow.",
+      "The bibliography is internally consistent, and the manuscript proves the path criterion and constructions it uses. I could not independently verify the external publication records or the version-specific theorem and proposition numbers in the two arXiv references."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes both claimed densities. In the sharp lower bound, a leaf’s choice is protected against an earlier transfer on the same link. This makes the successive transfers well-defined, and Section 13 accounts for the units lost at the receiving trees. The exceptional demand is o(n) for every fixed ε>0, which suffices for the claimed lower limit. The bounded-hub argument for semisaturation gives the stronger O(1) additive error stated there. I wrote and ran a new independent verify/audit_a_check.py. It checked 6,117 construction nonedges, all ten possible color equalities on the exceptional five-cycle in eight attachment configurations, and the exact minima through order five. All nine other verification scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "Both claimed asymptotic results withstand independent mathematical review. The common-hub reduction, exceptional-tree estimates, successive transfer invariants, and final accounting are valid. Independent enumeration reproduced the semisaturation construction's path table and verified edge avoidance for all 57 internal nonedges. The rooted consequence also follows correctly. Live literature searches found the known saturation upper bound and weaker lower bounds, but no prior proof of either claimed sharp density. The contribution appears genuinely nontrivial and novel."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Xu, He and Lu, The Rainbow Saturation Number of Cycles, arXiv:2501.06782v2](https://arxiv.org/pdf/2501.06782v2) — Theorem 1.2 gives the earlier bounds, Proposition 4.1 gives the construction, and Problem 8.1 asks about existence of the limiting density.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, Section 1. The paper defines rainbow semisaturation and records the injective-coloring equivalence. https://arxiv.org/pdf/2212.04640#page=3",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, Proposition 2.1. Its prescribed-color criterion specializes to the length-four path condition used here. https://arxiv.org/pdf/2609.34898#page=4",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, arXiv:2609.34898](https://arxiv.org/pdf/2609.34898) — Proposition 2.1 establishes the general color-avoidance criterion. Theorem 1.2 gives a weaker general lower bound.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, arXiv:2212.04640](https://arxiv.org/pdf/2212.04640) — Introduces rainbow semisaturation and the injective-coloring equivalence.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 5,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Construction nonedges checked: 6117\nFour-vertex exception color equalities excluded: 80\nPotential reversal paths tested: 4\nAdmissible K4 palettes and root route types: (10, 5)\nExact (rssat, rsat), orders 1 through 5: [(0, 0), (1, 1), (3, 3), (6, 6), (8, 9)]"
+      },
+      {
+        "claim": "python3 verify/check_limit.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Indirect marks {'T only': 29588, 'D-leaf': 5173, 'D-center': 5010} minima in half units {'T only': 8, 'D-leaf': 8, 'D-center': 8}\nDirect marks {'T only': 8204, 'D-leaf': 1918, 'D-center': 1848} minima in half units {'T only': 8, 'D-leaf': 10, 'D-center': 8}\nJoined padding cliques: 15 vertices, passed\nAbstract cross-pair patterns: 27\nDistinct-source route cases: 10"
+      },
+      {
+        "claim": "python3 verify/check_linked_pairs.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "four 1 Counter({'representatives': 1, 'nodes': 1})\nfour 2 Counter({'nodes': 185, 'representatives': 5})\nfour 3 Counter({'nodes': 436, 'representatives': 16})\nthree 1 Counter({'representatives': 1, 'nodes': 1})\nthree 2 Counter({'representatives': 5, 'nodes': 5})\nthree 3 Counter({'representatives': 16, 'nodes': 16})"
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "('ring',) (n,m,nonedges) = (13, 21, 57)\n('ring', 'ring') (n,m,nonedges) = (25, 42, 258)\n(4,) (n,m,nonedges) = (6, 9, 6)\n(4, 4) (n,m,nonedges) = (11, 18, 37)\n(4, 5, 6, 7, 8) (n,m,nonedges) = (36, 65, 565)\nLocal assignments with both cycles nonrainbow: 160"
+      },
+      {
+        "claim": "python3 verify/check_proof.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "check_single passed\ncheck_four passed\ncheck_accounts passed\ncheck_table passed"
+      },
+      {
+        "claim": "python3 verify/check_semisaturation.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "5 vertices: 1024 graphs, 41 satisfy (E)\n6 vertices: 32768 graphs, 3568 satisfy (E)"
+      },
+      {
+        "claim": "python3 verify/check_sharp.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Route families checked {'reversal': 1024, 'leaf': 1344, 'center': 1920} and color implications passed"
+      },
+      {
+        "claim": "python3 verify/check_transfers.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Shared choices: [((1, 2), (1, 2))]\nSingle leaf route cases: 36 forced S = Y\nTriples by center (bare, unreduced, reduced): [408, 2820, 2577]\nMinimum receipts: [20, 20, 20]"
+      },
+      {
+        "claim": "python3 verify/search_blocks.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Leaf route configurations checked: 729\n[0, 2] [('0a', '1a')] 27 48 None\n[0, 2] [('0a', '1a'), ('0a', '1a')] 28 50 None\n[0, 2] [('0a', '1a'), ('0a', '0v'), ('1a', '1v')] 29 52 None\n[0] [('0a', '1a')] 19 34 None\n[1] [('0a', '1a')] 19 34 None"
+      },
+      {
+        "claim": "python3 verify/search_first_witness.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "15 {'templates': 1775, 'after_choices': 99, 'nodes': 469}\n20 {'templates': 318900, 'after_choices': 12199, 'nodes': 63079}"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T17:07:32Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:11:13Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T17:18:55Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:25:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T08:17:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T08:28:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T08:35:13Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "The manuscript proves both claims in Theorem 1.1 at the stated precision. The saturation argument uses only edge avoidance to find the common hub, then uses color avoidance and the absence of rainbow five-cycles to complete the sharp lower bound. The semisaturation argument gives a bounded additive error in both directions. I checked every path pair in Table 1 and confirmed that its symmetry classes cover all 54 nonadjacent pairs of cycle vertices. The abstract and introduction describe the results accurately and use appropriate scholarly language.",
+    "calibration_summary": "Fresh searches found no prior proof of either claimed density. [Xu, He and Lu](https://arxiv.org/pdf/2501.06782v2), Theorem 1.2 and Problem 8.1, establish the coefficients 3/2 and 9/5 as lower and upper bounds and leave convergence open. [Qiu et al.](https://arxiv.org/pdf/2609.34898) give a general dichotomy and weight bound that does not yield either sharp coefficient. Five published benchmarks support L2 calibration. (1) [Gould et al., JGT 2024](https://doi.org/10.1002/jgt.23052) determine the complete ordinary C5 saturation spectrum and obtain broader odd-cycle results, exceeding this manuscript in structural coverage. (2) [Li, Ma and Xie, JGT 2025](https://doi.org/10.1002/jgt.23211) establish weak rainbow saturation limit existence for general graphs, substantially broader than the present result. (3) [Halfpap, Lidický and Masařík, Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115053) asymptotically determine proper rainbow C4 saturation and give C5 and C6 constructions, a close benchmark involving different coloring quantifiers. (4) [Lan et al., Discrete Mathematics 2025](https://doi.org/10.1016/j.disc.2025.114504) establish ordinary C6 saturation within an additive constant, stronger error control than the present main theorem. (5) [Song et al., Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115107) determine exact W4 saturation and characterize extremizers, exceeding the present finite precision. The two sharp densities and substantial color-sensitive transfer argument justify an L2 attempt. The single target graph, lengthy local case analysis and absence of an exact saturation formula limit the case for L3. Both recommendations are conditional exceptions to the saturation preference because every suitable graph-theory journal in the supplied ladder is marked saturated. The publishers are different, Wiley and Elsevier. This is an editorial assessment, not a complete proof certification.",
+    "scope_audit": "The main theorem answers the original question in full, with identical coloring quantifiers and asymptotic precision. The semisaturation theorem is an additional contribution, establishing a strict separation between the two densities. The rooted finite inequality is appropriately qualified. No overclaim was identified.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "In Lemma 7.4, add that the candidate routes through ux and tx are excluded because both edges have the prescribed color C(a). The preceding sentence gives the equality, but stating its consequence would make the deduction t = u easier to follow."
+      },
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "The bibliography is internally consistent, and the manuscript proves the path criterion and constructions it uses. I could not independently verify the external publication records or the version-specific theorem and proposition numbers in the two arXiv references."
+      }
+    ],
+    "id": "rainbow-five-cycle-sharp-density",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_limit.py",
+      "check_linked_pairs.py",
+      "check_main.py",
+      "check_proof.py",
+      "check_semisaturation.py",
+      "check_sharp.py",
+      "check_transfers.py",
+      "search_blocks.py",
+      "search_first_witness.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-five-cycle-sharp-density/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "renyi-parking-small-gap-poisson-transition": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T07:53:25Z",
+    "project_id": "renyi-parking-small-gap-poisson-transition",
+    "title": "The Poisson approximation transition for small gaps in stationary Rényi parking",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "Run stationary Rényi parking on ℝ using unit intervals proposed by a unit-intensity space-time Poisson process and accepted whenever they overlap no previously accepted interval. At saturation, let Ξ(L,ε) record the left endpoints in [0,L] of all uncovered gaps of length at most ε. Write q(ε)=E|Ξ(1,ε)| and let Π(L,ε) be a homogeneous Poisson process on [0,L] of intensity q(ε). Set a=Lq(ε), b=2e^(−2γ)(log 2)Lε, where γ is Euler's constant, and p_u(k)=e^(−u)u^k/k!. Prove the uniform sharp approximation dTV(Law(Ξ(L,ε)),Law(Π(L,ε))) = 1−Σ_{k≥0} min{p_a(k),e^(−b)p_{a−2b}(k)} + O(ε+Lq(ε)^2) for sufficiently small ε and L≥2. In particular, whenever ε→0 and Lε→τ∈[0,∞], the distance should converge to 1−exp(−2e^(−2γ)(log 2)τ).",
+      "final_statement": "Uniformly for L≥2 and sufficiently small ε>0, dTV(Law(Ξ(L,ε)),Law(Π(L,ε))) = 1−Σ_{k≥0} min{p_a(k),e^(−b)p_{a−2b}(k)} + O(ε+Lq(ε)²). Consequently, whenever ε→0 and Lε→τ∈[0,∞], the distance converges to 1−exp(−2e^(−2γ)(log 2)τ), with limit 1 for τ=∞.",
+      "open_gap": "None. The full original theorem is proved.",
+      "scope_diff_summary": "The proved theorem matches the original problem exactly, including the stationary model, full point-process total variation distance, uniformity for L≥2, explicit overlap formula, error order and all three limiting regimes. The rescaled-double-process corollary adds genuine scope. No material proof gap was identified. The uniform error can become vacuous for very large L, but the separate restriction argument correctly establishes the infinite-parameter limit."
+    },
+    "venue_calibration": {
+      "primary_level": "L2",
+      "primary_venue": "Journal of Theoretical Probability",
+      "backup_level": "L2",
+      "backup_venue": "Electronic Communications in Probability",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh searches found no prior result establishing this uniform spatial total variation formula. [Morrison (1987)](https://doi.org/10.1137/0147025) studies minimum-gap tails. [Subashiev and Luryi (2010)](https://arxiv.org/abs/0911.1532) already supply the adjacent-gap kernel underlying the double intensity. [Chen and Xia (2011)](https://arxiv.org/abs/0901.2445) supply general local-dependence machinery. The original contribution is the quantitative control of distinct records and the extraction of the sharp spatial overlap. Six journal benchmarks support L2. (1) [Dong and Mani, ECP 2023](https://doi.org/10.1214/23-ECP552) establish maximum-gap scales in related parking models. The present result gives finer distributional information for the opposite extreme. (2) [Novak, JTP 2024](https://doi.org/10.1007/s10959-023-01310-4) obtains sharp Poisson approximation constants for independent sums. The present theorem has narrower applicability but substantially richer spatial dependence. (3) [Kolliopoulos, Larsson and Zhang, JTP 2025](https://doi.org/10.1007/s10959-024-01397-3) establish weak extreme-point-process convergence for interacting particles. The present result provides stronger metric control in a more specialized model. (4) [Visonà, JTP 2025](https://doi.org/10.1007/s10959-024-01371-z) establishes geometric distributional limits for random intersections. The present work is comparable in geometric specificity and stronger in quantitative approximation. (5) [Chenavier and Otto, Annals of Applied Probability 2025](https://arxiv.org/abs/2310.15009) develop broadly applicable compound Poisson approximation under stabilization and mixing. Their methodological breadth exceeds this manuscript's, making L3 ambitious. (6) [Higuita-Diaz, López and Roldán-Correa, Statistics & Probability Letters 2026](https://doi.org/10.1016/j.spl.2026.110682) study discrete parking configurations. The present continuous-space approximation and transition represent a substantially deeper probabilistic contribution. Both recommended journals are marked saturated because every suitable probability journal in the supplied ladder is saturated. The recommendations therefore require an explicit exception to that preference, while preserving the frozen levels and distinct publishers, Springer and IMS. ECP would require a compressed presentation consistent with its [short-paper format](https://imstat.org/journals-and-publications/electronic-communications-in-probability/)."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T16:53:24Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:57:05Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T17:00:56Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T17:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:30:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The uniform error bound and all claimed limits hold. In Lemma 3, two distinct records can share an early car, but integrating first over that car leaves two independent distance coordinates and preserves the O(q²) bound. The boundary coupling costs O(ε) uniformly in L. The proof handles Lε → ∞ by restricting to shorter windows, so it remains valid even when Lq² diverges. The rescaled-double corollary also holds. The new verify/audit_a_check.py passed 68 exact lattice cases covering 12,682 terminal parking histories and 40 continuous moment checks across 320,000 simulated gaps. verify/check_main.py also passed."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous and establishes the claimed uniform approximation, all three limiting regimes, and the rescaled-double corollary. The separator construction, conditional factorial-moment estimates, marked-process locality, Poisson approximation, boundary coupling, and overlap calculation withstand independent scrutiny. The key nontrivial contribution is the O((M+1)q²) marked-record approximation, particularly the control of distinct records sharing neighboring cars. Live literature searches identified classical intensity formulas and related extreme-gap results, but no prior proof or routine derivation of the claimed total variation transition."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Itoh (1980) and Morrison (1987) study the minimum gap in a finite interval. Their results concern a scalar statistic. https://doi.org/10.2307/3212931 and https://doi.org/10.1137/0147025",
+      "Rintoul, Torquato and Tarjus (1996) derive nearest-neighbor statistics for parking on the line. https://doi.org/10.1103/PhysRevE.53.450",
+      "Subashiev and Luryi give the logarithmic gap singularity in equations (19)–(20). The first term of equation (29) agrees exactly with the same-insertion kernel J, including its normalization per unit length. https://arxiv.org/pdf/0911.1532",
+      "Chen and Xia, Theorem 2.1, equation (2.4), give a point-process total variation bound under local dependence. Applying such a bound here still requires the parking-specific estimate for distinct records. https://arxiv.org/pdf/0901.2445",
+      "[Itoh (1980), On the minimum of gaps generated by one-dimensional random packing](https://doi.org/10.2307/3212931). Studies the minimum-gap distribution in finite intervals.",
+      "[Morrison (1987), The Minimum of Gaps Generated by Random Packing of Unit Intervals into a Large Interval](https://doi.org/10.1137/0147025). Develops asymptotic approximations for minimum-gap probabilities.",
+      "[Rintoul, Torquato and Tarjus (1996), Nearest-neighbor statistics in a one-dimensional random sequential adsorption process](https://doi.org/10.1103/PhysRevE.53.450). Establishes related local spacing statistics.",
+      "[Subashiev and Luryi (2010), equations (19)–(20) and (27)–(29)](https://arxiv.org/pdf/0911.1532#page=5). Confirms the classical gap density and the same-insertion contribution J.",
+      "[Chen and Xia (2011), Theorem 2.1, equation (2.4)](https://arxiv.org/pdf/0901.2445#page=5). Provides general locally dependent point-process approximation machinery.",
+      "[Dong and Mani (2023), Maximum gaps in one-dimensional hard-core models](https://arxiv.org/abs/2210.10088). Studies the opposite gap extreme.",
+      "[Exact Finite-Length Theory of Uniform Car Parking (2026), Appendix A5](https://arxiv.org/pdf/2608.22671#page=83). Discusses extreme-value and Poisson approximation methods for maximum spacings. Its results do not establish the small-gap point-process transition."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_main.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "68 exact lattice moment comparisons across 12682 terminal histories\n40 continuous moment checks across 320000 saturated gaps",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "eps       q/(2*c*eps*log(1/eps))    d/eps       (beta*eps-d)/eps^2\n    0.01         1.17533627      0.43403589         0.29750390\n   0.001         1.11627295      0.43671129         0.29963867\n  0.0001         1.08715825      0.43698095         0.29985408\n   1e-05         1.06972288      0.43700793         0.29987564\n   1e-06         1.05810209      0.43701063         0.29987780\nAll checks passed. beta = 0.4370109313",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 316422,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "Lemma 4. Check the joint tail f(t)exp(−(x+y)t) against the void interval of length 2+x+y. Integrating over the square counts a double once, while summing over the two strips counts it twice. This distinction fixes both β and the single intensity q−2d.",
+      "Lemmas 5 and 6. Follow the first-car/descendant term in the second factorial moment, then check the three-endpoint case for distinct edges sharing a car. Integrating the two distances separately gives the required O(δ²) factor even in that case.",
+      "Lemma 7 and Proposition 2. Verify that truncated marks are determined inside the two separating blocks and the blocks between them. This gives independence from the entire collection outside the dependence neighborhood. The joint label bound ρ^{max(n,m)−3} then makes the neighborhood sum finite.",
+      "Theorem 1. Check that the enlarged start window [−1,L+ε] supplies every single endpoint and that only doubles incur the O(ε) boundary cost. Removing configurations with a pair at distance in [1,1+ε] from the count-based maximizing event costs at most Lεq² under the reference law.",
+      "Theorem 1. For finite τ, the count comparison uses b²/a = β²(Lε)ε/q → 0, including at τ=0. For τ=∞, restriction to [0,t/ε] gives the lower bound 1−exp(−βt) for each fixed t, even when the full-window error bound no longer tends to zero."
+    ],
+    "minor_referee_comments": [],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The uniform error bound and all claimed limits hold. In Lemma 3, two distinct records can share an early car, but integrating first over that car leaves two independent distance coordinates and preserves the O(q²) bound. The boundary coupling costs O(ε) uniformly in L. The proof handles Lε → ∞ by restricting to shorter windows, so it remains valid even when Lq² diverges. The rescaled-double corollary also holds. The new verify/audit_a_check.py passed 68 exact lattice cases covering 12,682 terminal parking histories and 40 continuous moment checks across 320,000 simulated gaps. verify/check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous and establishes the claimed uniform approximation, all three limiting regimes, and the rescaled-double corollary. The separator construction, conditional factorial-moment estimates, marked-process locality, Poisson approximation, boundary coupling, and overlap calculation withstand independent scrutiny. The key nontrivial contribution is the O((M+1)q²) marked-record approximation, particularly the control of distinct records sharing neighboring cars. Live literature searches identified classical intensity formulas and related extreme-gap results, but no prior proof or routine derivation of the claimed total variation transition."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Itoh (1980), On the minimum of gaps generated by one-dimensional random packing](https://doi.org/10.2307/3212931). Studies the minimum-gap distribution in finite intervals.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Rintoul, Torquato and Tarjus (1996), Nearest-neighbor statistics in a one-dimensional random sequential adsorption process](https://doi.org/10.1103/PhysRevE.53.450). Establishes related local spacing statistics.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Subashiev and Luryi give the logarithmic gap singularity in equations (19)–(20). The first term of equation (29) agrees exactly with the same-insertion kernel J, including its normalization per unit length. https://arxiv.org/pdf/0911.1532",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Chen and Xia, Theorem 2.1, equation (2.4), give a point-process total variation bound under local dependence. Applying such a bound here still requires the parking-specific estimate for distinct records. https://arxiv.org/pdf/0901.2445",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Morrison (1987), The Minimum of Gaps Generated by Random Packing of Unit Intervals into a Large Interval](https://doi.org/10.1137/0147025). Develops asymptotic approximations for minimum-gap probabilities.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Subashiev and Luryi (2010), equations (19)–(20) and (27)–(29)](https://arxiv.org/pdf/0911.1532#page=5). Confirms the classical gap density and the same-insertion contribution J.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Chen and Xia (2011), Theorem 2.1, equation (2.4)](https://arxiv.org/pdf/0901.2445#page=5). Provides general locally dependent point-process approximation machinery.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Dong and Mani (2023), Maximum gaps in one-dimensional hard-core models](https://arxiv.org/abs/2210.10088). Studies the opposite gap extreme.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "[Exact Finite-Length Theory of Uniform Car Parking (2026), Appendix A5](https://arxiv.org/pdf/2608.22671#page=83). Discusses extreme-value and Poisson approximation methods for maximum spacings. Its results do not establish the small-gap point-process transition.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 9,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "68 exact lattice moment comparisons across 12682 terminal histories\n40 continuous moment checks across 320000 saturated gaps"
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "eps       q/(2*c*eps*log(1/eps))    d/eps       (beta*eps-d)/eps^2\n    0.01         1.17533627      0.43403589         0.29750390\n   0.001         1.11627295      0.43671129         0.29963867\n  0.0001         1.08715825      0.43698095         0.29985408\n   1e-05         1.06972288      0.43700793         0.29987564\n   1e-06         1.05810209      0.43701063         0.29987780\nAll checks passed. beta = 0.4370109313"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:53:24Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:57:05Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T17:00:56Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:30:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "The manuscript proves the uniform total variation formula and all stated limiting regimes. The crucial estimate controls pairs of distinct insertions even when they share a neighboring car. At the window boundary, the proof preserves the full single-endpoint intensity, which keeps the boundary error at O(ε). The marked-double limit in Corollary 3 also follows in total variation as claimed. The abstract and introduction accurately describe the results in scholarly terms. The references appear consistent with their uses, and the manuscript independently derives the kernel and the Poisson approximation on which the theorem depends.",
+    "calibration_summary": "Fresh searches found no prior result establishing this uniform spatial total variation formula. [Morrison (1987)](https://doi.org/10.1137/0147025) studies minimum-gap tails. [Subashiev and Luryi (2010)](https://arxiv.org/abs/0911.1532) already supply the adjacent-gap kernel underlying the double intensity. [Chen and Xia (2011)](https://arxiv.org/abs/0901.2445) supply general local-dependence machinery. The original contribution is the quantitative control of distinct records and the extraction of the sharp spatial overlap. Six journal benchmarks support L2. (1) [Dong and Mani, ECP 2023](https://doi.org/10.1214/23-ECP552) establish maximum-gap scales in related parking models. The present result gives finer distributional information for the opposite extreme. (2) [Novak, JTP 2024](https://doi.org/10.1007/s10959-023-01310-4) obtains sharp Poisson approximation constants for independent sums. The present theorem has narrower applicability but substantially richer spatial dependence. (3) [Kolliopoulos, Larsson and Zhang, JTP 2025](https://doi.org/10.1007/s10959-024-01397-3) establish weak extreme-point-process convergence for interacting particles. The present result provides stronger metric control in a more specialized model. (4) [Visonà, JTP 2025](https://doi.org/10.1007/s10959-024-01371-z) establishes geometric distributional limits for random intersections. The present work is comparable in geometric specificity and stronger in quantitative approximation. (5) [Chenavier and Otto, Annals of Applied Probability 2025](https://arxiv.org/abs/2310.15009) develop broadly applicable compound Poisson approximation under stabilization and mixing. Their methodological breadth exceeds this manuscript's, making L3 ambitious. (6) [Higuita-Diaz, López and Roldán-Correa, Statistics & Probability Letters 2026](https://doi.org/10.1016/j.spl.2026.110682) study discrete parking configurations. The present continuous-space approximation and transition represent a substantially deeper probabilistic contribution. Both recommended journals are marked saturated because every suitable probability journal in the supplied ladder is saturated. The recommendations therefore require an explicit exception to that preference, while preserving the frozen levels and distinct publishers, Springer and IMS. ECP would require a compressed presentation consistent with its [short-paper format](https://imstat.org/journals-and-publications/electronic-communications-in-probability/).",
+    "scope_audit": "The proved theorem matches the original problem exactly, including the stationary model, full point-process total variation distance, uniformity for L≥2, explicit overlap formula, error order and all three limiting regimes. The rescaled-double-process corollary adds genuine scope. No material proof gap was identified. The uniform error can become vacuous for very large L, but the separate restriction argument correctly establishes the infinite-parameter limit.",
+    "id": "renyi-parking-small-gap-poisson-transition",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-small-gap-poisson-transition/VERIFICATION_DOSSIER.md",
+    "redteam_count": 2
+  },
+  "three-dimensional-lens-stability-exponent": {
+    "schema": "autoresearch-dossier-v1",
+    "generated_at": "2026-12-31T07:51:24Z",
+    "project_id": "three-dimensional-lens-stability-exponent",
+    "title": "Sharp Hausdorff stability for three-dimensional lenses",
+    "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+    "scope": {
+      "narrowed": false,
+      "original_problem": "Fix 0<a<1 and let L_a=B(ae_3,1)∩B(−ae_3,1) in R³. Write S for surface area, V for volume, and d(K)=inf_g d_H(K,gL_a), where g ranges over Euclidean isometries. Prove that every convex body K representable as an intersection of closed unit balls with S(K)=4π(1−a) satisfies V(K)−V(L_a)≥c_a d(K)^{3/2} for some c_a>0. Establish sharpness by constructing a sequence with d(K)→0 and volume deficit Θ_a(d(K)^{3/2}). Ideally obtain uniform constants for a in compact subsets of (0,1).",
+      "final_statement": "For every compact interval I contained in (0,1), there exists c_I>0 such that every convex intersection K of closed unit balls with S(K)=4π(1−a), a∈I, satisfies V(K)−V(L_a)≥c_I d_a(K)^{3/2} and r(K)−(1−a)≥c_I d_a(K)^{3/2}. Both exponents are optimal, witnessed by three-ball intersections with d_a(K_h) asymptotic in order to h and both deficits asymptotic in order to h^{3/2}, uniformly on I.",
+      "open_gap": "None.",
+      "scope_diff_summary": "The final theorem proves the entire original conjecture, including the optimal exponent, arbitrary intersections, and uniformity on compact parameter intervals. It additionally establishes sharp inradius stability using the same extremizing family. No substantive gap or overclaim emerged from the proof review. The established comparison arguments are appropriately attributed."
+    },
+    "venue_calibration": {
+      "primary_level": "L3",
+      "primary_venue": "Discrete & Computational Geometry",
+      "backup_level": "L2",
+      "backup_venue": "Proceedings of the American Mathematical Society",
+      "desk_reject_risk": "MEDIUM",
+      "benchmark_comparison": "Fresh literature searches found no prior proof of either sharp three-dimensional stability estimate. [Drach–Tatarko](https://arxiv.org/abs/2610.40291) establish qualitative minimization in arbitrary dimensions, [Drach–Solanes–Tatarko](https://ems.press/journals/rmi/articles/14300012) establish three-dimensional rigidity, and [Drach–Tatarko](https://doi.org/10.1112/blms.70292) establish planar stability. The new contribution is the quantitative meridian argument and matching three-ball construction. Five independently retrieved journal benchmarks support the calibration. (1) [Myroshnychenko et al., Stability of Simplex Slicing](https://doi.org/10.1007/s00454-025-00758-x), DCG, 2026, is the closest methodological benchmark. Its dimension-free scope is stronger, while the present paper resolves two sharp deficits for a nonsmooth extremizer. (2) [Hynd, On Extreme Constant Width Bodies in R³](https://doi.org/10.1007/s00454-025-00779-6), DCG, 2026, demonstrates comparable interest in three-dimensional ball geometry. (3) [Averkov–Soprunov, Bézout-type inequality for three-dimensional zonoids](https://doi.org/10.1007/s00454-025-00745-2), DCG, 2025 online, offers a new proof of an existing inequality. The present result has a stronger claim to theorem novelty. (4) [Artstein-Avidan–Putterman, On unbalanced difference bodies and Godbersen’s conjecture](https://doi.org/10.1090/proc/17428), Proc. AMS, 2025, establishes sharp consequences of a broader conjecture. The present result completely resolves a more specialized quantitative problem. (5) [Haddad, Planar radial mean bodies are convex](https://doi.org/10.1090/proc/17444), Proc. AMS, 2026, provides a comparable dimension-specific resolution. L3 is defensible and L2 is a credible fallback after compression. Both recommended journals are marked saturated. The supplied ladder ends mid-entry and contains no suitable unsaturated L1–L4 geometry or general mathematics pair. These are therefore conditional recommendations from different publishers. The original benchmark lists were empty, so the comparisons were independently sourced."
+    },
+    "stress_tests": {
+      "audit_a_model": "gpt-6.2-astra",
+      "audit_a_verdict": "PASS",
+      "audit_b_model": "gpt-6.3-astra",
+      "audit_b_verdict": "PASS",
+      "referee_model": "gpt-6.2-astra",
+      "referee_recommendation": "ACCEPT",
+      "revisions_triggered": [
+        "`2026-12-29T16:55:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T16:59:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+        "`2026-12-29T16:59:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+        "`2026-12-29T17:01:59Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+        "`2026-12-29T17:05:18Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+        "`2026-12-31T07:30:44Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+      ],
+      "objections_and_clearances": [
+        {
+          "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof establishes both inequalities with constants uniform on each compact interval in (0,1). The critical meridian estimate survives changes of active ball because, wherever the minimum radius is differentiable, every active radius has that same derivative. The finite-family estimates pass to arbitrary intersections on a single enlarged compact parameter interval. For sharpness, the odd support function gives a lower bound against every rigid motion, so the three-ball construction rules out every exponent below 3/2. The new verify/audit_a_check.py independently computed area and volume from horizontal disk sections. It passed 12 noncoplanar global-gap checks and four oblique lens calibrations. At four fixed areas, the finest-scale exponents for both deficits lay between 1.49972 and 1.50020. Both existing comparison scripts also passed."
+        },
+        {
+          "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+          "kind": "Verdict: PASS",
+          "detail": "The proof is rigorous and establishes both sharp stability inequalities uniformly on compact parameter intervals. I verified the truncation calculations, localization argument, area–volume cancellation, meridian estimate through changes of active center, passage to arbitrary intersections, and three-ball sharpness construction against all rigid motions. The decisive new contribution is Lemmas 5–6, which yield the sharp 3/2 exponent. The live literature search found no prior proof of these three-dimensional quantitative estimates or result making them routine corollaries. The existing qualitative comparisons are appropriately credited."
+        }
+      ]
+    },
+    "prior_work_checked": [
+      "Drach and Tatarko, Reverse isoperimetric problems under curvature constraints. Theorems A and B establish the qualitative volume and inradius inequalities with rigidity. https://arxiv.org/pdf/2303.02294v2",
+      "Drach, Solanes and Tatarko, A reverse isoperimetric inequality in three-dimensional space forms. The lens is the unique fixed-area volume minimizer. https://doi.org/10.4171/RMI/1655",
+      "Drach and Tatarko, Stability of reverse isoperimetric inequalities in the plane. The quantitative results concern dimension two. https://arxiv.org/abs/2410.06096",
+      "Drach and Tatarko, A complete solution to the reverse isoperimetric problem for λ-convex bodies. Lemma 2.6, Theorem 3.2 and Section 3.2 support the manuscript’s attribution of the spherical distribution and truncated radial comparisons. https://arxiv.org/abs/2610.40291",
+      "Drach and Tatarko, [Reverse isoperimetric problems under curvature constraints](https://arxiv.org/pdf/2303.02294v2), Theorems A and B. Establishes the qualitative volume and inradius inequalities with rigidity.",
+      "Drach and Tatarko, [A complete solution to the reverse isoperimetric problem for λ-convex bodies](https://arxiv.org/pdf/2610.40291), Lemma 2.6, Theorem 3.2 and Section 3.2. Supplies the spherical and truncated radial comparisons acknowledged in the proof.",
+      "Drach and Tatarko, [Stability of reverse isoperimetric inequalities in the plane](https://arxiv.org/abs/2410.06096). Establishes quantitative stability in dimension two.",
+      "Drach, Solanes and Tatarko, [A reverse isoperimetric inequality in three-dimensional space forms](https://ems.press/journals/rmi/articles/14300012). Establishes qualitative minimization and uniqueness."
+    ],
+    "reproducible_verification": {
+      "bundled_scripts": [
+        "audit_a_check.py",
+        "check_comparison.py",
+        "check_main.py"
+      ],
+      "runs": [
+        {
+          "script": "audit_a_check.py",
+          "exit_code": 0,
+          "stdout": "12 noncoplanar global gap checks and 4 oblique lens calibrations\na=0.06 fixed-area inradius and volume slopes [1.50019354 1.49972366]\na=0.46 fixed-area inradius and volume slopes [1.49999257 1.49999   ]\na=0.91 fixed-area inradius and volume slopes [1.49999861 1.49999616]\na=0.986 fixed-area inradius and volume slopes [1.49999975 1.49999378]",
+          "stderr": ""
+        },
+        {
+          "script": "check_comparison.py",
+          "exit_code": 0,
+          "stdout": "3 contacts D=0.03  gap=0.0001375503  bound=7.783523e-05\n3 contacts D=0.40  gap=0.008525976  bound=0.004136586\n3 contacts D=0.85  gap=0.001764532  bound=0.0004766292\n3 contacts D=0.99  gap=4.25105e-06  bound=2.794588e-07\n4 contacts D=0.03  gap=0.0001736704  bound=0.0001070406\n4 contacts D=0.40  gap=0.009842184  bound=0.005537738\n4 contacts D=0.85  gap=0.001474368  bound=0.0005984529\n4 contacts D=0.99  gap=1.020405e-06  bound=3.171152e-07\n4840 derivative checks, 25 switches, 484 negative g, max derivative ratio 50.36",
+          "stderr": ""
+        },
+        {
+          "script": "check_main.py",
+          "exit_code": 0,
+          "stdout": "Meridian samples 5436 active-center changes 54\na    h        (a-A)/h^1.5    deficit/h^1.5    removed volume/h^2.5\n0.20 1e-03       0.2147004         1.2447505         50.2934566\n0.20 1e-04       0.2115206         1.2707281         51.3418568\n0.20 1e-05       0.2111995         1.2734111         51.4504653\n0.55 1e-03       0.2027751         0.8835330          5.1379615\n0.55 1e-04       0.2024613         0.8867759          5.1538872\n0.55 1e-05       0.2024299         0.8871019          5.1554968\n0.88 1e-03       0.1698472         0.2399893          0.7718798\n0.88 1e-04       0.1697417         0.2405295          0.7732367\n0.88 1e-05       0.1697313         0.2405841          0.7733750",
+          "stderr": ""
+        }
+      ]
+    },
+    "latex_build": {
+      "build_ok": true,
+      "pdf_bytes": 297928,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_severe": 0
+    },
+    "human_reading_map": [
+      "In Lemma 3.2, check the two truncation integrals. The normalized area loss is ℓ²/[2D(B+y²)], and the normalized volume loss is ℓ²/(8D). These identities give the positive global deficit bound used outside the local regime.",
+      "In Lemma 3.3, check the equality case of Lemma 3.1 along a convergent subsequence. Three distinct limiting directions give strict excess cap area for s close to 1. The two remaining directions must be antipodal, which forces D−A→0.",
+      "In Lemmas 4.1 and 4.2, trace the bound g_c ≥ −Mt² through the surface density difference. It limits the negative contribution to order t² while preserving the positive integral of g_{c,+} needed in Lemma 4.3.",
+      "In Lemma 4.3, check the hemisphere choice and the integration of the derivative bound. On each selected longitude, either the radial gap persists or its decrease forces an integral of g_{c,+} of order t. The longitude interval has length √(2t).",
+      "For sharpness in Theorem 1, check that restoring the area shifts A by order h^{3/2}, while the cut removes only O(h^{5/2}) volume. The three odd support values then give d_a(K_h) ≥ h/[2(1+√2)] for every placement of the comparison lens."
+    ],
+    "minor_referee_comments": [
+      "The bibliography is internally consistent. I could not independently verify the external records. At sign-off, confirm the version-specific pointers to Theorems A and B in arXiv:2303.02294v2 and to Lemma 2.6 and Theorem 3.2 in arXiv:2610.40291. The manuscript proves the comparisons it uses."
+    ],
+    "objections": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof establishes both inequalities with constants uniform on each compact interval in (0,1). The critical meridian estimate survives changes of active ball because, wherever the minimum radius is differentiable, every active radius has that same derivative. The finite-family estimates pass to arbitrary intersections on a single enlarged compact parameter interval. For sharpness, the odd support function gives a lower bound against every rigid motion, so the three-ball construction rules out every exponent below 3/2. The new verify/audit_a_check.py independently computed area and volume from horizontal disk sections. It passed 12 noncoplanar global-gap checks and four oblique lens calibrations. At four fixed areas, the finest-scale exponents for both deficits lay between 1.49972 and 1.50020. Both existing comparison scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "verdict": "PASS",
+        "confidence": "HIGH",
+        "objection": "The proof is rigorous and establishes both sharp stability inequalities uniformly on compact parameter intervals. I verified the truncation calculations, localization argument, area–volume cancellation, meridian estimate through changes of active center, passage to arbitrary intersections, and three-ball sharpness construction against all rigid motions. The decisive new contribution is Lemmas 5–6, which yield the sharp 3/2 exponent. The live literature search found no prior proof of these three-dimensional quantitative estimates or result making them routine corollaries. The existing qualitative comparisons are appropriately credited."
+      }
+    ],
+    "classical_reductions": [
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach and Tatarko, [Reverse isoperimetric problems under curvature constraints](https://arxiv.org/pdf/2303.02294v2), Theorems A and B. Establishes the qualitative volume and inradius inequalities with rigidity.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach, Solanes and Tatarko, A reverse isoperimetric inequality in three-dimensional space forms. The lens is the unique fixed-area volume minimizer. https://doi.org/10.4171/RMI/1655",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach and Tatarko, [Stability of reverse isoperimetric inequalities in the plane](https://arxiv.org/abs/2410.06096). Establishes quantitative stability in dimension two.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach and Tatarko, A complete solution to the reverse isoperimetric problem for λ-convex bodies. Lemma 2.6, Theorem 3.2 and Section 3.2 support the manuscript’s attribution of the spherical distribution and truncated radial comparisons. https://arxiv.org/abs/2610.40291",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach and Tatarko, [A complete solution to the reverse isoperimetric problem for λ-convex bodies](https://arxiv.org/pdf/2610.40291), Lemma 2.6, Theorem 3.2 and Section 3.2. Supplies the spherical and truncated radial comparisons acknowledged in the proof.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      },
+      {
+        "source": "Prior-Work & Classical Reduction Check",
+        "candidate": "Drach, Solanes and Tatarko, [A reverse isoperimetric inequality in three-dimensional space forms](https://ems.press/journals/rmi/articles/14300012). Establishes qualitative minimization and uniqueness.",
+        "disposition": "CHECKED",
+        "evidence": "",
+        "clearance": ""
+      }
+    ],
+    "reductions_ruled_out": 6,
+    "verify_checks": [
+      {
+        "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "12 noncoplanar global gap checks and 4 oblique lens calibrations\na=0.06 fixed-area inradius and volume slopes [1.50019354 1.49972366]\na=0.46 fixed-area inradius and volume slopes [1.49999257 1.49999   ]\na=0.91 fixed-area inradius and volume slopes [1.49999861 1.49999616]\na=0.986 fixed-area inradius and volume slopes [1.49999975 1.49999378]"
+      },
+      {
+        "claim": "python3 verify/check_comparison.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "3 contacts D=0.03  gap=0.0001375503  bound=7.783523e-05\n3 contacts D=0.40  gap=0.008525976  bound=0.004136586\n3 contacts D=0.85  gap=0.001764532  bound=0.0004766292\n3 contacts D=0.99  gap=4.25105e-06  bound=2.794588e-07\n4 contacts D=0.03  gap=0.0001736704  bound=0.0001070406\n4 contacts D=0.40  gap=0.009842184  bound=0.005537738\n4 contacts D=0.85  gap=0.001474368  bound=0.0005984529\n4 contacts D=0.99  gap=1.020405e-06  bound=3.171152e-07\n4840 derivative checks, 25 switches, 484 negative g, max derivative ratio 50.36"
+      },
+      {
+        "claim": "python3 verify/check_main.py (exit_code=0)",
+        "result": "PASS",
+        "detail": "Meridian samples 5436 active-center changes 54\na    h        (a-A)/h^1.5    deficit/h^1.5    removed volume/h^2.5\n0.20 1e-03       0.2147004         1.2447505         50.2934566\n0.20 1e-04       0.2115206         1.2707281         51.3418568\n0.20 1e-05       0.2111995         1.2734111         51.4504653\n0.55 1e-03       0.2027751         0.8835330          5.1379615\n0.55 1e-04       0.2024613         0.8867759          5.1538872\n0.55 1e-05       0.2024299         0.8871019          5.1554968\n0.88 1e-03       0.1698472         0.2399893          0.7718798\n0.88 1e-04       0.1697417         0.2405295          0.7732367\n0.88 1e-05       0.1697313         0.2405841          0.7733750"
+      }
+    ],
+    "verify_verdict": "PASS",
+    "revisions_triggered": [
+      "`2026-12-29T16:55:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:59:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:59:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T17:01:59Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:05:18Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:30:44Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "referee_recommendation": "ACCEPT",
+    "referee_summary": "The proof establishes both stability inequalities with constants uniform on each compact interval I. The meridian estimate supplies the claimed power of 3/2, and the three-ball construction proves sharpness even after optimization over all Euclidean isometries. The passage to arbitrary intersections preserves the area constraint in the limit. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.",
+    "calibration_summary": "Fresh literature searches found no prior proof of either sharp three-dimensional stability estimate. [Drach–Tatarko](https://arxiv.org/abs/2610.40291) establish qualitative minimization in arbitrary dimensions, [Drach–Solanes–Tatarko](https://ems.press/journals/rmi/articles/14300012) establish three-dimensional rigidity, and [Drach–Tatarko](https://doi.org/10.1112/blms.70292) establish planar stability. The new contribution is the quantitative meridian argument and matching three-ball construction. Five independently retrieved journal benchmarks support the calibration. (1) [Myroshnychenko et al., Stability of Simplex Slicing](https://doi.org/10.1007/s00454-025-00758-x), DCG, 2026, is the closest methodological benchmark. Its dimension-free scope is stronger, while the present paper resolves two sharp deficits for a nonsmooth extremizer. (2) [Hynd, On Extreme Constant Width Bodies in R³](https://doi.org/10.1007/s00454-025-00779-6), DCG, 2026, demonstrates comparable interest in three-dimensional ball geometry. (3) [Averkov–Soprunov, Bézout-type inequality for three-dimensional zonoids](https://doi.org/10.1007/s00454-025-00745-2), DCG, 2025 online, offers a new proof of an existing inequality. The present result has a stronger claim to theorem novelty. (4) [Artstein-Avidan–Putterman, On unbalanced difference bodies and Godbersen’s conjecture](https://doi.org/10.1090/proc/17428), Proc. AMS, 2025, establishes sharp consequences of a broader conjecture. The present result completely resolves a more specialized quantitative problem. (5) [Haddad, Planar radial mean bodies are convex](https://doi.org/10.1090/proc/17444), Proc. AMS, 2026, provides a comparable dimension-specific resolution. L3 is defensible and L2 is a credible fallback after compression. Both recommended journals are marked saturated. The supplied ladder ends mid-entry and contains no suitable unsaturated L1–L4 geometry or general mathematics pair. These are therefore conditional recommendations from different publishers. The original benchmark lists were empty, so the comparisons were independently sourced.",
+    "scope_audit": "The final theorem proves the entire original conjecture, including the optimal exponent, arbitrary intersections, and uniformity on compact parameter intervals. It additionally establishes sharp inradius stability using the same extremizing family. No substantive gap or overclaim emerged from the proof review. The established comparison arguments are appropriately attributed.",
+    "caveats_noted": [
+      {
+        "source": "Mock Referee",
+        "severity": "MINOR",
+        "location": "",
+        "issue": "The bibliography is internally consistent. I could not independently verify the external records. At sign-off, confirm the version-specific pointers to Theorems A and B in arXiv:2303.02294v2 and to Lemma 2.6 and Theorem 3.2 in arXiv:2610.40291. The manuscript proves the comparisons it uses."
+      }
+    ],
+    "id": "three-dimensional-lens-stability-exponent",
+    "verify_scripts": [
+      "audit_a_check.py",
+      "check_comparison.py",
+      "check_main.py"
+    ],
+    "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-lens-stability-exponent/VERIFICATION_DOSSIER.md",
     "redteam_count": 2
   }
 }

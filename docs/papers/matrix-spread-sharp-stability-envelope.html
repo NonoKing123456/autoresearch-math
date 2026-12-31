@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sharp stability for the spread of symmetric interval matrices — AutoResearch</title>
+  <meta name="description" content="A real symmetric matrix of order $n$ with entries in $[0,1]$ has spectral spread at most $2n/\sqrt{3}$. When $3\mid n$, equality holds precisely for matrices with all entries one except for a zero principal block of order $n/3$. We determine the infimum of the loss in normalized ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/matrix-spread-sharp-stability-envelope.html">
+  <meta name="citation_title" content="Sharp stability for the spread of symmetric interval matrices">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/matrix-spread-sharp-stability-envelope.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Sharp stability for the spread of symmetric interval matrices">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sharp stability for the spread of symmetric interval matrices",
+  "name": "Sharp stability for the spread of symmetric interval matrices",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/matrix-spread-sharp-stability-envelope.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/matrix-spread-sharp-stability-envelope.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "A real symmetric matrix of order $n$ with entries in $[0,1]$ has spectral spread at most $2n/\\sqrt{3}$. When $3\\mid n$, equality holds precisely for matrices with all entries one except for a zero principal block of order $n/3$. We determine the infimum of the loss in normalized spread at mean absolute entry distance at least $r$ from this family, allowing all such orders. For every sufficiently small $r>0$, the loss equals a constrained minimum over three block proportions and is $(135\\sqrt{3}/176)r^2+O(r^3)$. The optimal proportions assign a positive mass of order $r$ to a third class. We prove the lower bound in each dimension by classifying all maximizers of a penalized spread. A single row and column replacement controls every exceptional row, and a cubic expansion selects between two perturbations with the same quadratic cost. Rounding the proportions gives a finite-dimensional error of order $r/n+1/n^2$.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1016/j.laa.2025.11.012",
+    "https://doi.org/10.1090/cams/14",
+    "https://doi.org/10.1093/imanum/drag086"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 228 Preprints" data-zh="全部 228 篇论文">All 228 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 228 Preprints" data-zh="← 返回 228 篇预印本目录">← Back to 228 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Sharp stability for the spread of symmetric interval matrices</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">A real symmetric matrix of order $n$ with entries in $[0,1]$ has spectral spread at most $2n/\sqrt{3}$. When $3\mid n$, equality holds precisely for matrices with all entries one except for a zero principal block of order $n/3$. We determine the infimum of the loss in normalized spread at mean absolute entry distance at least $r$ from this family, allowing all such orders. For every sufficiently small $r&gt;0$, the loss equals a constrained minimum over three block proportions and is $(135\sqrt{3}/176)r^2+O(r^3)$. The optimal proportions assign a positive mass of order $r$ to a third class. We prove the lower bound in each dimension by classifying all maximizers of a penalized spread. A single row and column replacement controls every exceptional row, and a cubic expansion selects between two perturbations with the same quadratic cost. Rounding the proportions gives a finite-dimensional error of order $r/n+1/n^2$.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>SIAM Journal on Discrete Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 4 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 4 篇文献">2 cold audits · 3 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 4" data-zh="先例与归约核查：4 项">Prior Work Checked: 4</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the exact envelope for every sufficiently small positive r. The row-replacement estimate is uniform in the row index and requires no relation between r and n. The penalized lower bound applies in every admissible dimension, and upward rounding preserves feasibility for the matching upper bound. All three verifiers passed, including all 93 leaves of the global certificate. A new exact check in verify/audit_a_check.py independently recovered the optimal ratio |y−1/3|:z = 5:3, the coefficient 135√3/176, and the strict cubic advantage of the positive branch.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes a genuinely nontrivial sharp stability result. The dimension-uniform penalization argument, moment-preserving localization, exact distance calculation, cubic branch comparison, and rounding argument all withstand scrutiny. An independent exact-integer implementation reproduced all 14 certificate trees, including every reported coefficient and zero-face count. The supplied Python verifiers were inaccessible under the workspace policy. Live literature searches identified closely related structural results, but no existing proof or routine corollary establishing this distance-constrained envelope or its sharp coefficient.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (4)" data-zh="已核查先例与经典归约（4 项）">Prior Work &amp; Classical Reductions Checked (4)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Breen, Riasanovsky, Tait and Urschel, <a href="https://arxiv.org/abs/2109.03129" target="_blank" rel="noopener">Maximum spread of graphs and bipartite graphs</a>, Theorem 5.1 and Lemmas 2.4 and 6.2. Establishes the global extremizer and related three-part structure for unconstrained maximizers. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Hou and Lu, <a href="https://arxiv.org/abs/2612.09339" target="_blank" rel="noopener">Phase Transitions in Maximum Weighted Spectral Spread</a>, Theorems 1.1–1.2 and Sections 3–4. Establishes the looped-path pattern and joint spectral feasible region. The edit-distance constraint requires additional arguments. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Lu and Urschel, <a href="https://doi.org/10.1016/j.laa.2025.11.012" target="_blank" rel="noopener">On the maximum spread of non-negative matrices</a>. Establishes the unrestricted maximum and equality characterization. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Lu, <a href="https://arxiv.org/abs/2612.22504" target="_blank" rel="noopener">Finite-step realizations of extremal graphon eigenvalues</a>. Provides finite-step realizations for spectral objectives without establishing the prescribed-distance envelope. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/verify/check_global.py" target="_blank" rel="noopener">verify/check_global.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/verify/check_local.py" target="_blank" rel="noopener">verify/check_local.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact squared-gap expansion and integer distance optimization recover the minimizing direction, sharp coefficient, and signed cubic difference.
+Threshold reduction checked on 863 connected profiles with distinct rows. All 726 outside the two patterns have at least three positive eigenvalues.
+All 729 ternary matrices in dimension three passed the exact spread and distance check, including the 3 labelled equality cases.
+Nonconstant within-block zero mode confirmed for n=3.
+Exact squared-gap determinant agrees on 86 weighted supports.
+Discrete distance oracle agrees on 1129 triples, including empty parts.
+27 exceptional-row slopes and both cubic branch coefficients agree.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_global.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">1 1 (9, 95548, 16)
+1 2 (3, 31850, 6)
+1 3 (13, 138038, 19)
+1 4 (8, 84944, 13)
+1 5 (3, 31701, 11)
+1 6 (3, 31687, 11)
+1 7 (3, 31783, 9)
+Totals (42, 445551, 85)
+2 1 (15, 159248, 24)
+2 2 (8, 84729, 21)
+2 3 (2, 21173, 6)
+2 4 (8, 84639, 25)
+2 5 (6, 63518, 20)
+2 6 (7, 74280, 14)
+2 7 (5, 53015, 14)
+Totals (51, 540602, 124)</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_local.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Split scores, row energy and exact row-replacement remainder passed.
+Full characteristic polynomials agree with padded quotients for 93 triples.
+Upward rounding preserves feasibility for 2790 exact rational cases.
+Characteristic polynomial, cubic expansion and branch coefficients passed.
+Direct subset enumeration passed for 164 block triples.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Lemma 2.2, check that the mass reduction preserves the mean of ρ and the sign-fixing mean of g. These are what transfer the equality characterization in Lemma 2.1 back to the original eigenvectors.</li><li>In Proposition 3.1, check the sign of the bottom Rayleigh-quotient change under row replacement. After subtraction, the uniform gain bound gives J(a_i) ≥ K − o(1) even for a single exceptional row.</li><li>In Lemma 4.1, check the case y &lt; 1/3 where the best comparison set exhausts Y and takes as much of Z as possible. The resulting term 2(a−z)₊² enters the cubic branch comparison.</li><li>In Lemma 4.2 and Proposition 5.1, follow the substitution from the middle eigenvalue expansion to the deficit at distance r. At the common quadratic minimizer, the cubic coefficients inside the brackets are −2448/ℓ³ and 612/ℓ³, which selects y &gt; 1/3.</li><li>In Theorem 1.1, check that rounding both y and z upward preserves d ≥ r because both partial derivatives of the zero fraction are positive on the rounding rectangle. The vanishing gradient of the deficit at the split point then gives the stated O(r/n + 1/n²) error.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:39:00Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:41:43Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:43:49Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:52:41Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:57:03Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T07:30:46Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes the exact profile for all sufficiently small positive r and the coefficient 135√3/176. The lower bound holds in every admissible dimension, and the rounding estimate gives the matching infimum over dimensions. I independently reproduced the integer certificate from the printed subdivision data, including all 93 leaves, every zero-face test, and every count in the table. The abstract and introduction state the scope accurately and use appropriate scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of the prescribed-distance envelope. <a href="https://arxiv.org/abs/2109.03129" target="_blank" rel="noopener">Breen et al.</a> established the global extremum and already used the three-part pattern. <a href="https://arxiv.org/abs/2612.09339" target="_blank" rel="noopener">Hou and Lu (2026)</a> established the weighted spectral boundary and looped-path regime. Neither determines the optimal deficit at prescribed edit distance. The genuinely new contribution is the dimension-uniform penalized reduction and exact local stability profile. Five published benchmarks support L2 calibration. <a href="https://doi.org/10.1137/22M1508807" target="_blank" rel="noopener">Liu, SIDMA (2024)</a> resolves two spectral extremal conjectures and has broader established motivation. <a href="https://doi.org/10.1016/j.laa.2025.11.012" target="_blank" rel="noopener">Lu and Urschel, LAA (2026)</a> extends the global spread bound to nonsymmetric matrices, whereas this manuscript obtains sharper local information. <a href="https://doi.org/10.1016/j.laa.2025.10.024" target="_blank" rel="noopener">Brooks, Linz and Lu, LAA (2026)</a> treats a broader family of eigenvalue gaps. <a href="https://doi.org/10.1016/j.laa.2025.09.019" target="_blank" rel="noopener">Wang and Wang, LAA (2026)</a> determines exact extremizers under forbidden-path constraints, with comparable structural complexity. <a href="https://doi.org/10.1002/jgt.23280" target="_blank" rel="noopener">A Spectral Erdős–Faudree–Rousseau Theorem, JGT (2025)</a> provides a comparable sharp spectral stability application. The manuscript merits specialist publication, but its dependence on existing structural ideas and narrowly specified distance weaken the L3 case. Both recommended journals are marked saturated. These are explicit exceptions to the avoidance preference because the supplied ladder is truncated and its remaining unsaturated L1–L4 journals lack a realistic subject fit. The publishers are distinct, SIAM and Elsevier.</li><li><strong>Scope Integrity Check:</strong> The proved theorem matches the original problem exactly, including unrestricted diagonals, all dimensions divisible by three, the distance constraint, the exact local envelope and the sharp quadratic coefficient. The uniform finite-dimensional bounds and cubic expansion strengthen the requested result. No material overclaim was identified. Independent exact-integer verification reproduced both appendix certificate totals and zero-face tests, and separate polynomial checks confirmed the cubic expansion and branch comparison. Workspace restrictions prevented execution of the supplied Python scripts themselves.</li><li><strong>Caveat [MINOR]:</strong> The citation roles are consistent with the argument. External bibliographic records were unavailable for independent verification, so the 2026 citation metadata and the Hou–Lu theorem numbers remain for author sign-off. The manuscript supplies its own proof of the weighted spread bound.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/matrix-spread-sharp-stability-envelope/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_matrix_spread_sharp_stabilit,
+  author = {Fang, Yiheng},
+  title = {{Sharp stability for the spread of symmetric interval matrices}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/matrix-spread-sharp-stability-envelope.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/j.laa.2025.11.012" target="_blank" rel="noopener">10.1016/j.laa.2025.11.012</a></li><li><a href="https://doi.org/10.1090/cams/14" target="_blank" rel="noopener">10.1090/cams/14</a></li><li><a href="https://doi.org/10.1093/imanum/drag086" target="_blank" rel="noopener">10.1093/imanum/drag086</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

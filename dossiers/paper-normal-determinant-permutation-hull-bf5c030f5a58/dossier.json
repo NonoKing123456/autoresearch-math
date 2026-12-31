@@ -98,7 +98,14 @@
     "bundled_scripts": [
       "chord.py"
     ],
-    "runs": []
+    "runs": [
+      {
+        "script": "chord.py",
+        "exit_code": 0,
+        "stdout": "edge 1 residual terms 0\nedge 2 residual terms 0\nedge 3 residual terms 0\nedge 4 residual terms 0\nm (273, -4, 3)\nn (87, -10, 6)\nB4 (252, -8, 4)\ntriangle (0, 1) (175, -4, 3)\ntriangle (2, 1) (175, -4, 3)\ntriangle (0, -1) (175, -4, 3)\ntriangle (2, -1) (175, -4, 3)\ntriangle (1, 1) (102, -5, 5)\ntriangle (3, 1) (102, -5, 5)\ntriangle (1, -1) (102, -5, 5)\ntriangle (3, -1) (102, -5, 5)\nfour-cycle identity residual terms 0\nALL CHECKS PASSED",
+        "stderr": ""
+      }
+    ]
   },
   "latex_build": {
     "build_ok": true,
@@ -193,7 +200,14 @@
     }
   ],
   "reductions_ruled_out": 0,
-  "verify_verdict": "UNVERIFIED",
+  "verify_checks": [
+    {
+      "claim": "python3 verify/chord.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "edge 1 residual terms 0\nedge 2 residual terms 0\nedge 3 residual terms 0\nedge 4 residual terms 0\nm (273, -4, 3)\nn (87, -10, 6)\nB4 (252, -8, 4)\ntriangle (0, 1) (175, -4, 3)\ntriangle (2, 1) (175, -4, 3)\ntriangle (0, -1) (175, -4, 3)\ntriangle (2, -1) (175, -4, 3)\ntriangle (1, 1) (102, -5, 5)\ntriangle (3, 1) (102, -5, 5)\ntriangle (1, -1) (102, -5, 5)\ntriangle (3, -1) (102, -5, 5)\nfour-cycle identity residual terms 0\nALL CHECKS PASSED"
+    }
+  ],
+  "verify_verdict": "PASS",
   "revisions_triggered": [
     "`2026-12-29T12:37:08Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
     "`2026-12-29T12:47:01Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"

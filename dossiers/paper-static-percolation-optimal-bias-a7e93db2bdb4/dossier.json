@@ -106,7 +106,26 @@
       "geometry.py",
       "one_edge.py"
     ],
-    "runs": []
+    "runs": [
+      {
+        "script": "algebra.py",
+        "exit_code": 0,
+        "stdout": "B3-B4/C2a: resolvent, contraction, tangent remainder, moment and density identities exact\nC1/C3: diagonal and unordered pair derivatives, axis, diagonal and k-support formulas exact\nz=3/4 m=1+h h>=0 log sign=+1 degrees=3/4 positive constants, nonnegative coefficients\nz=3/4 m=1+h h>=0 reciprocal sign=-1 degrees=2/3 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 log sign=-1 degrees=3/4 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 reciprocal sign=+1 degrees=2/3 positive constants, nonnegative coefficients\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "geometry.py",
+        "exit_code": 0,
+        "stdout": "box=(3, 3) rising=False cases=53 minimum cut=2 all square-connected\nbox=(2, 2, 2) rising=False cases=63 minimum cut=3 all square-connected\nbox=(6, 3) rising=True cases=4202 minimum cut=3 all square-connected\nheight=(1, 1) strict records by length=[2, 4, 16, 48, 192] fresh and translated correctly\nheight=(3, -2) strict records by length=[2, 5, 18, 60, 222] fresh and translated correctly\nheight=(2, 0, -2) strict records by length=[2, 8, 40, 208, 1120] fresh and translated correctly\nheight=(1, 1, 1) strict records by length=[3, 9, 54, 243, 1458] fresh and translated correctly\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "one_edge.py",
+        "exit_code": 0,
+        "stdout": "exp(lambda*u)=(2, 1) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(3, Fraction(1, 2)) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2, 1) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(Fraction(1, 3), 2, 3) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nALL CHECKS PASSED",
+        "stderr": ""
+      }
+    ]
   },
   "latex_build": {
     "build_ok": true,
@@ -204,7 +223,24 @@
     }
   ],
   "reductions_ruled_out": 0,
-  "verify_verdict": "UNVERIFIED",
+  "verify_checks": [
+    {
+      "claim": "python3 verify/algebra.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "B3-B4/C2a: resolvent, contraction, tangent remainder, moment and density identities exact\nC1/C3: diagonal and unordered pair derivatives, axis, diagonal and k-support formulas exact\nz=3/4 m=1+h h>=0 log sign=+1 degrees=3/4 positive constants, nonnegative coefficients\nz=3/4 m=1+h h>=0 reciprocal sign=-1 degrees=2/3 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 log sign=-1 degrees=3/4 positive constants, nonnegative coefficients\nz=1/4 m=1+h h>=0 reciprocal sign=+1 degrees=2/3 positive constants, nonnegative coefficients\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/geometry.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "box=(3, 3) rising=False cases=53 minimum cut=2 all square-connected\nbox=(2, 2, 2) rising=False cases=63 minimum cut=3 all square-connected\nbox=(6, 3) rising=True cases=4202 minimum cut=3 all square-connected\nheight=(1, 1) strict records by length=[2, 4, 16, 48, 192] fresh and translated correctly\nheight=(3, -2) strict records by length=[2, 5, 18, 60, 222] fresh and translated correctly\nheight=(2, 0, -2) strict records by length=[2, 8, 40, 208, 1120] fresh and translated correctly\nheight=(1, 1, 1) strict records by length=[3, 9, 54, 243, 1458] fresh and translated correctly\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/one_edge.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "exp(lambda*u)=(2, 1) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(3, Fraction(1, 2)) n=0..5 words=5460 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(2, 2, 1) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nexp(lambda*u)=(Fraction(1, 3), 2, 3) n=0..4 words=9330 mass derivative=0 B4+B5 match all components\nALL CHECKS PASSED"
+    }
+  ],
+  "verify_verdict": "PASS",
   "revisions_triggered": [
     "`2026-12-29T12:34:56Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
     "`2026-12-29T12:44:47Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",

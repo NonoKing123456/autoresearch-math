@@ -1,0 +1,174 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:53:09Z",
+  "project_id": "pentagon-self-chebyshev-perimeter",
+  "title": "The Minimum Perimeter of a Pentagon with Prescribed Boundary Self-Chebyshev Radius",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a convex Euclidean pentagon P, define δ(P)=min_{x∈∂P} max_{y∈∂P} |x−y| and let L(P) denote its perimeter. Prove that L(P) ≥ 10 tan(π/10) δ(P), with equality exactly for regular pentagons. As a quantitative strengthening, prove that the infimum of L(P)/δ(P) over pentagons whose minimum width is strictly smaller than δ(P) exceeds 10 tan(π/10).",
+    "final_statement": "Every convex Euclidean pentagon satisfies L(P) ≥ 10 tan(π/10) δ(P), with equality exactly for regular pentagons. Moreover, w(P) < δ(P) implies L(P) > 13δ(P)/4, so the restricted infimum is at least 13/4 > 10 tan(π/10).",
+    "open_gap": "",
+    "scope_diff_summary": "Both original assertions are established in full. The explicit bound 13/4 strengthens the requested qualitative separation. The manuscript correctly distinguishes the strict pointwise inequality from the non-strict lower bound on the restricted infimum. It makes no claim that 13/4 is optimal. An independent implementation of the supplied pseudocode reproduced all 363,234 visits, both depth profiles, every test count and both root volumes. Workspace restrictions prevented direct inspection of the supplied Python files."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Discrete & Computational Geometry",
+    "backup_level": "L2",
+    "backup_venue": "Proceedings of the American Mathematical Society",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh literature searches found no prior proof of either assertion. [Nikitenko and Nikonorov](https://arxiv.org/pdf/2301.03218#page=39) solve the quadrilateral problem and explicitly conjecture regularity for odd n. [Audet, Hansen and Messine](https://doi.org/10.1007/s00454-008-9103-9) establish the width inequality, which leaves the essential w<δ case unresolved. The new contribution is substantial but specialized. Five recent benchmarks support calibration. (1) [Kobos and Varivoda, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolve two low-dimensional Banach–Mazur conjectures and obtain additional planar results, exceeding this manuscript in breadth. (2) [Lavollée and Swanepoel, DCG](https://doi.org/10.1007/s00454-023-00530-z) settle the matchstick graph conjecture for every n using a geometric inequality, a substantially broader achievement. (3) [Packing Disks into Disks with Optimal Worst-Case Density, DCG 2023](https://doi.org/10.1007/s00454-022-00422-8) provides a relevant precedent for computer-assisted geometric inequalities, with greater algorithmic reach. (4) [Wang and Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) establish two special cases of a planar isoperimetric conjecture, comparable in editorial scope. (5) [Pan, Yao and Zhang, PAMS 2026](https://doi.org/10.1090/proc/17686) establish sharp Reuleaux-polygon extremal results across a family of side counts, broader than the pentagonal theorem. Overall, solid L2 quality with a defensible L3 specialist submission. Springer and AMS are different publishers. Both recommendations are saturation exceptions because the only unsaturated L1–L4 journals on the supplied ladder are Journal of the ACM and Theory of Computing, neither a credible subject fit."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:26:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:33:15Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:39:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:58:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:32:39Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both claims, including the equality classification. The decisive implication is that every pentagon with L ≤ 13δ/4 has w = δ. Both diameter normalizations cover their subdivision boundaries, and the corner checker verified all 181,618 leaves of the main computation. All three scripts passed on rerun and reproduced the reported counts. I added an independent exact disk-intersection test to verify/audit_a_check.py. It passed 443 cases, including 381 with w < δ, repeated vertices, and a three-way farthest-vertex tie tested on both sides of the width transition. The strict pointwise bound gives the claimed infimum bound of at least 13/4, which strictly exceeds 10 tan(π/10)."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous. The supporting-line argument, difference-polygon inequality, equality characterization, normalization, and four certification tests are valid. An independent exact-integer implementation reproduced all reported Section 4 counts, split-depth distributions, maximum depths, and full box volumes. The strict quantitative bound follows correctly. Live literature searches found the known width inequality and the odd-polygon conjecture, but no previous proof of the pentagonal result or its quantitative strengthening. Lemma 4 supplies a substantive new contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Nikitenko and Nikonorov, Theorem 1 and §9. Theorem 1 solves the quadrilateral case. Section 9 reports regularity for odd-sided minimizers as a conjecture. https://arxiv.org/pdf/2301.03218#page=39",
+    "Audet, Hansen and Messine, Theorem 1. Its unit-perimeter width bound gives exactly Lemma 3 for five sides. https://doi.org/10.1007/s00454-008-9103-9",
+    "Hare and Mossinghoff, pp. 1–2. Their account of Reinhardt polygons confirms the width extremal result and uniqueness for a prime number of sides. https://arxiv.org/pdf/1203.4107#page=2",
+    "[Nikitenko and Nikonorov, The extreme polygons for the self Chebyshev radius of the boundary, §9](https://arxiv.org/pdf/2301.03218#page=39) establishes the quadrilateral result and records the odd-polygon conjecture.",
+    "[Audet, Hansen and Messine, Isoperimetric Polygons of Maximum Width, Theorem 1 (2009)](https://doi.org/10.1007/s00454-008-9103-9) establishes the width inequality used in Lemma 3.",
+    "[Hare and Mossinghoff, Sporadic Reinhardt Polygons, pp. 1–2](https://arxiv.org/pdf/1203.4107#page=2) discusses the classical width optimization and uniqueness for prime numbers of sides."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_corners.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "disk oracle cases=443 strict_width=381\nlattice pentagons=2556 redundant=1708 strict_width=2036 cutoff bracket=[1000611313546/1000000000000, 1000611313547/1000000000000]\ndirect cases=32 strict_width=7 below_cutoff=9\nd=1 splits=3900 leaves=[973, 0, 2928, 0] max_depth=23\nd=2 splits=143397 leaves=[22121, 0, 112335, 8942] max_depth=40",
+        "stderr": ""
+      },
+      {
+        "script": "check_corners.py",
+        "exit_code": 0,
+        "stdout": "corner audit passed 1 [5783, 1596, 5, 4183, 0] volume 1152921504606846976 depth 23\ncorner audit passed 2 [175833, 26034, 2, 137893, 11905] volume 1152921504606846976 depth 40",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "d = 1 counts = [5783, 1596, 5, 4183, 0] visited = 11567\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 112, 189, 299, 404, 537, 439, 563, 662, 891, 538, 631, 102, 102, 100, 63, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nd = 2 counts = [175833, 26034, 2, 137893, 11905] visited = 351667\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 114, 186, 324, 531, 876, 1215, 1843, 2539, 3240, 3924, 4468, 4173, 5720, 7154, 8448, 8858, 8465, 6293, 7981, 9111, 10452, 10467, 10550, 8155, 11360, 11967, 11459, 8141, 4522, 1384, 1370, 376, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 253192,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 2 and 3. Check the case where the perpendicular foot lies outside the side segment. Nearest-point projection gives R(q) ≥ δ there. The side half-planes of P−P then convert the five normal-width bounds into w ≥ δ.",
+    "Proposition 4. Trace equality through the perimeter bound to a regular difference decagon. Its ten distinct side normals force equal edge lengths in P. A mixed sign choice among the five alternate edge directions would give a zero sum of one or two nonopposite unit vectors, which is impossible.",
+    "Lemma 5, Test 3. Check that the same side parameter t works throughout a box and for all five vertices. The expansion combines the linear error terms before bounding them by J, and B₀ > 0 justifies passing from the squared inequality to WR(q) < F(p).",
+    "Lemma 5, Test 4 and exhaustion. Check that Dᵢ > 0 and the strict product inequalities force each required Dℓ > 0 before multiplying lower bounds. The two diameter placements cover all pentagons, and the closed children retain points on every splitting plane.",
+    "Theorem 1. Check that a side midpoint realizes δ = ρ + a for a regular pentagon. For the restricted class, the contrapositive of Lemmas 3 and 5 gives the strict pointwise bound L/δ > 13/4 and hence the stated infimum bound ≥ 13/4."
+  ],
+  "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claims, including the equality classification. The decisive implication is that every pentagon with L ≤ 13δ/4 has w = δ. Both diameter normalizations cover their subdivision boundaries, and the corner checker verified all 181,618 leaves of the main computation. All three scripts passed on rerun and reproduced the reported counts. I added an independent exact disk-intersection test to verify/audit_a_check.py. It passed 443 cases, including 381 with w < δ, repeated vertices, and a three-way farthest-vertex tie tested on both sides of the width transition. The strict pointwise bound gives the claimed infimum bound of at least 13/4, which strictly exceeds 10 tan(π/10)."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous. The supporting-line argument, difference-polygon inequality, equality characterization, normalization, and four certification tests are valid. An independent exact-integer implementation reproduced all reported Section 4 counts, split-depth distributions, maximum depths, and full box volumes. The strict quantitative bound follows correctly. Live literature searches found the known width inequality and the odd-polygon conjecture, but no previous proof of the pentagonal result or its quantitative strengthening. Lemma 4 supplies a substantive new contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Nikitenko and Nikonorov, The extreme polygons for the self Chebyshev radius of the boundary, §9](https://arxiv.org/pdf/2301.03218#page=39) establishes the quadrilateral result and records the odd-polygon conjecture.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Audet, Hansen and Messine, Isoperimetric Polygons of Maximum Width, Theorem 1 (2009)](https://doi.org/10.1007/s00454-008-9103-9) establishes the width inequality used in Lemma 3.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hare and Mossinghoff, Sporadic Reinhardt Polygons, pp. 1–2](https://arxiv.org/pdf/1203.4107#page=2) discusses the classical width optimization and uniqueness for prime numbers of sides.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "disk oracle cases=443 strict_width=381\nlattice pentagons=2556 redundant=1708 strict_width=2036 cutoff bracket=[1000611313546/1000000000000, 1000611313547/1000000000000]\ndirect cases=32 strict_width=7 below_cutoff=9\nd=1 splits=3900 leaves=[973, 0, 2928, 0] max_depth=23\nd=2 splits=143397 leaves=[22121, 0, 112335, 8942] max_depth=40"
+    },
+    {
+      "claim": "python3 verify/check_corners.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "corner audit passed 1 [5783, 1596, 5, 4183, 0] volume 1152921504606846976 depth 23\ncorner audit passed 2 [175833, 26034, 2, 137893, 11905] volume 1152921504606846976 depth 40"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d = 1 counts = [5783, 1596, 5, 4183, 0] visited = 11567\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 112, 189, 299, 404, 537, 439, 563, 662, 891, 538, 631, 102, 102, 100, 63, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nd = 2 counts = [175833, 26034, 2, 137893, 11905] visited = 351667\nsplits by depth = [1, 2, 4, 8, 16, 32, 64, 114, 186, 324, 531, 876, 1215, 1843, 2539, 3240, 3924, 4468, 4173, 5720, 7154, 8448, 8858, 8465, 6293, 7981, 9111, 10452, 10467, 10550, 8155, 11360, 11967, 11459, 8141, 4522, 1384, 1370, 376, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:26:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:33:15Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:39:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:58:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:32:39Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1 proves both requested claims, including the regular-pentagon equality case. I independently reimplemented the two subdivisions from the manuscript and reproduced every leaf count and maximum depth in Tables 1 and 2, as well as every reported split count by depth for Lemma 5. I verified the computations from the printed specifications without running the accompanying Python files. The abstract and introduction accurately describe the scope and the computer-assisted step. I found no mathematical, citation, or scholarly-tone issue requiring revision.",
+  "calibration_summary": "Fresh literature searches found no prior proof of either assertion. [Nikitenko and Nikonorov](https://arxiv.org/pdf/2301.03218#page=39) solve the quadrilateral problem and explicitly conjecture regularity for odd n. [Audet, Hansen and Messine](https://doi.org/10.1007/s00454-008-9103-9) establish the width inequality, which leaves the essential w<δ case unresolved. The new contribution is substantial but specialized. Five recent benchmarks support calibration. (1) [Kobos and Varivoda, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolve two low-dimensional Banach–Mazur conjectures and obtain additional planar results, exceeding this manuscript in breadth. (2) [Lavollée and Swanepoel, DCG](https://doi.org/10.1007/s00454-023-00530-z) settle the matchstick graph conjecture for every n using a geometric inequality, a substantially broader achievement. (3) [Packing Disks into Disks with Optimal Worst-Case Density, DCG 2023](https://doi.org/10.1007/s00454-022-00422-8) provides a relevant precedent for computer-assisted geometric inequalities, with greater algorithmic reach. (4) [Wang and Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) establish two special cases of a planar isoperimetric conjecture, comparable in editorial scope. (5) [Pan, Yao and Zhang, PAMS 2026](https://doi.org/10.1090/proc/17686) establish sharp Reuleaux-polygon extremal results across a family of side counts, broader than the pentagonal theorem. Overall, solid L2 quality with a defensible L3 specialist submission. Springer and AMS are different publishers. Both recommendations are saturation exceptions because the only unsaturated L1–L4 journals on the supplied ladder are Journal of the ACM and Theory of Computing, neither a credible subject fit.",
+  "scope_audit": "Both original assertions are established in full. The explicit bound 13/4 strengthens the requested qualitative separation. The manuscript correctly distinguishes the strict pointwise inequality from the non-strict lower bound on the restricted infimum. It makes no claim that 13/4 is optimal. An independent implementation of the supplied pseudocode reproduced all 363,234 visits, both depth profiles, every test count and both root volumes. Workspace restrictions prevented direct inspection of the supplied Python files.",
+  "id": "pentagon-self-chebyshev-perimeter",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_corners.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/pentagon-self-chebyshev-perimeter/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

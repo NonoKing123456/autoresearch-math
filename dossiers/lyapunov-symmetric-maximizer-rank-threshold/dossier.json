@@ -1,0 +1,342 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T08:35:17Z",
+  "project_id": "lyapunov-symmetric-maximizer-rank-threshold",
+  "title": "Rank thresholds for symmetric maximizers of Lyapunov operators",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "For real n×n matrices A, define L_A(X)=AX+XAᵀ and let s(A) and k(A) denote its Frobenius-induced operator norms restricted to symmetric and skew-symmetric matrices, respectively. Determine whether k(A)≤s(A) whenever rank(A)≤4. Equivalently, determine whether the minimum rank of a counterexample is four or five. A negative answer should include an exact algebraic certificate of strict inequality.",
+    "final_statement": "For every real A and skew X of rank at most four, there exists symmetric S with SSᵀ=XXᵀ and ‖L_{A+tI}(S)‖_F≥‖L_{A+tI}(X)‖_F for every real t. The minimum rank of a violating skew input is exactly six. The generalized comparison also holds for every B when A is a scaled partial isometry of rank at most four, with sharp failure at rank five.",
+    "open_gap": "The ordinary comparison for arbitrary coefficient matrices A of rank four remains unresolved. The input-rank theorem and generalized rank-five certificate do not determine the minimum counterexample rank of A.",
+    "scope_diff_summary": "The original rank-four coefficient problem remains unresolved. The paper instead establishes a sharp rank-six threshold for violating skew inputs, a sharp rank-five threshold for scaled partial isometries in the generalized problem, and substantial sufficient conditions for the ordinary comparison. The proof explicitly distinguishes these results and correctly identifies the remaining gap. This is publishable partial progress."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Linear Algebra and its Applications",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no exact prior statement of the combined results. [Chen and Tian (2015)](https://doi.org/10.1137/140974031) established the ordinary comparison through order five. Their full proof was inaccessible, so the originality of the two-plane argument requires confirmation. [Chen and Tian (2016)](https://files.ele-math.com/articles/oam-10-35.pdf) treated the generalized problem through order three. [Kressner and Vandereycken (2026)](https://arxiv.org/abs/2608.20875) supplied the ordinary counterexample, and [Jin (2026)](https://aixiv.online/pdf/2611.02471) established the dimension threshold. The strongest independent contribution here is the generalized partial-isometry threshold. Five recent journal benchmarks support L2 calibration. [Fang and Cheng (2025)](https://doi.org/10.1016/j.laa.2025.03.015) proved rank-one cases of weighted commutator conjectures, a close precedent for partial resolution. [Nobori (2025)](https://doi.org/10.1016/j.laa.2025.07.005) generalized a Frobenius commutator inequality to three rectangular matrices. [Teng Zhang (2025)](https://doi.org/10.1016/j.laa.2025.07.017) supplied a shorter proof of an established sharp inequality. The present paper offers comparable or greater structural content but needs tighter organization. [Zhang and Jing (2025)](https://doi.org/10.13001/ela.2025.9201) developed block positivity and singular-value inequalities, while [Feng Zhang (2024)](https://doi.org/10.13001/ela.2024.8823) extended concave-function norm inequalities. The sharp thresholds compare favorably with both L1 papers. All suitable matrix-analysis journals on the supplied ladder are marked saturated, so both recommendations are explicit saturation exceptions with different publishers. The unresolved coefficient threshold and potential overlap with Chen and Tian make L3 premature."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:36:05Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:39:10Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:39:20Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:52:25Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:56:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:57:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:31:49Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T07:36:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:45:09Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T07:54:24Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T08:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T08:14:40Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed partial theorem is sound. In Theorem 3, diagonalizing the block between the two active planes cancels the mixed trace terms. The remaining gain is a sum of squares independent of t, so the same symmetric S works for every shift. The ordinary certificate has rank(A)=5, rank(X)=6 and exact margin 208, proving that six is the minimum violating input rank. For Theorem 2, the common involution preserves the bilinear objective for every B, and the rank-five projection example has exact margin 46 at the squared-norm separator 153/4. The original question for arbitrary rank-four A remains open. I added 1,890 exact coefficient checks of the all-shift identity and four exact tests covering every B for the selected frame pairs in verify/audit_a_check.py. All ten verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed partial theorem is mathematically sound and contains a genuinely nontrivial contribution. I independently verified both exact certificates, including all determinant blocks, all 28 pivot floors, the matrix ranks, and the strict margins of 46 and 208. The simultaneous Gram-preserving comparison and the generalized partial-isometry threshold follow from the supplied arguments. I found no fatal gap in the auxiliary results. The original unrestricted coefficient-rank-four problem remains unresolved, as the manuscript correctly acknowledges."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Kressner and Vandereycken, Theorem 2 and matrix (4), supply the ordinary rank-five example and separator 1196. The note credits both. https://arxiv.org/abs/2608.20875",
+    "Chen and Tian (2015) establish the ordinary comparison through order five. I verified the stated scope from the publisher-deposited abstract. https://doi.org/10.1137/140974031",
+    "Chen and Tian (2016), Theorems 2.3 and 2.5 and Example 2.7, support the generalized background. Their order-four example uses the discrete form and transfers to the continuous form by the paper’s change of factors. https://files.ele-math.com/articles/oam-10-35.pdf",
+    "Kalantarova and Tunçel, Theorem 4, requires both factors to be symmetric or both skew-symmetric, with one of rank at most two. https://arxiv.org/abs/1805.09737v3",
+    "Jin, Theorem 1 and §4 equation (2), states the order-six comparison and zero-padding formulas. The note correctly makes its reduction of the open range conditional on that preprint. https://aixiv.online/pdf/2611.02471",
+    "Feng, Lam, Yang and Li (2015). I verified the bibliographic record and corroborated the three stated matrix classes from Kressner and Vandereycken’s account. https://doi.org/10.1016/j.laa.2014.09.019",
+    "[Chen and Tian (2015)](https://doi.org/10.1137/140974031) establish the ordinary comparison through order five. Their accessible preview includes the pointwise symmetric-replacement criterion. The full proof was unavailable for comparison, leaving some uncertainty about methodological overlap with Theorem 3.",
+    "[Chen and Tian (2016), Theorems 2.3 and 2.5](https://files.ele-math.com/articles/oam-10-35.pdf) establish related generalized comparisons and use an analogous rank-two skew-input construction. Their stated results do not establish the arbitrary-order rank-four partial-isometry threshold.",
+    "[Kalantarova and Tunçel, Theorem 4](https://arxiv.org/pdf/1805.09737v3) establish related interlacing results under different rank and transpose-symmetry hypotheses.",
+    "[Kressner and Vandereycken, Theorem 2](https://arxiv.org/pdf/2608.20875) already supply the ordinary rank-five coefficient example and a rank-six violating skew witness. I independently verified that their witness has leading six-dimensional Pfaffian −217058. The new input-rank contribution is the universal lower bound.",
+    "[Jin, Theorem 1](https://aixiv.online/pdf/2611.02471) reports the ordinary comparison through order six. This dimension-based result does not imply the claimed arbitrary-dimensional input-rank comparison."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_generalized.py",
+      "check_input_rank.py",
+      "check_overlap.py",
+      "check_reduction.py",
+      "check_two_values.py",
+      "curvature.py",
+      "find_example.py",
+      "search.py",
+      "smooth.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "All 1890 polarized coefficient checks for the all-shift identity passed.\nBoth bilinear objectives agree for all B in four exact dense-frame tests.\n36 exact full-space versus exchanged-form inertia checks passed, including 4 singular and 11 negative-index cases.\nBoth full characteristic-polynomial separators, all symmetric block minors, ranks, and the skew witness passed.\nThe phase zeta_j * conjugate(zeta_k) agrees in all 64 products. Reversing it fails in 32 invertible blocks.\nEight exact two-image tests passed, including repeated, imaginary and canceled roots.\nDirect numerical restricted norms passed at zero rank, repeated singular values, and zero, interior and unit overlaps.",
+        "stderr": ""
+      },
+      {
+        "script": "check_generalized.py",
+        "exit_code": 0,
+        "stdout": "1 [89, 12282, 2972244, 152402888, 20593226192, 3500848452640, 250238332784160, 40538609911033920, 2523011715690883200, 69660225108973497600, 13252820175937537344000, 2027681486918443213632000, 299646264177947719347840000, 34816260653622691339993344000, 1932000937299840492205779456000, 2738701173084245058713651712000, 46263123675647875189327647744000, 6908533239248145295443452027289600, 80503311696067136247490142521344000, 9374373872560853112678322713838387200, 1434279202501810526239783375217273241600]\n-1 [202, 48884, 6730504, 928809552, 217341435168, 66506479161408, 6236219112110208, 1177975420001752320, 159282763313280422400, 28352331869763915187200, 4220484241739293586073600, 668579885717949924442214400, -3033981268165850587381555200, -604456218348526874086514933760, -159669434908372406585622483271680]\n[11, 15, 26, 46, 55] [89, 12026, 2287940, 341661096, 3981286440]\n[12, 14, 25, 36, 45] [138, 7076, 195368, 10841232, 183133984]\n[13, 22, 24, 35, 44] [242, 17298, 1076580, 125089128, 177319656]\n[16, 56] [170, 19796]\n[23, 34] [162, 23940]\n[33] [153]\n[66] [153]",
+        "stderr": ""
+      },
+      {
+        "script": "check_input_rank.py",
+        "exit_code": 0,
+        "stdout": "Ordinary certificate passed. Rank(A) = 5, rank(X) = 6, margin 208.\nIdentity (8) passed on 162 plane and shift tests.\nBlock rank formula and (10) passed on 36 exact tests.",
+        "stderr": ""
+      },
+      {
+        "script": "check_overlap.py",
+        "exit_code": 0,
+        "stdout": "Both families passed for all 54 block permutations.\nAll 1296 ordered pairs of surjective support assignments passed.\nDense Gram, Cauchy inverse and polynomial identities passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_reduction.py",
+        "exit_code": 0,
+        "stdout": "Exact rational column minima and completions passed for both signs.\nAll Schur, Cauchy, and restricted norm checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_two_values.py",
+        "exit_code": 0,
+        "stdout": "Exact inverse pencil and kernel checks passed, including 1 vs i, repeats and b=0.\nComplex two-by-two group replacements passed for all three cross-block ranks.\nBoth conditions, congruences, strict cases and effective orders 7 and 8 passed.\nTheorem 1f passed with distinct singular values, both signs and complex congruences.",
+        "stderr": ""
+      },
+      {
+        "script": "curvature.py",
+        "exit_code": 0,
+        "stdout": "31 1 [-1.18616696e-12 -5.59297744e-13 -1.53167027e-13 -4.80067933e-14\n  4.41116021e-15  1.55471263e-13  5.47365094e-13  1.91662640e-12\n  3.15729469e-05  1.36278863e-03  5.08219119e-03  1.60551433e-01\n  7.04735979e-01  4.90908040e+00  1.00355420e+01  3.13840021e+04]\n33 2 [-1.96668557e-14 -8.27252622e-15 -2.86874545e-15  1.28858763e-15\n  2.07003888e-15  3.09196280e-15  7.52844389e-15  3.30979153e-14\n  2.04736409e-03  1.68295523e-02  2.69480309e-01  7.88551940e-01\n  5.05575151e+00  7.44412896e+00  9.94729724e+01  3.85784886e+02]\n57 3 [-6.52657357e-14 -2.36708077e-14 -7.08791133e-15  2.28684335e-15\n  7.54302385e-15  1.07905204e-14  2.27497811e-14  2.32382804e-13\n  5.16895470e-04  4.91338904e-03  1.42130883e-02  7.59174470e-02\n  1.54096547e+00  6.15497128e+00  6.94913694e+01  1.56845434e+03]\n152 4 [-9.44846687e-14 -6.09286118e-14 -3.08155061e-14 -1.21147714e-14\n  3.93098476e-15  1.46886817e-14  5.62666434e-14  2.03852285e-13\n  3.41712977e-05  6.40465202e-04  5.74884027e-03  9.32497353e-03\n  4.24033004e-01  7.98358767e+00  2.76866459e+02  3.80445808e+03]\n249 7",
+        "stderr": ""
+      },
+      {
+        "script": "find_example.py",
+        "exit_code": 0,
+        "stdout": "7 -1.1071926677264088e-05\nbest 0 -0.0597084210813017\n3.100000000000002 27.709098010482776 27.733827147573066 [[ 0  0  0  0  0  0  0]\n [ 2  0  0  0  0  0  0]\n [ 0  3  0  1  0  0  0]\n [ 0  0  0  0  2  0  0]\n [ 0  0  0  0  0  2 -2]\n [ 0  0  0  3  0  0  0]\n [ 2  0  0  0 -2  0  0]]\n6 0.001217362799408872\nbest 1 -0.00011479988180562728\n21.000000000000018 1051.9215418343615 1052.2410378113598 [[  0   0   0   0   0  16]\n [ 12   0   0   0 -12   0]\n [  0  18   0   1   0   0]\n [ 10   0   0   0  11   0]\n [  0   0   0   0   0  16]\n [  0   0   0  21   0   0]]",
+        "stderr": ""
+      },
+      {
+        "script": "search.py",
+        "exit_code": 0,
+        "stdout": "Both squared-norm gradients checked in orders seven and eight.\nrelative gaps 1.2178009343166707e-06 1.403207439132359e-09 0.19734926780409623 singular values [0.66811618 0.61470267 0.36550017 0.18298229] skew [0.67324678 0.21614501 0.00411042 0.00179051]\nrelative gaps 7.855926545274894e-05 1.2970654472699295e-07 0.4078752807086464 singular values [0.61723615 0.5881069  0.30801907 0.22630777] skew [6.99818759e-01 1.01109061e-01 5.53730436e-03 7.48047892e-06]\nrelative gaps 2.849407735205922e-06 7.323725599306385e-07 0.6847952930441021 singular values [0.52597461 0.52331533 0.14095617 0.09871732] skew [7.06766255e-01 2.19421605e-02 4.55920643e-05 2.01432039e-06]",
+        "stderr": ""
+      },
+      {
+        "script": "smooth.py",
+        "exit_code": 0,
+        "stdout": "0 -4.4408920444946386e-16 [0.63702735 0.52598933 0.52330983 0.20899328]\n1 -5.551114255310691e-16 [0.62155383 0.52507634 0.49572534 0.30368085]",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 343377,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "Theorem 1. After diagonalizing the block A₁₂, check that M₁₂ anticommutes with diag(1,−1). This cancels both mixed traces and leaves the same symmetric replacement valid for every shift.",
+    "Lemma 5 and Theorem 2. Trace how the common involution makes both column compressions symmetric. Lemma 4 then gives completions of no greater norm, while D = dI preserves the bilinear objective for every B.",
+    "Proposition 6. Check the constrained column minimum and the zero-compression case. Uniqueness of the zero minimizer there is what preserves the strict positive-definiteness test used in later theorems.",
+    "Theorem 16. In the case a < b, verify the positive index r², the r-dimensional totally isotropic lift, and the dimension r²−r of ker F. Equality in the dimension bound justifies the projection that preserves the exceptional image without increasing cost."
+  ],
+  "minor_referee_comments": [
+    "Add one sentence to the introduction stating that the ordinary comparison for an arbitrary rank-four coefficient remains open. The discussion states this clearly, but readers encounter two different rank-four results before reaching it.",
+    "Before sign-off, verify the Kressner–Vandereycken attribution against Theorem 2 and matrix (4) of the cited preprint, and the order-six assertion against Theorem 1 of Jin. I could verify the sharpness calculation from the manuscript but could not independently authenticate those source records. The discussion appropriately makes its use of Jin conditional.",
+    "Inspect the single severe overfull box reported by the host build and reflow it if it crosses the margin. Its location was unavailable in the supplied build summary."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed partial theorem is sound. In Theorem 3, diagonalizing the block between the two active planes cancels the mixed trace terms. The remaining gain is a sum of squares independent of t, so the same symmetric S works for every shift. The ordinary certificate has rank(A)=5, rank(X)=6 and exact margin 208, proving that six is the minimum violating input rank. For Theorem 2, the common involution preserves the bilinear objective for every B, and the rank-five projection example has exact margin 46 at the squared-norm separator 153/4. The original question for arbitrary rank-four A remains open. I added 1,890 exact coefficient checks of the all-shift identity and four exact tests covering every B for the selected frame pairs in verify/audit_a_check.py. All ten verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed partial theorem is mathematically sound and contains a genuinely nontrivial contribution. I independently verified both exact certificates, including all determinant blocks, all 28 pivot floors, the matrix ranks, and the strict margins of 46 and 208. The simultaneous Gram-preserving comparison and the generalized partial-isometry threshold follow from the supplied arguments. I found no fatal gap in the auxiliary results. The original unrestricted coefficient-rank-four problem remains unresolved, as the manuscript correctly acknowledges."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kressner and Vandereycken, Theorem 2 and matrix (4), supply the ordinary rank-five example and separator 1196. The note credits both. https://arxiv.org/abs/2608.20875",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen and Tian (2015)](https://doi.org/10.1137/140974031) establish the ordinary comparison through order five. Their accessible preview includes the pointwise symmetric-replacement criterion. The full proof was unavailable for comparison, leaving some uncertainty about methodological overlap with Theorem 3.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen and Tian (2016), Theorems 2.3 and 2.5](https://files.ele-math.com/articles/oam-10-35.pdf) establish related generalized comparisons and use an analogous rank-two skew-input construction. Their stated results do not establish the arbitrary-order rank-four partial-isometry threshold.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kalantarova and Tunçel, Theorem 4, requires both factors to be symmetric or both skew-symmetric, with one of rank at most two. https://arxiv.org/abs/1805.09737v3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Jin, Theorem 1](https://aixiv.online/pdf/2611.02471) reports the ordinary comparison through order six. This dimension-based result does not imply the claimed arbitrary-dimensional input-rank comparison.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Feng, Lam, Yang and Li (2015). I verified the bibliographic record and corroborated the three stated matrix classes from Kressner and Vandereycken’s account. https://doi.org/10.1016/j.laa.2014.09.019",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kalantarova and Tunçel, Theorem 4](https://arxiv.org/pdf/1805.09737v3) establish related interlacing results under different rank and transpose-symmetry hypotheses.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kressner and Vandereycken, Theorem 2](https://arxiv.org/pdf/2608.20875) already supply the ordinary rank-five coefficient example and a rank-six violating skew witness. I independently verified that their witness has leading six-dimensional Pfaffian −217058. The new input-rank contribution is the universal lower bound.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All 1890 polarized coefficient checks for the all-shift identity passed.\nBoth bilinear objectives agree for all B in four exact dense-frame tests.\n36 exact full-space versus exchanged-form inertia checks passed, including 4 singular and 11 negative-index cases.\nBoth full characteristic-polynomial separators, all symmetric block minors, ranks, and the skew witness passed.\nThe phase zeta_j * conjugate(zeta_k) agrees in all 64 products. Reversing it fails in 32 invertible blocks.\nEight exact two-image tests passed, including repeated, imaginary and canceled roots.\nDirect numerical restricted norms passed at zero rank, repeated singular values, and zero, interior and unit overlaps."
+    },
+    {
+      "claim": "python3 verify/check_generalized.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "1 [89, 12282, 2972244, 152402888, 20593226192, 3500848452640, 250238332784160, 40538609911033920, 2523011715690883200, 69660225108973497600, 13252820175937537344000, 2027681486918443213632000, 299646264177947719347840000, 34816260653622691339993344000, 1932000937299840492205779456000, 2738701173084245058713651712000, 46263123675647875189327647744000, 6908533239248145295443452027289600, 80503311696067136247490142521344000, 9374373872560853112678322713838387200, 1434279202501810526239783375217273241600]\n-1 [202, 48884, 6730504, 928809552, 217341435168, 66506479161408, 6236219112110208, 1177975420001752320, 159282763313280422400, 28352331869763915187200, 4220484241739293586073600, 668579885717949924442214400, -3033981268165850587381555200, -604456218348526874086514933760, -159669434908372406585622483271680]\n[11, 15, 26, 46, 55] [89, 12026, 2287940, 341661096, 3981286440]\n[12, 14, 25, 36, 45] [138, 7076, 195368, 10841232, 183133984]\n[13, 22, 24, 35, 44] [242, 17298, 1076580, 125089128, 177319656]\n[16, 56] [170, 19796]\n[23, 34] [162, 23940]\n[33] [153]\n[66] [153]"
+    },
+    {
+      "claim": "python3 verify/check_input_rank.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Ordinary certificate passed. Rank(A) = 5, rank(X) = 6, margin 208.\nIdentity (8) passed on 162 plane and shift tests.\nBlock rank formula and (10) passed on 36 exact tests."
+    },
+    {
+      "claim": "python3 verify/check_overlap.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Both families passed for all 54 block permutations.\nAll 1296 ordered pairs of surjective support assignments passed.\nDense Gram, Cauchy inverse and polynomial identities passed."
+    },
+    {
+      "claim": "python3 verify/check_reduction.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact rational column minima and completions passed for both signs.\nAll Schur, Cauchy, and restricted norm checks passed."
+    },
+    {
+      "claim": "python3 verify/check_two_values.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact inverse pencil and kernel checks passed, including 1 vs i, repeats and b=0.\nComplex two-by-two group replacements passed for all three cross-block ranks.\nBoth conditions, congruences, strict cases and effective orders 7 and 8 passed.\nTheorem 1f passed with distinct singular values, both signs and complex congruences."
+    },
+    {
+      "claim": "python3 verify/curvature.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "31 1 [-1.18616696e-12 -5.59297744e-13 -1.53167027e-13 -4.80067933e-14\n  4.41116021e-15  1.55471263e-13  5.47365094e-13  1.91662640e-12\n  3.15729469e-05  1.36278863e-03  5.08219119e-03  1.60551433e-01\n  7.04735979e-01  4.90908040e+00  1.00355420e+01  3.13840021e+04]\n33 2 [-1.96668557e-14 -8.27252622e-15 -2.86874545e-15  1.28858763e-15\n  2.07003888e-15  3.09196280e-15  7.52844389e-15  3.30979153e-14\n  2.04736409e-03  1.68295523e-02  2.69480309e-01  7.88551940e-01\n  5.05575151e+00  7.44412896e+00  9.94729724e+01  3.85784886e+02]\n57 3 [-6.52657357e-14 -2.36708077e-14 -7.08791133e-15  2.28684335e-15\n  7.54302385e-15  1.07905204e-14  2.27497811e-14  2.32382804e-13\n  5.16895470e-04  4.91338904e-03  1.42130883e-02  7.59174470e-02\n  1.54096547e+00  6.15497128e+00  6.94913694e+01  1.56845434e+03]\n152 4 [-9.44846687e-14 -6.09286118e-14 -3.08155061e-14 -1.21147714e-14\n  3.93098476e-15  1.46886817e-14  5.62666434e-14  2.03852285e-13\n  3.41712977e-05  6.40465202e-04  5.74884027e-03  9.32497353e-03\n  4.24033004e-01  7.98358767e+00  2.76866459e+02  3.80445808e+03]\n249 7"
+    },
+    {
+      "claim": "python3 verify/find_example.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "7 -1.1071926677264088e-05\nbest 0 -0.0597084210813017\n3.100000000000002 27.709098010482776 27.733827147573066 [[ 0  0  0  0  0  0  0]\n [ 2  0  0  0  0  0  0]\n [ 0  3  0  1  0  0  0]\n [ 0  0  0  0  2  0  0]\n [ 0  0  0  0  0  2 -2]\n [ 0  0  0  3  0  0  0]\n [ 2  0  0  0 -2  0  0]]\n6 0.001217362799408872\nbest 1 -0.00011479988180562728\n21.000000000000018 1051.9215418343615 1052.2410378113598 [[  0   0   0   0   0  16]\n [ 12   0   0   0 -12   0]\n [  0  18   0   1   0   0]\n [ 10   0   0   0  11   0]\n [  0   0   0   0   0  16]\n [  0   0   0  21   0   0]]"
+    },
+    {
+      "claim": "python3 verify/search.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Both squared-norm gradients checked in orders seven and eight.\nrelative gaps 1.2178009343166707e-06 1.403207439132359e-09 0.19734926780409623 singular values [0.66811618 0.61470267 0.36550017 0.18298229] skew [0.67324678 0.21614501 0.00411042 0.00179051]\nrelative gaps 7.855926545274894e-05 1.2970654472699295e-07 0.4078752807086464 singular values [0.61723615 0.5881069  0.30801907 0.22630777] skew [6.99818759e-01 1.01109061e-01 5.53730436e-03 7.48047892e-06]\nrelative gaps 2.849407735205922e-06 7.323725599306385e-07 0.6847952930441021 singular values [0.52597461 0.52331533 0.14095617 0.09871732] skew [7.06766255e-01 2.19421605e-02 4.55920643e-05 2.01432039e-06]"
+    },
+    {
+      "claim": "python3 verify/smooth.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "0 -4.4408920444946386e-16 [0.63702735 0.52598933 0.52330983 0.20899328]\n1 -5.551114255310691e-16 [0.62155383 0.52507634 0.49572534 0.30368085]"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:36:05Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:39:10Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:39:20Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:52:25Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:56:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:57:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:31:49Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-31T07:36:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:45:09Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-31T07:54:24Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-31T08:04:50Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-31T08:14:40Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proofs support both sharp thresholds. Six is the minimum rank of a violating skew input for the ordinary operator, and five is the first rank at which a scaled partial-isometry factor can fail for the generalized operator. I independently reproduced both witnesses’ squared norms, all 28 pivot floors in Theorem 1, and every block determinant and off-block zero in Theorem 2. The manuscript correctly leaves the ordinary rank-four coefficient question open. I found no mathematical blocker or internal audit language in the abstract or introduction.",
+  "calibration_summary": "Fresh searches found no exact prior statement of the combined results. [Chen and Tian (2015)](https://doi.org/10.1137/140974031) established the ordinary comparison through order five. Their full proof was inaccessible, so the originality of the two-plane argument requires confirmation. [Chen and Tian (2016)](https://files.ele-math.com/articles/oam-10-35.pdf) treated the generalized problem through order three. [Kressner and Vandereycken (2026)](https://arxiv.org/abs/2608.20875) supplied the ordinary counterexample, and [Jin (2026)](https://aixiv.online/pdf/2611.02471) established the dimension threshold. The strongest independent contribution here is the generalized partial-isometry threshold. Five recent journal benchmarks support L2 calibration. [Fang and Cheng (2025)](https://doi.org/10.1016/j.laa.2025.03.015) proved rank-one cases of weighted commutator conjectures, a close precedent for partial resolution. [Nobori (2025)](https://doi.org/10.1016/j.laa.2025.07.005) generalized a Frobenius commutator inequality to three rectangular matrices. [Teng Zhang (2025)](https://doi.org/10.1016/j.laa.2025.07.017) supplied a shorter proof of an established sharp inequality. The present paper offers comparable or greater structural content but needs tighter organization. [Zhang and Jing (2025)](https://doi.org/10.13001/ela.2025.9201) developed block positivity and singular-value inequalities, while [Feng Zhang (2024)](https://doi.org/10.13001/ela.2024.8823) extended concave-function norm inequalities. The sharp thresholds compare favorably with both L1 papers. All suitable matrix-analysis journals on the supplied ladder are marked saturated, so both recommendations are explicit saturation exceptions with different publishers. The unresolved coefficient threshold and potential overlap with Chen and Tian make L3 premature.",
+  "scope_audit": "The original rank-four coefficient problem remains unresolved. The paper instead establishes a sharp rank-six threshold for violating skew inputs, a sharp rank-five threshold for scaled partial isometries in the generalized problem, and substantial sufficient conditions for the ordinary comparison. The proof explicitly distinguishes these results and correctly identifies the remaining gap. This is publishable partial progress.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Add one sentence to the introduction stating that the ordinary comparison for an arbitrary rank-four coefficient remains open. The discussion states this clearly, but readers encounter two different rank-four results before reaching it."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Before sign-off, verify the Kressner–Vandereycken attribution against Theorem 2 and matrix (4) of the cited preprint, and the order-six assertion against Theorem 1 of Jin. I could verify the sharpness calculation from the manuscript but could not independently authenticate those source records. The discussion appropriately makes its use of Jin conditional."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Inspect the single severe overfull box reported by the host build and reflow it if it crosses the margin. Its location was unavailable in the supplied build summary."
+    }
+  ],
+  "id": "lyapunov-symmetric-maximizer-rank-threshold",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_generalized.py",
+    "check_input_rank.py",
+    "check_overlap.py",
+    "check_reduction.py",
+    "check_two_values.py",
+    "curvature.py",
+    "find_example.py",
+    "search.py",
+    "smooth.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/lyapunov-symmetric-maximizer-rank-threshold/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

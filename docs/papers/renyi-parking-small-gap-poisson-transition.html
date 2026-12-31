@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Poisson approximation transition for small gaps in stationary Rényi parking — AutoResearch</title>
+  <meta name="description" content="In stationary Rényi parking on the line, we consider the left endpoints in $[0,L]$ of gaps of length at most $\varepsilon$ at saturation. We express the total variation distance from a Poisson process of the same intensity $q(\varepsilon)$ in terms of the overlap of two Poisson c">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/renyi-parking-small-gap-poisson-transition.html">
+  <meta name="citation_title" content="The Poisson approximation transition for small gaps in stationary Rényi parking">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/renyi-parking-small-gap-poisson-transition.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The Poisson approximation transition for small gaps in stationary Rényi parking">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Poisson approximation transition for small gaps in stationary Rényi parking",
+  "name": "The Poisson approximation transition for small gaps in stationary Rényi parking",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/renyi-parking-small-gap-poisson-transition.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/renyi-parking-small-gap-poisson-transition.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Probability & Statistics",
+  "abstract": "In stationary Rényi parking on the line, we consider the left endpoints in $[0,L]$ of gaps of length at most $\\varepsilon$ at saturation. We express the total variation distance from a Poisson process of the same intensity $q(\\varepsilon)$ in terms of the overlap of two Poisson count measures, with uniform error $O(\\varepsilon+Lq(\\varepsilon)^2)$ for $L\\ge 2$. If $\\varepsilon\\downarrow0$ and $L\\varepsilon\\to\\tau\\in[0,\\infty]$, the distance converges to $1-\\exp\\{-2e^{-2\\gamma}(\\log 2)\\tau\\}$, where $\\gamma$ is Euler's constant. The transition arises from cars that create two small gaps at once. We group gaps by the car that created them and prove a Poisson approximation for the resulting marked insertions. The main estimate controls the second factorial moment of distinct such insertions between two cars that separate the parking process. We also obtain a Poisson limit in total variation for the locations of cars creating two small gaps and the lengths of both gaps.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00220-007-0218-2",
+    "https://doi.org/10.1103/PhysRevE.53.450",
+    "https://doi.org/10.1103/PhysRevE.81.021123",
+    "https://doi.org/10.1137/0147025",
+    "https://doi.org/10.2307/3212931",
+    "https://doi.org/10.3150/10-BEJ290"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 228 Preprints" data-zh="全部 228 篇论文">All 228 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 228 Preprints" data-zh="← 返回 228 篇预印本目录">← Back to 228 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Probability &amp; Statistics">Probability &amp; Statistics</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The Poisson approximation transition for small gaps in stationary Rényi parking</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-small-gap-poisson-transition/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">In stationary Rényi parking on the line, we consider the left endpoints in $[0,L]$ of gaps of length at most $\varepsilon$ at saturation. We express the total variation distance from a Poisson process of the same intensity $q(\varepsilon)$ in terms of the overlap of two Poisson count measures, with uniform error $O(\varepsilon+Lq(\varepsilon)^2)$ for $L\ge 2$. If $\varepsilon\downarrow0$ and $L\varepsilon\to\tau\in[0,\infty]$, the distance converges to $1-\exp\{-2e^{-2\gamma}(\log 2)\tau\}$, where $\gamma$ is Euler&#x27;s constant. The transition arises from cars that create two small gaps at once. We group gaps by the car that created them and prove a Poisson approximation for the resulting marked insertions. The main estimate controls the second factorial moment of distinct such insertions between two cars that separate the parking process. We also obtain a Poisson limit in total variation for the locations of cars creating two small gaps and the lengths of both gaps.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Theoretical Probability</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 7 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 7 篇文献">2 cold audits · 2 scripts · 7 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 9" data-zh="先例与归约核查：9 项">Prior Work Checked: 9</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The uniform error bound and all claimed limits hold. In Lemma 3, two distinct records can share an early car, but integrating first over that car leaves two independent distance coordinates and preserves the O(q²) bound. The boundary coupling costs O(ε) uniformly in L. The proof handles Lε → ∞ by restricting to shorter windows, so it remains valid even when Lq² diverges. The rescaled-double corollary also holds. The new verify/audit_a_check.py passed 68 exact lattice cases covering 12,682 terminal parking histories and 40 continuous moment checks across 320,000 simulated gaps. verify/check_main.py also passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed uniform approximation, all three limiting regimes, and the rescaled-double corollary. The separator construction, conditional factorial-moment estimates, marked-process locality, Poisson approximation, boundary coupling, and overlap calculation withstand independent scrutiny. The key nontrivial contribution is the O((M+1)q²) marked-record approximation, particularly the control of distinct records sharing neighboring cars. Live literature searches identified classical intensity formulas and related extreme-gap results, but no prior proof or routine derivation of the claimed total variation transition.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (9)" data-zh="已核查先例与经典归约（9 项）">Prior Work &amp; Classical Reductions Checked (9)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.2307/3212931" target="_blank" rel="noopener">Itoh (1980), On the minimum of gaps generated by one-dimensional random packing</a>. Studies the minimum-gap distribution in finite intervals. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1103/PhysRevE.53.450" target="_blank" rel="noopener">Rintoul, Torquato and Tarjus (1996), Nearest-neighbor statistics in a one-dimensional random sequential adsorption process</a>. Establishes related local spacing statistics. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Subashiev and Luryi give the logarithmic gap singularity in equations (19)–(20). The first term of equation (29) agrees exactly with the same-insertion kernel J, including its normalization per unit length. <a href="https://arxiv.org/pdf/0911.1532" target="_blank" rel="noopener">https://arxiv.org/pdf/0911.1532</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Chen and Xia, Theorem 2.1, equation (2.4), give a point-process total variation bound under local dependence. Applying such a bound here still requires the parking-specific estimate for distinct records. <a href="https://arxiv.org/pdf/0901.2445" target="_blank" rel="noopener">https://arxiv.org/pdf/0901.2445</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1137/0147025" target="_blank" rel="noopener">Morrison (1987), The Minimum of Gaps Generated by Random Packing of Unit Intervals into a Large Interval</a>. Develops asymptotic approximations for minimum-gap probabilities. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/0911.1532#page=5" target="_blank" rel="noopener">Subashiev and Luryi (2010), equations (19)–(20) and (27)–(29)</a>. Confirms the classical gap density and the same-insertion contribution J. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/0901.2445#page=5" target="_blank" rel="noopener">Chen and Xia (2011), Theorem 2.1, equation (2.4)</a>. Provides general locally dependent point-process approximation machinery. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2210.10088" target="_blank" rel="noopener">Dong and Mani (2023), Maximum gaps in one-dimensional hard-core models</a>. Studies the opposite gap extreme. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2608.22671#page=83" target="_blank" rel="noopener">Exact Finite-Length Theory of Uniform Car Parking (2026), Appendix A5</a>. Discusses extreme-value and Poisson approximation methods for maximum spacings. Its results do not establish the small-gap point-process transition. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-small-gap-poisson-transition/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-small-gap-poisson-transition/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">68 exact lattice moment comparisons across 12682 terminal histories
+40 continuous moment checks across 320000 saturated gaps</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">eps       q/(2*c*eps*log(1/eps))    d/eps       (beta*eps-d)/eps^2
+    0.01         1.17533627      0.43403589         0.29750390
+   0.001         1.11627295      0.43671129         0.29963867
+  0.0001         1.08715825      0.43698095         0.29985408
+   1e-05         1.06972288      0.43700793         0.29987564
+   1e-06         1.05810209      0.43701063         0.29987780
+All checks passed. beta = 0.4370109313</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 4. Check the joint tail f(t)exp(−(x+y)t) against the void interval of length 2+x+y. Integrating over the square counts a double once, while summing over the two strips counts it twice. This distinction fixes both β and the single intensity q−2d.</li><li>Lemmas 5 and 6. Follow the first-car/descendant term in the second factorial moment, then check the three-endpoint case for distinct edges sharing a car. Integrating the two distances separately gives the required O(δ²) factor even in that case.</li><li>Lemma 7 and Proposition 2. Verify that truncated marks are determined inside the two separating blocks and the blocks between them. This gives independence from the entire collection outside the dependence neighborhood. The joint label bound ρ^{max(n,m)−3} then makes the neighborhood sum finite.</li><li>Theorem 1. Check that the enlarged start window [−1,L+ε] supplies every single endpoint and that only doubles incur the O(ε) boundary cost. Removing configurations with a pair at distance in [1,1+ε] from the count-based maximizing event costs at most Lεq² under the reference law.</li><li>Theorem 1. For finite τ, the count comparison uses b²/a = β²(Lε)ε/q → 0, including at τ=0. For τ=∞, restriction to [0,t/ε] gives the lower bound 1−exp(−βt) for each fixed t, even when the full-window error bound no longer tends to zero.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:53:24Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:57:05Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:00:56Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T17:04:50Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T07:30:36Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (3)" data-zh="模拟审稿意见、范围核查与注意事项（3 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (3)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the uniform total variation formula and all stated limiting regimes. The crucial estimate controls pairs of distinct insertions even when they share a neighboring car. At the window boundary, the proof preserves the full single-endpoint intensity, which keeps the boundary error at O(ε). The marked-double limit in Corollary 3 also follows in total variation as claimed. The abstract and introduction accurately describe the results in scholarly terms. The references appear consistent with their uses, and the manuscript independently derives the kernel and the Poisson approximation on which the theorem depends.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior result establishing this uniform spatial total variation formula. <a href="https://doi.org/10.1137/0147025" target="_blank" rel="noopener">Morrison (1987)</a> studies minimum-gap tails. <a href="https://arxiv.org/abs/0911.1532" target="_blank" rel="noopener">Subashiev and Luryi (2010)</a> already supply the adjacent-gap kernel underlying the double intensity. <a href="https://arxiv.org/abs/0901.2445" target="_blank" rel="noopener">Chen and Xia (2011)</a> supply general local-dependence machinery. The original contribution is the quantitative control of distinct records and the extraction of the sharp spatial overlap. Six journal benchmarks support L2. (1) <a href="https://doi.org/10.1214/23-ECP552" target="_blank" rel="noopener">Dong and Mani, ECP 2023</a> establish maximum-gap scales in related parking models. The present result gives finer distributional information for the opposite extreme. (2) <a href="https://doi.org/10.1007/s10959-023-01310-4" target="_blank" rel="noopener">Novak, JTP 2024</a> obtains sharp Poisson approximation constants for independent sums. The present theorem has narrower applicability but substantially richer spatial dependence. (3) <a href="https://doi.org/10.1007/s10959-024-01397-3" target="_blank" rel="noopener">Kolliopoulos, Larsson and Zhang, JTP 2025</a> establish weak extreme-point-process convergence for interacting particles. The present result provides stronger metric control in a more specialized model. (4) <a href="https://doi.org/10.1007/s10959-024-01371-z" target="_blank" rel="noopener">Visonà, JTP 2025</a> establishes geometric distributional limits for random intersections. The present work is comparable in geometric specificity and stronger in quantitative approximation. (5) <a href="https://arxiv.org/abs/2310.15009" target="_blank" rel="noopener">Chenavier and Otto, Annals of Applied Probability 2025</a> develop broadly applicable compound Poisson approximation under stabilization and mixing. Their methodological breadth exceeds this manuscript&#x27;s, making L3 ambitious. (6) <a href="https://doi.org/10.1016/j.spl.2026.110682" target="_blank" rel="noopener">Higuita-Diaz, López and Roldán-Correa, Statistics &amp; Probability Letters 2026</a> study discrete parking configurations. The present continuous-space approximation and transition represent a substantially deeper probabilistic contribution. Both recommended journals are marked saturated because every suitable probability journal in the supplied ladder is saturated. The recommendations therefore require an explicit exception to that preference, while preserving the frozen levels and distinct publishers, Springer and IMS. ECP would require a compressed presentation consistent with its <a href="https://imstat.org/journals-and-publications/electronic-communications-in-probability/" target="_blank" rel="noopener">short-paper format</a>.</li><li><strong>Scope Integrity Check:</strong> The proved theorem matches the original problem exactly, including the stationary model, full point-process total variation distance, uniformity for L≥2, explicit overlap formula, error order and all three limiting regimes. The rescaled-double-process corollary adds genuine scope. No material proof gap was identified. The uniform error can become vacuous for very large L, but the separate restriction argument correctly establishes the infinite-parameter limit.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-small-gap-poisson-transition/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_renyi_parking_small_gap_pois,
+  author = {Fang, Yiheng},
+  title = {{The Poisson approximation transition for small gaps in stationary Rényi parking}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/renyi-parking-small-gap-poisson-transition.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (6)" data-zh="引用文献 DOI（6 篇）">Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00220-007-0218-2" target="_blank" rel="noopener">10.1007/s00220-007-0218-2</a></li><li><a href="https://doi.org/10.1103/PhysRevE.53.450" target="_blank" rel="noopener">10.1103/PhysRevE.53.450</a></li><li><a href="https://doi.org/10.1103/PhysRevE.81.021123" target="_blank" rel="noopener">10.1103/PhysRevE.81.021123</a></li><li><a href="https://doi.org/10.1137/0147025" target="_blank" rel="noopener">10.1137/0147025</a></li><li><a href="https://doi.org/10.2307/3212931" target="_blank" rel="noopener">10.2307/3212931</a></li><li><a href="https://doi.org/10.3150/10-BEJ290" target="_blank" rel="noopener">10.3150/10-BEJ290</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

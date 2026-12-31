@@ -1,0 +1,300 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T08:59:01Z",
+  "project_id": "rainbow-five-cycle-sharp-density",
+  "title": "Rainbow saturation and semisaturation of the five-cycle",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let rsat(n,C₅) be the minimum number of edges in a simple n-vertex graph with an edge-coloring by positive integers containing no rainbow C₅, such that adding any missing edge in any prescribed color creates a rainbow C₅. Prove or disprove that rsat(n,C₅) = (9/5 + o(1))n. The proposed constant is attained by identifying one independent-set vertex from each of many copies of K₂ joined to an independent set of four vertices, then assigning distinct colors to all edges.",
+    "final_statement": "The conjecture holds: rsat(n,C₅) = (9/5 + o(1))n. Additionally, rssat(n,C₅) = 7n/4 + O(1).",
+    "open_gap": "None for the original problem.",
+    "scope_diff_summary": "The main theorem answers the original question in full, with identical coloring quantifiers and asymptotic precision. The semisaturation theorem is an additional contribution, establishing a strict separation between the two densities. The rooted finite inequality is appropriately qualified. No overclaim was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Journal of Graph Theory",
+    "backup_level": "L1",
+    "backup_venue": "Discrete Mathematics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of either claimed density. [Xu, He and Lu](https://arxiv.org/pdf/2501.06782v2), Theorem 1.2 and Problem 8.1, establish the coefficients 3/2 and 9/5 as lower and upper bounds and leave convergence open. [Qiu et al.](https://arxiv.org/pdf/2609.34898) give a general dichotomy and weight bound that does not yield either sharp coefficient. Five published benchmarks support L2 calibration. (1) [Gould et al., JGT 2024](https://doi.org/10.1002/jgt.23052) determine the complete ordinary C5 saturation spectrum and obtain broader odd-cycle results, exceeding this manuscript in structural coverage. (2) [Li, Ma and Xie, JGT 2025](https://doi.org/10.1002/jgt.23211) establish weak rainbow saturation limit existence for general graphs, substantially broader than the present result. (3) [Halfpap, Lidický and Masařík, Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115053) asymptotically determine proper rainbow C4 saturation and give C5 and C6 constructions, a close benchmark involving different coloring quantifiers. (4) [Lan et al., Discrete Mathematics 2025](https://doi.org/10.1016/j.disc.2025.114504) establish ordinary C6 saturation within an additive constant, stronger error control than the present main theorem. (5) [Song et al., Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115107) determine exact W4 saturation and characterize extremizers, exceeding the present finite precision. The two sharp densities and substantial color-sensitive transfer argument justify an L2 attempt. The single target graph, lengthy local case analysis and absence of an exact saturation formula limit the case for L3. Both recommendations are conditional exceptions to the saturation preference because every suitable graph-theory journal in the supplied ladder is marked saturated. The publishers are different, Wiley and Elsevier. This is an editorial assessment, not a complete proof certification."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T17:07:32Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:11:13Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T17:18:55Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T17:25:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T08:17:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T08:28:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T08:35:13Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both claimed densities. In the sharp lower bound, a leaf’s choice is protected against an earlier transfer on the same link. This makes the successive transfers well-defined, and Section 13 accounts for the units lost at the receiving trees. The exceptional demand is o(n) for every fixed ε>0, which suffices for the claimed lower limit. The bounded-hub argument for semisaturation gives the stronger O(1) additive error stated there. I wrote and ran a new independent verify/audit_a_check.py. It checked 6,117 construction nonedges, all ten possible color equalities on the exceptional five-cycle in eight attachment configurations, and the exact minima through order five. All nine other verification scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "Both claimed asymptotic results withstand independent mathematical review. The common-hub reduction, exceptional-tree estimates, successive transfer invariants, and final accounting are valid. Independent enumeration reproduced the semisaturation construction's path table and verified edge avoidance for all 57 internal nonedges. The rooted consequence also follows correctly. Live literature searches found the known saturation upper bound and weaker lower bounds, but no prior proof of either claimed sharp density. The contribution appears genuinely nontrivial and novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Xu, He and Lu, The Rainbow Saturation Number of Cycles, Theorem 1.2, Proposition 4.1 and Problem 8.1. The paper gives the 9/5 upper construction, a lower bound of (3n−5)/2, and the open limit question. https://arxiv.org/pdf/2501.06782v2",
+    "Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, Section 1. The paper defines rainbow semisaturation and records the injective-coloring equivalence. https://arxiv.org/pdf/2212.04640#page=3",
+    "Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, Proposition 2.1. Its prescribed-color criterion specializes to the length-four path condition used here. https://arxiv.org/pdf/2609.34898#page=4",
+    "[Xu, He and Lu, The Rainbow Saturation Number of Cycles, arXiv:2501.06782v2](https://arxiv.org/pdf/2501.06782v2) — Theorem 1.2 gives the earlier bounds, Proposition 4.1 gives the construction, and Problem 8.1 asks about existence of the limiting density.",
+    "[Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, arXiv:2609.34898](https://arxiv.org/pdf/2609.34898) — Proposition 2.1 establishes the general color-avoidance criterion. Theorem 1.2 gives a weaker general lower bound.",
+    "[Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, arXiv:2212.04640](https://arxiv.org/pdf/2212.04640) — Introduces rainbow semisaturation and the injective-coloring equivalence."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_limit.py",
+      "check_linked_pairs.py",
+      "check_main.py",
+      "check_proof.py",
+      "check_semisaturation.py",
+      "check_sharp.py",
+      "check_transfers.py",
+      "search_blocks.py",
+      "search_first_witness.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Construction nonedges checked: 6117\nFour-vertex exception color equalities excluded: 80\nPotential reversal paths tested: 4\nAdmissible K4 palettes and root route types: (10, 5)\nExact (rssat, rsat), orders 1 through 5: [(0, 0), (1, 1), (3, 3), (6, 6), (8, 9)]",
+        "stderr": ""
+      },
+      {
+        "script": "check_limit.py",
+        "exit_code": 0,
+        "stdout": "Indirect marks {'T only': 29588, 'D-leaf': 5173, 'D-center': 5010} minima in half units {'T only': 8, 'D-leaf': 8, 'D-center': 8}\nDirect marks {'T only': 8204, 'D-leaf': 1918, 'D-center': 1848} minima in half units {'T only': 8, 'D-leaf': 10, 'D-center': 8}\nJoined padding cliques: 15 vertices, passed\nAbstract cross-pair patterns: 27\nDistinct-source route cases: 10",
+        "stderr": ""
+      },
+      {
+        "script": "check_linked_pairs.py",
+        "exit_code": 0,
+        "stdout": "four 1 Counter({'representatives': 1, 'nodes': 1})\nfour 2 Counter({'nodes': 185, 'representatives': 5})\nfour 3 Counter({'nodes': 436, 'representatives': 16})\nthree 1 Counter({'representatives': 1, 'nodes': 1})\nthree 2 Counter({'representatives': 5, 'nodes': 5})\nthree 3 Counter({'representatives': 16, 'nodes': 16})",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "('ring',) (n,m,nonedges) = (13, 21, 57)\n('ring', 'ring') (n,m,nonedges) = (25, 42, 258)\n(4,) (n,m,nonedges) = (6, 9, 6)\n(4, 4) (n,m,nonedges) = (11, 18, 37)\n(4, 5, 6, 7, 8) (n,m,nonedges) = (36, 65, 565)\nLocal assignments with both cycles nonrainbow: 160",
+        "stderr": ""
+      },
+      {
+        "script": "check_proof.py",
+        "exit_code": 0,
+        "stdout": "check_single passed\ncheck_four passed\ncheck_accounts passed\ncheck_table passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_semisaturation.py",
+        "exit_code": 0,
+        "stdout": "5 vertices: 1024 graphs, 41 satisfy (E)\n6 vertices: 32768 graphs, 3568 satisfy (E)",
+        "stderr": ""
+      },
+      {
+        "script": "check_sharp.py",
+        "exit_code": 0,
+        "stdout": "Route families checked {'reversal': 1024, 'leaf': 1344, 'center': 1920} and color implications passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_transfers.py",
+        "exit_code": 0,
+        "stdout": "Shared choices: [((1, 2), (1, 2))]\nSingle leaf route cases: 36 forced S = Y\nTriples by center (bare, unreduced, reduced): [408, 2820, 2577]\nMinimum receipts: [20, 20, 20]",
+        "stderr": ""
+      },
+      {
+        "script": "search_blocks.py",
+        "exit_code": 0,
+        "stdout": "Leaf route configurations checked: 729\n[0, 2] [('0a', '1a')] 27 48 None\n[0, 2] [('0a', '1a'), ('0a', '1a')] 28 50 None\n[0, 2] [('0a', '1a'), ('0a', '0v'), ('1a', '1v')] 29 52 None\n[0] [('0a', '1a')] 19 34 None\n[1] [('0a', '1a')] 19 34 None",
+        "stderr": ""
+      },
+      {
+        "script": "search_first_witness.py",
+        "exit_code": 0,
+        "stdout": "15 {'templates': 1775, 'after_choices': 99, 'nodes': 469}\n20 {'templates': 318900, 'after_choices': 12199, 'nodes': 63079}",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 268499,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 3.1 and 3.2. Check why the comparison bound drops to at most 2|H| exceptional bare trees, and why a clean pair with fewer than two costly incidences must have three common neighbors in B. Both facts enter the semisaturation count.",
+    "Proposition 5.1. Follow the transition from one link whose endpoints have hub x to linearly many such links. Avoiding each edge at the ordinary vertex in turn is what forces both endpoints to have hub x.",
+    "Lemmas 6.2 and 7.1. For an external choice v,b,t, check how the path from w to b excludes both link colors for C(a). The absence of a rainbow cycle x,a,v,b,t,x then forces C(t) = C(a).",
+    "Lemma 7.2 and Proposition 7.3. Check that a leaf which has already lost a unit can claim its remaining choice while preserving (II). In the internal-link case, verify that the two units on the internal link and the opposite leaf’s claim are permanent.",
+    "Lemmas 8.1 and 8.2. Trace the one-loss case at a leaf and the forced equality χ(st) = χ(sz) = C(v) at a center. These are the last cases needed to show that transfers leave every eligible tree fully paid."
+  ],
+  "minor_referee_comments": [
+    "In Lemma 7.4, add that the candidate routes through ux and tx are excluded because both edges have the prescribed color C(a). The preceding sentence gives the equality, but stating its consequence would make the deduction t = u easier to follow.",
+    "The bibliography is internally consistent, and the manuscript proves the path criterion and constructions it uses. I could not independently verify the external publication records or the version-specific theorem and proposition numbers in the two arXiv references."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both claimed densities. In the sharp lower bound, a leaf’s choice is protected against an earlier transfer on the same link. This makes the successive transfers well-defined, and Section 13 accounts for the units lost at the receiving trees. The exceptional demand is o(n) for every fixed ε>0, which suffices for the claimed lower limit. The bounded-hub argument for semisaturation gives the stronger O(1) additive error stated there. I wrote and ran a new independent verify/audit_a_check.py. It checked 6,117 construction nonedges, all ten possible color equalities on the exceptional five-cycle in eight attachment configurations, and the exact minima through order five. All nine other verification scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both claimed asymptotic results withstand independent mathematical review. The common-hub reduction, exceptional-tree estimates, successive transfer invariants, and final accounting are valid. Independent enumeration reproduced the semisaturation construction's path table and verified edge avoidance for all 57 internal nonedges. The rooted consequence also follows correctly. Live literature searches found the known saturation upper bound and weaker lower bounds, but no prior proof of either claimed sharp density. The contribution appears genuinely nontrivial and novel."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Xu, He and Lu, The Rainbow Saturation Number of Cycles, arXiv:2501.06782v2](https://arxiv.org/pdf/2501.06782v2) — Theorem 1.2 gives the earlier bounds, Proposition 4.1 gives the construction, and Problem 8.1 asks about existence of the limiting density.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, Section 1. The paper defines rainbow semisaturation and records the injective-coloring equivalence. https://arxiv.org/pdf/2212.04640#page=3",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, Proposition 2.1. Its prescribed-color criterion specializes to the length-four path condition used here. https://arxiv.org/pdf/2609.34898#page=4",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Qiu, Lu, Pan and Xu, On rainbow saturated graphs with minimum number of edges, arXiv:2609.34898](https://arxiv.org/pdf/2609.34898) — Proposition 2.1 establishes the general color-avoidance criterion. Theorem 1.2 gives a weaker general lower bound.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chakraborti, Hendrey, Lund and Tompkins, Rainbow saturation for complete graphs, arXiv:2212.04640](https://arxiv.org/pdf/2212.04640) — Introduces rainbow semisaturation and the injective-coloring equivalence.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Construction nonedges checked: 6117\nFour-vertex exception color equalities excluded: 80\nPotential reversal paths tested: 4\nAdmissible K4 palettes and root route types: (10, 5)\nExact (rssat, rsat), orders 1 through 5: [(0, 0), (1, 1), (3, 3), (6, 6), (8, 9)]"
+    },
+    {
+      "claim": "python3 verify/check_limit.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Indirect marks {'T only': 29588, 'D-leaf': 5173, 'D-center': 5010} minima in half units {'T only': 8, 'D-leaf': 8, 'D-center': 8}\nDirect marks {'T only': 8204, 'D-leaf': 1918, 'D-center': 1848} minima in half units {'T only': 8, 'D-leaf': 10, 'D-center': 8}\nJoined padding cliques: 15 vertices, passed\nAbstract cross-pair patterns: 27\nDistinct-source route cases: 10"
+    },
+    {
+      "claim": "python3 verify/check_linked_pairs.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "four 1 Counter({'representatives': 1, 'nodes': 1})\nfour 2 Counter({'nodes': 185, 'representatives': 5})\nfour 3 Counter({'nodes': 436, 'representatives': 16})\nthree 1 Counter({'representatives': 1, 'nodes': 1})\nthree 2 Counter({'representatives': 5, 'nodes': 5})\nthree 3 Counter({'representatives': 16, 'nodes': 16})"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "('ring',) (n,m,nonedges) = (13, 21, 57)\n('ring', 'ring') (n,m,nonedges) = (25, 42, 258)\n(4,) (n,m,nonedges) = (6, 9, 6)\n(4, 4) (n,m,nonedges) = (11, 18, 37)\n(4, 5, 6, 7, 8) (n,m,nonedges) = (36, 65, 565)\nLocal assignments with both cycles nonrainbow: 160"
+    },
+    {
+      "claim": "python3 verify/check_proof.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "check_single passed\ncheck_four passed\ncheck_accounts passed\ncheck_table passed"
+    },
+    {
+      "claim": "python3 verify/check_semisaturation.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "5 vertices: 1024 graphs, 41 satisfy (E)\n6 vertices: 32768 graphs, 3568 satisfy (E)"
+    },
+    {
+      "claim": "python3 verify/check_sharp.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Route families checked {'reversal': 1024, 'leaf': 1344, 'center': 1920} and color implications passed"
+    },
+    {
+      "claim": "python3 verify/check_transfers.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Shared choices: [((1, 2), (1, 2))]\nSingle leaf route cases: 36 forced S = Y\nTriples by center (bare, unreduced, reduced): [408, 2820, 2577]\nMinimum receipts: [20, 20, 20]"
+    },
+    {
+      "claim": "python3 verify/search_blocks.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Leaf route configurations checked: 729\n[0, 2] [('0a', '1a')] 27 48 None\n[0, 2] [('0a', '1a'), ('0a', '1a')] 28 50 None\n[0, 2] [('0a', '1a'), ('0a', '0v'), ('1a', '1v')] 29 52 None\n[0] [('0a', '1a')] 19 34 None\n[1] [('0a', '1a')] 19 34 None"
+    },
+    {
+      "claim": "python3 verify/search_first_witness.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "15 {'templates': 1775, 'after_choices': 99, 'nodes': 469}\n20 {'templates': 318900, 'after_choices': 12199, 'nodes': 63079}"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T17:07:32Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T17:11:13Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T17:18:55Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T17:25:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T08:17:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-31T08:28:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-31T08:35:13Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves both claims in Theorem 1.1 at the stated precision. The saturation argument uses only edge avoidance to find the common hub, then uses color avoidance and the absence of rainbow five-cycles to complete the sharp lower bound. The semisaturation argument gives a bounded additive error in both directions. I checked every path pair in Table 1 and confirmed that its symmetry classes cover all 54 nonadjacent pairs of cycle vertices. The abstract and introduction describe the results accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior proof of either claimed density. [Xu, He and Lu](https://arxiv.org/pdf/2501.06782v2), Theorem 1.2 and Problem 8.1, establish the coefficients 3/2 and 9/5 as lower and upper bounds and leave convergence open. [Qiu et al.](https://arxiv.org/pdf/2609.34898) give a general dichotomy and weight bound that does not yield either sharp coefficient. Five published benchmarks support L2 calibration. (1) [Gould et al., JGT 2024](https://doi.org/10.1002/jgt.23052) determine the complete ordinary C5 saturation spectrum and obtain broader odd-cycle results, exceeding this manuscript in structural coverage. (2) [Li, Ma and Xie, JGT 2025](https://doi.org/10.1002/jgt.23211) establish weak rainbow saturation limit existence for general graphs, substantially broader than the present result. (3) [Halfpap, Lidický and Masařík, Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115053) asymptotically determine proper rainbow C4 saturation and give C5 and C6 constructions, a close benchmark involving different coloring quantifiers. (4) [Lan et al., Discrete Mathematics 2025](https://doi.org/10.1016/j.disc.2025.114504) establish ordinary C6 saturation within an additive constant, stronger error control than the present main theorem. (5) [Song et al., Discrete Mathematics 2026](https://doi.org/10.1016/j.disc.2026.115107) determine exact W4 saturation and characterize extremizers, exceeding the present finite precision. The two sharp densities and substantial color-sensitive transfer argument justify an L2 attempt. The single target graph, lengthy local case analysis and absence of an exact saturation formula limit the case for L3. Both recommendations are conditional exceptions to the saturation preference because every suitable graph-theory journal in the supplied ladder is marked saturated. The publishers are different, Wiley and Elsevier. This is an editorial assessment, not a complete proof certification.",
+  "scope_audit": "The main theorem answers the original question in full, with identical coloring quantifiers and asymptotic precision. The semisaturation theorem is an additional contribution, establishing a strict separation between the two densities. The rooted finite inequality is appropriately qualified. No overclaim was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In Lemma 7.4, add that the candidate routes through ux and tx are excluded because both edges have the prescribed color C(a). The preceding sentence gives the equality, but stating its consequence would make the deduction t = u easier to follow."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent, and the manuscript proves the path criterion and constructions it uses. I could not independently verify the external publication records or the version-specific theorem and proposition numbers in the two arXiv references."
+    }
+  ],
+  "id": "rainbow-five-cycle-sharp-density",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_limit.py",
+    "check_linked_pairs.py",
+    "check_main.py",
+    "check_proof.py",
+    "check_semisaturation.py",
+    "check_sharp.py",
+    "check_transfers.py",
+    "search_blocks.py",
+    "search_first_witness.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-five-cycle-sharp-density/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}
