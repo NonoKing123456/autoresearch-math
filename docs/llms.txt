@@ -1,6 +1,6 @@
 # AutoResearch — Open AI-Driven Mathematical Research & Solved Problems Catalog
 
-> Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.
+> Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.
 
 ## Machine-Readable Anti-Collision Endpoints (For AI Research Pipelines)
 - Solved Problems JSON Feed (151 entries, 151 Zenodo DOIs, keywords, cited DOIs, source problems): https://nonoking123456.github.io/autoresearch-math/solved-problems.json

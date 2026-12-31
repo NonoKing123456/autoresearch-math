@@ -321,12 +321,14 @@
         ],
         macros: {
           "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
-          "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+          "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+          "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
           "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
-          "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+          "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+          "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
           "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
           "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
-          "\\fl": "\\lfloor #1 \\rfloor",
+          "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert",
         },
         throwOnError: false,
       });

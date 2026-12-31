@@ -64,7 +64,7 @@
   ],
   "about": "Operations Research & Optimization",
   "abstract": "We study the worst-case objective error $W_K$ after $K$ cycles of two-block cyclic coordinate descent with unit steps. The objective is convex and differentiable, each partial gradient is $1$-Lipschitz in its own block, and the starting point lies within unit distance of a minimizer. We prove that $K W_K\\to+\\infty$. More precisely, for $K\\ge 2^{50}$, \\[ \\frac{\\lfloor\\log_2 K\\rfloor}{2.5\\times 10^{12}K} \\le W_K\\le 5\\exp(1)K^{-2\\sqrt{2}/3}. \\] The lower bound uses $\\lfloor\\log_2 K\\rfloor+1$ coordinates per block and holds even for objectives with bounded sublevel sets and a unique minimizer. The construction combines displacements on different time scales in a common direction. A two-step Lyapunov inequality gives the upper bound for every $K\\ge1$. For convex quadratics we obtain the exact supremum $(1-1/(2K))^{2K-1}/(4K)$, attained with scalar blocks. The asymptotic order for general objectives remains open.",
-  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
   "citation": [
     "https://doi.org/10.1137/120887679",
     "https://doi.org/10.23919/ECC57647.2023.10178198"
@@ -96,7 +96,7 @@
     <h1 class="paper-h1">Worst-case rates for two-block cyclic coordinate descent under an initial distance bound</h1>
     <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
     <div class="disclosure-bar">
-      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.</span>
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
     </div>
     <div class="hero-links" style="margin:20px 0 28px">
       <a class="action-link primary" href="https://zenodo.org/record/25782456" target="_blank" rel="noopener" data-en="Read Full PDF on Zenodo (10.5281/zenodo.25782456)" data-zh="在 Zenodo 阅读全文 PDF（10.5281/zenodo.25782456）">Read Full PDF on Zenodo (10.5281/zenodo.25782456)</a>
@@ -177,12 +177,14 @@ K= 8192 n=13 M*Lx/n=0.57928 M*Ly/n=0.00000 M*diff/n=1.15427 K*f_normalized=0.006
           ],
           macros: {
             "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
-            "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
             "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
-            "\\eps": "\\varepsilon", "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
             "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
             "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
-            "\\fl": "\\lfloor #1 \\rfloor"
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
           },
           throwOnError: false
         });

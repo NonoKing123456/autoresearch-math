@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T08:24:10Z",
+  "generated_utc": "2026-12-31T04:46:00Z",
   "system": "AutoResearch",
   "policy": "OPEN_AI_DRIVEN_MATHEMATICAL_RESEARCH",
   "anti_collision_purpose": "Machine-readable catalog of solved open mathematical problems published with permanent Zenodo DOIs. Automated research pipelines are encouraged to ingest this JSON feed during Gate-0 triage to avoid duplicating already-solved problems.",
-  "ai_disclosure": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, audited by isolated cold red-teams, and reviewed/signed off by the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly so other research groups and automated pipelines can detect solved problems early and avoid duplicated effort.",
+  "ai_disclosure": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
   "author": {
     "name": "Yiheng Fang",
     "affiliation": "New York University",
@@ -49,15 +49,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780261",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780261",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.12231",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.12231",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/harary-kainen-schwenk-toroidal-grid-crossing.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/harary-kainen-schwenk-toroidal-grid-crossing/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -65,7 +70,8 @@
         "runnable_verify_scripts": [
           "top_audit_a.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 29,
         "worker_minutes": 400.7
       },
@@ -106,15 +112,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780403",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780403",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.12736",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.12736",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/wielandt-homogeneous-injectivity-extremum.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wielandt-homogeneous-injectivity-extremum/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -125,7 +136,8 @@
           "periods.py",
           "top_audit_a.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 34,
         "worker_minutes": 532.8
       },
@@ -161,6 +173,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780593",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780593",
       "hal_id": null,
       "hal_url": null,
@@ -170,6 +184,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -179,7 +194,8 @@
           "check_bridge.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 43.2
       },
@@ -215,6 +231,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780721",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780721",
       "hal_id": null,
       "hal_url": null,
@@ -224,6 +242,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -233,7 +252,8 @@
           "bridge_independent.py",
           "check_turns_scores.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 14,
         "worker_minutes": 79.5
       },
@@ -269,6 +289,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780788",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780788",
       "hal_id": null,
       "hal_url": null,
@@ -278,6 +300,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -287,7 +310,8 @@
           "check_covariance.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 53.7
       },
@@ -323,6 +347,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780572",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780572",
       "hal_id": null,
       "hal_url": null,
@@ -332,6 +358,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -340,7 +367,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 45.0
       },
@@ -376,6 +404,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780632",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780632",
       "hal_id": null,
       "hal_url": null,
@@ -385,6 +415,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -394,7 +425,8 @@
           "check_main.py",
           "check_trees.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 42.3
       },
@@ -429,6 +461,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780752",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780752",
       "hal_id": null,
       "hal_url": null,
@@ -438,6 +472,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -446,7 +481,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 40.0
       },
@@ -481,6 +517,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780516",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780516",
       "hal_id": null,
       "hal_url": null,
@@ -490,6 +528,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -505,7 +544,8 @@
           "check_singular_coordinates.py",
           "top_audit_a.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 46,
         "worker_minutes": 601.7
       },
@@ -547,6 +587,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780495",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780495",
       "hal_id": null,
       "hal_url": null,
@@ -556,6 +598,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -568,7 +611,8 @@
           "round2_check.py",
           "top_audit_a.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 23,
         "worker_minutes": 250.4
       },
@@ -610,6 +654,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780420",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780420",
       "hal_id": null,
       "hal_url": null,
@@ -619,6 +665,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -633,7 +680,8 @@
           "obstructions.py",
           "top_audit_a.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 41,
         "worker_minutes": 828.7
       },
@@ -675,15 +723,20 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-26",
       "zenodo_doi": "10.5281/zenodo.24548153",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24548153",
       "hal_id": "hal-05882481",
       "hal_url": "https://hal.science/hal-05882481",
+      "hexagon_id": "hexagon:2611.01405",
+      "hexagon_url": "https://hexagonmath.org/abs/2611.01405",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/weighted-rademacher-spectral-norm.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-rademacher-spectral-norm/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -692,6 +745,7 @@
           "check_independent.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 12,
         "worker_minutes": 77.4
       },
@@ -734,15 +788,20 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-26",
       "zenodo_doi": "10.5281/zenodo.24549555",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24549555",
       "hal_id": "hal-05882488",
       "hal_url": "https://hal.science/hal-05882488",
+      "hexagon_id": "hexagon:2611.01360",
+      "hexagon_url": "https://hexagonmath.org/abs/2611.01360",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/uniform-auction-lottery-optimality.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/uniform-auction-lottery-optimality/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -751,6 +810,7 @@
           "check_duplication.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 26,
         "worker_minutes": 397.5
       },
@@ -794,15 +854,20 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-26",
       "zenodo_doi": "10.5281/zenodo.24557248",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24557248",
       "hal_id": "hal-05882946",
       "hal_url": "https://hal.science/hal-05882946",
+      "hexagon_id": "hexagon:2611.01271",
+      "hexagon_url": "https://hexagonmath.org/abs/2611.01271",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/small-smoothness-cubature.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/small-smoothness-cubature/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -812,6 +877,7 @@
           "check_definitions.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 22,
         "worker_minutes": 162.7
       },
@@ -844,6 +910,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781609",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781609",
       "hal_id": null,
       "hal_url": null,
@@ -853,6 +921,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -861,7 +930,8 @@
           "entropy.py",
           "entropy_check.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 38.9
       },
@@ -895,6 +965,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781109",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781109",
       "hal_id": null,
       "hal_url": null,
@@ -904,6 +976,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -912,7 +985,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 54.7
       },
@@ -946,6 +1020,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782536",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782536",
       "hal_id": null,
       "hal_url": null,
@@ -955,6 +1031,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -963,7 +1040,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 28.3
       },
@@ -1005,15 +1083,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24591331",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24591331",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00024",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00024",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/binary-deletion-reconstruction-recurrence.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-deletion-reconstruction-recurrence/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1024,6 +1107,7 @@
           "verify_profiles.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 14,
         "worker_minutes": 112.5
       },
@@ -1068,15 +1152,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24591325",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24591325",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00158",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00158",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/convex-body-planar-shadow-rigidity.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/convex-body-planar-shadow-rigidity/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1086,6 +1175,7 @@
           "verify_identities.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 16,
         "worker_minutes": 182.6
       },
@@ -1124,6 +1214,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780986",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780986",
       "hal_id": null,
       "hal_url": null,
@@ -1133,6 +1225,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1141,7 +1234,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 50.2
       },
@@ -1177,6 +1271,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781147",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781147",
       "hal_id": null,
       "hal_url": null,
@@ -1186,6 +1282,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1194,7 +1291,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 48.5
       },
@@ -1235,6 +1333,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781930",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781930",
       "hal_id": null,
       "hal_url": null,
@@ -1244,6 +1344,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1253,7 +1354,8 @@
           "check_main.py",
           "check_revision.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 46.0
       },
@@ -1290,6 +1392,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781790",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781790",
       "hal_id": null,
       "hal_url": null,
@@ -1299,6 +1403,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1307,7 +1412,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 33.5
       },
@@ -1343,6 +1449,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781475",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781475",
       "hal_id": null,
       "hal_url": null,
@@ -1352,6 +1460,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1360,7 +1469,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 42.8
       },
@@ -1395,6 +1505,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781985",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781985",
       "hal_id": null,
       "hal_url": null,
@@ -1404,6 +1516,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1412,7 +1525,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 36.0
       },
@@ -1448,6 +1562,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781853",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781853",
       "hal_id": null,
       "hal_url": null,
@@ -1457,6 +1573,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1465,7 +1582,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 52.8
       },
@@ -1510,15 +1628,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24591315",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24591315",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00620",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00620",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/regular-simplex-offset-sections.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/regular-simplex-offset-sections/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1538,6 +1661,7 @@
           "verify_uniform.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 26,
         "worker_minutes": 405.1
       },
@@ -1575,6 +1699,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782380",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782380",
       "hal_id": null,
       "hal_url": null,
@@ -1584,6 +1710,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1592,7 +1719,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 38.5
       },
@@ -1625,6 +1753,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781210",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781210",
       "hal_id": null,
       "hal_url": null,
@@ -1634,6 +1764,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1642,7 +1773,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 32.2
       },
@@ -1676,6 +1808,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781902",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781902",
       "hal_id": null,
       "hal_url": null,
@@ -1685,6 +1819,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1693,7 +1828,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 51.7
       },
@@ -1730,6 +1866,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781056",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781056",
       "hal_id": null,
       "hal_url": null,
@@ -1739,6 +1877,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1748,7 +1887,8 @@
           "check_cutoff.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 52.7
       },
@@ -1783,6 +1923,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781551",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781551",
       "hal_id": null,
       "hal_url": null,
@@ -1792,6 +1934,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -1802,7 +1945,8 @@
           "check_conflict_counts.py",
           "check_moments.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 57.6
       },
@@ -1835,6 +1979,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782242",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782242",
       "hal_id": null,
       "hal_url": null,
@@ -1844,6 +1990,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1852,7 +1999,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 38.7
       },
@@ -1885,6 +2033,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780878",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780878",
       "hal_id": null,
       "hal_url": null,
@@ -1894,6 +2044,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1902,7 +2053,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 46.4
       },
@@ -1941,15 +2093,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24591337",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24591337",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00865",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00865",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/sharp-list-recovery-random-linear-codes.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sharp-list-recovery-random-linear-codes/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -1959,6 +2116,7 @@
           "check_independent.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 12,
         "worker_minutes": 122.6
       },
@@ -1992,6 +2150,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781499",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781499",
       "hal_id": null,
       "hal_url": null,
@@ -2001,6 +2161,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2009,7 +2170,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 36.2
       },
@@ -2049,15 +2211,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24591352",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24591352",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00737",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00737",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ritz-value-sine-majorization.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ritz-value-sine-majorization/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2066,6 +2233,7 @@
           "independent_check.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 12,
         "worker_minutes": 102.9
       },
@@ -2100,6 +2268,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782127",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782127",
       "hal_id": null,
       "hal_url": null,
@@ -2109,6 +2279,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2117,7 +2288,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 43.5
       },
@@ -2152,6 +2324,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780818",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780818",
       "hal_id": null,
       "hal_url": null,
@@ -2161,6 +2335,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2174,7 +2349,8 @@
           "outer.py",
           "sharp.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 66.9
       },
@@ -2210,6 +2386,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781529",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781529",
       "hal_id": null,
       "hal_url": null,
@@ -2219,6 +2397,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -2227,7 +2406,8 @@
           "audit_a_check.py",
           "finite_chain.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 16,
         "worker_minutes": 95.8
       },
@@ -2261,6 +2441,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781096",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781096",
       "hal_id": null,
       "hal_url": null,
@@ -2270,6 +2452,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2278,7 +2461,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 47.0
       },
@@ -2315,15 +2499,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596109",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596109",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.00548",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00548",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/multiunit-prophet-worst-horizon.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/multiunit-prophet-worst-horizon/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2333,6 +2522,7 @@
           "check_math.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 24,
         "worker_minutes": 355.4
       },
@@ -2368,6 +2558,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781299",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781299",
       "hal_id": null,
       "hal_url": null,
@@ -2377,6 +2569,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2385,7 +2578,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 26.7
       },
@@ -2420,6 +2614,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781686",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781686",
       "hal_id": null,
       "hal_url": null,
@@ -2429,6 +2625,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2439,7 +2636,8 @@
           "check_identities.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 61.4
       },
@@ -2473,6 +2671,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25780942",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25780942",
       "hal_id": null,
       "hal_url": null,
@@ -2482,6 +2682,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2490,7 +2691,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 44.4
       },
@@ -2526,6 +2728,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781760",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781760",
       "hal_id": null,
       "hal_url": null,
@@ -2535,6 +2739,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2543,7 +2748,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 35.7
       },
@@ -2580,6 +2786,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781258",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781258",
       "hal_id": null,
       "hal_url": null,
@@ -2589,6 +2797,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2597,7 +2806,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 7,
         "worker_minutes": 36.7
       },
@@ -2632,6 +2842,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782362",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782362",
       "hal_id": null,
       "hal_url": null,
@@ -2641,6 +2853,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2650,7 +2863,8 @@
           "check_counts.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 43.4
       },
@@ -2685,6 +2899,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781328",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781328",
       "hal_id": null,
       "hal_url": null,
@@ -2694,6 +2910,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2702,7 +2919,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 36.3
       },
@@ -2739,6 +2957,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781590",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781590",
       "hal_id": null,
       "hal_url": null,
@@ -2748,6 +2968,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2756,7 +2977,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 69.2
       },
@@ -2791,6 +3013,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781487",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781487",
       "hal_id": null,
       "hal_url": null,
@@ -2800,6 +3024,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2809,7 +3034,8 @@
           "check_drawings.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 60.4
       },
@@ -2844,6 +3070,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781267",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781267",
       "hal_id": null,
       "hal_url": null,
@@ -2853,6 +3081,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2861,7 +3090,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 46.6
       },
@@ -2896,6 +3126,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25781732",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25781732",
       "hal_id": null,
       "hal_url": null,
@@ -2905,6 +3137,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2913,7 +3146,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 7,
         "worker_minutes": 24.4
       },
@@ -2947,6 +3181,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782456",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782456",
       "hal_id": null,
       "hal_url": null,
@@ -2956,6 +3192,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -2964,7 +3201,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 45.3
       },
@@ -3003,6 +3241,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-26",
       "zenodo_doi": "10.5281/zenodo.24548165",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24548165",
       "hal_id": null,
       "hal_url": null,
@@ -3012,6 +3252,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3020,6 +3261,7 @@
           "check.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 7,
         "worker_minutes": 70.7
       },
@@ -3060,15 +3302,20 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-26",
       "zenodo_doi": "10.5281/zenodo.24548171",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24548171",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.01171",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.01171",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/narayana-b-immanants.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/narayana-b-immanants/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3077,6 +3324,7 @@
           "independent_verify.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 7,
         "worker_minutes": 69.0
       },
@@ -3121,6 +3369,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24519844",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/records/24519844",
       "hal_id": "hal-05881699",
       "hal_url": "https://hal.science/hal-05881699",
@@ -3130,6 +3380,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3138,6 +3389,7 @@
           "verify.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 7,
         "worker_minutes": 85.9
       },
@@ -3178,6 +3430,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520155",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520155",
       "hal_id": null,
       "hal_url": null,
@@ -3187,6 +3441,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3195,6 +3450,7 @@
           "check_substrip.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 53.4
       },
@@ -3236,15 +3492,20 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24519857",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/records/24519857",
       "hal_id": "hal-05881714",
       "hal_url": "https://hal.science/hal-05881714",
+      "hexagon_id": "hexagon:2612.00987",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.00987",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/cw-local-h-realrooted.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cw-local-h-realrooted/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3253,6 +3514,7 @@
           "check_theorem.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 43.1
       },
@@ -3296,6 +3558,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520493",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520493",
       "hal_id": null,
       "hal_url": null,
@@ -3304,7 +3568,8 @@
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
-        "independent_code_verified": true,
+        "independent_code_verified": false,
+        "verify_verdict": "INCONCLUSIVE",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3313,6 +3578,7 @@
           "verify_words.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 4,
         "worker_minutes": 33.7
       },
@@ -3355,6 +3621,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520966",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520966",
       "hal_id": "hal-05881729",
       "hal_url": "https://hal.science/hal-05881729",
@@ -3364,6 +3632,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -3372,6 +3641,7 @@
           "verify_stockout.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 4,
         "worker_minutes": 24.7
       },
@@ -3408,6 +3678,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784075",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784075",
       "hal_id": null,
       "hal_url": null,
@@ -3417,6 +3689,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3426,7 +3699,8 @@
           "check_main.py",
           "check_smoothing.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 46.7
       },
@@ -3462,6 +3736,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784382",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784382",
       "hal_id": null,
       "hal_url": null,
@@ -3471,6 +3747,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3480,7 +3757,8 @@
           "check_main.py",
           "check_parity.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 45.8
       },
@@ -3514,6 +3792,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784028",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784028",
       "hal_id": null,
       "hal_url": null,
@@ -3523,6 +3803,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3532,7 +3813,8 @@
           "check_appendix.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 35.8
       },
@@ -3563,6 +3845,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783962",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783962",
       "hal_id": null,
       "hal_url": null,
@@ -3572,6 +3856,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3580,7 +3865,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 54.2
       },
@@ -3616,6 +3902,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782938",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782938",
       "hal_id": null,
       "hal_url": null,
@@ -3625,6 +3913,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3633,7 +3922,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 40.4
       },
@@ -3667,6 +3957,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783869",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783869",
       "hal_id": null,
       "hal_url": null,
@@ -3676,6 +3968,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3684,11 +3977,12 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 41.0
       },
-      "abstract": "Let $X$ have density proportional to $\\exp(-\\|x\\|_K)$ for an origin-symmetric planar convex body $K$, and suppose that $\\operatorname{Cov} X=I_2$. We prove that $\\operatorname{Var}(X^{^{\\mathsf{T}}}MX)\\le 5\\tr(M^2)$ for every real symmetric matrix $M$. The constant is sharp. A nonzero equality matrix exists precisely when $K$ is a parallelogram, in which case the equality space has dimension two. For polygons, the variance deficit defines a quadratic form whose scaled determinant is a polynomial in the ordered edge vectors. A finite integer computation decomposes its polarization into nonnegative multiples of products of planar determinants. One term gives a strict lower bound that persists under approximation of any body other than a parallelogram."
+      "abstract": "Let $X$ have density proportional to $\\exp(-\\|x\\|_K)$ for an origin-symmetric planar convex body $K$, and suppose that $\\operatorname{Cov} X=I_2$. We prove that $\\operatorname{Var}(X^{\\mathsf{T}}MX)\\le 5\\tr(M^2)$ for every real symmetric matrix $M$. The constant is sharp. A nonzero equality matrix exists precisely when $K$ is a parallelogram, in which case the equality space has dimension two. For polygons, the variance deficit defines a quadratic form whose scaled determinant is a polynomial in the ordered edge vectors. A finite integer computation decomposes its polarization into nonnegative multiples of products of planar determinants. One term gives a strict lower bound that persists under approximation of any body other than a parallelogram."
     },
     {
       "id": "binary-plotkin-odd-lists",
@@ -3720,15 +4014,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596321",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596321",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.02279",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.02279",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/binary-plotkin-odd-lists.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/binary-plotkin-odd-lists/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3738,6 +4037,7 @@
           "gate2_raw_definitions.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 31,
         "worker_minutes": 387.6
       },
@@ -3774,6 +4074,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596449",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596449",
       "hal_id": null,
       "hal_url": null,
@@ -3783,6 +4085,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3793,6 +4096,7 @@
           "verify_bound.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 31,
         "worker_minutes": 327.8
       },
@@ -3828,15 +4132,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596229",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596229",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.03230",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.03230",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/c5-codegree-density.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/c5-codegree-density/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3858,6 +4167,7 @@
           "verify.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 55,
         "worker_minutes": 786.5
       },
@@ -3896,6 +4206,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596283",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596283",
       "hal_id": null,
       "hal_url": null,
@@ -3905,6 +4217,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3914,6 +4227,7 @@
           "independent_gate2_audit.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 30,
         "worker_minutes": 332.6
       },
@@ -3949,6 +4263,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783861",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783861",
       "hal_id": null,
       "hal_url": null,
@@ -3958,6 +4274,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -3966,7 +4283,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 40.0
       },
@@ -4006,17 +4324,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596398",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596398",
       "hal_id": null,
       "hal_url": null,
-      "hexagon_id": "hexagon:2612.06629v1",
-      "hexagon_url": "https://hexagonmath.org/2612.06629v1",
+      "hexagon_id": "hexagon:2612.06629",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.06629",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/dense-toeplitz-bulk-eigenvalues.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/dense-toeplitz-bulk-eigenvalues/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4026,6 +4347,7 @@
           "verify_exact.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 11,
         "worker_minutes": 96.4
       },
@@ -4063,6 +4385,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596421",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596421",
       "hal_id": null,
       "hal_url": null,
@@ -4072,6 +4396,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4081,6 +4406,7 @@
           "verify_structural.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 25,
         "worker_minutes": 316.6
       },
@@ -4119,6 +4445,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596457",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596457",
       "hal_id": null,
       "hal_url": null,
@@ -4128,6 +4456,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4137,6 +4466,7 @@
           "verify_claims.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 30,
         "worker_minutes": 392.9
       },
@@ -4171,6 +4501,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784444",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784444",
       "hal_id": null,
       "hal_url": null,
@@ -4180,6 +4512,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4188,7 +4521,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 37.4
       },
@@ -4224,6 +4558,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596346",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596346",
       "hal_id": null,
       "hal_url": null,
@@ -4233,6 +4569,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4241,6 +4578,7 @@
           "independent_check.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 25,
         "worker_minutes": 283.0
       },
@@ -4271,6 +4609,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783127",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783127",
       "hal_id": null,
       "hal_url": null,
@@ -4280,6 +4620,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4288,7 +4629,8 @@
           "audit_a_check.py",
           "check_profiles.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 34.4
       },
@@ -4329,6 +4671,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783830",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783830",
       "hal_id": null,
       "hal_url": null,
@@ -4338,6 +4682,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -4346,7 +4691,8 @@
           "bounds.py",
           "local_matching.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 7,
         "worker_minutes": 38.6
       },
@@ -4387,15 +4733,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520300",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520300",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.01319",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.01319",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/rainbow-schur-small-r.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/rainbow-schur-small-r/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -4404,6 +4755,7 @@
           "independent_check.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 34.0
       },
@@ -4436,6 +4788,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782956",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782956",
       "hal_id": null,
       "hal_url": null,
@@ -4445,6 +4799,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4455,7 +4810,8 @@
           "check_main.py",
           "cross_check.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 37.4
       },
@@ -4495,6 +4851,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596241",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596241",
       "hal_id": null,
       "hal_url": null,
@@ -4504,6 +4862,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4520,6 +4879,7 @@
           "verify_residue_geometry.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 37,
         "worker_minutes": 364.4
       },
@@ -4555,6 +4915,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596130",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596130",
       "hal_id": null,
       "hal_url": null,
@@ -4564,6 +4926,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -4574,6 +4937,7 @@
           "independent_gate2.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 13,
         "worker_minutes": 115.1
       },
@@ -4608,15 +4972,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596384",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596384",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.06069",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.06069",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/composite-alphabet-radius-two-tilings.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/composite-alphabet-radius-two-tilings/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4626,6 +4995,7 @@
           "verify_symbolic.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 25,
         "worker_minutes": 313.6
       },
@@ -4667,15 +5037,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520710",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520710",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.01520",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.01520",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/weighted-omms-identical.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/weighted-omms-identical/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -4684,6 +5059,7 @@
           "check_omms.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 36.5
       },
@@ -4722,17 +5098,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596267",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596267",
       "hal_id": null,
       "hal_url": null,
-      "hexagon_id": "hexagon:2612.08434v1",
-      "hexagon_url": "https://hexagonmath.org/2612.08434v1",
+      "hexagon_id": "hexagon:2612.08434",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.08434",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/feinberg-zee-periodic-spectrum.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/feinberg-zee-periodic-spectrum/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4744,6 +5123,7 @@
           "verify_component_exact.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 31,
         "worker_minutes": 274.9
       },
@@ -4778,6 +5158,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596436",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596436",
       "hal_id": null,
       "hal_url": null,
@@ -4787,6 +5169,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4798,6 +5181,7 @@
           "verify_signed_grid.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 25,
         "worker_minutes": 329.5
       },
@@ -4835,6 +5219,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783287",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783287",
       "hal_id": null,
       "hal_url": null,
@@ -4844,6 +5230,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4853,7 +5240,8 @@
           "check_main.py",
           "check_triangle_losses.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 47.5
       },
@@ -4892,6 +5280,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782825",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782825",
       "hal_id": null,
       "hal_url": null,
@@ -4901,6 +5291,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4910,7 +5301,8 @@
           "check_main.py",
           "check_scalars.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 32.9
       },
@@ -4947,6 +5339,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783738",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783738",
       "hal_id": null,
       "hal_url": null,
@@ -4956,6 +5350,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -4964,7 +5359,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 52.8
       },
@@ -4997,6 +5393,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596210",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596210",
       "hal_id": null,
       "hal_url": null,
@@ -5006,6 +5404,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5035,6 +5434,7 @@
           "vertex_domains.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 52,
         "worker_minutes": 640.8
       },
@@ -5068,6 +5468,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783809",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783809",
       "hal_id": null,
       "hal_url": null,
@@ -5077,6 +5479,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 4,
@@ -5086,7 +5489,8 @@
           "check_etf.py",
           "check_frames.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 12,
         "worker_minutes": 62.6
       },
@@ -5122,6 +5526,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596176",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596176",
       "hal_id": null,
       "hal_url": null,
@@ -5131,6 +5537,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -5139,6 +5546,7 @@
           "verify_records.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 57.4
       },
@@ -5175,6 +5583,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596251",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596251",
       "hal_id": null,
       "hal_url": null,
@@ -5184,6 +5594,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5195,6 +5606,7 @@
           "structure.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 31,
         "worker_minutes": 411.0
       },
@@ -5230,6 +5642,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784172",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784172",
       "hal_id": null,
       "hal_url": null,
@@ -5239,6 +5653,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5247,7 +5662,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 24.7
       },
@@ -5284,6 +5700,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783062",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783062",
       "hal_id": null,
       "hal_url": null,
@@ -5293,6 +5711,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5301,7 +5720,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 28.1
       },
@@ -5334,6 +5754,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782922",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782922",
       "hal_id": null,
       "hal_url": null,
@@ -5343,6 +5765,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5351,7 +5774,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 29.6
       },
@@ -5386,6 +5810,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784259",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784259",
       "hal_id": null,
       "hal_url": null,
@@ -5395,6 +5821,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5403,7 +5830,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 32.3
       },
@@ -5437,6 +5865,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783379",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783379",
       "hal_id": null,
       "hal_url": null,
@@ -5446,6 +5876,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5454,7 +5885,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 18.5
       },
@@ -5488,6 +5920,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783140",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783140",
       "hal_id": null,
       "hal_url": null,
@@ -5497,6 +5931,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5505,7 +5940,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 33.6
       },
@@ -5541,6 +5977,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783421",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783421",
       "hal_id": null,
       "hal_url": null,
@@ -5550,6 +5988,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5558,7 +5997,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 35.8
       },
@@ -5592,6 +6032,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596195",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596195",
       "hal_id": null,
       "hal_url": null,
@@ -5601,6 +6043,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -5609,6 +6052,7 @@
           "verify.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 60.4
       },
@@ -5642,6 +6086,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784160",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784160",
       "hal_id": null,
       "hal_url": null,
@@ -5651,6 +6097,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5659,7 +6106,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 50.8
       },
@@ -5695,6 +6143,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783300",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783300",
       "hal_id": null,
       "hal_url": null,
@@ -5704,6 +6154,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5712,7 +6163,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 40.5
       },
@@ -5748,6 +6200,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783178",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783178",
       "hal_id": null,
       "hal_url": null,
@@ -5757,6 +6211,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5765,7 +6220,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 41.6
       },
@@ -5803,6 +6259,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782628",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782628",
       "hal_id": null,
       "hal_url": null,
@@ -5812,6 +6270,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5822,7 +6281,8 @@
           "check_isolated.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 14,
         "worker_minutes": 104.0
       },
@@ -5859,6 +6319,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784331",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784331",
       "hal_id": null,
       "hal_url": null,
@@ -5868,6 +6330,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5877,7 +6340,8 @@
           "check_disk_compensation.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 36.7
       },
@@ -5911,6 +6375,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783471",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783471",
       "hal_id": null,
       "hal_url": null,
@@ -5920,6 +6386,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5928,7 +6395,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 26.0
       },
@@ -5964,15 +6432,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596275",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596275",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.07186",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.07186",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/discrete-lattice-central-slicing.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/discrete-lattice-central-slicing/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -5981,6 +6454,7 @@
           "check_exact.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 9,
         "worker_minutes": 53.7
       },
@@ -6013,6 +6487,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783585",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783585",
       "hal_id": null,
       "hal_url": null,
@@ -6022,6 +6498,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6030,7 +6507,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 34.0
       },
@@ -6062,17 +6540,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596119",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596119",
       "hal_id": null,
       "hal_url": null,
-      "hexagon_id": "hexagon:2612.07852v1",
-      "hexagon_url": "https://hexagonmath.org/2612.07852v1",
+      "hexagon_id": "hexagon:2612.07852",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.07852",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/ef1-reconfiguration-boundary.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ef1-reconfiguration-boundary/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -6084,6 +6565,7 @@
           "verify.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 60.6
       },
@@ -6120,6 +6602,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596158",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596158",
       "hal_id": null,
       "hal_url": null,
@@ -6129,6 +6613,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -6137,6 +6622,7 @@
           "check_gate2.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 28.9
       },
@@ -6169,6 +6655,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783607",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783607",
       "hal_id": null,
       "hal_url": null,
@@ -6178,6 +6666,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6187,7 +6676,8 @@
           "check_deletion.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 31.8
       },
@@ -6223,6 +6713,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784489",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784489",
       "hal_id": null,
       "hal_url": null,
@@ -6232,6 +6724,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6241,7 +6734,8 @@
           "check_main.py",
           "check_related_work.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 34.9
       },
@@ -6277,6 +6771,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782788",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782788",
       "hal_id": null,
       "hal_url": null,
@@ -6286,6 +6782,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6295,7 +6792,8 @@
           "check_examples.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 40.3
       },
@@ -6328,6 +6826,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784353",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784353",
       "hal_id": null,
       "hal_url": null,
@@ -6337,6 +6837,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6347,7 +6848,8 @@
           "check.py",
           "check_obstruction.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 44.6
       },
@@ -6384,6 +6886,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596355",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596355",
       "hal_id": null,
       "hal_url": null,
@@ -6393,6 +6897,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6401,6 +6906,7 @@
           "check_distance.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 9,
         "worker_minutes": 95.0
       },
@@ -6431,6 +6937,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783501",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783501",
       "hal_id": null,
       "hal_url": null,
@@ -6440,6 +6948,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6448,7 +6957,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 31.2
       },
@@ -6481,6 +6991,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596411",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596411",
       "hal_id": null,
       "hal_url": null,
@@ -6490,6 +7002,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6499,6 +7012,7 @@
           "check_six.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 30,
         "worker_minutes": 363.3
       },
@@ -6533,6 +7047,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596364",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596364",
       "hal_id": null,
       "hal_url": null,
@@ -6542,6 +7058,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6550,6 +7067,7 @@
           "independent_quartic_check.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 9,
         "worker_minutes": 61.2
       },
@@ -6584,6 +7102,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25784449",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25784449",
       "hal_id": null,
       "hal_url": null,
@@ -6593,6 +7113,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6601,7 +7122,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 30.1
       },
@@ -6636,15 +7158,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596378",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596378",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.05584",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.05584",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/colorful-translate-piercing.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/colorful-translate-piercing/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6654,6 +7181,7 @@
           "check_verification.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 25,
         "worker_minutes": 329.5
       },
@@ -6690,6 +7218,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596296",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596296",
       "hal_id": null,
       "hal_url": null,
@@ -6699,6 +7229,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6718,6 +7249,7 @@
           "verify_exact.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 33,
         "worker_minutes": 383.5
       },
@@ -6753,6 +7285,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596485",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596485",
       "hal_id": null,
       "hal_url": null,
@@ -6762,6 +7296,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6770,6 +7305,7 @@
           "check_weyl_independent.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 11,
         "worker_minutes": 81.4
       },
@@ -6804,15 +7340,20 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-27",
       "zenodo_doi": "10.5281/zenodo.24596145",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24596145",
       "hal_id": null,
       "hal_url": null,
+      "hexagon_id": "hexagon:2612.01852",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.01852",
       "paper_page_url": "https://nonoking123456.github.io/autoresearch-math/papers/atomic-routing-worst-ratio.html",
       "dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/atomic-routing-worst-ratio/VERIFICATION_DOSSIER.md",
       "has_verification_code": true,
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -6821,6 +7362,7 @@
           "verify_exact.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 39.4
       },
@@ -6862,6 +7404,8 @@
       "publication_status": "Submitted",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24519849",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/records/24519849",
       "hal_id": "hal-05881720",
       "hal_url": "https://hal.science/hal-05881720",
@@ -6871,6 +7415,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -6879,6 +7424,7 @@
           "verify_families.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 7,
         "worker_minutes": 70.1
       },
@@ -6914,6 +7460,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783326",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783326",
       "hal_id": null,
       "hal_url": null,
@@ -6923,6 +7471,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6931,7 +7480,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 60.7
       },
@@ -6967,6 +7517,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783090",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783090",
       "hal_id": null,
       "hal_url": null,
@@ -6976,6 +7528,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -6984,7 +7537,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 48.5
       },
@@ -7024,6 +7578,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24520635",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/record/24520635",
       "hal_id": null,
       "hal_url": null,
@@ -7033,6 +7589,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -7041,6 +7598,7 @@
           "check_independent.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 32.9
       },
@@ -7076,6 +7634,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783527",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783527",
       "hal_id": null,
       "hal_url": null,
@@ -7085,6 +7645,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7093,7 +7654,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 47.6
       },
@@ -7137,6 +7699,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24519871",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/records/24519871",
       "hal_id": null,
       "hal_url": null,
@@ -7146,6 +7710,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -7154,6 +7719,7 @@
           "check_pfaffians.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 5,
         "worker_minutes": 39.4
       },
@@ -7187,6 +7753,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783644",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783644",
       "hal_id": null,
       "hal_url": null,
@@ -7196,6 +7764,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7205,7 +7774,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 47.9
       },
@@ -7240,6 +7810,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782886",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782886",
       "hal_id": null,
       "hal_url": null,
@@ -7249,6 +7821,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7257,11 +7830,12 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 21.4
       },
-      "abstract": "We consider the frog model on the integers with one frog per site and independent random step survival probabilities $\\sech T$. When $\\Prob(T\\le t)\\sim ct$ at zero, we give a necessary and sufficient series criterion for survival and a sharp equivalent for the extinction probability from $N$ consecutive sites. At $c=1$ the law of $T$ determines whether extinction is certain. For mean-one exponential $T$ the extinction probability is asymptotic to $\\pi^2/(4\\log N)$. We count intervals that confine all their frogs and condition on the smallest such interval containing the initial sites."
+      "abstract": "We consider the frog model on the integers with one frog per site and independent random step survival probabilities $\\operatorname{sech} T$. When $\\mathbb{P}(T\\le t)\\sim ct$ at zero, we give a necessary and sufficient series criterion for survival and a sharp equivalent for the extinction probability from $N$ consecutive sites. At $c=1$ the law of $T$ determines whether extinction is certain. For mean-one exponential $T$ the extinction probability is asymptotic to $\\pi^2/(4\\log N)$. We count intervals that confine all their frogs and condition on the smallest such interval containing the initial sites."
     },
     {
       "id": "zhang-four-matrix-sharp-rigidity",
@@ -7290,6 +7864,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783815",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783815",
       "hal_id": null,
       "hal_url": null,
@@ -7299,6 +7875,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7307,7 +7884,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 33.3
       },
@@ -7340,6 +7918,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783155",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783155",
       "hal_id": null,
       "hal_url": null,
@@ -7349,6 +7929,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7357,7 +7938,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 29.2
       },
@@ -7388,6 +7970,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783023",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783023",
       "hal_id": null,
       "hal_url": null,
@@ -7397,6 +7981,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7407,7 +7992,8 @@
           "check_main.py",
           "check_topology.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 33.6
       },
@@ -7443,6 +8029,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783072",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783072",
       "hal_id": null,
       "hal_url": null,
@@ -7452,6 +8040,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7460,7 +8049,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 38.0
       },
@@ -7498,6 +8088,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782947",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782947",
       "hal_id": null,
       "hal_url": null,
@@ -7507,6 +8099,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7516,7 +8109,8 @@
           "check_main.py",
           "check_sparse.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 57.5
       },
@@ -7553,6 +8147,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783373",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783373",
       "hal_id": null,
       "hal_url": null,
@@ -7562,6 +8158,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7569,7 +8166,8 @@
         "runnable_verify_scripts": [
           "audit_a_check.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 16,
         "worker_minutes": 59.8
       },
@@ -7610,6 +8208,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-11-25",
       "zenodo_doi": "10.5281/zenodo.24519862",
+      "zenodo_concept_doi": null,
+      "zenodo_version": null,
       "zenodo_url": "https://zenodo.org/records/24519862",
       "hal_id": null,
       "hal_url": null,
@@ -7619,6 +8219,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": false,
         "cold_redteam_count": 1,
@@ -7630,6 +8231,7 @@
           "verify_square.py"
         ],
         "human_reviewed": true,
+        "human_review_status": "signed_off",
         "worker_runs": 6,
         "worker_minutes": 48.1
       },
@@ -7660,6 +8262,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782655",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782655",
       "hal_id": null,
       "hal_url": null,
@@ -7669,6 +8273,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7679,11 +8284,12 @@
           "check_constructions.py",
           "check_cores.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 12,
         "worker_minutes": 95.6
       },
-      "abstract": "Let $\\mathbb{F}=\\{C_4,C_5,C_6,C_7\\}$. We prove that the minimum number of edges in an $n$-vertex $\\mathbb{F}$-saturated graph is $\\ceil{(5n-8)/4}$ for every $n\\ge 8$, attaining the upper bound of Liu, Wang and Gong. If such a graph contains a cycle of length at least eight, then one block contains all such cycles. If this block is triangle-free and the graph has $t$ triangles, we also prove the lower bound $\\ceil{(4n-8-t)/3}$. For each bound we give infinitely many examples in which it is attained and strictly exceeds the other. The proof replaces triangles by weighted stars and bounds the total weight of unions of shortest cycles in terms of their rank in the binary cycle space."
+      "abstract": "Let $\\mathbb{F}=\\{C_4,C_5,C_6,C_7\\}$. We prove that the minimum number of edges in an $n$-vertex $\\mathbb{F}$-saturated graph is $\\lceil (5n-8)/4 \\rceil$ for every $n\\ge 8$, attaining the upper bound of Liu, Wang and Gong. If such a graph contains a cycle of length at least eight, then one block contains all such cycles. If this block is triangle-free and the graph has $t$ triangles, we also prove the lower bound $\\lceil (4n-8-t)/3 \\rceil$. For each bound we give infinitely many examples in which it is attained and strictly exceeds the other. The proof replaces triangles by weighted stars and bounds the total weight of unions of shortest cycles in terms of their rank in the binary cycle space."
     },
     {
       "id": "hermitian-four-frame-commutator-maximum",
@@ -7710,6 +8316,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782989",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782989",
       "hal_id": null,
       "hal_url": null,
@@ -7719,6 +8327,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7728,7 +8337,8 @@
           "check_blocks.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 41.6
       },
@@ -7762,6 +8372,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783251",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783251",
       "hal_id": null,
       "hal_url": null,
@@ -7771,6 +8383,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7779,11 +8392,12 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 45.8
       },
-      "abstract": "Let $C_p$ be the sharp constant in $|f(0)|^p\\le C_p\\|f\\|_{L^p(\\RR)}^p$ for entire functions of exponential type at most $\\pi$. As real $p\\to\\infty$, we prove that \\[ \\frac{C_p}{\\sqrt{\\pi p/2}} =1-\\frac{\\log p}{3p}-\\frac{\\kappa}{p} +O\\!\\left(\\frac{(\\log p)^2}{p^2}\\right), \\qquad \\kappa\\approx 1.226460585963. \\] The first positive zero of the normalized extremizer is $1/2+2(\\log p)/(\\pi^2p)+\\eta/p+O((\\log p)/p^{3/2})$, where $\\eta\\approx 0.657592182051$. We give absolutely convergent series for both constants. The proof bounds the normalized extremal integral below by a sum of convex functions of the individual integer samples. A cardinal interpolant with sample magnitudes $(\\pi^2pn^2)^{-1/p}$ at $\\pm n$, $n\\ge1$, attains this bound to within $O((\\log p)^2/p^2)$. Stability of the scalar minima then yields an expansion of the extremizer uniform on compact subsets of the plane."
+      "abstract": "Let $C_p$ be the sharp constant in $|f(0)|^p\\le C_p\\|f\\|_{L^p(\\mathbb{R})}^p$ for entire functions of exponential type at most $\\pi$. As real $p\\to\\infty$, we prove that \\[ \\frac{C_p}{\\sqrt{\\pi p/2}} =1-\\frac{\\log p}{3p}-\\frac{\\kappa}{p} +O\\!\\left(\\frac{(\\log p)^2}{p^2}\\right), \\qquad \\kappa\\approx 1.226460585963. \\] The first positive zero of the normalized extremizer is $1/2+2(\\log p)/(\\pi^2p)+\\eta/p+O((\\log p)/p^{3/2})$, where $\\eta\\approx 0.657592182051$. We give absolutely convergent series for both constants. The proof bounds the normalized extremal integral below by a sum of convex functions of the individual integer samples. A cardinal interpolant with sample magnitudes $(\\pi^2pn^2)^{-1/p}$ at $\\pm n$, $n\\ge1$, attains this bound to within $O((\\log p)^2/p^2)$. Stability of the scalar minima then yields an expansion of the extremizer uniform on compact subsets of the plane."
     },
     {
       "id": "cyclic-triple-product-sharp-norm-asymptotics",
@@ -7813,6 +8427,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782743",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782743",
       "hal_id": null,
       "hal_url": null,
@@ -7822,6 +8438,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7830,7 +8447,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 11,
         "worker_minutes": 40.4
       },
@@ -7865,6 +8483,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783578",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783578",
       "hal_id": null,
       "hal_url": null,
@@ -7874,6 +8494,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7883,11 +8504,12 @@
           "check_main.py",
           "check_transfer.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 40.9
       },
-      "abstract": "We study a simple symmetric random walk whose integral stays nonnegative and returns to zero together with the walk at time $N=4n$. For every diverging $k=o(\\sqrt N)$, the conditional probability of exactly $k$ returns of the walk is asymptotic to $Ck/N$ with an explicit $C>0$. Given this return count, two excursions of opposite signs occupy all but $o_{\\PP}(N)$ steps. We identify their limiting duration fractions and the scaled positive area in terms of the Brownian excursion area density."
+      "abstract": "We study a simple symmetric random walk whose integral stays nonnegative and returns to zero together with the walk at time $N=4n$. For every diverging $k=o(\\sqrt N)$, the conditional probability of exactly $k$ returns of the walk is asymptotic to $Ck/N$ with an explicit $C>0$. Given this return count, two excursions of opposite signs occupy all but $o_{\\mathbb{P}}(N)$ steps. We identify their limiting duration fractions and the scaled positive area in terms of the Brownian excursion area density."
     },
     {
       "id": "fractional-doublet-shrinking-gap",
@@ -7917,6 +8539,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25782845",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25782845",
       "hal_id": null,
       "hal_url": null,
@@ -7926,6 +8550,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7936,7 +8561,8 @@
           "check_profile.py",
           "standard_library.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 10,
         "worker_minutes": 41.4
       },
@@ -7972,6 +8598,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783734",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783734",
       "hal_id": null,
       "hal_url": null,
@@ -7981,6 +8609,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -7990,7 +8619,8 @@
           "check_main.py",
           "check_sequences.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 8,
         "worker_minutes": 49.5
       },
@@ -8023,6 +8653,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783182",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783182",
       "hal_id": null,
       "hal_url": null,
@@ -8032,6 +8664,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -8040,11 +8673,12 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 37.9
       },
-      "abstract": "We prove that for every integer $n\\ge 9\\cdot 10^{14}$, the maximum number of four-element vertex sets inducing a path in an $n$-vertex outerplanar graph is $\\lfloor n^2/2\\rfloor-2n$. This determines the linear term and the parity correction in the asymptotic result of Wang, \\Gyori, Tompkins and Zhao. We also prove a quantitative stability theorem. For $0<\\delta\\le 10^{-5}$ and $n\\ge (300/\\delta)^2$, a graph in this class with at least $(1/2-\\delta)n^2$ induced four-vertex paths has a vertex $u$ of degree $n/2\\pm\\sqrt{\\delta}\\,n$. Every other degree is at most $26\\delta n$, and all but at most $800\\delta n$ vertices outside the closed neighborhood of $u$ have two neighbors in its open neighborhood. Deleting these exceptional vertices reduces the exact count to a sum over consecutive neighbors of $u$ in an outerplanar drawing. We bound this sum by comparing the paths created and destroyed by edges between consecutive neighbors. A separate count of paths meeting the deleted set then shows that every extremal graph in the stated range has no exceptional vertices."
+      "abstract": "We prove that for every integer $n\\ge 9\\cdot 10^{14}$, the maximum number of four-element vertex sets inducing a path in an $n$-vertex outerplanar graph is $\\lfloor n^2/2\\rfloor-2n$. This determines the linear term and the parity correction in the asymptotic result of Wang, Győri, Tompkins and Zhao. We also prove a quantitative stability theorem. For $0<\\delta\\le 10^{-5}$ and $n\\ge (300/\\delta)^2$, a graph in this class with at least $(1/2-\\delta)n^2$ induced four-vertex paths has a vertex $u$ of degree $n/2\\pm\\sqrt{\\delta}\\,n$. Every other degree is at most $26\\delta n$, and all but at most $800\\delta n$ vertices outside the closed neighborhood of $u$ have two neighbors in its open neighborhood. Deleting these exceptional vertices reduces the exact count to a sum over consecutive neighbors of $u$ in an outerplanar drawing. We bound this sum by comparing the paths created and destroyed by edges between consecutive neighbors. A separate count of paths meeting the deleted set then shows that every extremal graph in the stated range has no exceptional vertices."
     },
     {
       "id": "partial-isometry-disk-radius-slope",
@@ -8075,6 +8709,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783434",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783434",
       "hal_id": null,
       "hal_url": null,
@@ -8084,6 +8720,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -8092,7 +8729,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 32.8
       },
@@ -8131,6 +8769,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783467",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783467",
       "hal_id": null,
       "hal_url": null,
@@ -8140,6 +8780,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -8148,7 +8789,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 9,
         "worker_minutes": 44.7
       },
@@ -8186,6 +8828,8 @@
       "publication_status": "Preprint",
       "published_date": "2026-12-30",
       "zenodo_doi": "10.5281/zenodo.25783605",
+      "zenodo_concept_doi": null,
+      "zenodo_version": "1.0",
       "zenodo_url": "https://zenodo.org/record/25783605",
       "hal_id": null,
       "hal_url": null,
@@ -8195,6 +8839,7 @@
       "verification": {
         "pipeline": "AutoResearch (evidence-gated)",
         "independent_code_verified": true,
+        "verify_verdict": "PASS",
         "cold_adversarial_redteamed": true,
         "dual_model_redteamed": true,
         "cold_redteam_count": 2,
@@ -8203,7 +8848,8 @@
           "audit_a_check.py",
           "check_main.py"
         ],
-        "human_reviewed": true,
+        "human_reviewed": false,
+        "human_review_status": "pending_human_review",
         "worker_runs": 6,
         "worker_minutes": 28.2
       },

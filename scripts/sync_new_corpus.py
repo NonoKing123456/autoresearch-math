@@ -19,6 +19,9 @@ DOSSIERS = PUB / "dossiers"
 TT_READY = ROOT / "AutoResearch-TopTier" / "ready_to_submit"
 SLIM_READY = ROOT / "AutoResearch-Slim" / "ready_to_submit"
 ZEXP = ROOT / "zenodo_exports_20261230"
+ZEXP_V2 = ROOT / "zenodo_exports_v2_20261231"
+HEX_RUNS = ROOT / "autoresearch" / "runs"
+HEX_RECEIPTS = ROOT / "autoresearch" / "hexagon_receipts"
 REPO_URL = "https://github.com/NonoKing123456/autoresearch-math"
 
 EXCLUDED_DUPLICATES = {"random-walk-hull-joint-perimeter-clt"}
@@ -37,21 +40,29 @@ ACCENTS = {
 
 MACRO_SUBS = [
     (r"\\Sinai\{\}", "Sinai"),
+    (r"\\Gyori(?:\{\})?\b", "Győri"),
     (r"\\normalfont\\normalsize\s*", ""),
     (r"\\selectfont\s*", ""),
     (r"\\fl\{([^}]*)\}", r"\\lfloor \1 \\rfloor"),
     (r"\\fl\b", r"\\lfloor"),
+    (r"\\ceil\{([^}]*)\}", r"\\lceil \1 \\rceil"),
+    (r"\\norm\{([^}]*)\}", r"\\lVert \1 \\rVert"),
     (r"\\eps\b", r"\\varepsilon"),
+    (r"\\sech\b", r"\\operatorname{sech}"),
     (r"\\Var\b", r"\\operatorname{Var}"),
     (r"\\Cov\b", r"\\operatorname{Cov}"),
     (r"\\vol\b", r"\\operatorname{vol}"),
     (r"\\Pois\b", r"\\operatorname{Pois}"),
     (r"\\ex\b", r"\\operatorname{ex}"),
     (r"\\CC\b", r"\\mathbb{C}"),
+    (r"\\RR\b", r"\\mathbb{R}"),
+    (r"\\PP\b", r"\\mathbb{P}"),
+    (r"\\Prob\b", r"\\mathbb{P}"),
     (r"\\Pp\b", r"\\mathbb{P}"),
     (r"\\E\b", r"\\mathbb{E}"),
     (r"\\F\b", r"\\mathbb{F}"),
     (r"\\dd\b", r"\\mathrm{d}"),
+    (r"\^\{\\trans\}", r"^{\\mathsf{T}}"),
     (r"\\trans\b", r"^{\\mathsf{T}}"),
     (r"\\AEY\b", r"\\mathrm{AEY}"),
 ]
@@ -205,6 +216,36 @@ def infer_bucket(venue: str, title: str, pid: str) -> tuple[str, str]:
     return "组合/图论", "Combinatorics & Graph Theory"
 
 
+def trim_url(u: str) -> str:
+    """Strip trailing sentence punctuation without breaking balanced parentheses (e.g. Elsevier DOIs)."""
+    u = u.rstrip(".,;:")
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1]
+    return u.rstrip(".,;:")
+
+
+def load_hexagon_info(pid: str) -> tuple[str, str]:
+    for rp in (HEX_RECEIPTS / f"{pid}.json", HEX_RUNS / pid / "hexagon_receipt.json"):
+        if not rp.is_file():
+            continue
+        try:
+            rec = json.loads(rp.read_text(encoding="utf-8"))
+            c = rec.get("commit")
+            if not isinstance(c, dict):
+                continue
+            ident = str(c.get("identifier") or (c.get("receipt") or {}).get("identifier") or "").strip()
+            if not ident:
+                continue
+            bare = ident.removeprefix("hexagon:")
+            hid = ident if ident.startswith("hexagon:") else f"hexagon:{bare}"
+            rec_path = (c.get("links") or {}).get("record") or f"/abs/{bare}"
+            hurl = rec_path if rec_path.startswith("http") else f"https://hexagonmath.org{rec_path}"
+            return hid, hurl
+        except Exception:
+            continue
+    return "", ""
+
+
 def dedupe_prior_work(items: list[str]) -> list[str]:
     """Deduplicate prior-work entries by normalized URL, preferring Markdown-linked entries."""
     by_url: dict[str, str] = {}
@@ -214,12 +255,12 @@ def dedupe_prior_work(items: list[str]) -> list[str]:
         if not txt:
             continue
         txt = re.sub(r"\bH\^\{1/2\}", r"$H^{1/2}$", txt)
-        m = re.search(r"https?://[^\s\)\]>]+", txt)
+        m = re.search(r"https?://(?:[^\s<>()\[\]]|\([^\s<>()]*\))+", txt)
         if not m:
             if txt not in no_url:
                 no_url.append(txt)
             continue
-        url = m.group(0).rstrip(".,;)")
+        url = trim_url(m.group(0))
         prev = by_url.get(url)
         if not prev or ("](" in txt and "](" not in prev) or ("](" in txt and len(txt) > len(prev)):
             by_url[url] = txt
@@ -268,9 +309,10 @@ def copy_dossier(pid: str, src: pathlib.Path, title: str, didx: dict) -> dict:
     dos["reductions_ruled_out"] = len(dos.get("classical_reductions") or [])
 
     rv = dos.get("reproducible_verification") or {}
+    rv_runs = rv.get("runs") or []
     v_checks = []
-    for run in rv.get("runs") or []:
-        rc = run.get("exit_code", 0)
+    for run in rv_runs:
+        rc = run.get("exit_code")
         sc = run.get("script") or "verify.py"
         v_checks.append({
             "claim": f"python3 verify/{sc} (exit_code={rc})",
@@ -279,7 +321,12 @@ def copy_dossier(pid: str, src: pathlib.Path, title: str, didx: dict) -> dict:
         })
     if v_checks:
         dos["verify_checks"] = v_checks
-    dos["verify_verdict"] = "PASS" if all((r.get("exit_code", 0) == 0) for r in (rv.get("runs") or [])) else "CHECKED"
+    if not rv_runs:
+        dos["verify_verdict"] = "UNVERIFIED"
+    elif all((r.get("exit_code") == 0) for r in rv_runs):
+        dos["verify_verdict"] = "PASS"
+    else:
+        dos["verify_verdict"] = "CHECKED"
 
     dos["revisions_triggered"] = st.get("revisions_triggered") or []
     dos["referee_recommendation"] = st.get("referee_recommendation") or ref_j.get("recommendation") or ""
@@ -304,7 +351,7 @@ def copy_dossier(pid: str, src: pathlib.Path, title: str, didx: dict) -> dict:
     dos["title"] = title
     dos["verify_scripts"] = vscripts or rv.get("bundled_scripts") or dos.get("verify_scripts") or []
     dos["github_dossier_url"] = f"{REPO_URL}/blob/main/dossiers/{pid}/VERIFICATION_DOSSIER.md"
-    dos["redteam_count"] = max(len(distinct_sources), 2)
+    dos["redteam_count"] = len(distinct_sources) if distinct_sources else int(dos.get("redteam_count") or 0)
     dos = scrub_local_paths(dos)
     (dst / "dossier.json").write_text(json.dumps(dos, ensure_ascii=False, indent=2), encoding="utf-8")
     if (dst / "VERIFICATION_DOSSIER.md").is_file():
@@ -342,6 +389,10 @@ def main() -> int:
                     # Avoid displaying stale pre-revision MAJOR_REVISION for already-submitted papers
                     if p.get("status") == "Submitted" and p["audit_stats"].get("referee") == "MAJOR_REVISION":
                         p["audit_stats"]["referee"] = "REVISED_AND_SUBMITTED"
+            hid, hurl = load_hexagon_info(p["id"])
+            if hid and hurl:
+                p["hexagon_id"] = hid
+                p["hexagon_url"] = hurl
             orig_papers.append(p)
     orig_ids = {p["id"] for p in orig_papers}
 
@@ -368,13 +419,25 @@ def main() -> int:
             bucket, domain = infer_bucket(venue, title, d.name)
             dos = copy_dossier(d.name, d, title, didx)
 
-            rec_p = ZEXP / d.name / "zenodo_receipt.json"
-            if not rec_p.exists():
-                rec_p = d / "zenodo_receipt.json"
-            rec = json.loads(rec_p.read_text(encoding="utf-8")) if rec_p.exists() else {}
+            # Prefer published v2 Zenodo receipt over v1 receipt while retaining concept_doi
+            rec = {}
+            is_v2 = False
+            for cand_p, cand_v2 in (
+                (ZEXP_V2 / d.name / "zenodo_v2_receipt.json", True),
+                (d / "zenodo_v2_receipt.json", True),
+                (ZEXP / d.name / "zenodo_receipt.json", False),
+                (d / "zenodo_receipt.json", False),
+            ):
+                if cand_p.exists():
+                    cand_data = json.loads(cand_p.read_text(encoding="utf-8"))
+                    if cand_data.get("status") == "published":
+                        rec = cand_data
+                        is_v2 = cand_v2
+                        break
             published = rec.get("status") == "published"
-            zmeta_p = ZEXP / d.name / "meta.json"
+            zmeta_p = (ZEXP_V2 / d.name / "meta.json") if (is_v2 and (ZEXP_V2 / d.name / "meta.json").exists()) else (ZEXP / d.name / "meta.json")
             kws = json.loads(zmeta_p.read_text(encoding="utf-8")).get("keywords", []) if zmeta_p.exists() else []
+            hid, hurl = load_hexagon_info(d.name)
 
             audit_b_tier = ""
             if source == "toptier":
@@ -382,7 +445,7 @@ def main() -> int:
                 if ab_p.exists():
                     audit_b_tier = json.loads(ab_p.read_text(encoding="utf-8")).get("estimated_tier", "")
 
-            new_papers.append({
+            paper_row = {
                 "id": d.name,
                 "wave": 2,
                 "title": title,
@@ -393,8 +456,10 @@ def main() -> int:
                 "domain": domain,
                 "venue": venue,
                 "status": "Preprint",
-                "published_date": "2026-12-30",
+                "published_date": "2026-12-31" if is_v2 else "2026-12-30",
                 "doi": rec.get("doi", "") if published else "",
+                "concept_doi": rec.get("concept_doi", "") if published else "",
+                "zenodo_version": rec.get("version", "1.0") if published else "",
                 "zenodo_url": rec.get("record_url", "") if published else "",
                 "zenodo_pending": not published,
                 "has_code": bool(dos.get("verify_scripts")),
@@ -408,12 +473,16 @@ def main() -> int:
                 "output_tokens": 0,
                 "abstract": abstract,
                 "audit_stats": {
-                    "redteams": int(dos.get("redteam_count") or 2),
+                    "redteams": int(dos.get("redteam_count") or 0),
                     "reductions": int(dos.get("reductions_ruled_out") or 0),
                     "scripts": len(dos.get("verify_scripts") or []),
                     "referee": ref.get("recommendation", ""),
                 },
-            })
+            }
+            if hid and hurl:
+                paper_row["hexagon_id"] = hid
+                paper_row["hexagon_url"] = hurl
+            new_papers.append(paper_row)
 
     all_papers = orig_papers + new_papers
     tier_order = {"L4": 4, "L3": 3, "L2": 2, "L1": 1, "L0": 0}
@@ -425,7 +494,7 @@ def main() -> int:
         p["title"],
     ))
 
-    data["generated_utc"] = "2026-12-30"
+    data["generated_utc"] = "2026-12-31"
     data["papers"] = all_papers
     ov = data["overview"]
     ov["total_papers"] = len(all_papers)
@@ -458,7 +527,7 @@ def main() -> int:
     lines = [
         f"# Complete Preprint Catalog ({len(all_papers)} Papers · {ov['zenodo_published']} Live Zenodo DOIs)",
         "",
-        f"Updated: `2026-12-30` · **L4: {ov['l4_count']}** · **L3: {ov['l3_count']}** · **L2: {ov['l2_count']}** · **L1: {ov['l1_count']}** · **Public Verification Dossiers: {len(all_papers)}**",
+        f"Updated: `2026-12-31` · **L4: {ov['l4_count']}** · **L3: {ov['l3_count']}** · **L2: {ov['l2_count']}** · **L1: {ov['l1_count']}** · **Public Verification Dossiers: {len(all_papers)}**",
         "",
         "| # | Tier | Title | Calibrated Venue | Field | Zenodo DOI | Audit Dossier |",
         "|---:|:---:|---|---|---|---|---|",

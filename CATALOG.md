@@ -1,6 +1,6 @@
 # Complete Preprint Catalog (151 Papers · 151 Live Zenodo DOIs)
 
-Updated: `2026-12-30` · **L4: 8** · **L3: 46** · **L2: 71** · **L1: 26** · **Public Verification Dossiers: 151**
+Updated: `2026-12-31` · **L4: 8** · **L3: 46** · **L2: 71** · **L1: 26** · **Public Verification Dossiers: 151**
 
 | # | Tier | Title | Calibrated Venue | Field | Zenodo DOI | Audit Dossier |
 |---:|:---:|---|---|---|---|---|

@@ -19,10 +19,10 @@ REPO_URL = "https://github.com/NonoKing123456/autoresearch-math"
 AI_DISCLOSURE = (
     "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via "
     "an evidence-gated autonomous reasoning pipeline, independently re-verified from "
-    "raw definitions, audited by isolated cold red-teams, and reviewed/signed off by "
-    "the human author (Yiheng Fang, NYU, ORCID 0009-0002-0607-1355). Archived openly "
-    "so other research groups and automated pipelines can detect solved problems early "
-    "and avoid duplicated effort."
+    "raw definitions, and audited by isolated cold red-teams. Curated and archived openly "
+    "by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status "
+    "recorded in each verification dossier so other research groups and automated pipelines "
+    "can inspect proofs and avoid duplicated effort."
 )
 
 BUCKET_EN = {
@@ -50,6 +50,13 @@ def sanitize_source_ref(raw: str) -> str:
     return s.strip()
 
 
+def _trim_balanced_url(u: str) -> str:
+    u = u.rstrip(".,;:")
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1]
+    return u.rstrip(".,;:")
+
+
 def extract_cited_dois(pid: str, workspace: pathlib.Path | None) -> list[str]:
     if not workspace or not workspace.exists():
         return []
@@ -72,7 +79,7 @@ def extract_cited_dois(pid: str, workspace: pathlib.Path | None) -> list[str]:
     if not bib:
         return []
     txt = bib.read_text(encoding="utf-8", errors="ignore")
-    dois = sorted({m.rstrip(".,;)") for m in re.findall(r"10\.\d{4,9}/[^\s},\"'<>]+", txt)})
+    dois = sorted({_trim_balanced_url(m) for m in re.findall(r"10\.\d{4,9}/[^\s},\"'<>]+", txt)})
     return dois
 
 
@@ -124,21 +131,22 @@ def render_dossier_html(dossier: dict | None) -> str:
     def rich_text(s: str) -> str:
         raw = str(s or "").replace("C_m □ C_n", r"$C_m \mathbin{\square} C_n$")
         out = esc(raw)
-        # 1. Markdown links [label](https://...)
+        # 1. Markdown links [label](https://...) allowing balanced parens inside URL (e.g. Elsevier DOIs)
         links: list[str] = []
         def _keep_md(m):
             idx = len(links)
             links.append(f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>')
             return f"@@LINK{idx}@@"
-        out = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", _keep_md, out)
-        # 2. Bare URLs
+        out = re.sub(r"\[([^\]]+)\]\((https?://(?:[^\s()<>]|\([^\s()<>]*\))+)\)", _keep_md, out)
+        # 2. Bare URLs with balanced parentheses
         def _keep_url(m):
-            u = m.group(0).rstrip(".,;)")
-            trail = m.group(0)[len(u):]
+            raw_u = m.group(0)
+            u = _trim_balanced_url(raw_u)
+            trail = raw_u[len(u):]
             idx = len(links)
             links.append(f'<a href="{u}" target="_blank" rel="noopener">{u}</a>')
             return f"@@LINK{idx}@@{trail}"
-        out = re.sub(r"https?://[^\s<>]+", _keep_url, out)
+        out = re.sub(r"https?://(?:[^\s<>()]|\([^\s<>()]*\))+", _keep_url, out)
         # 3. Inline bold and code
         out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
         out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
@@ -485,12 +493,14 @@ def render_paper_html(p: dict, entry: dict, dossier: dict | None = None, total_c
           ],
           macros: {{
             "\\\\E": "\\\\mathbb{{E}}", "\\\\P": "\\\\mathbb{{P}}", "\\\\Pp": "\\\\mathbb{{P}}",
-            "\\\\R": "\\\\mathbb{{R}}", "\\\\N": "\\\\mathbb{{N}}", "\\\\Z": "\\\\mathbb{{Z}}",
+            "\\\\PP": "\\\\mathbb{{P}}", "\\\\Prob": "\\\\mathbb{{P}}",
+            "\\\\R": "\\\\mathbb{{R}}", "\\\\RR": "\\\\mathbb{{R}}", "\\\\N": "\\\\mathbb{{N}}", "\\\\Z": "\\\\mathbb{{Z}}",
             "\\\\C": "\\\\mathbb{{C}}", "\\\\CC": "\\\\mathbb{{C}}", "\\\\F": "\\\\mathbb{{F}}",
-            "\\\\eps": "\\\\varepsilon", "\\\\Var": "\\\\operatorname{{Var}}", "\\\\Cov": "\\\\operatorname{{Cov}}",
+            "\\\\eps": "\\\\varepsilon", "\\\\sech": "\\\\operatorname{{sech}}",
+            "\\\\Var": "\\\\operatorname{{Var}}", "\\\\Cov": "\\\\operatorname{{Cov}}",
             "\\\\vol": "\\\\operatorname{{vol}}", "\\\\Pois": "\\\\operatorname{{Pois}}", "\\\\ex": "\\\\operatorname{{ex}}",
             "\\\\dd": "\\\\mathrm{{d}}", "\\\\trans": "^{{\\\\mathsf{{T}}}}", "\\\\AEY": "\\\\mathrm{{AEY}}",
-            "\\\\fl": "\\\\lfloor #1 \\\\rfloor"
+            "\\\\fl": "\\\\lfloor #1 \\\\rfloor", "\\\\ceil": "\\\\lceil #1 \\\\rceil", "\\\\norm": "\\\\lVert #1 \\\\rVert"
           }},
           throwOnError: false
         }});
@@ -563,6 +573,8 @@ def main() -> None:
             "publication_status": p["status"],
             "published_date": p["published_date"],
             "zenodo_doi": p.get("doi") or None,
+            "zenodo_concept_doi": p.get("concept_doi") or None,
+            "zenodo_version": p.get("zenodo_version") or None,
             "zenodo_url": p.get("zenodo_url") or None,
             "hal_id": p.get("hal_id") or None,
             "hal_url": p.get("hal_url") or None,
@@ -572,13 +584,19 @@ def main() -> None:
             "has_verification_code": bool(p.get("has_code")),
             "verification": {
                 "pipeline": "AutoResearch (evidence-gated)",
-                "independent_code_verified": True,
-                "cold_adversarial_redteamed": True,
+                "independent_code_verified": (dossier or {}).get("verify_verdict") == "PASS",
+                "verify_verdict": (dossier or {}).get("verify_verdict") or "CHECKED",
+                "cold_adversarial_redteamed": bool((dossier or {}).get("redteam_count", 0)),
                 "dual_model_redteamed": p["track"] in ("high", "toptier", "slim"),
-                "cold_redteam_count": (dossier or {}).get("redteam_count", 1),
+                "cold_redteam_count": (dossier or {}).get("redteam_count", 0),
                 "classical_reductions_ruled_out": (dossier or {}).get("reductions_ruled_out", 0),
                 "runnable_verify_scripts": (dossier or {}).get("verify_scripts", []),
-                "human_reviewed": True,
+                "human_reviewed": "PENDING" not in str((dossier or {}).get("human_signoff_status") or "").upper(),
+                "human_review_status": (
+                    "pending_human_review"
+                    if "PENDING" in str((dossier or {}).get("human_signoff_status") or "").upper()
+                    else "signed_off"
+                ),
                 **({"worker_runs": p["runs"], "worker_minutes": p["worker_minutes"]} if p.get("runs") is not None else {}),
             },
             "abstract": p["abstract"],

@@ -101,7 +101,20 @@
       "bounds.py",
       "local_matching.py"
     ],
-    "runs": []
+    "runs": [
+      {
+        "script": "bounds.py",
+        "exit_code": 0,
+        "stdout": "n_min = 8192 k/n <= 1/4096 avoidance factor = 121/120\nI, C, D-row, D-hole upper bounds = 27/25600 153896443516551168/2777760149247591025 2986713/327680000 9/12800\nsmall H base <= 95013/400000 small sum <= 1/4752\nd = 81/10240 exponent squared <= 81/1280 large H base <= 108/185\ns_min = 82 tail ratio = 3/4 H per direction < 1/1000\ntotal < 37/500 < 1/12 with slack 7/750\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "local_matching.py",
+        "exit_code": 0,
+        "stdout": "forbidden = 0 second-map orbits = 30 pairs = 25401600 D = 12441600 matched after D exclusion = 12960000 H forward only / reverse only / both = 0 0 0\nforbidden = 1 second-map orbits = 90 pairs = 25401600 D = 15321600 matched after D exclusion = 10047360 H forward only / reverse only / both = 15360 15360 1920\nALL CHECKS PASSED",
+        "stderr": ""
+      }
+    ]
   },
   "latex_build": {
     "build_ok": true,
@@ -201,6 +214,18 @@
     }
   ],
   "reductions_ruled_out": 0,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/bounds.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n_min = 8192 k/n <= 1/4096 avoidance factor = 121/120\nI, C, D-row, D-hole upper bounds = 27/25600 153896443516551168/2777760149247591025 2986713/327680000 9/12800\nsmall H base <= 95013/400000 small sum <= 1/4752\nd = 81/10240 exponent squared <= 81/1280 large H base <= 108/185\ns_min = 82 tail ratio = 3/4 H per direction < 1/1000\ntotal < 37/500 < 1/12 with slack 7/750\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/local_matching.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "forbidden = 0 second-map orbits = 30 pairs = 25401600 D = 12441600 matched after D exclusion = 12960000 H forward only / reverse only / both = 0 0 0\nforbidden = 1 second-map orbits = 90 pairs = 25401600 D = 15321600 matched after D exclusion = 10047360 H forward only / reverse only / both = 15360 15360 1920\nALL CHECKS PASSED"
+    }
+  ],
   "verify_verdict": "PASS",
   "revisions_triggered": [],
   "referee_recommendation": "ACCEPT",
