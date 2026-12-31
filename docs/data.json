@@ -3193,7 +3193,9 @@
         "reductions": 2,
         "scripts": 7,
         "referee": "ACCEPT"
-      }
+      },
+      "hexagon_id": "hexagon:2612.13291",
+      "hexagon_url": "https://hexagonmath.org/abs/2612.13291"
     },
     {
       "id": "symmetric-sign-singularity-polynomial-factor",
