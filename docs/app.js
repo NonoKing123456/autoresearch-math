@@ -147,16 +147,18 @@
         [OV.audit_revise_events || 360, `cold-audit REVISE bounces (${OV.audit_bounced_projects || 172} drafts repaired · ${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]} killed)`],
         [totalScripts, `runnable verify scripts across ${PAPERS.length} dossiers`],
       ],
-      ribbon: [
-        ["crimson", OV.audit_revise_events || 360, "Cold-audit REVISE bounces", `${OV.audit_bounced_projects || 172} initial proofs forced back to repair`],
-        ["amber", F["G1 Proved"] - F["G2 Verified & Red-Teamed"], "Proofs permanently killed", "Eliminated at Gate 2 — never drafted"],
-        ["", OV.referee_major_revisions || 48, "Drafts sent to major revision", "Intercepted by post-LaTeX mock referees"],
-        ["slate", OV.narrowed_projects || 18, "Honest scope narrowings", "Downgraded when full conjecture stalled"],
-      ],
-      step_kpis: {
-        1: `<b>${OV.narrowed_projects || 18}</b> honest scope narrowings · no bluffing`,
-        2: `<b>${OV.audit_revise_events || 360}</b> REVISE bounces (<b>${OV.audit_bounced_projects || 172}</b> drafts) · <b>${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]}</b> killed`,
-        4: `<b>${OV.referee_major_revisions || 48}</b> post-draft major revisions caught`,
+      step_stats: {
+        1: [
+          ["Honest scope narrowings", OV.narrowed_projects || 18],
+        ],
+        2: [
+          ["REVISE bounces", OV.audit_revise_events || 360],
+          ["Drafts forced to repair", OV.audit_bounced_projects || 172],
+          ["Permanently killed", F["G1 Proved"] - F["G2 Verified & Red-Teamed"]],
+        ],
+        4: [
+          ["Major-revision bounces", OV.referee_major_revisions || 48],
+        ],
       },
       feat_title: "Flagship breakthroughs",
       feat_note: "Headline L4 and Top-Tier Sprint results—each backed by dual-model isolated cold audits, prior-work checks, and runnable verification code.",
@@ -172,10 +174,10 @@
       how_note: `Each step has to pass before the next one starts. The bars show how many of all ${OV.total_projects} attempted problems got through.`,
       steps: [
         ["Pick an open problem", "Search the literature first, so nothing already known — or a quick corollary of something known — gets proved again.", F["G0 Registered"], runsOf("scout_high", "speedtest")],
-        ["Prove & self-test", `Derive the proof and verify finite cases in code; when a full conjecture stalls, honestly narrow scope (${OV.narrowed_projects || 18} cases) or abort rather than bluff.`, F["G1 Proved"], runsOf("prove", "weigh")],
-        ["Try to break it", `Separate code recomputes finite checks from scratch, while isolated cold auditors hunt for logical holes and prior-work collisions.`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
+        ["Prove & self-test", "Derive the proof and verify finite cases in code. If a full conjecture stalls, narrow the theorem honestly or abort rather than bluff.", F["G1 Proved"], runsOf("prove", "weigh")],
+        ["Try to break it", "Separate code recomputes finite checks from scratch, while isolated cold auditors hunt for logical holes and prior-work collisions.", F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
         ["Choose the journal honestly", "Compare the result with at least five recent papers from the target journal, then have a mock referee read it as that journal would.", F["G3 Venue Calibrated"], runsOf("calibrate", "referee")],
-        ["Draft, referee & archive", `Only now is LaTeX written. A cold mock referee audits the compiled draft (${OV.referee_major_revisions || 46} major-revision bounces), shipping each paper with a 20-min check guide & open dossier.`, F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
+        ["Draft, referee & archive", "Only now is LaTeX written. A cold mock referee audits the compiled draft, and every paper ships with a 20-min check guide & open dossier.", F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
       ],
       passed: "passed",
       runs_lbl: "runs",
@@ -237,16 +239,18 @@
         [OV.audit_revise_events || 360, `次独立冷审 REVISE 打回（${OV.audit_bounced_projects || 172} 篇初稿返工 · ${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]} 篇彻底淘汰）`],
         [totalScripts, `份可运行验算脚本（覆盖全部 ${PAPERS.length} 份审验档案）`],
       ],
-      ribbon: [
-        ["crimson", OV.audit_revise_events || 360, "次冷审 REVISE 打回", `${OV.audit_bounced_projects || 172} 篇初稿被当场拦回修补`],
-        ["amber", F["G1 Proved"] - F["G2 Verified & Red-Teamed"], "篇证明彻底淘汰", "止步第二关 · 永不进入成稿阶段"],
-        ["", OV.referee_major_revisions || 48, "次成稿退回大修", "LaTeX 稿后独立模拟盲审拦截"],
-        ["slate", OV.narrowed_projects || 18, "题主动诚实收窄", "攻不下原猜想即降级 · 绝不硬编"],
-      ],
-      step_kpis: {
-        1: `<b>${OV.narrowed_projects || 18}</b> 题诚实收窄 · 绝不硬编送审`,
-        2: `<b>${OV.audit_revise_events || 360}</b> 次 REVISE 打回（<b>${OV.audit_bounced_projects || 172}</b> 篇返工）· <b>${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]}</b> 篇淘汰`,
-        4: `<b>${OV.referee_major_revisions || 48}</b> 次稿后盲审大修拦截`,
+      step_stats: {
+        1: [
+          ["主动诚实收窄", `${OV.narrowed_projects || 18} 题`],
+        ],
+        2: [
+          ["冷审 REVISE 打回", `${OV.audit_revise_events || 360} 次`],
+          ["初稿被迫返工", `${OV.audit_bounced_projects || 172} 篇`],
+          ["止步淘汰", `${F["G1 Proved"] - F["G2 Verified & Red-Teamed"]} 篇`],
+        ],
+        4: [
+          ["稿后大修拦截", `${OV.referee_major_revisions || 48} 次`],
+        ],
       },
       feat_title: "重磅核心成果",
       feat_note: "最重量级的 L4 与高刊冲刺代表作——每篇均附独立双模型冷审记录、先例核查清单与可运行验算代码。",
@@ -262,10 +266,10 @@
       how_note: `每一步通过了才能进下一步。进度条实时统计全部 ${OV.total_projects} 个立项问题通过各关的数量。`,
       steps: [
         ["选一个公开问题", "先查文献，确认没人解决过，也不是已知结果的简单推论。", F["G0 Registered"], runsOf("scout_high", "speedtest")],
-        ["证明与代码自查", `模型推导证明并编写脚本验证有限情形；完整猜想攻不下时须诚实收窄命题（${OV.narrowed_projects || 18} 题）或主动止损，绝不强行编造送审。`, F["G1 Proved"], runsOf("prove", "weigh")],
-        ["想办法推翻它", `另写独立代码从头重算有限验证；不共享上下文的异构冷审模型专门找逻辑漏洞与文献撞车。`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
+        ["证明与代码自查", "模型推导证明并编写脚本验证有限情形；完整猜想攻不下时主动诚实收窄命题或止损，绝不强行编造送审。", F["G1 Proved"], runsOf("prove", "weigh")],
+        ["想办法推翻它", "另写独立代码从头重算有限验证；不共享上下文的异构冷审模型专门找逻辑漏洞与文献撞车。", F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
         ["老实选期刊", "先和目标期刊近期至少五篇论文逐篇比较，再让模拟审稿人按该刊标准审一遍。", F["G3 Venue Calibrated"], runsOf("calibrate", "referee")],
-        ["成稿、盲审与公开建档", `到这一步才写 LaTeX。独立模拟审稿人逐行盲审成稿（累计打回 ${OV.referee_major_revisions || 46} 次大修），每篇附 20 分钟人工核查指南与公开审验档案。`, F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
+        ["成稿、盲审与公开建档", "到这一步才写 LaTeX。独立模拟审稿人逐行盲审成稿，每篇均附 20 分钟人工核查指南与公开审验档案。", F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
       ],
       passed: "通过",
       runs_lbl: "次调用",
@@ -430,33 +434,23 @@
     typeset($("featured-hero"));
     typeset($("featured"));
 
-    // adversarial audit scoreboard ribbon
-    const ribbonEl = $("audit-ribbon");
-    if (ribbonEl && L.ribbon) {
-      ribbonEl.innerHTML = L.ribbon
-        .map(
-          ([tone, num, lbl, sub]) =>
-            `<div class="audit-cell ${esc(tone)}">` +
-            `<span class="audit-cell-num">${Number(num).toLocaleString("en-US")}</span>` +
-            `<span class="audit-cell-lbl">${esc(lbl)}</span>` +
-            `<span class="audit-cell-sub">${esc(sub)}</span>` +
-            `</div>`
-        )
-        .join("");
-    }
-
-    // steps with pass counts & bold audit KPI callouts
+    // steps with pass counts & clean hairline stat blocks
     const max = OV.total_projects;
     $("steps").innerHTML = L.steps
       .map(
         ([h, p, n, r], i) => {
           const prev = i ? L.steps[i - 1][2] : max;
           const cut = i === 2 && prev > n;
-          const kpi = L.step_kpis && L.step_kpis[i];
+          const statRows = L.step_stats && L.step_stats[i];
+          const statHtml = statRows
+            ? `<div class="step-stat">${statRows
+                .map(([lbl, val]) => `<div class="step-stat-row"><span>${esc(lbl)}</span><b>${esc(val)}</b></div>`)
+                .join("")}</div>`
+            : "";
           return `<li class="step ${cut ? "cut" : ""}">
           <span class="step-n">${i + 1}</span>
           <strong>${esc(h)}</strong><p>${esc(p)}</p>
-          ${kpi ? `<div class="step-kpi">${kpi}</div>` : ""}
+          ${statHtml}
           <div class="pass">
             <span class="pass-n"><b>${n}</b>/${max}</span>
             <span class="track"><i style="width:${(n / max) * 100}%"></i></span>
