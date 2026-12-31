@@ -1,0 +1,253 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:55:05Z",
+  "project_id": "grimmer-shu-wang-exact-gd-schedules",
+  "title": "Exact minimax stepsizes for gradient descent through three steps",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "# Scout admission: Characterization of all minimax-optimal predetermined gradient descent schedules at every finite horizon\n\nRound: 20261229T094213Z-i1olz53u\n\n## Problem\n\nGrimmer、Shu、Wang的Conjecture 1原文为“For each n, every minimax optimal (fixed step) stepsize schedule, solving (1), is basic and f-composable.” 具体而言，给定L>0及正的初始距离上界D，对每个步数n，预先选定任意实向量h∈ℝⁿ，迭代xᵢ₊₁=xᵢ−(hᵢ/L)∇f(xᵢ)，其中0≤i<n。式(1)要求在所有此类h中最小化终值误差f(xₙ)−inf f对全部有限维L-光滑凸函数和距某个最小点至多D的初始点的最坏值。猜想断言每一个达到该极小极大值的序列均为基本且f-可组合的序列。基本序列由空序列按原文定义4—7的合法组合递归生成。f-可组合要求步长严格为正，且在L=1的归一化下，对于任意维数、任意1-光滑凸函数、其任意最小点x⋆及任意初始点，均有f(xₙ)−f(x⋆)≤η‖x₀−x⋆‖²/2，其中η=1/(1+2Σᵢhᵢ)=Πᵢ(hᵢ−1)²。空序列按原文约定速率为1。选中的是终值目标差猜想1，梯度范数猜想2是另一独立问题。\n\n## Published source\n\nBenjamin Grimmer, Kevin Shu, Alex L. Wang, Composing Optimized Stepsize Schedules for Gradient Descent, Mathematics of Operations Research 51(4), 2838–2873 (2026), online 4 November 2025. (2026), Mathematics of Operations Research. https://doi.org/10.1287/moor.2024.0764. 作者公开稿[arXiv:2410.16249v2](https://arxiv.org/pdf/2410.16249)，第12页§3.2.2的Conjecture 1，第2页式(1)，Definitions 1、4、6、7和§4.2。2024年10月21日的[v1第10页](https://arxiv.org/pdf/2410.16249v1#page=10)已明确提出同一命题。出版商页面核实了中心猜想及出版信息，具体编号与公式由作者公开全文核对。.\n\n## Why it was selected\n\n已核实[正式出版记录](https://doi.org/10.1287/moor.2024.0764)及[作者公开稿](https://arxiv.org/pdf/2410.16249)第2页式(1)、第12页猜想1。该问题明确要求覆盖每个有限时域、任意预定实步长及全部极小极大最优解。完整肯定答案将给出精确最坏目标差及全部最优序列的递归刻画，需要突破现有渐近下界和递归族内部优化的限制，具有可信的L3潜力。具体L2备选是在无穷多个时域的明确OBS-F子族中，刻画保持精确最坏目标差的全部步长排列，并为其余排列构造定量变差实例。孤立反例或单纯改善渐近常数不足以支持本次L3预期。\n\n## Ope",
+    "final_statement": "For every horizon 0 ≤ n ≤ 3, the minimax-optimal predetermined gradient descent schedule is unique over all real schedules and is basic and f-composable. Writing d = √2 and v = (√(9+8d)−1)/4, the optimizers are [], (3/2), (d,1+v), and (d,1+d,3/2), respectively. Their worst errors divided by LD²/2 are 1, 1/4, 1/(3+2d+2v), and 1/(6+4d). At three steps the same optimum and uniqueness hold with a planar adversary, while the scalar minimax value is strictly smaller.",
+    "open_gap": "Conjecture 1 remains open for general horizons. The supplementary balanced-cut results do not establish that every unrestricted minimizer admits the necessary recursive decomposition.",
+    "scope_diff_summary": "The original conjecture covers every finite horizon. The manuscript proves only n = 0, 1, 2, 3, while retaining unrestricted real schedules and uniqueness at those horizons. It additionally establishes three-step planar sufficiency and strict scalar minimax separation. The balanced-cut results remain conditional, and the dyadic permutation theorem fixes the outer bridge and suffix. The manuscript explicitly acknowledges both limitations. The original L3 ambition and proposed unrestricted permutation fallback remain unmet."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Numerical Algorithms",
+    "backup_level": "L2",
+    "backup_venue": "Numerical Linear Algebra with Applications",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no accessible prior work establishing the complete three-step theorem. [Grimmer–Shu–Wang](https://arxiv.org/pdf/2410.16249v2#page=12) supply the candidates and upper guarantees. [Das Gupta–Van Parys–Ryu](https://arxiv.org/pdf/2203.07305#page=35) provide numerical global optimization certificates. [Evidence Press](https://evidencepress.org/releases/short-gradient-descent-schedules/) establishes the restricted two-step result, and [Bell](https://github.com/epicycloids/gradient-descent-dimension-gaps/blob/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex) establishes fixed-schedule dimension gaps. The credible novelty is exact global uniqueness over real triples via planar interpolation, yielding separation after schedule optimization. The cited Pullagurla Zenodo records were inaccessible, so priority remains provisional. Five recent journal benchmarks support the calibration. [Ferrandi–Hochstenbach (2025)](https://doi.org/10.1007/s11075-024-01895-9) develop several gradient methods with numerical validation. [Neumaier–Kimiaei–Azmi (2024)](https://doi.org/10.1007/s11075-024-01764-5) establish global convergence and complexity guarantees. [Exact-line-search convergence analysis (2025)](https://doi.org/10.1007/s11075-025-02244-0) provides the closest precedent for specialized theoretical gradient-descent analysis. [Adaptive proximal Barzilai–Borwein methods (2026)](https://doi.org/10.1007/s11075-026-02367-y) offers broader algorithmic applicability and experimentation. [Sabi'u et al. (2026)](https://doi.org/10.1002/nla.70051) combines parameter optimization, convergence theory and applications. The present paper offers unusually sharp finite-horizon theory but substantially narrower applicability. Numerical Algorithms is realistic. The Wiley backup is a weaker topical fit given its [application emphasis](https://onlinelibrary.wiley.com/page/journal/10991506/homepage/productinformation.html), with elevated rejection risk. Neither the scope nor demonstrated impact currently supports L3."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T12:33:14Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:39:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:46:12Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:54:55Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:59:38Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:12:04Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The narrowed theorem holds for every real schedule at horizons 0 through 3. At three steps, the scalar tests and the planar bound together exclude every competitor, including nonpositive steps and the equality cases in §9.3. The balanced schedule attains 1/(6+4√2) in the plane, while the scalar schedule (9/5,249/100,123/100) has exact value 25/301, strictly below it. All four verification scripts passed. The new checks in verify/audit_a_check.py independently reproduced the adjacent-step bound on 240 full trajectories by exact triangle projection and verified strict local increase in every nonzero direction at the optimizer. The all-horizons conjecture remains open."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The narrowed theorem is rigorous and appears genuinely novel. The planar interpolation construction in §8 is valid, and the exhaustive inequalities in §9 establish global optimality and uniqueness over all real triples. I independently verified the polynomial factorizations and all 16 scalar table entries using exact arithmetic. The scalar–planar minimax separation follows. The supplementary arguments also withstand review. The result remains a finite-horizon contribution, leaving the original all-horizons conjecture open."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Grimmer, Shu and Wang give the schedules, upper bounds and conjecture. RePEc confirms the journal volume, pages and DOI. I could not independently confirm the stated online-first date. https://arxiv.org/pdf/2410.16249v2#page=12 · https://ideas.repec.org/a/inm/ormoor/v51y2026i4p2838-2873.html",
+    "Das Gupta, Van Parys and Ryu report numerical global optimization in Tables 11–12. Pullagurla’s Theorem 2 proves exact strict local optimality at three steps within radius 1/256 in dimensions at least four. Neither establishes global planar uniqueness. https://arxiv.org/pdf/2203.07305#page=35 · https://doi.org/10.5281/zenodo.24586801",
+    "Short gradient-descent schedules, Proposition 4, gives the two-step optimum on [0,2]². Bell gives the first scalar example and its undoubled value 25/602. https://evidencepress.org/releases/short-gradient-descent-schedules/ · https://github.com/epicycloids/gradient-descent-dimension-gaps/tree/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps",
+    "Taylor, Hendrickx and Glineur’s Theorem 4 supports the interpolation criterion. Tsai et al.’s Lemma 3.1, equation (10), gives the single-cut lower bound with the stated normalization after doubling. https://arxiv.org/pdf/1502.05666#page=10 · https://arxiv.org/pdf/2607.02053#page=15",
+    "[Grimmer, Shu and Wang, Composing Optimized Stepsize Schedules for Gradient Descent](https://arxiv.org/pdf/2410.16249) establishes the candidate schedules and upper guarantees and states Conjecture 1.",
+    "[Das Gupta, Van Parys and Ryu, Tables 11–12](https://arxiv.org/pdf/2203.07305#page=35) reports numerical global optimization results for the same three-step schedule. These do not establish exact uniqueness or planar optimality.",
+    "[Short gradient-descent schedules](https://evidencepress.org/releases/short-gradient-descent-schedules/) proves the restricted two-step optimum and several three-step dimension phenomena.",
+    "[Bell, Three-step dimension gaps for gradient descent](https://raw.githubusercontent.com/epicycloids/gradient-descent-dimension-gaps/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex) establishes the first scalar example and fixed-schedule planar gaps.",
+    "[Liu et al., Optimal Recursive Composition and Dyadic Phase Laws](https://arxiv.org/abs/2609.11788) treats optimization within recursive schedule families.",
+    "[Jeong and Hong, Silver rate is sharp for gradient descent](https://arxiv.org/abs/2611.30100) proves asymptotic lower bounds for real schedules.",
+    "The cited Pullagurla Zenodo records, including [the reported local optimality preprint](https://doi.org/10.5281/zenodo.24586801), were inaccessible during independent verification. This leaves residual priority uncertainty. No accessible source located establishes the full narrowed theorem."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_cuts.py",
+      "check_main.py",
+      "check_revision.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "All 120 scalar orderings: exact value 25/301; planar witness 22201/133159.\nAll 120 scalar orderings: exact value 50/583; planar witness 10082/99725.\nStrict two-step lower witnesses for 139 rational pairs.\nStrict three-step lower witnesses for 1493 rational triples.\n240 full GD trajectories with exact triangle projection passed.\nFour active scalar witnesses exclude every nonzero first-order direction at n=3.",
+        "stderr": ""
+      },
+      {
+        "script": "check_cuts.py",
+        "exit_code": 0,
+        "stdout": "C.2 16 lifts passed, 16 needed repair\nC.3 48 lifts passed, 24 needed repair\nD left 15 lifts passed, 7 needed repair\nD right 15 lifts passed, 7 needed repair",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Three-step identities and strict comparisons passed.\n390 two-coordinate witnesses passed including all ordered pairs.\n672 balanced energy decompositions passed on formal data.\n200 pairs of leaf identities passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "Scalar and planar comparisons passed 25/301 22201/133159\nScalar and planar comparisons passed 50/583 10082/99725\n48 weighted lifts passed, including repeated endpoints\nReview copies reproduce all 56109 bytes",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 325055,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemma 3.3, the added coordinate starts at B and has doubled terminal value B. It therefore contributes exactly B² to each side of the comparison inequality. This cancellation justifies the suffix estimate used in Proposition 3.4.",
+    "In Theorem 4.1, check the direction of the failed residuals. Their first index lies in the suffix and their second in the prefix. The identity M(1+y/B)y/B=(1−c)c cancels every deficit with the same nonnegative weight.",
+    "For Theorem 1.1, trace the equality cases in Section 5. When x≤u, equality forces x=u and z=1/2. When x>u and z≥ℓ(X), strict concavity leaves only X=2u with V at an endpoint. One endpoint has a scalar witness, and the planar polynomial excludes the other.",
+    "For the dimension gap in Theorem 1.1, check the −++ row of Proposition 6.1. The condition xy≤1+z forces the returning iterate x₂≤1, which permits the Lipschitz comparison with the initial gradient. At the first schedule, the cap attains 25/301 and all seven other rows are strictly smaller.",
+    "In Theorems A.1 and B.1, inspect the cross residuals on which the auxiliary trajectory has zero slack. The prescribed inner-product equations handle those pairs before the orthogonal repair. In A.1, the B=1 case uses the separate convex-combination identity."
+  ],
+  "minor_referee_comments": [
+    "Update the Grimmer–Shu–Wang entry to cite Mathematics of Operations Research 51(4), 2838–2873 (2026), DOI 10.1287/moor.2024.0764. Retain the arXiv v2 link and identify that version wherever its definition or conjecture numbering is used.",
+    "I could not independently authenticate the recent preprints, the anonymous Evidence Press note, or the pinned Bell revision. At sign-off, check the linked records against the specific priority claims, particularly Proposition 4 of Short and Theorem 2 of Local. The manuscript supplies its own proofs of the two-step optimum and Bell’s scalar value."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The narrowed theorem holds for every real schedule at horizons 0 through 3. At three steps, the scalar tests and the planar bound together exclude every competitor, including nonpositive steps and the equality cases in §9.3. The balanced schedule attains 1/(6+4√2) in the plane, while the scalar schedule (9/5,249/100,123/100) has exact value 25/301, strictly below it. All four verification scripts passed. The new checks in verify/audit_a_check.py independently reproduced the adjacent-step bound on 240 full trajectories by exact triangle projection and verified strict local increase in every nonzero direction at the optimizer. The all-horizons conjecture remains open."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The narrowed theorem is rigorous and appears genuinely novel. The planar interpolation construction in §8 is valid, and the exhaustive inequalities in §9 establish global optimality and uniqueness over all real triples. I independently verified the polynomial factorizations and all 16 scalar table entries using exact arithmetic. The scalar–planar minimax separation follows. The supplementary arguments also withstand review. The result remains a finite-horizon contribution, leaving the original all-horizons conjecture open."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Grimmer, Shu and Wang give the schedules, upper bounds and conjecture. RePEc confirms the journal volume, pages and DOI. I could not independently confirm the stated online-first date. https://arxiv.org/pdf/2410.16249v2#page=12 · https://ideas.repec.org/a/inm/ormoor/v51y2026i4p2838-2873.html",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Das Gupta, Van Parys and Ryu, Tables 11–12](https://arxiv.org/pdf/2203.07305#page=35) reports numerical global optimization results for the same three-step schedule. These do not establish exact uniqueness or planar optimality.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Short gradient-descent schedules](https://evidencepress.org/releases/short-gradient-descent-schedules/) proves the restricted two-step optimum and several three-step dimension phenomena.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Taylor, Hendrickx and Glineur’s Theorem 4 supports the interpolation criterion. Tsai et al.’s Lemma 3.1, equation (10), gives the single-cut lower bound with the stated normalization after doubling. https://arxiv.org/pdf/1502.05666#page=10 · https://arxiv.org/pdf/2607.02053#page=15",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Grimmer, Shu and Wang, Composing Optimized Stepsize Schedules for Gradient Descent](https://arxiv.org/pdf/2410.16249) establishes the candidate schedules and upper guarantees and states Conjecture 1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bell, Three-step dimension gaps for gradient descent](https://raw.githubusercontent.com/epicycloids/gradient-descent-dimension-gaps/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex) establishes the first scalar example and fixed-schedule planar gaps.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Liu et al., Optimal Recursive Composition and Dyadic Phase Laws](https://arxiv.org/abs/2609.11788) treats optimization within recursive schedule families.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Jeong and Hong, Silver rate is sharp for gradient descent](https://arxiv.org/abs/2611.30100) proves asymptotic lower bounds for real schedules.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "The cited Pullagurla Zenodo records, including [the reported local optimality preprint](https://doi.org/10.5281/zenodo.24586801), were inaccessible during independent verification. This leaves residual priority uncertainty. No accessible source located establishes the full narrowed theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 9,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All 120 scalar orderings: exact value 25/301; planar witness 22201/133159.\nAll 120 scalar orderings: exact value 50/583; planar witness 10082/99725.\nStrict two-step lower witnesses for 139 rational pairs.\nStrict three-step lower witnesses for 1493 rational triples.\n240 full GD trajectories with exact triangle projection passed.\nFour active scalar witnesses exclude every nonzero first-order direction at n=3."
+    },
+    {
+      "claim": "python3 verify/check_cuts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "C.2 16 lifts passed, 16 needed repair\nC.3 48 lifts passed, 24 needed repair\nD left 15 lifts passed, 7 needed repair\nD right 15 lifts passed, 7 needed repair"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Three-step identities and strict comparisons passed.\n390 two-coordinate witnesses passed including all ordered pairs.\n672 balanced energy decompositions passed on formal data.\n200 pairs of leaf identities passed."
+    },
+    {
+      "claim": "python3 verify/check_revision.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Scalar and planar comparisons passed 25/301 22201/133159\nScalar and planar comparisons passed 50/583 10082/99725\n48 weighted lifts passed, including repeated endpoints\nReview copies reproduce all 56109 bytes"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:33:14Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:39:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:46:12Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:54:55Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:59:38Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:12:04Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proofs support the stated unique minimizers over all real schedules through three steps. The planar lower bound excludes every competing triple, and the scalar example proves a strict gap after minimization. The appendix converses account for empty blocks and zero steps. The manuscript states the finite-horizon scope accurately, leaves the general conjecture open, and uses an appropriate scholarly tone. The remaining revisions concern the bibliography.",
+  "calibration_summary": "Fresh searches found no accessible prior work establishing the complete three-step theorem. [Grimmer–Shu–Wang](https://arxiv.org/pdf/2410.16249v2#page=12) supply the candidates and upper guarantees. [Das Gupta–Van Parys–Ryu](https://arxiv.org/pdf/2203.07305#page=35) provide numerical global optimization certificates. [Evidence Press](https://evidencepress.org/releases/short-gradient-descent-schedules/) establishes the restricted two-step result, and [Bell](https://github.com/epicycloids/gradient-descent-dimension-gaps/blob/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex) establishes fixed-schedule dimension gaps. The credible novelty is exact global uniqueness over real triples via planar interpolation, yielding separation after schedule optimization. The cited Pullagurla Zenodo records were inaccessible, so priority remains provisional. Five recent journal benchmarks support the calibration. [Ferrandi–Hochstenbach (2025)](https://doi.org/10.1007/s11075-024-01895-9) develop several gradient methods with numerical validation. [Neumaier–Kimiaei–Azmi (2024)](https://doi.org/10.1007/s11075-024-01764-5) establish global convergence and complexity guarantees. [Exact-line-search convergence analysis (2025)](https://doi.org/10.1007/s11075-025-02244-0) provides the closest precedent for specialized theoretical gradient-descent analysis. [Adaptive proximal Barzilai–Borwein methods (2026)](https://doi.org/10.1007/s11075-026-02367-y) offers broader algorithmic applicability and experimentation. [Sabi'u et al. (2026)](https://doi.org/10.1002/nla.70051) combines parameter optimization, convergence theory and applications. The present paper offers unusually sharp finite-horizon theory but substantially narrower applicability. Numerical Algorithms is realistic. The Wiley backup is a weaker topical fit given its [application emphasis](https://onlinelibrary.wiley.com/page/journal/10991506/homepage/productinformation.html), with elevated rejection risk. Neither the scope nor demonstrated impact currently supports L3.",
+  "scope_audit": "The original conjecture covers every finite horizon. The manuscript proves only n = 0, 1, 2, 3, while retaining unrestricted real schedules and uniqueness at those horizons. It additionally establishes three-step planar sufficiency and strict scalar minimax separation. The balanced-cut results remain conditional, and the dyadic permutation theorem fixes the outer bridge and suffix. The manuscript explicitly acknowledges both limitations. The original L3 ambition and proposed unrestricted permutation fallback remain unmet.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Update the Grimmer–Shu–Wang entry to cite Mathematics of Operations Research 51(4), 2838–2873 (2026), DOI 10.1287/moor.2024.0764. Retain the arXiv v2 link and identify that version wherever its definition or conjecture numbering is used."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently authenticate the recent preprints, the anonymous Evidence Press note, or the pinned Bell revision. At sign-off, check the linked records against the specific priority claims, particularly Proposition 4 of Short and Theorem 2 of Local. The manuscript supplies its own proofs of the two-step optimum and Bell’s scalar value."
+    }
+  ],
+  "id": "grimmer-shu-wang-exact-gd-schedules",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_cuts.py",
+    "check_main.py",
+    "check_revision.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

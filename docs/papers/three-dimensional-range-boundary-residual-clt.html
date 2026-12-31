@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Two scales of fluctuation for the range and its boundary in three dimensions — AutoResearch</title>
+  <meta name="description" content="Let $V_n$ and $B_n$ be the volume and the inner vertex boundary size of the range of simple random walk on $\Z^3$. For an explicit coefficient $a$ given by discrete capacities, we prove that $\operatorname{Var}(B_n-aV_n)\sim\tau^2 n$ with $0&lt;\tau^2&lt;\infty$. The centered volume an">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/three-dimensional-range-boundary-residual-clt.html">
+  <meta name="citation_title" content="Two scales of fluctuation for the range and its boundary in three dimensions">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/three-dimensional-range-boundary-residual-clt.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Two scales of fluctuation for the range and its boundary in three dimensions">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Two scales of fluctuation for the range and its boundary in three dimensions",
+  "name": "Two scales of fluctuation for the range and its boundary in three dimensions",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/three-dimensional-range-boundary-residual-clt.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/three-dimensional-range-boundary-residual-clt.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Analysis & Special Functions",
+  "abstract": "Let $V_n$ and $B_n$ be the volume and the inner vertex boundary size of the range of simple random walk on $\\Z^3$. For an explicit coefficient $a$ given by discrete capacities, we prove that $\\operatorname{Var}(B_n-aV_n)\\sim\\tau^2 n$ with $0<\\tau^2<\\infty$. The centered volume and residual processes, normalized by $\\sqrt{n\\log n}$ and $\\sqrt n$, respectively, converge jointly to independent Brownian motions in the Skorokhod $J_1$ topology. The key estimate concerns intersections of two independent ranges thickened by finite sets. For paths of length at most $m$, cancellation of the squared capacities improves the second moment bound for a signed sum of intersection sizes from $O(m)$ to $O(m^{3/4})$. This estimate gives a functional limit for general finite linear combinations with the same cancellation. For the boundary residual, two local tours with equal volume and different boundary sizes give strict positivity of the limiting variance.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/BF02770757",
+    "https://doi.org/10.1007/BF02790380",
+    "https://doi.org/10.1007/s00440-016-0722-4",
+    "https://doi.org/10.1007/s10474-006-0525-7"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Two scales of fluctuation for the range and its boundary in three dimensions</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $V_n$ and $B_n$ be the volume and the inner vertex boundary size of the range of simple random walk on $\Z^3$. For an explicit coefficient $a$ given by discrete capacities, we prove that $\operatorname{Var}(B_n-aV_n)\sim\tau^2 n$ with $0&lt;\tau^2&lt;\infty$. The centered volume and residual processes, normalized by $\sqrt{n\log n}$ and $\sqrt n$, respectively, converge jointly to independent Brownian motions in the Skorokhod $J_1$ topology. The key estimate concerns intersections of two independent ranges thickened by finite sets. For paths of length at most $m$, cancellation of the squared capacities improves the second moment bound for a signed sum of intersection sizes from $O(m)$ to $O(m^{3/4})$. This estimate gives a functional limit for general finite linear combinations with the same cancellation. For the boundary residual, two local tours with equal volume and different boundary sizes give strict positivity of the limiting variance.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Communications on Pure and Applied Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 4 scripts · 5 refs" data-zh="2 轮独立冷审 · 4 份脚本 · 5 篇文献">2 cold audits · 4 scripts · 5 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 8" data-zh="先例与归约核查：8 项">Prior Work Checked: 8</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 4" data-zh="可运行脚本：4 份">Runnable Scripts: 4</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the claimed variance limit and joint functional CLT. The two-target estimate (6) covers overlapping targets and tied visits. Its error gives the O(M^{3/4}) second-moment bound in (7) after capacity cancellation, which is sufficient for the dyadic variance argument. The equal-volume tour switch gives a strictly positive variance rate. The mixed-covariance estimate takes n to infinity at fixed block length before increasing that length, and the fourth-moment bounds justify both tightness and the joint Gaussian limit. The range variance constant is 27γ⁴/(2π²). The new verify/audit_a_check.py passed 16 exact signed merge second moments, 21 terminal-time covariance cases, and all 963 cube translations that can cover a switch hole, for both tours. The three companion scripts also passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous. The two-target hitting estimate yields the claimed capacity-squared cancellation and summable dyadic errors. The conditional cube construction establishes strict positivity, and the mixed covariance, fourth-moment, tightness and triangular-array arguments establish the joint functional limit with independent coordinates. The classical variance constant is correct. Earlier work anticipates the covariance cancellation and linear correction, but the literature search found no proof of the positive residual variance and joint diffusive residual limit, or a theorem making both routine corollaries.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (8)" data-zh="已核查先例与经典归约（8 项）">Prior Work &amp; Classical Reductions Checked (8)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Van Wijland and Hilhorst, equations (3.4), (4.5), and (4.15), identify the capacity-squared coefficient and give a covariance expansion with a linear correction. The positive residual variance and independent residual Brownian limit go beyond that expansion. <a href="https://arxiv.org/abs/cond-mat/9611202" target="_blank" rel="noopener">https://arxiv.org/abs/cond-mat/9611202</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Asselah and Schapira, Theorem 1.5 and Proposition 1.7, give the three-dimensional boundary variance bounds. Their boundary CLT in Theorem 1.8 applies in dimensions four and higher. <a href="https://arxiv.org/abs/1507.01031" target="_blank" rel="noopener">https://arxiv.org/abs/1507.01031</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1007/BF02790380" target="_blank" rel="noopener">Jain and Pruitt, The range of transient random walk</a>. Classical range fluctuations. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Csáki and Hu, Theorem 1.1, obtain a common leading Brownian approximation for three-dimensional continuum Wiener sausages. Its error bound does not resolve the square-root-time residual. <a href="https://arxiv.org/abs/math/0405413" target="_blank" rel="noopener">https://arxiv.org/abs/math/0405413</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2610.23432" target="_blank" rel="noopener">Baccara and Ishak, Fluctuations of the planar random walk sausage</a>. Related finite-target results in dimension two. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/cond-mat/9611202" target="_blank" rel="noopener">Van Wijland and Hilhorst, Universal fluctuations in the support of the random walk</a>, equations (3.4), (4.5) and (4.15). The closest precedent predicts the rank-one covariance and a linear correction without establishing the nondegenerate residual functional limit. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1507.01031" target="_blank" rel="noopener">Asselah and Schapira, Boundary of the Range of Transient Random Walk</a>, Theorem 1.5, Proposition 1.7 and Theorem 1.8. The three-dimensional boundary variance bounds leave the residual problem unresolved. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math/0405413" target="_blank" rel="noopener">Csáki and Hu, Strong approximations of three-dimensional Wiener sausages</a>, Theorem 1.1. The simultaneous continuum approximation has an error exceeding the diffusive scale. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)" data-zh="独立计算与符号验算（4 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/verify/check_blocks.py" target="_blank" rel="noopener">verify/check_blocks.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/verify/check_translations.py" target="_blank" rel="noopener">verify/check_translations.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0) — Passed 16 exact signed merge second moments, 21 terminal-time covariance cases and 963 covering cube translations for both tours.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_blocks.py (exit_code=0) — Passed dyadic pairing through n=513, sequential merges, jumps and fourth moments.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0) — Inclusion-exclusion, last exits, mixed intersections, ordered hits, tours and switch checks passed.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_translations.py (exit_code=0) — Passed 2268 cases including zero, odd and even shifts.</li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Proposition 3.2, check the double-counting bound when the translates overlap. Weakly ordered visits cover simultaneous hits, and the two successive hitting bounds give the square-summable factor w(y−x)². Corollary 3.3 then cancels the common kernel with coefficient m₂(b)².</li><li>In Lemma 4.1, check independence of the centered merger losses within each round. For blocks of length d, their sum has L² norm at most C√n d^(−1/8), which is summable over dyadic scales and gives the variance limit.</li><li>In Lemma 4.2, check why a good block stays good under every choice of the other marked tours. The cube-neighbor argument ensures this, so switching its fair bit changes the boundary by exactly two at fixed volume and contributes one unit of conditional variance.</li><li>In Lemma 5.1, track the cutoff |x|≤√n in the sum of G(x)³ and the factor of two in the stationary variance formula. In Lemma 5.2, check the evenness identity that bounds the effect of a fixed block uniformly in n. Proposition 5.3 uses that uniformity before sending the block length to infinity.</li><li>In the proof of Theorem 1.2, check that k=⌊√log n⌋ makes both normalized merger errors vanish while the sum of fourth moments is O(1/k). This yields joint Gaussian increments with diagonal covariance, and Lemma 6.1 supplies the increment bound for tightness.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:11:40Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:14:54Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:19:11Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:21:54Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:10:42Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the stated variance limit and joint functional central limit theorem. The two-target estimate gives the capacity cancellation needed for a summable block approximation. The equal-volume tours prove strict positivity for the boundary residual, while the general finite-target theorem correctly allows zero variance. The mixed covariance estimate and the joint Gaussian limit together establish independence. The abstract and introduction accurately describe the results and their scope.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of the complete theorem. <a href="https://arxiv.org/abs/1507.01031" target="_blank" rel="noopener">Asselah–Schapira</a> established three-dimensional boundary variance bounds and a CLT in dimensions at least four. <a href="https://arxiv.org/pdf/cond-mat/9611202" target="_blank" rel="noopener">Van Wijland–Hilhorst</a>, equation (4.15), already anticipated the rank-one covariance and linear correction. Consequently, the cancellation coefficient itself has limited novelty. The significant contribution is the rigorous positive residual variance and independent two-scale functional limit. <a href="https://arxiv.org/pdf/math/0405413" target="_blank" rel="noopener">Csáki–Hu</a> established a common leading Brownian approximation for continuum sausages with insufficient precision to recover this residual. <a href="https://arxiv.org/abs/2610.23432" target="_blank" rel="noopener">Baccara–Ishak</a> address planar, non-Gaussian fluctuations. Five independently retrieved journal benchmarks inform calibration. (1) <a href="https://doi.org/10.1002/cpa.22045" target="_blank" rel="noopener">Asselah–Schapira, CPAM 2023</a> resolve an intersection large-deviation conjecture, the closest methodological benchmark. The present cancellation argument is comparably focused but technically shorter. (2) <a href="https://doi.org/10.1002/cpa.70054" target="_blank" rel="noopener">Dauvergne–Sly, CPAM 2026</a> establish infection survival and herd immunity for moving particles through substantially broader multiscale analysis. (3) <a href="https://ems.press/journals/jems/articles/14300212" target="_blank" rel="noopener">Erhard–Poisat, JEMS 2026</a> resolve two open questions concerning range large deviations through variational uniqueness and conditional localization, a broader contribution to the same subject. (4) <a href="https://ems.press/journals/jems/articles/14300072" target="_blank" rel="noopener">Conchon-Kerjan–Kious–Rodriguez, JEMS 2026</a> settle a ballisticity conjecture using quantitative monotonicity, with greater model-level impact. (5) <a href="https://ems.press/journals/jems/articles/14298460" target="_blank" rel="noopener">Jirak, JEMS 2025</a> obtains optimal quantitative CLTs across a substantially wider class of dependent processes. The manuscript merits specialist probability consideration around L3, with L2 a credible conservative placement. Every directly suitable L2–L3 probability journal in the supplied ladder is excluded by saturation. CPAM (Wiley) and JEMS (European Mathematical Society) are the strongest remaining relevant choices, both ambitious submissions. The backup offers publisher diversification but little reduction in selectivity. Presenting the general finite-target cancellation principle prominently would strengthen the editorial case.</li><li><strong>Scope Integrity Check:</strong> The final theorem matches the original problem completely, including the prescribed coefficient, strictly positive linear residual variance, both normalizations, joint functional convergence and independence. The explicit classical variance constant and J₁ topology add precision. No substantive proof gap emerged from editorial inspection. The manuscript should distinguish its residual theorem from the additional claim of a nondegenerate leading boundary CLT, which would require establishing a≠0.</li><li><strong>Caveat [MINOR]:</strong> I could assess citation consistency only from the supplied bibliography. At sign-off, verify the author and title for arXiv:2610.23432 and the equation numbers cited for the capacity-coefficient comparison with van Wijland and Hilhorst. All proofs in the manuscript are independent of these references.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/three-dimensional-range-boundary-residual-clt/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_three_dimensional_range_boun,
+  author = {Fang, Yiheng},
+  title = {{Two scales of fluctuation for the range and its boundary in three dimensions}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/three-dimensional-range-boundary-residual-clt.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (4)" data-zh="引用文献 DOI（4 篇）">Cited Literature DOIs (4)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/BF02770757" target="_blank" rel="noopener">10.1007/BF02770757</a></li><li><a href="https://doi.org/10.1007/BF02790380" target="_blank" rel="noopener">10.1007/BF02790380</a></li><li><a href="https://doi.org/10.1007/s00440-016-0722-4" target="_blank" rel="noopener">10.1007/s00440-016-0722-4</a></li><li><a href="https://doi.org/10.1007/s10474-006-0525-7" target="_blank" rel="noopener">10.1007/s10474-006-0525-7</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

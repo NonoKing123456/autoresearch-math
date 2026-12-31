@@ -1,0 +1,200 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:39:29Z",
+  "project_id": "wagner-reliability-transition-count",
+  "title": "Counting optimal reliability polynomials at corank five",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For each positive integer s, let G_s be the connected simple graphs with 12s−4 vertices and 12s edges. Write R_G(p) for the probability of remaining connected when each edge independently fails with probability p. Let N_s count the distinct reliability polynomials attaining max_{G∈G_s} R_G(p) throughout some nonempty open subinterval of (0,1). Prove or disprove the sharp asymptotic N_s = 4(1−3/√10)s + O(1). If the proposed constant fails, determine the correct leading constant.",
+    "final_statement": "For connected simple graphs with 12s−4 vertices and 12s edges, the number of distinct reliability polynomials optimal throughout some nonempty open probability interval satisfies N_s = 4(1−3/√10)s + O(1).",
+    "open_gap": "",
+    "scope_diff_summary": "The proved theorem matches the original problem exactly, including the graph class, open-interval optimality, distinct-polynomial convention, proposed leading constant and bounded additive error. It makes no unsupported claim about the exact number of envelope transitions."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Discrete Applied Mathematics",
+    "backup_level": "L1",
+    "backup_venue": "Graphs and Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Novelty survives a substantial recent overlap. The December 29, 2026 preprint [Optimal reliability at excess four](https://hexagonmath.org/pdf/2612.11017v1), Theorem 4 and Section 10.2, already establishes linear growth for the same distinct-polynomial statistic across all residue classes. Its Section 13 explicitly leaves the leading constant for envelope changes open. The present theorem supplies a sharp coefficient and O(1) remainder for distinct winners in one residue class. This is a genuine but specialized advance. The preprint must be cited prominently. Five recent journal benchmarks support L1 calibration. [Romero and Safe (2026)](https://doi.org/10.1016/j.dam.2025.10.028) establish nonexistence of uniform optima in another corank-five residue class. [Romero (2026)](https://doi.org/10.1016/j.dam.2025.10.057) treats every corank-five size near zero and proves eventual nonexistence of uniform optima. The manuscript obtains substantially finer probability-dependent information within a narrower family. [Brown and McMullin (2026)](https://doi.org/10.1016/j.dam.2026.03.037) obtain broader distributional results about reliability roots. [The Cycle Counts of Graphs (2026)](https://doi.org/10.1007/s00373-026-03047-3) combines structural arguments and finite computation for a complete classification. [Linear Recurrences for Non-Log-Concave Independence Polynomials of Trees (2026)](https://doi.org/10.1007/s00373-026-03054-4) provides a comparable specialized graph-polynomial contribution. The manuscript's uniform lattice analysis is technically substantial, although the recent preprint reduces its conceptual novelty. Both recommended journals are marked saturated. I retain them as calibration choices because every suitable graph-theory journal in the supplied ladder is saturated. They have different publishers, Elsevier and Springer. I independently reproduced the core bounds, all 100 positive pivots, lattice comparison tables and resultant sign pattern. Workspace restrictions prevented execution of the supplied Python scripts."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T15:16:02Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:18:58Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:19:57Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:25:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:28:29Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:16:07Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes N_s = 4(1−3/√10)s + O(1). For su(t) ≥ 1, the Taylor error divided by the quadratic comparison gap is uniformly O(s⁻¹ᐟ²), so all four winning totals survive even in the first interior period. The simple switch between the two four-transfer arrangements affects only O(1) period indices. Strict separation from other totals at each witness gives an open interval and ensures distinct winning polynomials. All three scripts passed. The new exact check in verify/audit_a_check.py certified transfer totals 8, 10, 12, and 14 at four rational parameters for s = 8192 over all nonnegative Wagner length vectors, without assuming the candidate table."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed asymptotic rigorously. Independent exact recomputation confirmed the core bounds, deletion counts, quadratic comparison tables, positive-definiteness certificates, and switch resultant. The localization, uniform Taylor remainder, interpolation gaps, bounded switch ambiguity, and distinction between winning polynomials are valid. The literature establishes related endpoint results and the continuous spanning-tree ratio, but the four-winning-totals argument and sharp asymptotic appear genuinely new."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Landgren and Steif, Section 10.1, Proposition 10.4, derives the symmetric spanning-tree ratio √10−2. The proposition does not count reliability polynomials on the upper envelope. https://arxiv.org/html/2407.20217v2",
+    "Brand et al., On the most reliable graphs with fixed redundancy, studies optimality near zero failure probability. https://arxiv.org/abs/2603.01256",
+    "Romero, Infinitely Many Counterexamples to Conjectures by Boesch and Ath-Sobel, addresses existence of uniformly most reliable graphs. https://doi.org/10.1002/net.70022",
+    "[Landgren and Steif, Section 10.1, Theorem 10.2 and Proposition 10.4](https://arxiv.org/pdf/2407.20217) establish endpoint behavior and the continuous optimal rung-to-rail ratio.",
+    "[Romero, Theorem 33](https://arxiv.org/pdf/2412.20684) establishes eventual nonexistence of uniformly most reliable graphs of corank five.",
+    "[Brand, Cohen, Haber and Barzel, On the most reliable graphs with fixed redundancy](https://arxiv.org/abs/2603.01256) study near-zero optimality and uniform nonexistence for fixed redundancy."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_splits.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Five-loop bouquet: all 5 same-loop pairs create a bridge; all 40 distinct-loop pairs give cut size 3.\nGraph-derived stationarity and four-transfer equations have exactly one possible positive switch parameter, of multiplicity one.\ns=80, j=2: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=1: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=100: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=400: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=419: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=1, t=1/100: global integer optimum has transfer total 0; 1 labeled ties, 1 vectors after norm pruning.\ns=8192, t=19/1000: global integer optimum has transfer total 8; 1 labeled ties, 1 vectors after norm pruning.\ns=8192, t=22449/1000000: global integer optimum has transfer total 10; 4 labeled ties, 494 vectors after norm pruning.\ns=8192, t=3/125: global integer optimum has transfer total 12; 2 labeled ties, 70 vectors after norm pruning.\ns=8192, t=12579/500000: global integer optimum has transfer total 14; 4 labeled ties, 494 vectors after norm pruning.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "3 212 212 53 floor(1000*upper) 212000\n4 408 408 136 floor(1000*upper) 408000\n5 384 384 160 floor(1000*upper) 384000\n3 211 210953491114 52754255 floor(1000*upper) 211144\n4 399 401628726846576 133902095896 floor(1000*upper) 401939\n5 363 286654464 7962624 floor(1000*upper) 377487\n3 210 210415345509 52597867 floor(1000*upper) 210343\n4 389 394553298778304 131509321760 floor(1000*upper) 394451\n5 336 1119744 93312 floor(1000*upper) 358318\nk 2 f [28, 32, 6] derivative [0, -24]\nB [3] last determinants [32768]\nX,A,D [4] [8] [8]\ngeometry [4, 0, 0, 2, 2]\nunbalanced [22, 8, 6, 16] balanced [(32, 0), (164, 0), (224, 0), (60, 0)]\nk 3 f [56, 104, 48, 4] derivative [0, -192, -24]\nB [14, 10] last determinants [16901956730880000000000, 25990978324480000000000]\nX,A,D [20, 12] [40, 24] [40, 26]\ngeometry [160, 0, 10, 80, 70]\nunbalanced [880, 320, 40, 240] balanced [(32, 20), (164, 20), (224, 8), (60, 0)]\nk 4 f [64, 176, 136, 32, 1] derivative [8, -672, -48, 64]\nB [32, 44, 8] last determinants [131072008371832481250000000000000000, 241472193954244198400000000000000000000, 418533586627069866162524171280580608]\nX,A,D [44, 56, 10] [96, 112, 20] [88, 120, 22]\ngeometry [2750, 200, 250, 1250, 1200]\nunbalanced [16400, 7600, 2200, 5200] balanced [(32, 550), (164, 500), (224, 156), (60, 200)]\nk 5 f [32, 128, 160, 64, 8, 0] derivative [56, -1088, -96, 640, -160]\nB [16, 96, 24, 0] last determinants [18023191465248000000000000000000000000000000, 2167620225269868950412342067200000000000000000000, 4454954708532074193602121861742177812480000000000, 155884105686140959646305126522552320000000000]\nX,A,D [32, 96, 40, 0] [64, 256, 64, 0] [48, 232, 72, 4]\ngeometry [21000, 6000, 2500, 7000, 10500]\nunbalanced [158000, 112000, 84000, 124000] balanced [(32, 4500), (164, 3500), (224, 560), (60, 4500)]\nAll checks passed. Proof tables matched.",
+        "stderr": ""
+      },
+      {
+        "script": "check_splits.py",
+        "exit_code": 0,
+        "stdout": "2 vertices: 1 distinct labeled graphs\n3 vertices: 2 distinct labeled graphs\n4 vertices: 5 distinct labeled graphs\n5 vertices: 15 distinct labeled graphs\n6 vertices: 75 distinct labeled graphs\n7 vertices: 431 distinct labeled graphs\n8 vertices: 1904 distinct labeled graphs\nAll cut identities and terminal cubicity checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 302302,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemma 2.1 and Proposition 6.2, follow coefficientwise domination through contraction and zero-length splitting. Equality at one positive t forces polynomial identity because every coefficient of the difference is nonnegative.",
+    "In Lemmas 4.1, 5.1, and 6.1, check uniqueness at the spanning-tree endpoint. Concavity of the fifth root makes a second maximizer yield a segment of maxima, while the certified tangent curvature excludes that segment. This closes the compactness argument for uniform localization.",
+    "In Lemmas 5.1 and 6.3, check the comparison in the first interior period. The omitted displacements have a gap of order at least ρ², and a ≥ 1 gives ρ ≥ c/√s, so the O(ρ/s) Taylor error is uniformly smaller.",
+    "In Lemma 7.1, check the derivative along the path t ↦ (g(t),y(t)) at a zero of J. The strict downward crossing gives the bound that confines both four-transfer arrangements to O(1) potentially exceptional period indices.",
+    "In Lemma 8.1 and Theorem 1.1, check the midpoint choice with t-dependent crossings. It gives a strict gap to every other total. That gap persists on a neighborhood, which ensures interval optimality and prevents double counting even when two arrangements of the same total tie at the witness."
+  ],
+  "minor_referee_comments": [
+    "The citations are consistent with their uses in the argument. External bibliographic records and the cited theorem numbers were not independently verified."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes N_s = 4(1−3/√10)s + O(1). For su(t) ≥ 1, the Taylor error divided by the quadratic comparison gap is uniformly O(s⁻¹ᐟ²), so all four winning totals survive even in the first interior period. The simple switch between the two four-transfer arrangements affects only O(1) period indices. Strict separation from other totals at each witness gives an open interval and ensures distinct winning polynomials. All three scripts passed. The new exact check in verify/audit_a_check.py certified transfer totals 8, 10, 12, and 14 at four rational parameters for s = 8192 over all nonnegative Wagner length vectors, without assuming the candidate table."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the claimed asymptotic rigorously. Independent exact recomputation confirmed the core bounds, deletion counts, quadratic comparison tables, positive-definiteness certificates, and switch resultant. The localization, uniform Taylor remainder, interpolation gaps, bounded switch ambiguity, and distinction between winning polynomials are valid. The literature establishes related endpoint results and the continuous spanning-tree ratio, but the four-winning-totals argument and sharp asymptotic appear genuinely new."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Landgren and Steif, Section 10.1, Proposition 10.4, derives the symmetric spanning-tree ratio √10−2. The proposition does not count reliability polynomials on the upper envelope. https://arxiv.org/html/2407.20217v2",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brand, Cohen, Haber and Barzel, On the most reliable graphs with fixed redundancy](https://arxiv.org/abs/2603.01256) study near-zero optimality and uniform nonexistence for fixed redundancy.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Romero, Infinitely Many Counterexamples to Conjectures by Boesch and Ath-Sobel, addresses existence of uniformly most reliable graphs. https://doi.org/10.1002/net.70022",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Landgren and Steif, Section 10.1, Theorem 10.2 and Proposition 10.4](https://arxiv.org/pdf/2407.20217) establish endpoint behavior and the continuous optimal rung-to-rail ratio.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Romero, Theorem 33](https://arxiv.org/pdf/2412.20684) establishes eventual nonexistence of uniformly most reliable graphs of corank five.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Five-loop bouquet: all 5 same-loop pairs create a bridge; all 40 distinct-loop pairs give cut size 3.\nGraph-derived stationarity and four-transfer equations have exactly one possible positive switch parameter, of multiplicity one.\ns=80, j=2: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=1: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=100: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=400: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=8192, j=419: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.\ns=1, t=1/100: global integer optimum has transfer total 0; 1 labeled ties, 1 vectors after norm pruning.\ns=8192, t=19/1000: global integer optimum has transfer total 8; 1 labeled ties, 1 vectors after norm pruning.\ns=8192, t=22449/1000000: global integer optimum has transfer total 10; 4 labeled ties, 494 vectors after norm pruning.\ns=8192, t=3/125: global integer optimum has transfer total 12; 2 labeled ties, 70 vectors after norm pruning.\ns=8192, t=12579/500000: global integer optimum has transfer total 14; 4 labeled ties, 494 v"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "3 212 212 53 floor(1000*upper) 212000\n4 408 408 136 floor(1000*upper) 408000\n5 384 384 160 floor(1000*upper) 384000\n3 211 210953491114 52754255 floor(1000*upper) 211144\n4 399 401628726846576 133902095896 floor(1000*upper) 401939\n5 363 286654464 7962624 floor(1000*upper) 377487\n3 210 210415345509 52597867 floor(1000*upper) 210343\n4 389 394553298778304 131509321760 floor(1000*upper) 394451\n5 336 1119744 93312 floor(1000*upper) 358318\nk 2 f [28, 32, 6] derivative [0, -24]\nB [3] last determinants [32768]\nX,A,D [4] [8] [8]\ngeometry [4, 0, 0, 2, 2]\nunbalanced [22, 8, 6, 16] balanced [(32, 0), (164, 0), (224, 0), (60, 0)]\nk 3 f [56, 104, 48, 4] derivative [0, -192, -24]\nB [14, 10] last determinants [16901956730880000000000, 25990978324480000000000]\nX,A,D [20, 12] [40, 24] [40, 26]\ngeometry [160, 0, 10, 80, 70]\nunbalanced [880, 320, 40, 240] balanced [(32, 20), (164, 20), (224, 8), (60, 0)]\nk 4 f [64, 176, 136, 32, 1] derivative [8, -672, -48, 64]\nB [32, 44, 8] last determinants [131072008371832481250000000000000000, 241472193954244198400000000000000000000, 418533586627069866162524171280580608]\nX,A,D [44, 56, 10] [96, 112, 20] [88, 120, 22]\ngeometry [2750, 200, 250, 1250, 1200]\nunbalanced "
+    },
+    {
+      "claim": "python3 verify/check_splits.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "2 vertices: 1 distinct labeled graphs\n3 vertices: 2 distinct labeled graphs\n4 vertices: 5 distinct labeled graphs\n5 vertices: 15 distinct labeled graphs\n6 vertices: 75 distinct labeled graphs\n7 vertices: 431 distinct labeled graphs\n8 vertices: 1904 distinct labeled graphs\nAll cut identities and terminal cubicity checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:16:02Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:18:58Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:19:57Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:25:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:28:29Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:16:07Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the claimed leading constant. Lemma 8.1 forces four distinct transfer totals in every full interior period, and Lemma 7.1 limits the extra polynomials from the two arrangements at four transfers to O(1) overall. I independently reproduced the deletion counts, supporting-point bounds, path derivatives, and all matrix and scalar certificates in the appendices. Proposition 6.2 supports the abstract’s claim about realization of optimal polynomials, including at isolated ties. The abstract and introduction use appropriate scholarly language.",
+  "calibration_summary": "Novelty survives a substantial recent overlap. The December 29, 2026 preprint [Optimal reliability at excess four](https://hexagonmath.org/pdf/2612.11017v1), Theorem 4 and Section 10.2, already establishes linear growth for the same distinct-polynomial statistic across all residue classes. Its Section 13 explicitly leaves the leading constant for envelope changes open. The present theorem supplies a sharp coefficient and O(1) remainder for distinct winners in one residue class. This is a genuine but specialized advance. The preprint must be cited prominently. Five recent journal benchmarks support L1 calibration. [Romero and Safe (2026)](https://doi.org/10.1016/j.dam.2025.10.028) establish nonexistence of uniform optima in another corank-five residue class. [Romero (2026)](https://doi.org/10.1016/j.dam.2025.10.057) treats every corank-five size near zero and proves eventual nonexistence of uniform optima. The manuscript obtains substantially finer probability-dependent information within a narrower family. [Brown and McMullin (2026)](https://doi.org/10.1016/j.dam.2026.03.037) obtain broader distributional results about reliability roots. [The Cycle Counts of Graphs (2026)](https://doi.org/10.1007/s00373-026-03047-3) combines structural arguments and finite computation for a complete classification. [Linear Recurrences for Non-Log-Concave Independence Polynomials of Trees (2026)](https://doi.org/10.1007/s00373-026-03054-4) provides a comparable specialized graph-polynomial contribution. The manuscript's uniform lattice analysis is technically substantial, although the recent preprint reduces its conceptual novelty. Both recommended journals are marked saturated. I retain them as calibration choices because every suitable graph-theory journal in the supplied ladder is saturated. They have different publishers, Elsevier and Springer. I independently reproduced the core bounds, all 100 positive pivots, lattice comparison tables and resultant sign pattern. Workspace restrictions prevented execution of the supplied Python scripts.",
+  "scope_audit": "The proved theorem matches the original problem exactly, including the graph class, open-interval optimality, distinct-polynomial convention, proposed leading constant and bounded additive error. It makes no unsupported claim about the exact number of envelope transitions.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citations are consistent with their uses in the argument. External bibliographic records and the cited theorem numbers were not independently verified."
+    }
+  ],
+  "id": "wagner-reliability-transition-count",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_splits.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

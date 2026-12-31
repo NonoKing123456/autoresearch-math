@@ -1,0 +1,198 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:47:08Z",
+  "project_id": "robin-torsion-angular-gamma-limit",
+  "title": "An angular $\\Gamma$-limit for Robin torsion of tangential polygons",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let B be the unit disk and define T_β(Ω)=∫_Ω u, where −Δu=1 in Ω and ∂νu+βu=0 on ∂Ω. Fix b>0. For every convex tangential N-gon P of area π, let μ_P=N⁻¹∑ⱼδ_{θⱼ} be its empirical measure of outward normal angles. Define E_N(μ_P)=N³[T_{bN}(B)−T_{bN}(P)], extending E_N by +∞ to all other probability measures on S¹. Prove that E_N Γ-converges for weak convergence of probability measures to E_b(μ)=∫[π³/(12bρ²)+πρ⁻³F(b/ρ)]dσ, where σ=dθ/(2π), μ=ρσ+μ_s is the Lebesgue decomposition, F(t)=∑_{k≥1}t/[k³(k+t)], and the integrand is +∞ at ρ=0. In particular, establish the sharp cost of nonuniform angular distributions without assuming uniformly comparable consecutive gaps.",
+    "final_statement": "For every fixed b>0, the functionals E_N Γ-converge under weak convergence of probability measures on S¹ to E_b(μ)=∫[π³/(12bρ²)+πρ⁻³F(b/ρ)]dσ, where μ=ρσ+μ_s, F(t)=∑_{k≥1}t/[k³(k+t)], and the integrand is infinite at ρ=0. The result requires no comparability assumption on consecutive angular gaps.",
+    "open_gap": "",
+    "scope_diff_summary": "The proved theorem matches the original problem exactly, including the scaling β=bN, both coefficients, weak convergence, singular measures, and unrestricted consecutive gaps. The uniform regular-polygon expansion is an additional contribution. No substantive proof gap was identified. The sharp cost is correctly stated as a Γ-limit, without claiming energy convergence for every approximating sequence."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Potential Analysis",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Spectral Theory",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no existing theorem establishing this Robin angular Γ-limit. [Gui–Hu–Li–Yang (2026)](https://arxiv.org/abs/2610.21417) already provide the mixed-cell relaxation and quantitative polygonal optimality. [Chen–Cheng–Yang (2026)](https://arxiv.org/abs/2612.21672) establish global polygonal optimality. [Gui–Hu–Li–Zhang (2026)](https://arxiv.org/abs/2606.13448) obtain the Dirichlet regular-polygon expansion. Crucially, [Tilli–Zucco, Theorem 1.1](https://arxiv.org/pdf/1807.05973) already supplies the analogous one-dimensional partition Γ-limit, including singular mass, after choosing the appropriate convex gap cost. This missing citation materially limits the novelty of Sections 6–8. The original contribution remains substantial through the uniform Robin crossover, unrestricted-gap lower bound and matching PDE recovery. Five published benchmarks support L2 calibration. In Potential Analysis, [Amato et al. (2026)](https://doi.org/10.1007/s11118-026-10328-2) obtain broader torsion-eigenvalue optimization and stability results, [Barbato–Della Pietra (2026)](https://doi.org/10.1007/s11118-026-10280-1) establish nonlinear Robin eigenvalue bounds of comparable specialist depth, [Gimeno i Garcia–González-Ibáñez (2026)](https://doi.org/10.1007/s11118-025-10243-y) study torsion under geometric flows in broader geometric settings, and [van den Berg–Bucur (2025)](https://doi.org/10.1007/s11118-024-10176-y) prove uniform planar torsion inequalities on a substantially larger domain class. In Journal of Spectral Theory, [Bundrock et al. (2026)](https://ems.press/journals/jst/articles/14300078) establish sharp exterior Steklov inequalities with greater operator-theoretic breadth. The manuscript is competitive at specialist L2, with insufficient evidence for L3 generalist placement. Both recommended journals are marked saturated. The supplied ladder ends mid-entry and contains no visible unsaturated pair with credible subject fit, so these are conditional recommendations from different publishers. The supplied benchmark lists were empty, and the comparisons were independently retrieved."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:15:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:18:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:18:35Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:25:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:29:02Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:29:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed Γ-limit and the β-uniform regular-polygon expansion hold. For the liminf, bounded scaled deficit first forces the largest half-gap δ_N to vanish. The cell estimate then gives N³δ_N⁴ = O(1) without using a minimum gap. For recovery, the interface cutoff costs O(N⁻¹³⁄⁴) for each fixed positive step density. Diagonalization therefore covers singular mass without requiring uniform estimates across the approximating densities. Both verification scripts exited successfully. The new verify/audit_a_check.py keeps all gaps coupled in a full-circle Fourier calculation and checks its numerical bounds against a separated Robin solution on the square. For b = 1 and N = 1024, the half-atomic example gave a scaled deficit between 28.8906 and 29.6097, consistent with the predicted 29.3003. The numerical bounds use floating-point arithmetic."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. The exact deficit identity, largest-gap compactness argument, uniform Robin half-cell estimates, error absorption, and recovery construction all check out. The measure relaxation correctly handles singular mass and vanishing densities. The recovery cutoff contributes only o(N⁻³), and the diagonal argument requires no uniform comparability of neighboring gaps. Live literature searches identified substantial methodological precedents, but no existing proof or routine corollary establishing the claimed angular Γ-limit. The uniform Robin crossover and matching polygonal recovery constitute a genuinely nontrivial contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Keady studies variational Robin flow estimates on tangential polygons. https://doi.org/10.1093/imamat/hxab008",
+    "Gui, Hu and Li establish the Dirichlet mixed-cell relaxation and angular concavity estimates. https://arxiv.org/abs/2607.28768",
+    "Gui, Hu, Li and Yang, Proposition 2.2, gives the Robin cell relaxation and equality for regular polygons. https://arxiv.org/abs/2610.21417",
+    "Chen, Cheng and Yang prove regular-polygon optimality at fixed area, side bound and Robin parameter. https://arxiv.org/abs/2612.21672",
+    "Gui, Hu, Li and Zhang, Theorem 1.4, gives the regular Dirichlet expansion through order N⁻⁴ and confirms the limiting deficit coefficient πζ(3). https://arxiv.org/abs/2606.13448",
+    "[Gui, Hu, Li and Yang, A quantitative Robin Pólya–Szegő theorem for tangential polygons (2026), Proposition 2.2](https://arxiv.org/abs/2610.21417) establishes the independent Robin triangular-cell relaxation and its exactness for regular polygons.",
+    "[Gui, Hu, Li and Zhang, Mixed Torsion on Right Triangles and the Pólya–Szegő Monotonicity Problem for Regular Polygons (2026), Theorems 1.3–1.4](https://arxiv.org/abs/2606.13448) develops the closely related Dirichlet sector-energy calculation and regular-polygon asymptotics.",
+    "[Chen, Cheng and Yang, The polygonal Saint–Venant inequality for Robin torsional rigidity (2026)](https://arxiv.org/abs/2612.21672) proves fixed-area polygonal optimality without identifying the angular Γ-limit.",
+    "[Tilli and Zucco, Spectral partitions for Sturm–Liouville problems, Theorem 1.1](https://arxiv.org/abs/1807.05973) provides a general one-dimensional partition Γ-convergence precedent covering the measure-relaxation structure of the reduced gap functional.",
+    "[Keady, Steady slip flow of Newtonian fluids through tangential polygonal microchannels (2021)](https://doi.org/10.1093/imamat/hxab008) studies variational Robin estimates on tangential polygons."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Square enclosures contain the separated Robin solution for four parameters.\nregular, b=0.1, N=1024: [26.139792, 26.151532], target 26.148918\ntwo blocks, b=0.1, N=1024: [59.684911, 59.767782], target 59.734925\natom, b=0.1, N=1024: [107.805020, 107.936543], target 107.922905\nAlternating gaps, b=0.1: lower bound 107.726258, uniform weak-limit cost 26.148918\nregular, b=1, N=1024: [4.288760, 4.373379], target 4.334109\ntwo blocks, b=1, N=1024: [15.194783, 15.662277], target 15.430244\natom, b=1, N=1024: [28.890628, 29.609619], target 29.300337\nAlternating gaps, b=1: lower bound 28.724793, uniform weak-limit cost 4.334109\nregular, b=5, N=1024: [3.426495, 3.662576], target 3.546534\ntwo blocks, b=5, N=1024: [14.419274, 15.518833], target 14.965222\natom, b=5, N=1024: [28.024768, 29.647297], target 28.880030\nAlternating gaps, b=5: lower bound 27.814118, uniform weak-limit cost 3.546534",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Geometry and scaling passed. Largest gap ratio 1.00e+12\nCosine coefficient checks passed.\nRegular scaled deficits from harmonic trials (numerical quadrature)\nb= 0.1 n= 128  [26.1244980, 26.1247101]  limit=26.1489177\nb= 0.1 n= 512  [26.1423841, 26.1423981]  limit=26.1489177\nb= 0.1 n=2048  [26.1472564, 26.1472582]  limit=26.1489177\nb=   1 n= 128  [4.3029515, 4.3047276]  limit=4.3341094\nb=   1 n= 512  [4.3262974, 4.3264161]  limit=4.3341094\nb=   1 n=2048  [4.3321480, 4.3321639]  limit=4.3341094\nb=  10 n= 128  [3.5640692, 3.5798047]  limit=3.6100037\nb=  10 n= 512  [3.5984544, 3.5995285]  limit=3.6100037\nb=  10 n=2048  [3.6070555, 3.6072071]  limit=3.6100037\nSingular measure approximation passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 325366,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Proposition 2.1. Check the cancellation of the terms linear in S₃ in the boundary average c. This leaves an O(S₅) geometric error, while the inradius contributes S₃/(12β) to leading order.",
+    "Lemma 3.1. Follow the strip comparison through the diameter bound and the level-set perimeter estimate. The resulting Dirichlet deficit forces r → 1, which forces the largest half-gap to vanish before any small-angle expansion is used.",
+    "Lemma 4.1 and Proposition 4.2. Check the cosine coefficient of −r²x²/4 and the factor of two for the two halves of each gap. The coefficientwise comparison is uniform in βa, which also justifies the absolute remainder in Theorem 1.2.",
+    "Proposition 5.1 and Lemma 6.1. Check how the split at βa = 1 controls S₄ and absorbs the S₅ error. After spreading each normal over its gap, the reduced energy equals E_b exactly, and the arc-average argument gives lower semicontinuity even for singular limits.",
+    "Lemma 7.1 and Theorem 1.1. Check that the radial cutoff controls the unequal constant modes and that the angular cutoff produces matching traces. The gradient cross term is O(N⁻¹³⁄⁴) and the extra boundary penalty is O(N⁻⁷⁄²), so both vanish after multiplication by N³ before the diagonal recovery step."
+  ],
+  "minor_referee_comments": [
+    "The citations are internally consistent, and the proofs are self-contained. I could not independently verify the external bibliographic records. Before sign-off, check the four 2026 arXiv entries, especially the attribution of Proposition 2.2 to Gui–Hu–Li–Yang and Theorem 1.4 to Gui–Hu–Li–Zhang."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed Γ-limit and the β-uniform regular-polygon expansion hold. For the liminf, bounded scaled deficit first forces the largest half-gap δ_N to vanish. The cell estimate then gives N³δ_N⁴ = O(1) without using a minimum gap. For recovery, the interface cutoff costs O(N⁻¹³⁄⁴) for each fixed positive step density. Diagonalization therefore covers singular mass without requiring uniform estimates across the approximating densities. Both verification scripts exited successfully. The new verify/audit_a_check.py keeps all gaps coupled in a full-circle Fourier calculation and checks its numerical bounds against a separated Robin solution on the square. For b = 1 and N = 1024, the half-atomic example gave a scaled deficit between 28.8906 and 29.6097, consistent with the predicted 29.3003. The numerical bounds use floating-point arithmetic."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The exact deficit identity, largest-gap compactness argument, uniform Robin half-cell estimates, error absorption, and recovery construction all check out. The measure relaxation correctly handles singular mass and vanishing densities. The recovery cutoff contributes only o(N⁻³), and the diagonal argument requires no uniform comparability of neighboring gaps. Live literature searches identified substantial methodological precedents, but no existing proof or routine corollary establishing the claimed angular Γ-limit. The uniform Robin crossover and matching polygonal recovery constitute a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Keady, Steady slip flow of Newtonian fluids through tangential polygonal microchannels (2021)](https://doi.org/10.1093/imamat/hxab008) studies variational Robin estimates on tangential polygons.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gui, Hu and Li establish the Dirichlet mixed-cell relaxation and angular concavity estimates. https://arxiv.org/abs/2607.28768",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gui, Hu, Li and Yang, A quantitative Robin Pólya–Szegő theorem for tangential polygons (2026), Proposition 2.2](https://arxiv.org/abs/2610.21417) establishes the independent Robin triangular-cell relaxation and its exactness for regular polygons.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen, Cheng and Yang, The polygonal Saint–Venant inequality for Robin torsional rigidity (2026)](https://arxiv.org/abs/2612.21672) proves fixed-area polygonal optimality without identifying the angular Γ-limit.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gui, Hu, Li and Zhang, Mixed Torsion on Right Triangles and the Pólya–Szegő Monotonicity Problem for Regular Polygons (2026), Theorems 1.3–1.4](https://arxiv.org/abs/2606.13448) develops the closely related Dirichlet sector-energy calculation and regular-polygon asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Tilli and Zucco, Spectral partitions for Sturm–Liouville problems, Theorem 1.1](https://arxiv.org/abs/1807.05973) provides a general one-dimensional partition Γ-convergence precedent covering the measure-relaxation structure of the reduced gap functional.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Square enclosures contain the separated Robin solution for four parameters.\nregular, b=0.1, N=1024: [26.139792, 26.151532], target 26.148918\ntwo blocks, b=0.1, N=1024: [59.684911, 59.767782], target 59.734925\natom, b=0.1, N=1024: [107.805020, 107.936543], target 107.922905\nAlternating gaps, b=0.1: lower bound 107.726258, uniform weak-limit cost 26.148918\nregular, b=1, N=1024: [4.288760, 4.373379], target 4.334109\ntwo blocks, b=1, N=1024: [15.194783, 15.662277], target 15.430244\natom, b=1, N=1024: [28.890628, 29.609619], target 29.300337\nAlternating gaps, b=1: lower bound 28.724793, uniform weak-limit cost 4.334109\nregular, b=5, N=1024: [3.426495, 3.662576], target 3.546534\ntwo blocks, b=5, N=1024: [14.419274, 15.518833], target 14.965222\natom, b=5, N=1024: [28.024768, 29.647297], target 28.880030\nAlternating gaps, b=5: lower bound 27.814118, uniform weak-limit cost 3.546534"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Geometry and scaling passed. Largest gap ratio 1.00e+12\nCosine coefficient checks passed.\nRegular scaled deficits from harmonic trials (numerical quadrature)\nb= 0.1 n= 128  [26.1244980, 26.1247101]  limit=26.1489177\nb= 0.1 n= 512  [26.1423841, 26.1423981]  limit=26.1489177\nb= 0.1 n=2048  [26.1472564, 26.1472582]  limit=26.1489177\nb=   1 n= 128  [4.3029515, 4.3047276]  limit=4.3341094\nb=   1 n= 512  [4.3262974, 4.3264161]  limit=4.3341094\nb=   1 n=2048  [4.3321480, 4.3321639]  limit=4.3341094\nb=  10 n= 128  [3.5640692, 3.5798047]  limit=3.6100037\nb=  10 n= 512  [3.5984544, 3.5995285]  limit=3.6100037\nb=  10 n=2048  [3.6070555, 3.6072071]  limit=3.6100037\nSingular measure approximation passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:15:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:18:34Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:18:35Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:25:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:29:02Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:29:19Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated Γ-limit, including the sharp cost for measures with a singular part. The lower bound controls unequal gaps individually, and the recovery construction accounts for the energy of joining adjacent blocks. The regular-polygon expansion also has the claimed uniformity in the Robin parameter. The abstract and introduction describe the results accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no existing theorem establishing this Robin angular Γ-limit. [Gui–Hu–Li–Yang (2026)](https://arxiv.org/abs/2610.21417) already provide the mixed-cell relaxation and quantitative polygonal optimality. [Chen–Cheng–Yang (2026)](https://arxiv.org/abs/2612.21672) establish global polygonal optimality. [Gui–Hu–Li–Zhang (2026)](https://arxiv.org/abs/2606.13448) obtain the Dirichlet regular-polygon expansion. Crucially, [Tilli–Zucco, Theorem 1.1](https://arxiv.org/pdf/1807.05973) already supplies the analogous one-dimensional partition Γ-limit, including singular mass, after choosing the appropriate convex gap cost. This missing citation materially limits the novelty of Sections 6–8. The original contribution remains substantial through the uniform Robin crossover, unrestricted-gap lower bound and matching PDE recovery. Five published benchmarks support L2 calibration. In Potential Analysis, [Amato et al. (2026)](https://doi.org/10.1007/s11118-026-10328-2) obtain broader torsion-eigenvalue optimization and stability results, [Barbato–Della Pietra (2026)](https://doi.org/10.1007/s11118-026-10280-1) establish nonlinear Robin eigenvalue bounds of comparable specialist depth, [Gimeno i Garcia–González-Ibáñez (2026)](https://doi.org/10.1007/s11118-025-10243-y) study torsion under geometric flows in broader geometric settings, and [van den Berg–Bucur (2025)](https://doi.org/10.1007/s11118-024-10176-y) prove uniform planar torsion inequalities on a substantially larger domain class. In Journal of Spectral Theory, [Bundrock et al. (2026)](https://ems.press/journals/jst/articles/14300078) establish sharp exterior Steklov inequalities with greater operator-theoretic breadth. The manuscript is competitive at specialist L2, with insufficient evidence for L3 generalist placement. Both recommended journals are marked saturated. The supplied ladder ends mid-entry and contains no visible unsaturated pair with credible subject fit, so these are conditional recommendations from different publishers. The supplied benchmark lists were empty, and the comparisons were independently retrieved.",
+  "scope_audit": "The proved theorem matches the original problem exactly, including the scaling β=bN, both coefficients, weak convergence, singular measures, and unrestricted consecutive gaps. The uniform regular-polygon expansion is an additional contribution. No substantive proof gap was identified. The sharp cost is correctly stated as a Γ-limit, without claiming energy convergence for every approximating sequence.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citations are internally consistent, and the proofs are self-contained. I could not independently verify the external bibliographic records. Before sign-off, check the four 2026 arXiv entries, especially the attribution of Proposition 2.2 to Gui–Hu–Li–Yang and Theorem 1.4 to Gui–Hu–Li–Zhang."
+    }
+  ],
+  "id": "robin-torsion-angular-gamma-limit",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/robin-torsion-angular-gamma-limit/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

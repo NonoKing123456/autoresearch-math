@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The sharp gap in the Aluthge bound for weighted cyclic shifts — AutoResearch</title>
+  <meta name="description" content="Let $q_m$ be the square of the optimal amplification factor for the Frobenius norm of the self-commutator under the usual Aluthge transform on weighted cyclic shifts of size $m+1$. We determine how fast $q_m$ approaches its limit $q$. The associated half-line quotient has a uniqu">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/aluthge-weighted-shift-sharp-gap.html">
+  <meta name="citation_title" content="The sharp gap in the Aluthge bound for weighted cyclic shifts">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/aluthge-weighted-shift-sharp-gap.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The sharp gap in the Aluthge bound for weighted cyclic shifts">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The sharp gap in the Aluthge bound for weighted cyclic shifts",
+  "name": "The sharp gap in the Aluthge bound for weighted cyclic shifts",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/aluthge-weighted-shift-sharp-gap.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/aluthge-weighted-shift-sharp-gap.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "Let $q_m$ be the square of the optimal amplification factor for the Frobenius norm of the self-commutator under the usual Aluthge transform on weighted cyclic shifts of size $m+1$. We determine how fast $q_m$ approaches its limit $q$. The associated half-line quotient has a unique nondecreasing maximizer $x$ with $x_0=0$, $x_1>0$ and $x_i\\to1$. It is strictly increasing, and its increments satisfy $x_i-x_{i-1}=Ar^{i-1}+O(r^{2i})$, where $A>0$ and $r=2q-1-2\\sqrt{q(q-1)}$. For both parities of $m$ we obtain \\[ q-q_m\\sim (r^{-1}-r)\\frac{A^2}{D}\\,r^m, \\qquad D=\\sum_{i\\ge1}(x_i^2-x_{i-1}^2)^2. \\] A scalar Bellman equation decomposes the deficit into nonnegative terms. For large $m$ these terms force two long monotone portions in every maximizing path and quantify the cost of joining them.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": []
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The sharp gap in the Aluthge bound for weighted cyclic shifts</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/aluthge-weighted-shift-sharp-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $q_m$ be the square of the optimal amplification factor for the Frobenius norm of the self-commutator under the usual Aluthge transform on weighted cyclic shifts of size $m+1$. We determine how fast $q_m$ approaches its limit $q$. The associated half-line quotient has a unique nondecreasing maximizer $x$ with $x_0=0$, $x_1&gt;0$ and $x_i\to1$. It is strictly increasing, and its increments satisfy $x_i-x_{i-1}=Ar^{i-1}+O(r^{2i})$, where $A&gt;0$ and $r=2q-1-2\sqrt{q(q-1)}$. For both parities of $m$ we obtain \[ q-q_m\sim (r^{-1}-r)\frac{A^2}{D}\,r^m, \qquad D=\sum_{i\ge1}(x_i^2-x_{i-1}^2)^2. \] A scalar Bellman equation decomposes the deficit into nonnegative terms. For large $m$ these terms force two long monotone portions in every maximizing path and quantify the cost of joining them.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Linear Algebra and its Applications</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 4 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 4 篇文献">2 cold audits · 2 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 3" data-zh="先例与归约核查：3 项">Prior Work Checked: 3</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes attainment, uniqueness up to initial zeros, a positive tail amplitude, and the common gap coefficient (r⁻¹−r)A²/D. The lower bound covers unequal run lengths and any number of unused edges. Its product-tail estimate justifies taking the path length to infinity before the cutoff K. The new independent verify/audit_a_check.py passed exact finite-grid tests for m=2 through 20 and computed a half-line coefficient of 1.38042704. Unrestricted finite-path searches gave scaled gaps of 1.38042972 at m=16 and 1.38042745 at m=17. The supplied check_main.py also passed. Global optimality follows from the proof’s deficit bounds.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed theorem. The Bellman recursion, uniform curvature estimates, telescoping deficit decomposition, positive tail amplitude, and matching finite-length bounds all check out. The lower bound correctly handles asymmetric paths, discarded edges, and both parities without assuming symmetry. The exact coefficient (r⁻¹−r)A²/D follows with the stated normalization. Live literature searches confirmed that Nicolas explicitly leaves attainment and geometric decay open. I found no prior proof of the claimed asymptotic or evidence that it is a routine corollary.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (3)" data-zh="已核查先例与经典归约（3 项）">Prior Work &amp; Classical Reductions Checked (3)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Nicolas, <a href="https://hexagonmath.org/pdf/2612.00219v1#page=22" target="_blank" rel="noopener">Problem 12.3 and subsequent discussion, p. 22</a>. Attainment and geometric tail behavior remain explicitly open. The decay factor is predicted by formal linearization, without a sharp finite-length gap theorem. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Jérôme Nicolas, <a href="https://hexagonmath.org/2612.00219v1" target="_blank" rel="noopener">The sharp uniform Frobenius bound for self-commutators under Aluthge transforms</a>, Hexagon 2612.00219v1, 2 December 2026. Theorem 7.5, Proposition 11.1, Theorem 11.2 and Corollary 11.3 establish the preceding reductions and supremum characterization. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Zhang, <a href="https://arxiv.org/abs/2603.04655" target="_blank" rel="noopener">On a conjecture of λ-Aluthge transforms and Hilbert–Schmidt self-commutators</a>, arXiv:2603.04655, March 2026. Earlier counterexamples and amplification bounds. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/aluthge-weighted-shift-sharp-gap/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/aluthge-weighted-shift-sharp-gap/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact full-grid checks passed for m=2 through 20, including internal zeros and flats.
+Half-line q=1.2868739072753, r=0.3585596876325, predicted coefficient=1.38042704
+m=12  scaled finite gap=1.38055707
+m=13  scaled finite gap=1.38047794
+m=16  scaled finite gap=1.38042972
+m=17  scaled finite gap=1.38042745</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact edge and terminal identities passed.
+Reference m=150   q=1.286873907275324997   r=0.358559687632456704
+A=0.459508924130200   D=0.371747413424703   predicted=1.380427041793463
+m    scaled gap         absolute error
+ 9   1.3824744066894   2.047E-3
+10   1.3812531614946   8.261E-4
+19   1.3804272046163   1.628E-7
+20   1.3804271034409   6.165E-8
+39   1.3804270417935   4.251E-16
+40   1.3804270417935   1.561E-16
+59   1.3804270417935   5.304E-19
+60   1.3804270417935   5.304E-19
+79   1.3804270417935   5.304E-19
+80   1.3804270417935   5.304E-19</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 2.1. Check that the curvature bounds give both the uniform residual estimate and T(s) = rs + O(s²) at the selected parameter. These estimates control the finite deficit and the infinite tail, respectively.</li><li>Lemma 3.1 and Proposition 3.2. The condition V(1) = b cancels the first-edge cost. Equality on the half-line then forces the recursion at every step, and summability of the logarithmic corrections gives A &gt; 0.</li><li>Proposition 4.1. With m = 2L + g − 1, the optimized trial cost contributes h r^(1+g), which cancels the factor r^(−1−g) from f_L²/r^m for each parity.</li><li>Lemmas 5.1 and 5.2. The length bound permits at most two large runs, while reaching height one and returning to zero forces one in each direction. The discarded variation and the uniform tail estimate then give D_n → 2D.</li><li>Lemma 6.1 and Theorem 1.1. Check the completion of squares when the terminal edges meet and the bound when g ≥ 1 edges are discarded. The identity m = (L₁−1) + (L₂−1) + (1+g) yields the sharp lower constant even for unequal run lengths.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:00:48Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:03:09Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:04:00Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:06:26Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T16:08:42Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T07:22:53Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes uniqueness after removal of initial zeros, positivity of the tail amplitude A, and the stated gap constant for both parities. The lower bound applies to arbitrary finite maximizers and requires no symmetry assumption. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.</li><li><strong>Venue Calibration Benchmark:</strong> Novelty appears genuine. <a href="https://arxiv.org/abs/2603.04655" target="_blank" rel="noopener">Zhang (2026)</a> establishes counterexamples and quantitative bounds. <a href="https://hexagonmath.org/pdf/2612.00219v1#page=22" target="_blank" rel="noopener">Nicolas (2026), Problem 12.3</a> explicitly leaves attainment and geometric decay open, predicting r through formal linearization. Fresh searches found no subsequent proof of the stated theorem. Five published comparisons support L2 calibration. (1) <a href="https://doi.org/10.1016/j.laa.2023.08.024" target="_blank" rel="noopener">Chien et al., LAA 2023</a> determine extremal cyclic arrangements in small dimensions. The present theorem has greater asymptotic depth. (2) <a href="https://doi.org/10.1016/j.laa.2023.11.017" target="_blank" rel="noopener">Gau, LAA 2024</a> resolves the corresponding maximizing-permutation conjecture in arbitrary dimension, a comparable specialized contribution. (3) <a href="https://doi.org/10.1016/j.laa.2026.02.007" target="_blank" rel="noopener">Marionnet, LAA 2026</a> studies the complementary minimization problem on weighted cyclic matrices, providing a particularly close subject benchmark. (4) <a href="https://doi.org/10.1016/j.laa.2025.07.005" target="_blank" rel="noopener">Nobori, LAA 2025</a> generalizes a Frobenius commutator inequality across a broader matrix class. The present work develops a more detailed extremal analysis within a narrower class. (5) <a href="https://journals.uwyo.edu/index.php/ela/article/download/8885/6973/23901" target="_blank" rel="noopener">Liu, Zhai and Geng, ELA 2025</a> establish sharp spectral extrema for both parities, a comparable example of specialized extremal matrix analysis. The Bellman construction and matching asymptotics justify L2, while limited demonstrated applicability beyond this quotient weakens the L3 case. Both recommended journals are marked saturated. The supplied ladder is truncated and contains no suitable unsaturated pair among its visible entries, so these are explicitly conditional recommendations retaining the frozen tiers and different publishers.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the entire original problem, including the exact positive coefficient and parity independence. It additionally establishes attainment, uniqueness up to initial zeros, and a quantitative geometric tail estimate. The restriction to weighted cyclic shifts is stated correctly. No claim is made about optimal amplification over arbitrary matrices. I found no fatal mathematical gap in the supplied proof.</li><li><strong>Caveat [MINOR]:</strong> I could not independently verify the two 2026 preprints. At sign-off, check the Zhang citation and the statement of Nicolas’s Theorem 7.5, which supplies the identification of the path quotient with the optimum over all weighted cyclic shifts. The manuscript proves the path asymptotic and half-line characterization directly.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/aluthge-weighted-shift-sharp-gap/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_aluthge_weighted_shift_sharp,
+  author = {Fang, Yiheng},
+  title = {{The sharp gap in the Aluthge bound for weighted cyclic shifts}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/aluthge-weighted-shift-sharp-gap.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

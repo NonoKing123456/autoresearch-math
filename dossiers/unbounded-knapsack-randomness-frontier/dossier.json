@@ -1,0 +1,201 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:19:09Z",
+  "project_id": "unbounded-knapsack-randomness-frontier",
+  "title": "Sharp Randomness Bounds for Online Unbounded Knapsack",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Items of sizes x_i ∈ (0,1] arrive online with unknown horizon. Upon arrival, irrevocably pack any nonnegative integer number of copies into a unit-capacity knapsack, maximizing total packed size. Against an oblivious adversary, define B(ε) as the infimum of sup_I E[bits used on I] over adaptive fair-coin algorithms satisfying E[ALG(I)] ≥ OPT(I)/(c+ε) on every finite input, where c = 1+ln 2. Determine B(ε) up to additive o(1) as ε ↓ 0. Specifically, conjecture that B(ε) = K + q(⌊z⌋ + 2(1−2^{−{z}})) + o(1), where q = 1−1/c, z = log₂(qc²/(2ε)), {z} denotes fractional part, and K = Σ_{j≥1} j b_j 2^{−j} for the binary expansion 1/c = Σ_{j≥1} b_j 2^{−j}. This would establish both the optimal competitive ratio and its precise randomness cost.",
+    "final_statement": "The optimal unrestricted randomized competitive ratio is c = 1 + ln 2. As ε ↓ 0, B(ε) = K + q(⌊z⌋ + 2(1 − 2^{−{z}})) + o(1), with q, z and K as conjectured. The exact hard-budget ratio is also proved for every integer b ≥ 0.",
+    "open_gap": "None. Both the original conjecture and the hard-budget theorem are proved under the stated model.",
+    "scope_diff_summary": "The proof establishes the original conjecture in full, including the additive constant, periodic correction, adaptive fair-bit model, unknown horizon and oblivious adversary. It additionally establishes the exact hard-budget ratio for every integer b ≥ 0. No material proof gap or hidden restriction was identified. The literature search found no prior proof of the complete expected-bit asymptotic. [Böckenhauer et al. (2025)](https://link.springer.com/article/10.1007/s00224-025-10215-0) left the unrestricted ratio unresolved. The manuscript appropriately acknowledges that [Tan et al.](https://arxiv.org/pdf/2310.06166) and [Sun et al.](https://rboutaba.cs.uwaterloo.ca/Papers/Conferences/2023/sun-wine24.pdf) already supply the corresponding selection thresholds and finite-supply equation. The principal novelty is the sharp adaptive randomness lower bound and matching dyadic construction, together with the extension to arbitrary knapsack inputs."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "ACM Transactions on Algorithms",
+    "backup_level": "L3",
+    "backup_venue": "SIAM Journal on Computing",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "The supplied benchmark list was empty, so I independently located five recent journal comparisons. (1) [Multi-Option Ski Rental, TALG 2026](https://doi.org/10.1145/3763239) is the closest benchmark, establishing optimal randomized competitiveness alongside learning-augmented guarantees. This manuscript offers finer randomness accounting but narrower applicability. (2) [Stochastic Online Bin Packing, TALG 2025](https://doi.org/10.1145/3728642) provides a broadly applicable approximation transfer and resolves multiple packing questions, exceeding this manuscript in methodological breadth. (3) [Online Coalition Formation, TALG 2026](https://doi.org/10.1145/3758324) analyzes multiple online models with asymptotically sharp guarantees. The present result is more precise quantitatively but covers fewer models. (4) [Order-Competitive Ratio, SICOMP 2026](https://epubs.siam.org/doi/abs/10.1137/24M1708917) introduces a performance measure and establishes tight results across several algorithm classes, demonstrating greater conceptual breadth. (5) [Online Matching with Stochastic Rewards, SICOMP 2024](https://epubs.siam.org/doi/full/10.1137/21M1454705) develops a configuration-LP technique with broader transfer potential. Overall, TALG is defensible but ambitious. SICOMP is an even more demanding alternative. The natural L1–L2 algorithm journals are excluded by the saturation constraint. The paper merits PASS on mathematical substance, although its venue prospects depend heavily on presenting adaptive randomness complexity as the central contribution."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:52:46Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:55:00Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:58:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:02:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:19:58Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "Both theorems hold in the stated model. The ascending-input argument constrains individual terminal strings even when bit reads are delayed, and its error bound is uniform over algorithms before taking the infimum. The matching construction recovers K and the periodic correction on both sides of every integer transition. The first-small-item argument covers arbitrary prior arrivals, including size exactly 1/2. The hard-budget proof handles zero bits and tied maximizing indices. Both verification scripts passed. New exact checks in verify/audit_a_check.py covered 637 threshold-law vertex and breakpoint pairs, seven finite stopping games with matching primal and dual certificates, and 120 stopping histograms with adaptive bit reads."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous under the stated model. The ascending-input argument correctly constrains individual terminal strings even for adaptive randomness. Lemma 2 validly extends the selection strategies to arbitrary knapsack inputs. The expected-depth lower bound and matching dyadic construction establish the claimed additive o(1) asymptotic uniformly across integer transitions. The hard-budget characterization also holds, including the boundary and tie cases. Live literature searches confirmed substantial acknowledged precedents for the threshold strategies and sampling trees, but found no prior proof of the full knapsack result or its sharp expected-randomness asymptotic. The latter is a genuinely nontrivial contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Böckenhauer et al., Online Unbounded Knapsack (2025), Theorems 1–4, Corollary 2, and Section 6. The paper proves the stated earlier bounds and explicitly leaves the unrestricted optimum open. https://doi.org/10.1007/s00224-025-10215-0",
+    "Tan et al., Threshold Policies with Tight Guarantees for Online Selection with Convex Costs, Section 4.4, equations (24)–(26) and Corollary 3. The zero-cost specialization gives the hard-budget equation and geometric prices for finite-supply selection. https://arxiv.org/html/2310.06166#S4.SS4",
+    "Sun et al., Static Pricing for Online Selection Problem and its Variants, Lemma 1 and Theorem 1. Equations (3) and (4) give the cited finite-supply thresholds and unrestricted price law. The knapsack extension and adaptive expected-bit asymptotic require the additional arguments in this proof. https://rboutaba.cs.uwaterloo.ca/Papers/Conferences/2023/sun-wine24.pdf",
+    "Knuth and Yao, The Complexity of Nonuniform Random Number Generation (1976), pp. 357–428. Saad et al., Theorem 2.9, confirms the binary-digit characterization used for the first-acceptance mass. https://arxiv.org/html/2001.04555",
+    "[Böckenhauer et al., Online Unbounded Knapsack (2025)](https://publications.rwth-aachen.de/record/1010281/files/1010281.pdf?version=1), Theorems 1–4, Corollary 2 and Section 6. Establishes the unrestricted lower bound and earlier upper bounds, explicitly leaving the exact ratio open.",
+    "[Tan et al., Threshold Policies with Tight Guarantees for Online Selection with Convex Costs](https://arxiv.org/pdf/2310.06166), Section 4.4, equations (24)–(26) and Corollary 3. Contains the finite-supply selection equation underlying Theorem 2.",
+    "[Sun et al., Static Pricing for Online Selection Problem and its Variants](https://rboutaba.cs.uwaterloo.ca/Papers/Conferences/2023/sun-wine24.pdf), Lemma 1 and Theorem 1. Contains the geometric deterministic thresholds and continuous randomized threshold distribution.",
+    "[Saad et al., The Fast Loaded Dice Roller](https://people.csail.mit.edu/rinard/paper/popl20.sampling.pdf), Theorem 2.9. Restates the Knuth–Yao binary-expansion sampling principle used in Lemma 4."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Verified continuous probability polytopes at 637 vertex/breakpoint pairs.\nVerified exact primal and dual certificates on seven unrestricted stopping games.\nOptimized delayed bit reads over all three-bit tapes for 120 stopping histograms.\nChecked 392016 reachable first-small-item transitions on the 1/48 grid.\nChecked 42 weighted stopping games with exact prefix feasibility.\nSmall-item check passed for 361 admissible threshold laws.\nLeaf-cost checks passed for 864 distinct colored-tree statistics.\nTwo-bit mesh optimum at m=32768 is 262144/143275 (1.829656255).\nAt level 16 both bit-cost bounds are within 1.246E-1 of the formula.\nAt level 32 both bit-cost bounds are within 5.860E-4 of the formula.\nAt level 48 both bit-cost bounds are within 3.392E-6 of the formula.\nAt level 80 both bit-cost bounds are within 8.705E-11 of the formula.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "b=0  k=  1  ratio=2.000000000000\nb=1  k=  1  ratio=2.000000000000\nb=2  k=  3  ratio=1.829708431025\nb=3  k=  5  ratio=1.761467412249\nb=4  k= 10  ratio=1.728923250327\nb=5  k= 19  ratio=1.711225071049\nb=6  k= 38  ratio=1.702240752186\nb=7  k= 76  ratio=1.697712951583\nlevel= 6  max absolute cost discrepancy=2.69588E-2\nlevel= 8  max absolute cost discrepancy=4.13236E-2\nlevel=11  max absolute cost discrepancy=1.27542E-2\nlevel=14  max absolute cost discrepancy=4.87837E-3\nlevel=20  max absolute cost discrepancy=6.09974E-4\nlevel=32  max absolute cost discrepancy=9.56987E-6\nlevel=48  max absolute cost discrepancy=3.73840E-8\nlevel=64  max absolute cost discrepancy=1.46031E-10\nAll checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 257320,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 1. Follow the product inequality from stopping prefixes to individual terminal strings on the same input. Including strings that never accept enlarges the product and makes the complementary masses sum to exactly 1−a.",
+    "Lemma 2. In the case 1−1/r < s ≤ 1/2, check how the moment bounds at 1/2 and U=2s give Pr(T>U) ≤ Pr(T=1/2)/2. This is the step that extends the selection guarantee to inputs containing small items.",
+    "Lemmas 4 and 5, Theorem 1. Check that the collision bound C ≤ (2ε/c²)(1+O(√ε)) gives qF(z)−o(1) at n=⌊z⌋, while lower semicontinuity gives K−o(1) for the first-item leaves. Both errors are uniform over algorithms.",
+    "Lemma 3, Theorem 1. In the matching tree, rounding a upward and bisecting ⌈θM⌉ intervals keeps C ≤ C*. The ε^{3/2} margin absorbs the O(ε²) product error, and continuity of F across integers preserves the additive o(1) cost.",
+    "Theorem 2 and Corollary 1. Check the maximizing index k=⌈N/r⌉, including the tie at integral N/r. In the corollary, h(rk/N−1)=O(N⁻²), so rounding k preserves the leading coefficient qc²/2."
+  ],
+  "minor_referee_comments": [
+    "The bibliography and in-text attributions appear consistent. I did not independently verify the equation numbers against the linked preprint versions."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both theorems hold in the stated model. The ascending-input argument constrains individual terminal strings even when bit reads are delayed, and its error bound is uniform over algorithms before taking the infimum. The matching construction recovers K and the periodic correction on both sides of every integer transition. The first-small-item argument covers arbitrary prior arrivals, including size exactly 1/2. The hard-budget proof handles zero bits and tied maximizing indices. Both verification scripts passed. New exact checks in verify/audit_a_check.py covered 637 threshold-law vertex and breakpoint pairs, seven finite stopping games with matching primal and dual certificates, and 120 stopping histograms with adaptive bit reads."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous under the stated model. The ascending-input argument correctly constrains individual terminal strings even for adaptive randomness. Lemma 2 validly extends the selection strategies to arbitrary knapsack inputs. The expected-depth lower bound and matching dyadic construction establish the claimed additive o(1) asymptotic uniformly across integer transitions. The hard-budget characterization also holds, including the boundary and tie cases. Live literature searches confirmed substantial acknowledged precedents for the threshold strategies and sampling trees, but found no prior proof of the full knapsack result or its sharp expected-randomness asymptotic. The latter is a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Böckenhauer et al., Online Unbounded Knapsack (2025), Theorems 1–4, Corollary 2, and Section 6. The paper proves the stated earlier bounds and explicitly leaves the unrestricted optimum open. https://doi.org/10.1007/s00224-025-10215-0",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Tan et al., Threshold Policies with Tight Guarantees for Online Selection with Convex Costs, Section 4.4, equations (24)–(26) and Corollary 3. The zero-cost specialization gives the hard-budget equation and geometric prices for finite-supply selection. https://arxiv.org/html/2310.06166#S4.SS4",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Sun et al., Static Pricing for Online Selection Problem and its Variants](https://rboutaba.cs.uwaterloo.ca/Papers/Conferences/2023/sun-wine24.pdf), Lemma 1 and Theorem 1. Contains the geometric deterministic thresholds and continuous randomized threshold distribution.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Knuth and Yao, The Complexity of Nonuniform Random Number Generation (1976), pp. 357–428. Saad et al., Theorem 2.9, confirms the binary-digit characterization used for the first-acceptance mass. https://arxiv.org/html/2001.04555",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Böckenhauer et al., Online Unbounded Knapsack (2025)](https://publications.rwth-aachen.de/record/1010281/files/1010281.pdf?version=1), Theorems 1–4, Corollary 2 and Section 6. Establishes the unrestricted lower bound and earlier upper bounds, explicitly leaving the exact ratio open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Tan et al., Threshold Policies with Tight Guarantees for Online Selection with Convex Costs](https://arxiv.org/pdf/2310.06166), Section 4.4, equations (24)–(26) and Corollary 3. Contains the finite-supply selection equation underlying Theorem 2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Saad et al., The Fast Loaded Dice Roller](https://people.csail.mit.edu/rinard/paper/popl20.sampling.pdf), Theorem 2.9. Restates the Knuth–Yao binary-expansion sampling principle used in Lemma 4.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Verified continuous probability polytopes at 637 vertex/breakpoint pairs.\nVerified exact primal and dual certificates on seven unrestricted stopping games.\nOptimized delayed bit reads over all three-bit tapes for 120 stopping histograms.\nChecked 392016 reachable first-small-item transitions on the 1/48 grid.\nChecked 42 weighted stopping games with exact prefix feasibility.\nSmall-item check passed for 361 admissible threshold laws.\nLeaf-cost checks passed for 864 distinct colored-tree statistics.\nTwo-bit mesh optimum at m=32768 is 262144/143275 (1.829656255).\nAt level 16 both bit-cost bounds are within 1.246E-1 of the formula.\nAt level 32 both bit-cost bounds are within 5.860E-4 of the formula.\nAt level 48 both bit-cost bounds are within 3.392E-6 of the formula.\nAt level 80 both bit-cost bounds are within 8.705E-11 of the formula."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "b=0  k=  1  ratio=2.000000000000\nb=1  k=  1  ratio=2.000000000000\nb=2  k=  3  ratio=1.829708431025\nb=3  k=  5  ratio=1.761467412249\nb=4  k= 10  ratio=1.728923250327\nb=5  k= 19  ratio=1.711225071049\nb=6  k= 38  ratio=1.702240752186\nb=7  k= 76  ratio=1.697712951583\nlevel= 6  max absolute cost discrepancy=2.69588E-2\nlevel= 8  max absolute cost discrepancy=4.13236E-2\nlevel=11  max absolute cost discrepancy=1.27542E-2\nlevel=14  max absolute cost discrepancy=4.87837E-3\nlevel=20  max absolute cost discrepancy=6.09974E-4\nlevel=32  max absolute cost discrepancy=9.56987E-6\nlevel=48  max absolute cost discrepancy=3.73840E-8\nlevel=64  max absolute cost discrepancy=1.46031E-10\nAll checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:52:46Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:55:00Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:58:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:02:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:19:58Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs establish the stated results in the adaptive fair-coin model. The expected-cost lower bound constrains all terminal strings on one finite input, and the matching tree attains the claimed additive o(1) even when z crosses an integer. The hard-budget proof establishes both necessity and attainment for every b. The introduction credits the existing selection thresholds and identifies the additional arguments needed for knapsack. The abstract and introduction use appropriate scholarly language.",
+  "calibration_summary": "The supplied benchmark list was empty, so I independently located five recent journal comparisons. (1) [Multi-Option Ski Rental, TALG 2026](https://doi.org/10.1145/3763239) is the closest benchmark, establishing optimal randomized competitiveness alongside learning-augmented guarantees. This manuscript offers finer randomness accounting but narrower applicability. (2) [Stochastic Online Bin Packing, TALG 2025](https://doi.org/10.1145/3728642) provides a broadly applicable approximation transfer and resolves multiple packing questions, exceeding this manuscript in methodological breadth. (3) [Online Coalition Formation, TALG 2026](https://doi.org/10.1145/3758324) analyzes multiple online models with asymptotically sharp guarantees. The present result is more precise quantitatively but covers fewer models. (4) [Order-Competitive Ratio, SICOMP 2026](https://epubs.siam.org/doi/abs/10.1137/24M1708917) introduces a performance measure and establishes tight results across several algorithm classes, demonstrating greater conceptual breadth. (5) [Online Matching with Stochastic Rewards, SICOMP 2024](https://epubs.siam.org/doi/full/10.1137/21M1454705) develops a configuration-LP technique with broader transfer potential. Overall, TALG is defensible but ambitious. SICOMP is an even more demanding alternative. The natural L1–L2 algorithm journals are excluded by the saturation constraint. The paper merits PASS on mathematical substance, although its venue prospects depend heavily on presenting adaptive randomness complexity as the central contribution.",
+  "scope_audit": "The proof establishes the original conjecture in full, including the additive constant, periodic correction, adaptive fair-bit model, unknown horizon and oblivious adversary. It additionally establishes the exact hard-budget ratio for every integer b ≥ 0. No material proof gap or hidden restriction was identified. The literature search found no prior proof of the complete expected-bit asymptotic. [Böckenhauer et al. (2025)](https://link.springer.com/article/10.1007/s00224-025-10215-0) left the unrestricted ratio unresolved. The manuscript appropriately acknowledges that [Tan et al.](https://arxiv.org/pdf/2310.06166) and [Sun et al.](https://rboutaba.cs.uwaterloo.ca/Papers/Conferences/2023/sun-wine24.pdf) already supply the corresponding selection thresholds and finite-supply equation. The principal novelty is the sharp adaptive randomness lower bound and matching dyadic construction, together with the extension to arbitrary knapsack inputs.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography and in-text attributions appear consistent. I did not independently verify the equation numbers against the linked preprint versions."
+    }
+  ],
+  "id": "unbounded-knapsack-randomness-frontier",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unbounded-knapsack-randomness-frontier/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

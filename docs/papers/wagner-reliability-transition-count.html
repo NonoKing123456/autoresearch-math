@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Counting optimal reliability polynomials at corank five — AutoResearch</title>
+  <meta name="description" content="For a connected simple graph, let its all-terminal reliability be the probability of remaining connected when each edge fails independently with probability $p$. Among graphs with $12s-4$ vertices and $12s$ edges, we count the distinct reliability polynomials that attain the maxi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/wagner-reliability-transition-count.html">
+  <meta name="citation_title" content="Counting optimal reliability polynomials at corank five">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/wagner-reliability-transition-count.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Counting optimal reliability polynomials at corank five">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Counting optimal reliability polynomials at corank five",
+  "name": "Counting optimal reliability polynomials at corank five",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/wagner-reliability-transition-count.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/wagner-reliability-transition-count.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "For a connected simple graph, let its all-terminal reliability be the probability of remaining connected when each edge fails independently with probability $p$. Among graphs with $12s-4$ vertices and $12s$ edges, we count the distinct reliability polynomials that attain the maximum on a nonempty open subinterval of $0<p<1$. We prove that their number is $4(1-3/\\sqrt{10})s+O(1)$. For all sufficiently large $s$, every polynomial attaining the maximum at an interior probability is realized by a subdivision of the Wagner graph. In the continuous relaxation the optimal rail length decreases from $s$ to $3s/\\sqrt{10}$. Each full interior unit of this decrease yields four distinct optimal totals for the rung lengths. Two arrangements compete at one of these totals, and a single crossing of their quadratic losses limits their contribution to the error term.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/978-3-031-83438-7_24",
+    "https://doi.org/10.1016/j.dam.2025.10.028",
+    "https://doi.org/10.4007/annals.2020.192.3.4"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Counting optimal reliability polynomials at corank five</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">For a connected simple graph, let its all-terminal reliability be the probability of remaining connected when each edge fails independently with probability $p$. Among graphs with $12s-4$ vertices and $12s$ edges, we count the distinct reliability polynomials that attain the maximum on a nonempty open subinterval of $0&lt;p&lt;1$. We prove that their number is $4(1-3/\sqrt{10})s+O(1)$. For all sufficiently large $s$, every polynomial attaining the maximum at an interior probability is realized by a subdivision of the Wagner graph. In the continuous relaxation the optimal rail length decreases from $s$ to $3s/\sqrt{10}$. Each full interior unit of this decrease yields four distinct optimal totals for the rung lengths. Two arrangements compete at one of these totals, and a single crossing of their quadratic losses limits their contribution to the error term.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Discrete Applied Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 5 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 5 篇文献">2 cold audits · 3 scripts · 5 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes N_s = 4(1−3/√10)s + O(1). For su(t) ≥ 1, the Taylor error divided by the quadratic comparison gap is uniformly O(s⁻¹ᐟ²), so all four winning totals survive even in the first interior period. The simple switch between the two four-transfer arrangements affects only O(1) period indices. Strict separation from other totals at each witness gives an open interval and ensures distinct winning polynomials. All three scripts passed. The new exact check in verify/audit_a_check.py certified transfer totals 8, 10, 12, and 14 at four rational parameters for s = 8192 over all nonnegative Wagner length vectors, without assuming the candidate table.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof establishes the claimed asymptotic rigorously. Independent exact recomputation confirmed the core bounds, deletion counts, quadratic comparison tables, positive-definiteness certificates, and switch resultant. The localization, uniform Taylor remainder, interpolation gaps, bounded switch ambiguity, and distinction between winning polynomials are valid. The literature establishes related endpoint results and the continuous spanning-tree ratio, but the four-winning-totals argument and sharp asymptotic appear genuinely new.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Landgren and Steif, Section 10.1, Proposition 10.4, derives the symmetric spanning-tree ratio √10−2. The proposition does not count reliability polynomials on the upper envelope. <a href="https://arxiv.org/html/2407.20217v2" target="_blank" rel="noopener">https://arxiv.org/html/2407.20217v2</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2603.01256" target="_blank" rel="noopener">Brand, Cohen, Haber and Barzel, On the most reliable graphs with fixed redundancy</a> study near-zero optimality and uniform nonexistence for fixed redundancy. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Romero, Infinitely Many Counterexamples to Conjectures by Boesch and Ath-Sobel, addresses existence of uniformly most reliable graphs. <a href="https://doi.org/10.1002/net.70022" target="_blank" rel="noopener">https://doi.org/10.1002/net.70022</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2407.20217" target="_blank" rel="noopener">Landgren and Steif, Section 10.1, Theorem 10.2 and Proposition 10.4</a> establish endpoint behavior and the continuous optimal rung-to-rail ratio. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2412.20684" target="_blank" rel="noopener">Romero, Theorem 33</a> establishes eventual nonexistence of uniformly most reliable graphs of corank five. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/verify/check_splits.py" target="_blank" rel="noopener">verify/check_splits.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Five-loop bouquet: all 5 same-loop pairs create a bridge; all 40 distinct-loop pairs give cut size 3.
+Graph-derived stationarity and four-transfer equations have exactly one possible positive switch parameter, of multiplicity one.
+s=80, j=2: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.
+s=8192, j=1: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.
+s=8192, j=100: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.
+s=8192, j=400: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.
+s=8192, j=419: strict exact witnesses for 4 totals among 300 (total, polynomial) pairs.
+s=1, t=1/100: global integer optimum has transfer total 0; 1 labeled ties, 1 vectors after norm pruning.
+s=8192, t=19/1000: global integer optimum has transfer total 8; 1 labeled ties, 1 vectors after norm pruning.
+s=8192, t=22449/1000000: global integer optimum has transfer total 10; 4 labeled ties, 494 vectors after norm pruning.
+s=8192, t=3/125: global integer optimum has transfer total 12; 2 labeled ties, 70 vectors after norm pruning.
+s=8192, t=12579/500000: global integer optimum has transfer total 14; 4 labeled ties, 494 v</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">3 212 212 53 floor(1000*upper) 212000
+4 408 408 136 floor(1000*upper) 408000
+5 384 384 160 floor(1000*upper) 384000
+3 211 210953491114 52754255 floor(1000*upper) 211144
+4 399 401628726846576 133902095896 floor(1000*upper) 401939
+5 363 286654464 7962624 floor(1000*upper) 377487
+3 210 210415345509 52597867 floor(1000*upper) 210343
+4 389 394553298778304 131509321760 floor(1000*upper) 394451
+5 336 1119744 93312 floor(1000*upper) 358318
+k 2 f [28, 32, 6] derivative [0, -24]
+B [3] last determinants [32768]
+X,A,D [4] [8] [8]
+geometry [4, 0, 0, 2, 2]
+unbalanced [22, 8, 6, 16] balanced [(32, 0), (164, 0), (224, 0), (60, 0)]
+k 3 f [56, 104, 48, 4] derivative [0, -192, -24]
+B [14, 10] last determinants [16901956730880000000000, 25990978324480000000000]
+X,A,D [20, 12] [40, 24] [40, 26]
+geometry [160, 0, 10, 80, 70]
+unbalanced [880, 320, 40, 240] balanced [(32, 20), (164, 20), (224, 8), (60, 0)]
+k 4 f [64, 176, 136, 32, 1] derivative [8, -672, -48, 64]
+B [32, 44, 8] last determinants [131072008371832481250000000000000000, 241472193954244198400000000000000000000, 418533586627069866162524171280580608]
+X,A,D [44, 56, 10] [96, 112, 20] [88, 120, 22]
+geometry [2750, 200, 250, 1250, 1200]
+unbalanced</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_splits.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">2 vertices: 1 distinct labeled graphs
+3 vertices: 2 distinct labeled graphs
+4 vertices: 5 distinct labeled graphs
+5 vertices: 15 distinct labeled graphs
+6 vertices: 75 distinct labeled graphs
+7 vertices: 431 distinct labeled graphs
+8 vertices: 1904 distinct labeled graphs
+All cut identities and terminal cubicity checks passed.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Lemma 2.1 and Proposition 6.2, follow coefficientwise domination through contraction and zero-length splitting. Equality at one positive t forces polynomial identity because every coefficient of the difference is nonnegative.</li><li>In Lemmas 4.1, 5.1, and 6.1, check uniqueness at the spanning-tree endpoint. Concavity of the fifth root makes a second maximizer yield a segment of maxima, while the certified tangent curvature excludes that segment. This closes the compactness argument for uniform localization.</li><li>In Lemmas 5.1 and 6.3, check the comparison in the first interior period. The omitted displacements have a gap of order at least ρ², and a ≥ 1 gives ρ ≥ c/√s, so the O(ρ/s) Taylor error is uniformly smaller.</li><li>In Lemma 7.1, check the derivative along the path t ↦ (g(t),y(t)) at a zero of J. The strict downward crossing gives the bound that confines both four-transfer arrangements to O(1) potentially exceptional period indices.</li><li>In Lemma 8.1 and Theorem 1.1, check the midpoint choice with t-dependent crossings. It gives a strict gap to every other total. That gap persists on a neighborhood, which ensures interval optimality and prevents double counting even when two arrangements of the same total tie at the witness.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:16:02Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:18:58Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:19:57Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:25:07Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:28:29Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T07:16:07Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes the claimed leading constant. Lemma 8.1 forces four distinct transfer totals in every full interior period, and Lemma 7.1 limits the extra polynomials from the two arrangements at four transfers to O(1) overall. I independently reproduced the deletion counts, supporting-point bounds, path derivatives, and all matrix and scalar certificates in the appendices. Proposition 6.2 supports the abstract’s claim about realization of optimal polynomials, including at isolated ties. The abstract and introduction use appropriate scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Novelty survives a substantial recent overlap. The December 29, 2026 preprint <a href="https://hexagonmath.org/pdf/2612.11017v1" target="_blank" rel="noopener">Optimal reliability at excess four</a>, Theorem 4 and Section 10.2, already establishes linear growth for the same distinct-polynomial statistic across all residue classes. Its Section 13 explicitly leaves the leading constant for envelope changes open. The present theorem supplies a sharp coefficient and O(1) remainder for distinct winners in one residue class. This is a genuine but specialized advance. The preprint must be cited prominently. Five recent journal benchmarks support L1 calibration. <a href="https://doi.org/10.1016/j.dam.2025.10.028" target="_blank" rel="noopener">Romero and Safe (2026)</a> establish nonexistence of uniform optima in another corank-five residue class. <a href="https://doi.org/10.1016/j.dam.2025.10.057" target="_blank" rel="noopener">Romero (2026)</a> treats every corank-five size near zero and proves eventual nonexistence of uniform optima. The manuscript obtains substantially finer probability-dependent information within a narrower family. <a href="https://doi.org/10.1016/j.dam.2026.03.037" target="_blank" rel="noopener">Brown and McMullin (2026)</a> obtain broader distributional results about reliability roots. <a href="https://doi.org/10.1007/s00373-026-03047-3" target="_blank" rel="noopener">The Cycle Counts of Graphs (2026)</a> combines structural arguments and finite computation for a complete classification. <a href="https://doi.org/10.1007/s00373-026-03054-4" target="_blank" rel="noopener">Linear Recurrences for Non-Log-Concave Independence Polynomials of Trees (2026)</a> provides a comparable specialized graph-polynomial contribution. The manuscript&#x27;s uniform lattice analysis is technically substantial, although the recent preprint reduces its conceptual novelty. Both recommended journals are marked saturated. I retain them as calibration choices because every suitable graph-theory journal in the supplied ladder is saturated. They have different publishers, Elsevier and Springer. I independently reproduced the core bounds, all 100 positive pivots, lattice comparison tables and resultant sign pattern. Workspace restrictions prevented execution of the supplied Python scripts.</li><li><strong>Scope Integrity Check:</strong> The proved theorem matches the original problem exactly, including the graph class, open-interval optimality, distinct-polynomial convention, proposed leading constant and bounded additive error. It makes no unsupported claim about the exact number of envelope transitions.</li><li><strong>Caveat [MINOR]:</strong> The citations are consistent with their uses in the argument. External bibliographic records and the cited theorem numbers were not independently verified.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/wagner-reliability-transition-count/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_wagner_reliability_transitio,
+  author = {Fang, Yiheng},
+  title = {{Counting optimal reliability polynomials at corank five}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/wagner-reliability-transition-count.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/978-3-031-83438-7_24" target="_blank" rel="noopener">10.1007/978-3-031-83438-7_24</a></li><li><a href="https://doi.org/10.1016/j.dam.2025.10.028" target="_blank" rel="noopener">10.1016/j.dam.2025.10.028</a></li><li><a href="https://doi.org/10.4007/annals.2020.192.3.4" target="_blank" rel="noopener">10.4007/annals.2020.192.3.4</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

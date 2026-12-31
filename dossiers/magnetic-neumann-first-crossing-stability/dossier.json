@@ -1,0 +1,203 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:16:36Z",
+  "project_id": "magnetic-neumann-first-crossing-stability",
+  "title": "Quantitative stability of the magnetic Neumann disk at and beyond the first crossing",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let D be the unit disk and let λ(Ω,b) be the lowest Neumann eigenvalue of (−i∇−bA)² on Ω, where A(x,y)=(−y,x)/2. Let β₀≈3.84753871 be the first crossing of the angular-momentum 0 and 1 ground-state branches on D. For a bounded simply connected smooth planar domain Ω of area π, define R(Ω)=sup{|f′(0)| : f:D→Ω is a conformal bijection}. Prove that universal constants ε,c>0 exist such that λ(D,b)−λ(Ω,b) ≥ c[1−R(Ω)²] for every β₀≤b≤β₀+ε and every such Ω. Establish sharpness of the deficit order using area-normalized conformal perturbations f_t(z)=(z+tz³)/√(1+3t²).",
+    "final_statement": "There exist universal constants ε,c,C>0 such that λ(D,b)−λ(Ω,b) ≥ c[1−R(Ω)²] for every smooth bounded simply connected planar domain Ω of area π and every β₀≤b≤β₀+ε. For the prescribed cubic perturbations, the gap is bounded above and below by positive constant multiples of 3t²/(1+3t²), uniformly on the same interval. The deficit order is therefore sharp.",
+    "open_gap": "No mathematical gap remains. Bibliographic priority relative to the newer Xu and Duncan records remains unverified.",
+    "scope_diff_summary": "The proved theorem matches every original quantifier, including the double eigenvalue at β₀, a universal right-hand interval, and all admissible domains. The uniform two-sided cubic estimate establishes the requested sharpness. No scope reduction or mathematical overclaim is apparent. Bibliographic priority remains unresolved."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Journal of Spectral Theory",
+    "backup_level": "L2",
+    "backup_venue": "Potential Analysis",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty is provisionally supported. [Colbois–Léna–Provenzano–Savo](https://arxiv.org/abs/2403.11336) establish disk maximality through the radial regime, [Helffer–Léna](https://arxiv.org/abs/2411.11721) analyze disk crossings, and [Xu](https://zenodo.org/records/23474543) establishes quantitative radial-regime stability. The present uniform conformal-deficit estimate beyond the crossing is a substantive advance over these results. The later [Xu](https://zenodo.org/records/23827843) and [Duncan](https://zenodo.org/records/24760329) records could not be independently retrieved, so priority cannot be certified. Five independently located 2026 journal benchmarks support L2 calibration. [Michetti–Provenzano–Savo](https://ems.press/journals/jst/articles/14300282) establish magnetic isoperimetric inequalities with broader geometric coverage. [Benedetto](https://ems.press/journals/jst/articles/14299814) develops substantially deeper semiclassical machinery. [Beceanu et al.](https://link.springer.com/article/10.1007/s11118-026-10283-y) obtain conformal spectral perturbation formulas, while the present manuscript achieves global quantitative control. [Amato et al.](https://link.springer.com/article/10.1007/s11118-026-10328-2) study related torsion-eigenvalue optimization and local stability. [Barbato–Della Pietra](https://link.springer.com/article/10.1007/s11118-026-10280-1) establish nonlinear Robin eigenvalue bounds of comparable specialist scope. The manuscript has a strong specialist contribution, but its short field interval limits the case for L3. Both recommended journals are saturated exceptions because the supplied ladder contains no realistic unsaturated L1–L3 spectral-analysis alternative. Their publishers are EMS Press and Springer, respectively."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:16:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:18:50Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:21:11Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:27:29Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:31:07Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:34:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The lower bound and cubic sharpness estimate hold uniformly on a common closed interval starting at β₀. The torsion-gauge remainder is O_N(δ^{3/2}) independently of boundary derivative size. The proof fixes the high-frequency cutoff before choosing δ_* and ε, so the constants are independent of Ω. At β₀ the cubic perturbation has zero first variation on the full two-dimensional ground eigenspace, which justifies the uniform O(t²) upper bound. Both verification scripts exited successfully. New independent tests in verify/audit_a_check.py reproduced the mixed-mode quadratic coefficient within 3.3×10⁻⁷ and confirmed the torsion trial identity on ellipses up to axis ratio 10⁸."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. Independent exact arithmetic confirms the crossing bracket and finite-mode inequalities. The torsion-gauge estimates justify the uniform expansion without boundary derivative bounds, and the two-sector coercivity argument establishes sharpness even at the double eigenvalue. The extension beyond the radial regime is a substantive contribution relative to the verified literature. Priority remains subject to verification of two inaccessible preprints."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Colbois, Léna, Provenzano and Savo prove disk maximality throughout the radial regime. https://doi.org/10.1016/j.matpur.2024.103632",
+    "Helffer and Léna establish the disk crossing formula and the ordering of successive crossings. https://doi.org/10.1063/5.0260068",
+    "Xu proves quantitative torsional-rigidity stability through the radial regime. The later revision also gives the second-order expansion at β₀ for smooth area-preserving paths. https://zenodo.org/records/23474543 and https://zenodo.org/records/23827843",
+    "Duncan reports coercive second variation through crossings and global maximality among ellipses. These results overlap with the local analysis. I found no cited result establishing the conformal-radius bound uniformly over all smooth simply connected domains on a right neighborhood of β₀. https://zenodo.org/records/24760329",
+    "[Colbois, Léna, Provenzano and Savo (2024), A reverse Faber-Krahn inequality for the magnetic Laplacian](https://arxiv.org/abs/2403.11336). Establishes maximality in the radial regime.",
+    "[Helffer and Léna (2025), Eigenvalues of the Neumann magnetic Laplacian in the unit disk](https://arxiv.org/abs/2411.11721). Establishes the disk crossing structure.",
+    "[Xu (2026), Torsional rigidity and quantitative stability for the magnetic Neumann eigenvalue](https://zenodo.org/records/23474543). Establishes quantitative radial-regime comparison and weak-field shape coercivity.",
+    "The cited [later Xu record](https://zenodo.org/records/23827843) and [Duncan record](https://zenodo.org/records/24760329) could not be independently retrieved. Their overlap with the claimed result remains unresolved."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Rayleigh-Ritz crossing b=3.847538710016\nDirect and level-set torsion energies agree through ellipse axis ratio 1e8.\nPhysical Hessian b=3.8475387100  cubic=-0.05608825  mixed=-0.45260727  diagonal prediction=-0.45260695\nPhysical Hessian b=3.8515387100  cubic=-0.05559643  mixed=-0.45414884  diagonal prediction=-0.45414852\nt=0.004  b-beta=0.000000  eigenvalue gap/deficit=1.2206532\nt=0.004  b-beta=0.000016  eigenvalue gap/deficit=0.9740407\nt=0.004  b-beta=0.004000  eigenvalue gap/deficit=0.0623607\nt=0.012  b-beta=0.000000  eigenvalue gap/deficit=1.2204297\nt=0.012  b-beta=0.000144  eigenvalue gap/deficit=0.9738121\nt=0.012  b-beta=0.004000  eigenvalue gap/deficit=0.0623046\nt=0.025  b-beta=0.000000  eigenvalue gap/deficit=1.2195953\nt=0.025  b-beta=0.000625  eigenvalue gap/deficit=0.9729575\nt=0.025  b-beta=0.004000  eigenvalue gap/deficit=0.0620946\nn=257  shifted trial energy/(2*pi*delta)=-0.4171588  limit=-0.4266749\nn=1025  shifted trial energy/(2*pi*delta)=-0.4242837  limit=-0.4266749\nn=4097  shifted trial energy/(2*pi*delta)=-0.4260763  limit=-0.4266749\nn=257  shifted trial energy/(2*pi*delta)=-0.4189806  limit=-0.4285244\nn=1025  shifted trial energy/(2*pi*delta)=-0.4261263  limit=-0.4285244\nn=4097  shifted trial energy/(2*pi*delta)=-0.4279241  limit=-0.4285244\nAll independent spectral and high-mode checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "S10 at endpoints and last upper term: 0.004925753869108091 -0.008324199230012536 0.000193925124377589\n3.847538710015 < beta_0 < 3.847538710017\nk = 2 lower bound on bracket in (7) divided by a = 9443/163900\nk = 3 lower bound on bracket in (7) divided by a = 2213/13500\nk = 4 lower bound on bracket in (7) divided by a = 803/925\nAll checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 299513,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. The truncated Neumann boundary sums at x = 1.92 and 1.93 are approximately 0.004926 and −0.008324. The stated tail bound preserves the second sign. Check the Green identity that converts these signs into the crossing bracket.",
+    "Lemma 3.1 and Proposition 3.2. The coefficient bound at each recentered map gives max T ≤ 1/4 − δ/8. Integrating the disk distribution over that missing interval yields πδ²/32, which suffices once δ is bounded away from zero.",
+    "Lemma 4.2. Check that every discarded energy term is O(δ^{3/2}) using only the L² bounds on the potentials, the L¹ bounds on the densities, and the fixed C¹ bound on the finite-mode correction. This is where uniformity over domains with large boundary derivatives enters.",
+    "Lemma 2.2 and Proposition 4.1. The dilation identity gives the high-frequency limit −(x−1)²/2 per normalized mode. For the weakest low mode, k = 2, the displayed lower bound for the bracket divided by a is 0.05761, above the required 0.05. The cutoff is fixed before the field interval is shortened.",
+    "Lemma 6.1 and Theorem 1.1. The cubic first variation has frequencies ±2, while products within the crossing space have frequencies 0 and ±1. The complementary spectral gap from Lemma 2.1 then absorbs the mixed term at cost O(t²), including at b = β₀."
+  ],
+  "minor_referee_comments": [
+    "The Xu and Duncan comparisons are explicitly based on abstracts. I could not independently verify the three Zenodo records. At author sign-off, confirm the version-specific DOIs and, if the full texts are available, identify the domain classes and field intervals covered by their closest results. The proof of Theorem 1.1 is independent of those preprints."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The lower bound and cubic sharpness estimate hold uniformly on a common closed interval starting at β₀. The torsion-gauge remainder is O_N(δ^{3/2}) independently of boundary derivative size. The proof fixes the high-frequency cutoff before choosing δ_* and ε, so the constants are independent of Ω. At β₀ the cubic perturbation has zero first variation on the full two-dimensional ground eigenspace, which justifies the uniform O(t²) upper bound. Both verification scripts exited successfully. New independent tests in verify/audit_a_check.py reproduced the mixed-mode quadratic coefficient within 3.3×10⁻⁷ and confirmed the torsion trial identity on ellipses up to axis ratio 10⁸."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. Independent exact arithmetic confirms the crossing bracket and finite-mode inequalities. The torsion-gauge estimates justify the uniform expansion without boundary derivative bounds, and the two-sector coercivity argument establishes sharpness even at the double eigenvalue. The extension beyond the radial regime is a substantive contribution relative to the verified literature. Priority remains subject to verification of two inaccessible preprints."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Colbois, Léna, Provenzano and Savo prove disk maximality throughout the radial regime. https://doi.org/10.1016/j.matpur.2024.103632",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Helffer and Léna establish the disk crossing formula and the ordering of successive crossings. https://doi.org/10.1063/5.0260068",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Xu (2026), Torsional rigidity and quantitative stability for the magnetic Neumann eigenvalue](https://zenodo.org/records/23474543). Establishes quantitative radial-regime comparison and weak-field shape coercivity.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Duncan reports coercive second variation through crossings and global maximality among ellipses. These results overlap with the local analysis. I found no cited result establishing the conformal-radius bound uniformly over all smooth simply connected domains on a right neighborhood of β₀. https://zenodo.org/records/24760329",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Colbois, Léna, Provenzano and Savo (2024), A reverse Faber-Krahn inequality for the magnetic Laplacian](https://arxiv.org/abs/2403.11336). Establishes maximality in the radial regime.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Helffer and Léna (2025), Eigenvalues of the Neumann magnetic Laplacian in the unit disk](https://arxiv.org/abs/2411.11721). Establishes the disk crossing structure.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "The cited [later Xu record](https://zenodo.org/records/23827843) and [Duncan record](https://zenodo.org/records/24760329) could not be independently retrieved. Their overlap with the claimed result remains unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Rayleigh-Ritz crossing b=3.847538710016\nDirect and level-set torsion energies agree through ellipse axis ratio 1e8.\nPhysical Hessian b=3.8475387100  cubic=-0.05608825  mixed=-0.45260727  diagonal prediction=-0.45260695\nPhysical Hessian b=3.8515387100  cubic=-0.05559643  mixed=-0.45414884  diagonal prediction=-0.45414852\nt=0.004  b-beta=0.000000  eigenvalue gap/deficit=1.2206532\nt=0.004  b-beta=0.000016  eigenvalue gap/deficit=0.9740407\nt=0.004  b-beta=0.004000  eigenvalue gap/deficit=0.0623607\nt=0.012  b-beta=0.000000  eigenvalue gap/deficit=1.2204297\nt=0.012  b-beta=0.000144  eigenvalue gap/deficit=0.9738121\nt=0.012  b-beta=0.004000  eigenvalue gap/deficit=0.0623046\nt=0.025  b-beta=0.000000  eigenvalue gap/deficit=1.2195953\nt=0.025  b-beta=0.000625  eigenvalue gap/deficit=0.9729575\nt=0.025  b-beta=0.004000  eigenvalue gap/deficit=0.0620946\nn=257  shifted trial energy/(2*pi*delta)=-0.4171588  limit=-0.4266749\nn=1025  shifted trial energy/(2*pi*delta)=-0.4242837  limit=-0.4266749\nn=4097  shifted trial energy/(2*pi*delta)=-0.4260763  limit=-0.4266749\nn=257  shifted trial energy/(2*pi*delta)=-0.4189806  limit=-0.4285244\nn=1025  shifted trial energy/(2*pi*delta)=-0.4261263  limit=-0.42"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "S10 at endpoints and last upper term: 0.004925753869108091 -0.008324199230012536 0.000193925124377589\n3.847538710015 < beta_0 < 3.847538710017\nk = 2 lower bound on bracket in (7) divided by a = 9443/163900\nk = 3 lower bound on bracket in (7) divided by a = 2213/13500\nk = 4 lower bound on bracket in (7) divided by a = 803/925\nAll checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:16:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:18:50Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:21:11Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:27:29Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:31:07Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:34:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the linear conformal-radius deficit bound on a single right-hand interval independent of the domain. The cubic upper bound remains uniform at the double eigenvalue because the first variation vanishes on the entire two-dimensional crossing space. The sharpness and uniqueness claims follow as stated. The abstract and introduction accurately describe the scope and use appropriate scholarly language.",
+  "calibration_summary": "Novelty is provisionally supported. [Colbois–Léna–Provenzano–Savo](https://arxiv.org/abs/2403.11336) establish disk maximality through the radial regime, [Helffer–Léna](https://arxiv.org/abs/2411.11721) analyze disk crossings, and [Xu](https://zenodo.org/records/23474543) establishes quantitative radial-regime stability. The present uniform conformal-deficit estimate beyond the crossing is a substantive advance over these results. The later [Xu](https://zenodo.org/records/23827843) and [Duncan](https://zenodo.org/records/24760329) records could not be independently retrieved, so priority cannot be certified. Five independently located 2026 journal benchmarks support L2 calibration. [Michetti–Provenzano–Savo](https://ems.press/journals/jst/articles/14300282) establish magnetic isoperimetric inequalities with broader geometric coverage. [Benedetto](https://ems.press/journals/jst/articles/14299814) develops substantially deeper semiclassical machinery. [Beceanu et al.](https://link.springer.com/article/10.1007/s11118-026-10283-y) obtain conformal spectral perturbation formulas, while the present manuscript achieves global quantitative control. [Amato et al.](https://link.springer.com/article/10.1007/s11118-026-10328-2) study related torsion-eigenvalue optimization and local stability. [Barbato–Della Pietra](https://link.springer.com/article/10.1007/s11118-026-10280-1) establish nonlinear Robin eigenvalue bounds of comparable specialist scope. The manuscript has a strong specialist contribution, but its short field interval limits the case for L3. Both recommended journals are saturated exceptions because the supplied ladder contains no realistic unsaturated L1–L3 spectral-analysis alternative. Their publishers are EMS Press and Springer, respectively.",
+  "scope_audit": "The proved theorem matches every original quantifier, including the double eigenvalue at β₀, a universal right-hand interval, and all admissible domains. The uniform two-sided cubic estimate establishes the requested sharpness. No scope reduction or mathematical overclaim is apparent. Bibliographic priority remains unresolved.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The Xu and Duncan comparisons are explicitly based on abstracts. I could not independently verify the three Zenodo records. At author sign-off, confirm the version-specific DOIs and, if the full texts are available, identify the domain classes and field intervals covered by their closest results. The proof of Theorem 1.1 is independent of those preprints."
+    }
+  ],
+  "id": "magnetic-neumann-first-crossing-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/magnetic-neumann-first-crossing-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

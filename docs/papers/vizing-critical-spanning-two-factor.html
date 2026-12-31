@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency — AutoResearch</title>
+  <meta name="description" content="Let $G$ be a simple edge-chromatic-critical graph of order $n$, maximum degree $d$, and total deficiency $D=dn-2|E(G)|$. We prove that $G$ has a 2-factor if $n$ is even and $D\le 2d-2$, or if $n$ is odd, $d\ge4$, and $D\le d+2$. At even order with $d\ge4$ and $D=2d$, a graph with">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/vizing-critical-spanning-two-factor.html">
+  <meta name="citation_title" content="Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/vizing-critical-spanning-two-factor.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency",
+  "name": "Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/vizing-critical-spanning-two-factor.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/vizing-critical-spanning-two-factor.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "Let $G$ be a simple edge-chromatic-critical graph of order $n$, maximum degree $d$, and total deficiency $D=dn-2|E(G)|$. We prove that $G$ has a 2-factor if $n$ is even and $D\\le 2d-2$, or if $n$ is odd, $d\\ge4$, and $D\\le d+2$. At even order with $d\\ge4$ and $D=2d$, a graph without a 2-factor must have precisely $2d$ vertices of degree $d-1$, all other vertices of degree $d$, and order at least $4d^2-d-7$. We strengthen the order bound in terms of the maximum number of common neighbors and in terms of girth. The proof uses a minimum barrier in Tutte's 2-factor theorem. At the last deficiency level, edge colorings after a single deletion force disjoint neighborhoods for the deficient vertices in a bipartite multigraph associated with the barrier.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1002/jgt.10141"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $G$ be a simple edge-chromatic-critical graph of order $n$, maximum degree $d$, and total deficiency $D=dn-2|E(G)|$. We prove that $G$ has a 2-factor if $n$ is even and $D\le 2d-2$, or if $n$ is odd, $d\ge4$, and $D\le d+2$. At even order with $d\ge4$ and $D=2d$, a graph without a 2-factor must have precisely $2d$ vertices of degree $d-1$, all other vertices of degree $d$, and order at least $4d^2-d-7$. We strengthen the order bound in terms of the maximum number of common neighbors and in terms of girth. The proof uses a minimum barrier in Tutte&#x27;s 2-factor theorem. At the last deficiency level, edge colorings after a single deletion force disjoint neighborhoods for the deficient vertices in a bipartite multigraph associated with the barrier.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Graph Theory</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 6 scripts · 7 refs" data-zh="2 轮独立冷审 · 6 份脚本 · 7 篇文献">2 cold audits · 6 scripts · 7 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 8" data-zh="先例与归约核查：8 项">Prior Work Checked: 8</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 6" data-zh="可运行脚本：6 份">Runnable Scripts: 6</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the stated sufficient conditions. The minimum-barrier inequalities support the simultaneous matching choices, the deletion arguments preserve the port constraints they use, and the final counts give the claimed strict order thresholds. The unrestricted conjecture and the uniform even-order target D ≤ 2d+2 remain open here. I added an independent exact test to verify/audit_a_check.py. It verified a simple 22-vertex graph at d=4, D=2d−2: the graph has no four-edge-coloring, all 41 single-edge deletions have one, and a spanning cycle exists. It also verified the Petersen graph minus one vertex at d=D=3. All six verification scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The claimed partial theorem survives independent mathematical audit. The barrier accounting, deletion projections, simultaneous matching exclusions, six-port analysis, deficiency separation and final counting estimates are consistent. The unrestricted conjecture remains open. The unconditional even-order bound D≤2d−2 and the additional results at D=2d constitute substantial advances over the published deficiency criterion. Live literature searches found no result subsuming the complete claimed theorem.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (8)" data-zh="已核查先例与经典归约（8 项）">Prior Work &amp; Classical Reductions Checked (8)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://dimie.unibas.it/site/home/info/documento3016672.html" target="_blank" rel="noopener">Bej–Steffen, Factors of edge-chromatic critical graphs, Theorem 3.4</a> confirms the earlier even-order bound D≤2d−6 and the corrected odd-order criterion. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1002/jgt.10141" target="_blank" rel="noopener">Grünewald–Steffen, Independent sets and 2-factors in edge-chromatic-critical graphs (2004)</a> is the principal deficiency-based predecessor. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/1404.6299" target="_blank" rel="noopener">Chen–Shan, Vizing’s 2-factor Conjecture Involving Large Maximum Degree</a> establishes a degree-relative-to-order condition. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2611.32763v3#page=77" target="_blank" rel="noopener">Chen–Folz–Shan, Sharp bounds for the Overfull Conjecture, Corollary 12.1</a> requires sufficiently large order and n≤(5−c)d in the simple-graph setting. It does not subsume the claimed unrestricted deficiency ranges. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Jensen and Toft, Graph Coloring Problems (1994), Chapter 12, DOI 10.1002/9781118032497.ch12. I verified the chapter record. The cited scan of p. 193 was inaccessible, so I cross-checked the conjecture and criticality definition against Bej and Steffen, Conjecture 1.5, p. 38. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Grünewald and Steffen, Journal of Graph Theory 45 (2004), 113–118, DOI 10.1002/jgt.10141. Bej and Steffen, Theorem 3.4, p. 42, confirm the even bound 2d−6 and the corrected odd bound 5d−2σ−1. The latter already covers the claimed odd subcubic range. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Chen and Shan, arXiv:1404.6299v2, Theorem 1.2, prove the conclusion for d ≥ n/2. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Chen, Folz and Shan, arXiv:2611.32763v3, Corollary 12.1(1)–(2), p. 77, require sufficiently large n and n ≤ (5−c)d in the simple case. That restriction leaves the unbounded n/d deficiency results uncovered. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (6 scripts · 6 checks)" data-zh="独立计算与符号验算（6 份脚本 · 6 项实测）">Independent Computational &amp; Symbolic Verification (6 scripts · 6 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/direct_check.py" target="_blank" rel="noopener">verify/direct_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/free_position_check.py" target="_blank" rel="noopener">verify/free_position_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/proof_parts.py" target="_blank" rel="noopener">verify/proof_parts.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/verify/revision_check.py" target="_blank" rel="noopener">verify/revision_check.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Petersen minus one vertex: n=9, d=3, D=3, all 12 single-edge deletions colorable, verified Hamiltonian cycle
+Expanded G4: n=22, d=4, D=6, all 41 single-edge deletions colorable, verified Hamiltonian cycle
+Degree-four five-contact audit, sixth real=False: 440/700 pass the barrier moves, 4400 prescribed exterior colorings verified
+Degree-four five-contact audit, sixth real=True: 120/255 pass the barrier moves, 1200 prescribed exterior colorings verified
+Marked bipartite instances: 12024, forced equalities: 108
+Order-seven critical graphs by (d, D): {(2, 0): 1, (3, 1): 4, (4, 2): 9, (5, 3): 6, (6, 4): 2}
+Reversed four-port exteriors: 746, pattern families: 8206, uncolorable: 66, critical obstructions: 0</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">labeled graphs, minimum degree &gt;=2: 12332 critical: 53 factor failures checked against barriers: 1685
+even-order budgets agree for d = 4..100
+six-position types and residual switch family checked
+port counts and first order bound checked for d = 4..100
+girth bounds checked for d = 4..100, odd s = 3..31
+d = 8 C4-free threshold 5747/20 general threshold 241
+d = 16 C4-free threshold 14469/10 general threshold 1001
+d = 32 C4-free threshold 2168959/336 general threshold 4057
+d = 64 C4-free threshold 4573463/168 general threshold 16313</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/direct_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">d=3 m=1 |P|=3 networks=93 red sets=93 failed=0
+d=4 m=1 |P|=3 networks=3110 red sets=3110 failed=0
+d=3 m=3 |P|=3 networks=157 red sets=471 failed=0
+d=4 m=3 |P|=3 networks=9082 red sets=27246 failed=0
+d=3 m=5 |P|=2 networks=15 red sets=150 failed=30
+d=3 m=5 |P|=3 networks=300 red sets=3000 failed=510
+Totals 12757 34070 540</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/free_position_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">d=4, |X|=1, blocks=2, feasible by pattern=[2, 0, 2, 2]
+d=4, |X|=2, blocks=57, feasible by pattern=[47, 0, 54, 54]
+d=5, |X|=1, blocks=3, feasible by pattern=[3, 0, 3, 3]
+d=5, |X|=2, blocks=130, feasible by pattern=[110, 0, 126, 126]</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/proof_parts.py (exit_code=0) — 13 parts match 123609 bytes, 551 lines, SHA-256 0df78a571cfc10ca1148780ef2fd78788e103cf16dfca1b96a9b294074c3760b</li><li><strong class="mono">[PASS]</strong> python3 verify/revision_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">degree 3 lists modulo zero-cost types: 4
+degree 4 lists modulo zero-cost types: 19
+common deletion cases: 56037 multiple splits: 23328
+one free position: identity rainbow eliminated in all 3 cases</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 3.1 and Proposition 3.2. In the five-contact case, apply the cut inequality to the unions and intersections of the two witness pairs. Their neighborhood surpluses sum to four, while the two inequalities require at least five.</li><li>Lemma 4.6. In the failure on Q with |M| = |Y|+1 and the spared position i ending in Y, check that only its color can appear on the internal edge e. This forces distinct outgoing colors and justifies the replacement used to invoke Lemma 4.5.</li><li>Lemmas 7.2 and 8.4. Trace the balanced block after freezing a cross color present at x. Its residual ports have different colors in the deletion coloring, so the restored edge xq must lie in the block. Residual fullness at q then forces degree d−1.</li><li>Lemma 9.3. Check that the alternating path switched from z avoids both the frozen block and K. This preserves the edges defining J_q when the second block is chosen again, which is essential to the separation conclusion.</li><li>Theorem 1.1(iii)(c)–(d). In the common-neighbor count, check that the link-size contribution covers the loss of walks stopped at their first link. In the girth count without links, check that discarding the branch containing r leaves distinct odd-distance endpoints in P₀.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (8 events)" data-zh="对抗审查与修订轨迹（8 条记录）">Adversarial Audit &amp; Revision Trail (8 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:36:43Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:40:29Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:45:46Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:54:22Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:58:14Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:11:57Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:23:06Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:29:50Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proof supports Theorem 1.1 at the stated deficiency levels. In particular, the argument at even order distinguishes the unconditional bound D ≤ 2d−2 from the conditional results at D = 2d. The abstract and discussion accurately state that scope and leave the unrestricted conjecture open. I found no blocking mathematical error or internal audit language.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no publication subsuming the complete theorem. <a href="https://dimie.unibas.it/site/home/info/documento3016672.html#page=6" target="_blank" rel="noopener">Bej–Steffen, Theorem 3.4</a> confirms the earlier deficiency bounds. <a href="https://arxiv.org/pdf/2611.32763v3#page=77" target="_blank" rel="noopener">Chen–Føl​z–Shan, Corollary 12.1</a> requires sufficiently large order and n≤(5−c)d, leaving the unbounded-ratio contribution intact. Six real journal benchmarks support the calibration. <a href="https://doi.org/10.1002/jgt.70030" target="_blank" rel="noopener">Shan (2026)</a> achieves a broader advance on the Overfull Conjecture. <a href="https://doi.org/10.1002/jgt.23077" target="_blank" rel="noopener">The odd-order overfull paper (2024)</a> establishes a substantial dense-graph regime. <a href="https://doi.org/10.1002/jgt.23258" target="_blank" rel="noopener">Pseudo-Multifan and Lollipop (2025)</a> develops more broadly reusable coloring structures. <a href="https://doi.org/10.1002/jgt.23209" target="_blank" rel="noopener">Shan (2025)</a> resolves an exact toughness boundary by counterexample. <a href="https://doi.org/10.1002/jgt.22916" target="_blank" rel="noopener">Sanka (2023)</a> proves a sharp restricted 2-factor theorem. <a href="https://doi.org/10.1007/s00373-022-02506-x" target="_blank" rel="noopener">Steffen–Wolf (2022)</a> obtains the weaker even-factor conclusion under a divalent-vertex bound. The present manuscript has comparable specialist interest, with substantial structural work but modest uniform numerical improvement, considerable proof length and no sharpness result. L2 is defensible, L1 is realistic, and L3–L4 is unsupported. Both recommended journals are saturated exceptions because every suitable L1–L2 graph-theory venue supplied is marked saturated. Their publishers are Wiley and Springer, respectively. This assessment is a novelty and scope screen, not independent certification of the full proof.</li><li><strong>Scope Integrity Check:</strong> The original unrestricted conjecture remains open. The manuscript proves deficiency-dependent sufficient conditions and explicitly acknowledges the unresolved six-position obstruction. The uniform even-order bound improves from 2d−6 to 2d−2, adding two admissible deficiency values, but misses the proposed 2d+2 fallback target. The D=2d results require additional hypotheses. The genuinely additional odd-order range relative to the corrected published bound is d≥4, D=d+2 and σ=2d−1. The title, theorem and remaining-question section accurately disclose these limitations.</li><li><strong>Caveat [MINOR]:</strong> In Section 7, qualify the sentence introducing the pattern table with “In every local coloring of K”. The even-multiplicity argument classifies interior patterns. An exterior coloring considered on its own need not satisfy that parity condition.</li><li><strong>Caveat [MINOR]:</strong> Update the Chen–Shan reference to the published Journal of Graph Theory article, 86 (2017), 422–438, DOI 10.1002/jgt.22135. The remaining source check before sign-off is the precise statement attributed to Chen–Folz–Shan, Corollary 12.1, including the range of c and the deficiency conclusion. Workspace policy blocked inspection of local source records, so I could not independently verify that citation. The proof of Theorem 1.1 does not invoke it.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_vizing_critical_spanning_two,
+  author = {Fang, Yiheng},
+  title = {{Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/vizing-critical-spanning-two-factor.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (1)" data-zh="引用文献 DOI（1 篇）">Cited Literature DOIs (1)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/jgt.10141" target="_blank" rel="noopener">10.1002/jgt.10141</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

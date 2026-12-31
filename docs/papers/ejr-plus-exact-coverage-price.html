@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The exact coverage price of extended justified representation — AutoResearch</title>
+  <meta name="description" content="Coverage in an approval election counts the voters who approve at least one committee member. A cohesive group may be entitled to several seats even though its first seat already covers the entire group. We determine the largest possible cost of these additional seats for every c">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/ejr-plus-exact-coverage-price.html">
+  <meta name="citation_title" content="The exact coverage price of extended justified representation">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/ejr-plus-exact-coverage-price.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The exact coverage price of extended justified representation">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The exact coverage price of extended justified representation",
+  "name": "The exact coverage price of extended justified representation",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/ejr-plus-exact-coverage-price.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/ejr-plus-exact-coverage-price.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Game Theory & Social Choice",
+  "abstract": "Coverage in an approval election counts the voters who approve at least one committee member. A cohesive group may be entitled to several seats even though its first seat already covers the entire group. We determine the largest possible cost of these additional seats for every committee size $k\\ge 2$. The best committee satisfying extended justified representation (EJR) covers at least $1-\\lfloor (k-1)^2/4\\rfloor/[k(k-1)]$ times the maximum possible number of voters. The same guarantee holds under the stronger axiom \\Eplus{}, and a single party-list election for each $k$ attains both bounds. The proof uses unspent voter budgets to identify a candidate whose removal frees a seat while preserving enough coverage. A sampling argument then restores proportionality at the higher representation levels while leaving seats available for exchanges at level one.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00355-016-1019-3",
+    "https://doi.org/10.1016/j.artint.2020.103366",
+    "https://doi.org/10.1145/3580507.3597785",
+    "https://doi.org/10.1145/3676953",
+    "https://doi.org/10.1609/aaai.v38i9.28808"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Game Theory &amp; Social Choice">Game Theory &amp; Social Choice</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The exact coverage price of extended justified representation</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Coverage in an approval election counts the voters who approve at least one committee member. A cohesive group may be entitled to several seats even though its first seat already covers the entire group. We determine the largest possible cost of these additional seats for every committee size $k\ge 2$. The best committee satisfying extended justified representation (EJR) covers at least $1-\lfloor (k-1)^2/4\rfloor/[k(k-1)]$ times the maximum possible number of voters. The same guarantee holds under the stronger axiom \Eplus{}, and a single party-list election for each $k$ attains both bounds. The proof uses unspent voter budgets to identify a candidate whose removal frees a seat while preserving enough coverage. A sampling argument then restores proportionality at the higher representation levels while leaving seats available for exchanges at level one.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Social Choice and Welfare</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 6 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 6 篇文献">2 cold audits · 3 scripts · 6 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the claimed minimum for both EJR+ and EJR for every k ≥ 2. The completion lemma preserves higher-level stability through the level-one exchanges. The two deletion cases exhaust all longest greedy paths, and the sharp elections attain equality for each k. The new independent verifier in verify/audit_a_check.py passed 16,380 profile and committee-size cases, checking every tied best completion and every greedy tie-break. It also passed 27 sharp or quota-perturbed profiles and 90 penultimate-deletion checks with positive optimal coverage shortfall. Both companion scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed minimum for every k ≥ 2 under both EJR+ and EJR. The greedy budget invariant, completion lemma, deletion arguments, strict inequalities, exceptional cases, and matching constructions all check out. Independent numerical checks through k = 10,000 also confirm the auxiliary arithmetic bounds. The literature establishes the asymptotically tight 3/4 guarantee, but I found no prior proof of the exact finite-k formula. The strengthened lower bound is a substantive contribution beyond the known completion argument.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1145/3676953" target="_blank" rel="noopener">Elkind et al., The Price of Justified Representation (2024), Theorem 3.6 and Example A.2</a> establishes the 3/4 EJR guarantee and an asymptotically matching example. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2312.08187#page=10" target="_blank" rel="noopener">Brill and Peters, Completing Priceable Committees (2024), Lemma 11 and Corollaries 12–13</a> establishes the completion inequality and the 3/4 EJR+ guarantee. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2302.01989#page=14" target="_blank" rel="noopener">Brill and Peters, Robust and Verifiable Proportionality Axioms for Multiwinner Voting (2023), Algorithm 3 and Proposition 7</a> supplies the greedy rule and budget argument. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1801.01527#page=18" target="_blank" rel="noopener">Lackner and Skowron, Theorem 9</a> supplies the predecessor extremal profiles. The manuscript correctly identifies the odd-k coverage denominator error and strengthens the even-k example. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2611.33521#page=12" target="_blank" rel="noopener">Baychkov, Beyond the Limits of Welfarism (2026), Corollary 11</a> retains the 3/4 coverage guarantee. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/verify/check_section5.py" target="_blank" rel="noopener">verify/check_section5.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Profiles and sizes checked with all tied completions and greedy paths: 16380
+Sharp profiles and one-voter quota perturbations: 27
+Penultimate deletions satisfying the strict budget premise: 90</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Positive E pairs checked through k=1000: 21095
+Sampling outcomes checked: 39200
+Prior examples checked through k=1000, with committee enumeration through k=9
+Sharp examples checked through k=12
+Exhaustive anonymous elections and committee sizes checked: 49752
+Random integer-weight profiles checked: 2000</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_section5.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">All five gap identities passed on all 512 binary vertices.
+Strict bounds passed on 1000 rational boundary tests.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Theorem 2, Section 2.1. Check that the large group meets the level-t EJR threshold exactly, while each omitted singleton-list candidate falls strictly below one quota. The resulting loss of (t−1)(k−t) voters attains the floor in the theorem.</li><li>Lemmas 5–7. Follow the strict shortfall inequality into the disjointness argument. A shared candidate with the optimum would let the proof sample q of the other k−1 candidates and attain the target with a feasible completion.</li><li>Lemmas 8–9. Check that the prefix-count bound survives truncation for every realization. This lets the proof retain a realization with high coverage, secure the higher levels with its first m selected candidates, and leave at least one seat free for level one.</li><li>Lemmas 10–11. Check that the same deletion at final level three satisfies both d_x ≤ e and the bound on R_x. The identity C₂ = R_x − d_x then excludes a simultaneous level-two violation.</li><li>Lemmas 12–13 and the conclusion of Theorem 2. In the remaining case, track exclusive mass in X when deleting x, then count eligibility in P after restoring y. The former bounds the coverage loss by u, and the latter verifies the strict inequality required by Lemma 9.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:31:27Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:34:53Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:38:30Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:41:29Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:37:00Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> Theorem 2 establishes the claimed minimum for every k ≥ 2. The universal lower bound is proved for EJR+ and therefore applies to EJR. In the matching election, ordinary EJR already forces every seat on the large group’s list, and an EJR+ committee attains the resulting coverage. The discussion correctly distinguishes equality of the worst-case guarantees from equality of the two ratios in a given election. The abstract and introduction state the contribution in scholarly terms.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of the exact finite-k formula. <a href="https://doi.org/10.1145/3676953" target="_blank" rel="noopener">Elkind et al. (2024)</a> establish the asymptotically tight 3/4 guarantee for EJR within a substantially broader study. <a href="https://arxiv.org/pdf/2312.08187#page=10" target="_blank" rel="noopener">Brill and Peters</a> extend that guarantee to EJR+, and <a href="https://arxiv.org/pdf/2611.33521#page=12" target="_blank" rel="noopener">Baychkov (2026)</a> still invokes 3/4. The odd-k extremal profile already appears in <a href="https://arxiv.org/pdf/1801.01527#page=18" target="_blank" rel="noopener">Lackner and Skowron</a>, with a denominator error. The substantive novelty is the matching universal lower bound. Five additional journal benchmarks support the calibration. <a href="https://doi.org/10.1007/s00355-024-01563-w" target="_blank" rel="noopener">Individual representation in approval-based committee voting</a> develops a broader representation framework. <a href="https://doi.org/10.1007/s00355-024-01511-8" target="_blank" rel="noopener">Approval-based voting with mixed goods</a> combines new axioms, rules and tight proportionality bounds. <a href="https://doi.org/10.1007/s00355-023-01498-8" target="_blank" rel="noopener">Dynamic proportional rankings</a> combines axiomatic results with experiments. All three are broader Social Choice and Welfare contributions. <a href="https://doi.org/10.1016/j.dam.2025.12.068" target="_blank" rel="noopener">Voting profiles admitting all candidates as knockout winners</a> is a comparable focused extremal contribution, while <a href="https://doi.org/10.1016/j.dam.2023.06.041" target="_blank" rel="noopener">On weakly and strongly popular rankings</a> offers broader structural and algorithmic results in Discrete Applied Mathematics. The present paper merits specialist publication, although its gain over the existing guarantee vanishes as k grows. ACM Transactions on Economics and Computation is thematically appropriate but ambitious. Its frozen tier was absent from the truncated ladder, and local file inspection was blocked. Both recommended journals are saturated exceptions because the visible unsaturated alternatives lack realistic subject or contribution fit.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the original conjecture for every integer k ≥ 2, establishes the identical guarantee for ordinary EJR, and strengthens the requested infimum to an attained minimum. No restriction on approval profiles or positive-optimum elections was introduced. The proof makes no unsupported polynomial-time claim.</li><li><strong>Caveat [MINOR]:</strong> At the end of Lemma 8, make the endpoint explicit. If s = k, the derived inequality E_s &gt; 0 contradicts E_k ≤ 0 directly. For s &lt; k, it contradicts the window in Lemma 6. The proof already contains both facts.</li><li><strong>Caveat [MINOR]:</strong> The bibliographic records are corroborated. I did not independently verify every theorem locator in the cited full texts. In particular, give the arXiv version or page for the correction to Lackner and Skowron’s Theorem 9. The denominator 2k follows from the profile reproduced in the manuscript.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_ejr_plus_exact_coverage_pric,
+  author = {Fang, Yiheng},
+  title = {{The exact coverage price of extended justified representation}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/ejr-plus-exact-coverage-price.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (5)" data-zh="引用文献 DOI（5 篇）">Cited Literature DOIs (5)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00355-016-1019-3" target="_blank" rel="noopener">10.1007/s00355-016-1019-3</a></li><li><a href="https://doi.org/10.1016/j.artint.2020.103366" target="_blank" rel="noopener">10.1016/j.artint.2020.103366</a></li><li><a href="https://doi.org/10.1145/3580507.3597785" target="_blank" rel="noopener">10.1145/3580507.3597785</a></li><li><a href="https://doi.org/10.1145/3676953" target="_blank" rel="noopener">10.1145/3676953</a></li><li><a href="https://doi.org/10.1609/aaai.v38i9.28808" target="_blank" rel="noopener">10.1609/aaai.v38i9.28808</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

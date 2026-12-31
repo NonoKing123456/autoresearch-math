@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sharp numerical radius bounds for nearly nilpotent contractions — AutoResearch</title>
+  <meta name="description" content="Let $F_n(t)$ be the supremum of the numerical radius over complex contractions of arbitrary matrix size satisfying $\|T^n\|\le t$. For each fixed $n\ge2$ and all sufficiently small $t\ge0$, we construct an $n\times n$ maximizer $A_t$ with rank-one defect and $\|A_t^n\|=t$. Every ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/near-nilpotent-numerical-radius-extremizers.html">
+  <meta name="citation_title" content="Sharp numerical radius bounds for nearly nilpotent contractions">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/near-nilpotent-numerical-radius-extremizers.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Sharp numerical radius bounds for nearly nilpotent contractions">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sharp numerical radius bounds for nearly nilpotent contractions",
+  "name": "Sharp numerical radius bounds for nearly nilpotent contractions",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/near-nilpotent-numerical-radius-extremizers.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/near-nilpotent-numerical-radius-extremizers.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Numerical Analysis",
+  "abstract": "Let $F_n(t)$ be the supremum of the numerical radius over complex contractions of arbitrary matrix size satisfying $\\|T^n\\|\\le t$. For each fixed $n\\ge2$ and all sufficiently small $t\\ge0$, we construct an $n\\times n$ maximizer $A_t$ with rank-one defect and $\\|A_t^n\\|=t$. Every maximizer contains a reducing copy of $A_t$ after a scalar rotation. The function $F_n$ extends real analytically across zero, and its first derivative is given by a finite sum of squares of Legendre polynomials evaluated at $\\cos(\\pi/(n+1))$. The construction couples a restriction of the backward shift to a positive operator on the full shift space through a polynomial congruence. We also give a finite matrix realization and rational enclosures of the extremal value at selected positive power bounds.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1006/aima.2001.2035",
+    "https://doi.org/10.1016/j.laa.2026.05.018",
+    "https://doi.org/10.1090/S0002-9939-1992-1072339-6"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Numerical Analysis">Numerical Analysis</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Sharp numerical radius bounds for nearly nilpotent contractions</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/near-nilpotent-numerical-radius-extremizers/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $F_n(t)$ be the supremum of the numerical radius over complex contractions of arbitrary matrix size satisfying $\|T^n\|\le t$. For each fixed $n\ge2$ and all sufficiently small $t\ge0$, we construct an $n\times n$ maximizer $A_t$ with rank-one defect and $\|A_t^n\|=t$. Every maximizer contains a reducing copy of $A_t$ after a scalar rotation. The function $F_n$ extends real analytically across zero, and its first derivative is given by a finite sum of squares of Legendre polynomials evaluated at $\cos(\pi/(n+1))$. The construction couples a restriction of the backward shift to a positive operator on the full shift space through a polynomial congruence. We also give a finite matrix realization and rational enclosures of the extremal value at selected positive power bounds.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>BIT Numerical Mathematics</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 3 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 3 篇文献">2 cold audits · 2 scripts · 3 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 7" data-zh="先例与归约核查：7 项">Prior Work Checked: 7</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the claimed theorem for every fixed n ≥ 2, including t = 0. The zero-free estimate and both implicit-function arguments hold. In Lemma 3, the exact null vector and strict positivity on a complementary hyperplane establish positivity on the full shift space. The resulting bound is independent of the ambient matrix dimension. Equality forces a cyclic copy of A_t, and equation (14) proves that this copy reduces the operator. Differentiation gives the stated first-order coefficient. The standalone audit in verify/audit_a_check.py certified rational upper and lower bounds for n = 2, 3, 4, 6 at t = 0.001 and 0.01. All eight intervals contain the computed candidate and have width below 1.7 × 10⁻¹⁰. Both verification scripts passed, including the optional Clarabel checks.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the full claimed theorem. I independently checked the zero-free polynomial lemma, implicit-function constructions, shift restriction, positive-operator certificate, equality characterization, and first derivative. The perturbation argument is uniform in the ambient matrix dimension for each fixed n. The supplementary rational-bound argument is also valid. Live literature searches confirmed the cited special cases and found no prior proof or routine derivation of the general local extremal principle for n ≥ 3. The coupled polynomial construction and sharp positivity certificate constitute a substantial original contribution.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (7)" data-zh="已核查先例与经典归约（7 项）">Prior Work &amp; Classical Reductions Checked (7)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Badea and Cassier, Adv. Math. 166 (2002), 260–297, Theorem 6.5. Verified the O_n(t^(2/3)) upper bound and its summability hypothesis. <a href="https://arxiv.org/html/math/0501152" target="_blank" rel="noopener">https://arxiv.org/html/math/0501152</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Drury, Linear Algebra Appl. 746 (2026), 67–72. Verified the publication record. The quoted n = 2 formula and singular values agree with independent matrix computations. The full text was unavailable to verify the attribution to Theorems 1.1–1.2 and Example 1. <a href="https://doi.org/10.1016/j.laa.2026.05.018" target="_blank" rel="noopener">https://doi.org/10.1016/j.laa.2026.05.018</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1990s/1992_The_numerical_radius_of_a_nilpotent_bounded_operator_on_a_Hilbert_space.pdf" target="_blank" rel="noopener">Haagerup and de la Harpe (1992), Theorem 1</a> establishes the endpoint t = 0 and its reducing-summand characterization. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math/0501152#page=30" target="_blank" rel="noopener">Badea and Cassier (2002), Theorem 6.5</a> establishes an approximate-nilpotence upper bound of order t^(2/3). <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0024379526002223" target="_blank" rel="noopener">Drury (2026), Theorems 1.1–1.2 and Example 1</a> establishes the exact bound and a rank-one-defect extremizer for n = 2. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://research.luminaryoddities.org/LO-2026-0860/v/1/read" target="_blank" rel="noopener">Schubr (2026), Sharp stability for the numerical radius of nilpotent contractions</a> concerns exact nilpotence with an additional bound on the preceding power, a different extremal problem. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Haagerup and de la Harpe, Proc. Amer. Math. Soc. 115 (1992), 371–379, Theorem 1. Verified the t = 0 bound and the reducing-shift equality statement. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/near-nilpotent-numerical-radius-extremizers/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/near-nilpotent-numerical-radius-extremizers/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">n=2 t=0.001 candidate=0.500624812601 upper-candidate=9.95e-11 certified width=1.62e-10
+n=2 t=0.01 candidate=0.506231350903 upper-candidate=9.98e-11 certified width=1.62e-10
+n=3 t=0.001 candidate=0.707497253154 upper-candidate=1e-10 certified width=1.39e-10
+n=3 t=0.01 candidate=0.710997811051 upper-candidate=1e-10 certified width=1.39e-10
+n=4 t=0.001 candidate=0.809279282413 upper-candidate=1e-10 certified width=1.26e-10
+n=4 t=0.01 candidate=0.811629692097 upper-candidate=1e-10 certified width=1.26e-10
+n=6 t=0.001 candidate=0.901108707815 upper-candidate=9.97e-11 certified width=1.14e-10
+n=6 t=0.01 candidate=0.902361349665 upper-candidate=1e-10 certified width=1.14e-10
+Independent matrix, reduction and derivative checks passed.
+Optional CVXPY/Clarabel optimization unavailable. Rational bounds passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Coefficient checks passed for 2 &lt;= n &lt;= 512
+  n    t      lambda          ||A^n||     slope
+  2 1.0e-03 0.500624812601 0.0010000000 0.625000000
+  3 1.0e-03 0.707497253154 0.0010000000 0.390625000
+  4 1.0e-03 0.809279282413 0.0010000000 0.262401897
+  5 1.0e-03 0.866212538337 0.0010000000 0.187220256
+  6 1.0e-03 0.901108707815 0.0010000000 0.139906095
+  7 1.0e-03 0.923987838043 0.0010000000 0.108357939
+ 10 1.0e-03 0.959551372417 0.0010000000 0.058428136
+ 16 1.0e-03 0.982997918529 0.0010000000 0.024831692
+ 24 1.0e-03 0.992126262475 0.0010000000 0.011567239
+ 32 1.0e-03 0.995478580363 0.0010000000 0.006661316</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 3.1, proved in Appendix A. The weighted coefficient identity controls the arc near 1 even when the last Legendre coefficient is negative. The outer-arc estimate and the separate proof that Q(1) &gt; 0 complete the closed-disk argument.</li><li>Lemma 3.2. At t = 0, varying q leaves p = zⁿ and X = X_* fixed. This makes the derivative of the final congruence multiplication by 2Q modulo zⁿ, which is invertible because Q(0) = 1.</li><li>Lemma 4.1. The reversal map sends y to [q] and x to [X], so the congruence gives R(B)y = x. The identity y = φ(S)h gives equality in the power-norm bound.</li><li>Proposition 4.2 and Lemma 2.1. The exact cancellation M_t y = 0 and the nonzero overlap of y with y_* turn positivity on y_* perpendicular into positivity on the full space with a one-dimensional kernel. This kernel forces each equality vector to have the form xv.</li><li>Theorem 1.1. Cyclicity of x gives an invariant copy of K_t. The residual (p/D)v is orthogonal to the entire embedded space, which proves reduction. At t = 0 the same residual identity isolates the coefficient of zⁿ in the derivative of x and gives the stated slope.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:37:48Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:40:26Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:40:59Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:44:03Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:50:01Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:08:06Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> Theorem 1.1 resolves the stated problem for every fixed n. The proof gives an upper bound independent of matrix size, constructs an n-dimensional rank-one-defect contraction attaining it with exact power norm t, and proves the reducing-summand characterization and first-order expansion. The manuscript keeps the analytic result local in t. I independently reproduced all eight intervals in Table 1, including the rational positivity checks and outward rounding. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior theorem establishing exact local attainment and rigidity for arbitrary n. <a href="https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1990s/1992_The_numerical_radius_of_a_nilpotent_bounded_operator_on_a_Hilbert_space.pdf" target="_blank" rel="noopener">Haagerup–de la Harpe (1992)</a> establish the zero endpoint. <a href="https://arxiv.org/pdf/math/0501152#page=30" target="_blank" rel="noopener">Badea–Cassier (2002)</a> obtain an O(t^{2/3}) error bound. <a href="https://doi.org/10.1016/j.laa.2026.05.018" target="_blank" rel="noopener">Drury (2026)</a> solves n=2 globally. The present extension to every fixed n≥3 is substantial. <a href="https://research.luminaryoddities.org/LO-2026-0860/v/1/read" target="_blank" rel="noopener">Schubr (2026)</a> retains exact nilpotence and constrains the preceding power. Its stability result addresses a different feasible set. <a href="https://doi.org/10.1016/j.laa.2024.11.024" target="_blank" rel="noopener">Li–Wang (2025)</a> provide a comparable sharp numerical-radius extremizer classification under sector constraints. Five recent benchmarks from the selected journals were independently located. BIT&#x27;s <a href="https://doi.org/10.1007/s10543-026-01112-0" target="_blank" rel="noopener">Nevanlinna (2026)</a> develops polynomial operator bounds for Krylov convergence, <a href="https://doi.org/10.1007/s10543-024-01033-w" target="_blank" rel="noopener">Kressner–Plestenjak (2024)</a> analyze eigenvalue conditioning under randomized transformations, and <a href="https://doi.org/10.1007/s10543-025-01101-9" target="_blank" rel="noopener">Palitta–Simoncini (2026)</a> establish a sketched singular-value decomposition with approximation guarantees. NLAA&#x27;s <a href="https://doi.org/10.1002/nla.70046" target="_blank" rel="noopener">Chorianopoulos–Famelis (2025)</a> approximate numerical-range boundaries through analytic spectral data, while <a href="https://doi.org/10.1002/nla.70022" target="_blank" rel="noopener">Simoncini–Wang (2025)</a> analyze randomized Krylov recurrences through subspace geometry. The manuscript compares favorably in mathematical originality and exactness, but lacks these papers&#x27; numerical-method contribution. Both selections are constrained, high-risk choices from different publishers. The saturation exclusions remove the natural specialist venues. The <a href="https://link.springer.com/journal/10543/aims-and-scope" target="_blank" rel="noopener">BIT scope</a> and <a href="https://onlinelibrary.wiley.com/page/journal/10991506/homepage/productinformation.html" target="_blank" rel="noopener">NLAA scope</a> make an independently analyzed numerical certification method important for venue fit. The existing supplementary checks alone provide limited support for that positioning. L2 is defensible on mathematical merit, with no compelling case for L3 general-interest placement.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the original conjecture with every quantifier intact, including the supremum over unrestricted matrix dimensions. It additionally proves saturation of the power constraint, classification of all maximizers up to phase and reducing summands, local analyticity, and the sharp derivative. The dependence of δ_n on n and the restriction to sufficiently small t are accurately stated. No material proof gap was identified in the supplied argument.</li><li><strong>Caveat [MINOR]:</strong> The cited n = 2 formula agrees with the coefficient 5/8 and both tabulated enclosures. I could not independently verify the publishers’ bibliographic records or the cited theorem numbers.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/near-nilpotent-numerical-radius-extremizers/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_near_nilpotent_numerical_rad,
+  author = {Fang, Yiheng},
+  title = {{Sharp numerical radius bounds for nearly nilpotent contractions}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/near-nilpotent-numerical-radius-extremizers.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1006/aima.2001.2035" target="_blank" rel="noopener">10.1006/aima.2001.2035</a></li><li><a href="https://doi.org/10.1016/j.laa.2026.05.018" target="_blank" rel="noopener">10.1016/j.laa.2026.05.018</a></li><li><a href="https://doi.org/10.1090/S0002-9939-1992-1072339-6" target="_blank" rel="noopener">10.1090/S0002-9939-1992-1072339-6</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

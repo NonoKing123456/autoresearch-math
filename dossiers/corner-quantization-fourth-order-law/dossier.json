@@ -1,0 +1,192 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:49:39Z",
+  "project_id": "corner-quantization-fourth-order-law",
+  "title": "Fourth-order quantization on convex curves with corners",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let Γ be a convex Jordan curve of perimeter one consisting of finitely many C⁴ arcs of lengths ℓ_e meeting at interior angles θ_v ∈ (0,π). Define V_n = inf_{|A|=n, A⊂R²} ∫_Γ dist(x,A)² ds. For k≥1 put R_k(θ)=k/√(1+(4k²−1)sin²(θ/2)), F_k(θ)=k/6−R_k(θ)/3, and K_v=argmin_k F_k(θ_v). Prove or refute the expansion V_n=1/(12n²)+n⁻³Σ_v min_k F_k(θ_v)+n⁻⁴ B_n+o(n⁻⁴), where B_n is the minimum over k_v∈K_v and nonnegative integers m_e satisfying Σ_e m_e=n−Σ_v k_v of [Σ_{e=uv}(nℓ_e−R_u−R_v−m_e)²/(4ℓ_e)−(1/360)∫_Γ κ² ds−Σ_v (κ_v⁻+κ_v⁺)sin(θ_v)R_v⁴(3−k_v⁻²)/24]. Here R_v=R_{k_v}(θ_v), κ is the unsigned curvature along the arcs, and κ_v⁻,κ_v⁺ are its one-sided endpoint values. The conjecture predicts a transition from one to two shared Voronoi cells near a corner at approximately 30.000605 degrees.",
+    "final_statement": "For every fixed convex Jordan curve of perimeter one consisting of finitely many regular C⁴ arcs smooth up to their endpoints, the proposed expansion V_n = 1/(12n²) + n⁻³Σ_v min_k F_k(θ_v) + n⁻⁴ B_n + o(n⁻⁴) holds with exactly the stated B_n, including at ties in K_v. The first shared-cell transition satisfies 30.0006048° < θ* < 30.0006049°.",
+    "open_gap": "",
+    "scope_diff_summary": "The proof covers the original conjecture under the standard interpretation of regular C⁴ arcs up to their endpoints. It preserves arbitrary fixed corner angles, unrestricted planar centers, the complete fourth-order coefficient, integer allocation and ties. It additionally establishes asymptotic shared-cell rigidity. The independently computed transition angle is approximately 30.0006048507°, within the claimed interval. The estimates are correctly restricted to fixed curves."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "SIAM Journal on Numerical Analysis",
+    "backup_level": "L2",
+    "backup_venue": "Proceedings of the American Mathematical Society",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior theorem combining arbitrary-angle shared-cell classification, endpoint curvature corrections and fourth-order integer allocation. [Hansen et al. (2021)](https://doi.org/10.1016/j.spl.2021.109060) already imply both corrections for regular polygons along divisible subsequences. [Rosenblatt and Roychowdhury](https://arxiv.org/abs/1809.08364) and [Pena et al.](https://arxiv.org/abs/1902.03887) establish important special cases. [Aydin's rectifiable-measure theorem](https://arxiv.org/abs/2503.18779) supplies leading asymptotics. Five recent journal benchmarks support the calibration. [Aydin and Iacobelli (2025)](https://doi.org/10.1016/j.aim.2025.110311) have substantially broader geometric scope. [Agrell et al. (2025)](https://doi.org/10.1109/TIT.2025.3565218) and [Pook-Kolb et al. (2026)](https://doi.org/10.1109/TIT.2026.3721285) develop computational and exact lattice quantization results, whereas this manuscript proves unrestricted asymptotic optimality on a narrower class. [Li and Chen (2024)](https://doi.org/10.1137/23M1555417) and [An and Wu (2026)](https://doi.org/10.1137/24M1688370) connect geometric point configurations to numerical approximation methods more directly. The manuscript is a strong L2 contribution with a plausible L3 attempt if the constructive quantizer and its accuracy guarantee are foregrounded. SINUM carries substantial editorial fit risk under its [published scope](https://epubs.siam.org/sinum/about). The backup is an explicit saturation exception because the supplied ladder ends mid-entry and contains no second credible unsaturated journal from another publisher. Its precedent includes [Zhu's quantization paper](https://doi.org/10.1090/proc/13756). The supplied benchmark lists were empty, so these comparisons were independently researched."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:31:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:34:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:42:28Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:45:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:29:12Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The expansion and transition bracket hold under the stated hypotheses. The delicate step is excluding a shared cell whose mass on one arm tends to zero. The limiting unit intervals on the two arms supply a competing center that is strictly closer at every possible limiting short-side point. Once those cells are excluded, the nonnegative two-ray excess gives the fourth-order lower bound without requiring a rate of convergence to the limiting intervals. This also covers ties in K_v. All supplied checks reproduced. The new verify/audit_a_check.py found the predicted unique minimum in four exact searches over unrestricted partitions of up to 13 ray intervals. It also checked 24 trial allocations on a curved lens with two tied corners, with fourth-order coefficient error below 0.00000321 for n above one million."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous under the stated regularity and corner-angle hypotheses. The localization, two-ray minimization, exclusion of degenerating shared cells, curvature corrections, and integer allocation arguments withstand independent scrutiny. The treatment of ties is valid without a quantitative convergence rate for shared-cell shapes. Exact rational arithmetic confirms the transition bracket. Live literature searches identified leading-order results and special cases, but no existing theorem implying the general fourth-order expansion. The contribution appears genuinely nontrivial and novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Aydin, Theorem 1.7, gives leading asymptotics for rectifiable measures under quantizability hypotheses. https://arxiv.org/abs/2503.18779",
+    "Zhu, Theorem 1.1, gives local error estimates for Ahlfors–David measures. https://arxiv.org/abs/1708.07657",
+    "Rosenblatt and Roychowdhury, Theorems 2.2.1 and 2.3.10, give exact circle and equilateral-triangle formulas, the latter for n divisible by three and at least six. https://arxiv.org/abs/1809.08364",
+    "Pena et al., Theorem 3.8 and §4, treat regular hexagons and a semicircular boundary with equal probability on its diameter and arc. https://arxiv.org/abs/1902.03887",
+    "Hansen, Marquez, Roychowdhury and Torres, Proposition 2.3 and Theorem 2.4, give the regular-polygon comparison. Their exact formula agrees through fourth order after perimeter normalization for the stated divisible counts. https://arxiv.org/abs/2008.02681",
+    "[Aydin, Asymptotics of the quantization problem on metric measure spaces, Theorem 1.7](https://arxiv.org/abs/2503.18779) establishes leading-order rectifiable-measure asymptotics.",
+    "[Zhu, Asymptotic local uniformity of the quantization error for Ahlfors-David probability measures](https://arxiv.org/abs/1708.07657) addresses local quantization estimates.",
+    "[Rosenblatt and Roychowdhury, Uniform distributions on curves and quantization](https://arxiv.org/abs/1809.08364) gives circle and equilateral-triangle results.",
+    "[Pena et al., Quantization for uniform distributions on hexagonal, semicircular, and elliptical curves](https://arxiv.org/abs/1902.03887) treats special geometries, including a semicircular boundary with unequal arclength densities.",
+    "[Hansen et al., Quantization coefficients for uniform distributions on the boundaries of regular polygons, Proposition 2.3](https://arxiv.org/abs/2008.02681) gives the compatible exact formula for regular polygons when the number of centers is divisible by the number of sides."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_revision.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact unrestricted partition minimum on 8 atoms: k=1, unique\nExact unrestricted partition minimum on 8 atoms: k=1, unique\nExact unrestricted partition minimum on 11 atoms: k=2, unique\nExact unrestricted partition minimum on 13 atoms: k=3, unique\n24 doubly tied lens trials; largest bracket error at n > 1e6: 3.206e-6",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact rational transition bracket (degrees): (30.0006048, 30.0006049)\nTwo-ray lower bound passed for 3300 ordered disconnected families\nCorner curvature coefficient passed exact circular-arc centroid tests\nSmooth coefficient passed equal-arc circle check",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "Independent sine and signed rational bounds certify the transition bracket\nExact regular polygon allocation minima passed for 1035 pairs (d, n)\nRegular polygon normalization passed for d = 3 through 100",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 300447,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. Check that deleting any center and inserting a point of maximum nearest distance gives a deletion cost of at least ρ³/4. This yields both the uniform span bound and the positive lower bound on cell length used in the compactness argument.",
+    "Lemma 4.2. Follow the equality cases after retaining the negative terms. In particular, appending a pair of positive length to a minimizing block has strictly positive cost even when F_k equals F_{k+1}, because equality would require R_k/k and R_{k+1}/(k+1) to coincide.",
+    "Proposition 6.1. Verify that coverage forces the same unit-interval subdivision beyond R on both limiting arms. The corresponding center on the opposite arm then beats the putative shared center at a strict point of its vanishing side by a limiting squared-distance margin of 2yp(1−cos θ)>0.",
+    "Theorems 1.1 and 1.2. Trace how the squared-length budget gives bounded allocation discrepancies. This makes the o(1) uncertainty in the length removed at each corner contribute only o(n⁻¹) to the scaled lower bound, including when the minimizing corner counts vary with n.",
+    "Theorem 1.3. Check that strict decrease of R_{k+1}−R_k in k excludes every k≥3 at the first tie. Then verify the two rational sign bounds and their conversion to the stated degree enclosure."
+  ],
+  "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The expansion and transition bracket hold under the stated hypotheses. The delicate step is excluding a shared cell whose mass on one arm tends to zero. The limiting unit intervals on the two arms supply a competing center that is strictly closer at every possible limiting short-side point. Once those cells are excluded, the nonnegative two-ray excess gives the fourth-order lower bound without requiring a rate of convergence to the limiting intervals. This also covers ties in K_v. All supplied checks reproduced. The new verify/audit_a_check.py found the predicted unique minimum in four exact searches over unrestricted partitions of up to 13 ray intervals. It also checked 24 trial allocations on a curved lens with two tied corners, with fourth-order coefficient error below 0.00000321 for n above one million."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous under the stated regularity and corner-angle hypotheses. The localization, two-ray minimization, exclusion of degenerating shared cells, curvature corrections, and integer allocation arguments withstand independent scrutiny. The treatment of ties is valid without a quantitative convergence rate for shared-cell shapes. Exact rational arithmetic confirms the transition bracket. Live literature searches identified leading-order results and special cases, but no existing theorem implying the general fourth-order expansion. The contribution appears genuinely nontrivial and novel."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Aydin, Asymptotics of the quantization problem on metric measure spaces, Theorem 1.7](https://arxiv.org/abs/2503.18779) establishes leading-order rectifiable-measure asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Zhu, Asymptotic local uniformity of the quantization error for Ahlfors-David probability measures](https://arxiv.org/abs/1708.07657) addresses local quantization estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Rosenblatt and Roychowdhury, Uniform distributions on curves and quantization](https://arxiv.org/abs/1809.08364) gives circle and equilateral-triangle results.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Pena et al., Quantization for uniform distributions on hexagonal, semicircular, and elliptical curves](https://arxiv.org/abs/1902.03887) treats special geometries, including a semicircular boundary with unequal arclength densities.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hansen et al., Quantization coefficients for uniform distributions on the boundaries of regular polygons, Proposition 2.3](https://arxiv.org/abs/2008.02681) gives the compatible exact formula for regular polygons when the number of centers is divisible by the number of sides.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact unrestricted partition minimum on 8 atoms: k=1, unique\nExact unrestricted partition minimum on 8 atoms: k=1, unique\nExact unrestricted partition minimum on 11 atoms: k=2, unique\nExact unrestricted partition minimum on 13 atoms: k=3, unique\n24 doubly tied lens trials; largest bracket error at n > 1e6: 3.206e-6"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact rational transition bracket (degrees): (30.0006048, 30.0006049)\nTwo-ray lower bound passed for 3300 ordered disconnected families\nCorner curvature coefficient passed exact circular-arc centroid tests\nSmooth coefficient passed equal-arc circle check"
+    },
+    {
+      "claim": "python3 verify/check_revision.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Independent sine and signed rational bounds certify the transition bracket\nExact regular polygon allocation minima passed for 1035 pairs (d, n)\nRegular polygon normalization passed for d = 3 through 100"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:31:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:34:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:42:28Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:45:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:29:12Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated fourth-order expansion, including at tied corner angles. The decisive step is Proposition 6.1, which uses the strict Voronoi inequality to exclude a shared cell whose mass vanishes on one arm. Once the actual counts are admissible, the nonnegative excess in Lemma 4.2 makes qualitative convergence of the corner cells sufficient for the fourth-order lower bound. The transition-angle enclosure and the construction’s accuracy claim are supported by their proofs. The abstract and introduction describe the results accurately and use appropriate scholarly language. The cited formulas are consistent with the examples. Bibliographic metadata was assessed from the supplied references.",
+  "calibration_summary": "Fresh searches found no prior theorem combining arbitrary-angle shared-cell classification, endpoint curvature corrections and fourth-order integer allocation. [Hansen et al. (2021)](https://doi.org/10.1016/j.spl.2021.109060) already imply both corrections for regular polygons along divisible subsequences. [Rosenblatt and Roychowdhury](https://arxiv.org/abs/1809.08364) and [Pena et al.](https://arxiv.org/abs/1902.03887) establish important special cases. [Aydin's rectifiable-measure theorem](https://arxiv.org/abs/2503.18779) supplies leading asymptotics. Five recent journal benchmarks support the calibration. [Aydin and Iacobelli (2025)](https://doi.org/10.1016/j.aim.2025.110311) have substantially broader geometric scope. [Agrell et al. (2025)](https://doi.org/10.1109/TIT.2025.3565218) and [Pook-Kolb et al. (2026)](https://doi.org/10.1109/TIT.2026.3721285) develop computational and exact lattice quantization results, whereas this manuscript proves unrestricted asymptotic optimality on a narrower class. [Li and Chen (2024)](https://doi.org/10.1137/23M1555417) and [An and Wu (2026)](https://doi.org/10.1137/24M1688370) connect geometric point configurations to numerical approximation methods more directly. The manuscript is a strong L2 contribution with a plausible L3 attempt if the constructive quantizer and its accuracy guarantee are foregrounded. SINUM carries substantial editorial fit risk under its [published scope](https://epubs.siam.org/sinum/about). The backup is an explicit saturation exception because the supplied ladder ends mid-entry and contains no second credible unsaturated journal from another publisher. Its precedent includes [Zhu's quantization paper](https://doi.org/10.1090/proc/13756). The supplied benchmark lists were empty, so these comparisons were independently researched.",
+  "scope_audit": "The proof covers the original conjecture under the standard interpretation of regular C⁴ arcs up to their endpoints. It preserves arbitrary fixed corner angles, unrestricted planar centers, the complete fourth-order coefficient, integer allocation and ties. It additionally establishes asymptotic shared-cell rigidity. The independently computed transition angle is approximately 30.0006048507°, within the claimed interval. The estimates are correctly restricted to fixed curves.",
+  "id": "corner-quantization-fourth-order-law",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_revision.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/corner-quantization-fourth-order-law/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

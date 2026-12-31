@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exact minimax stepsizes for gradient descent through three steps — AutoResearch</title>
+  <meta name="description" content="We minimize the worst-case final objective error of gradient descent on smooth convex functions over all real stepsizes chosen in advance. For each horizon from zero to three the minimizing schedule is unique and is basic and $f$-composable in the sense of Grimmer, Shu and Wang. ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/grimmer-shu-wang-exact-gd-schedules.html">
+  <meta name="citation_title" content="Exact minimax stepsizes for gradient descent through three steps">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/grimmer-shu-wang-exact-gd-schedules.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Exact minimax stepsizes for gradient descent through three steps">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Exact minimax stepsizes for gradient descent through three steps",
+  "name": "Exact minimax stepsizes for gradient descent through three steps",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/grimmer-shu-wang-exact-gd-schedules.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/grimmer-shu-wang-exact-gd-schedules.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "We minimize the worst-case final objective error of gradient descent on smooth convex functions over all real stepsizes chosen in advance. For each horizon from zero to three the minimizing schedule is unique and is basic and $f$-composable in the sense of Grimmer, Shu and Wang. At three steps the optimal vector, in units of the reciprocal smoothness constant, is $(\\sqrt2,1+\\sqrt2,3/2)$. Its worst-case error for smoothness $L$ and initial distance at most $D$ is $LD^2/[2(6+4\\sqrt2)]$. The same value and uniqueness hold in dimension two, whereas optimizing against scalar functions gives a strictly smaller value. The key lower bound treats two adjacent steps jointly. We construct planar interpolation data by cancelling all negative interpolation residuals of a scalar trial with one additional coordinate. We also give converse results for the composition inequalities at prescribed balanced cuts.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.5281/zenodo.24586801",
+    "https://doi.org/10.5281/zenodo.25593072",
+    "https://doi.org/10.5281/zenodo.25751327"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Exact minimax stepsizes for gradient descent through three steps</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">We minimize the worst-case final objective error of gradient descent on smooth convex functions over all real stepsizes chosen in advance. For each horizon from zero to three the minimizing schedule is unique and is basic and $f$-composable in the sense of Grimmer, Shu and Wang. At three steps the optimal vector, in units of the reciprocal smoothness constant, is $(\sqrt2,1+\sqrt2,3/2)$. Its worst-case error for smoothness $L$ and initial distance at most $D$ is $LD^2/[2(6+4\sqrt2)]$. The same value and uniqueness hold in dimension two, whereas optimizing against scalar functions gives a strictly smaller value. The key lower bound treats two adjacent steps jointly. We construct planar interpolation data by cancelling all negative interpolation residuals of a scalar trial with one additional coordinate. We also give converse results for the composition inequalities at prescribed balanced cuts.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Numerical Algorithms</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 4 scripts · 11 refs" data-zh="2 轮独立冷审 · 4 份脚本 · 11 篇文献">2 cold audits · 4 scripts · 11 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 9" data-zh="先例与归约核查：9 项">Prior Work Checked: 9</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 4" data-zh="可运行脚本：4 份">Runnable Scripts: 4</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The narrowed theorem holds for every real schedule at horizons 0 through 3. At three steps, the scalar tests and the planar bound together exclude every competitor, including nonpositive steps and the equality cases in §9.3. The balanced schedule attains 1/(6+4√2) in the plane, while the scalar schedule (9/5,249/100,123/100) has exact value 25/301, strictly below it. All four verification scripts passed. The new checks in verify/audit_a_check.py independently reproduced the adjacent-step bound on 240 full trajectories by exact triangle projection and verified strict local increase in every nonzero direction at the optimizer. The all-horizons conjecture remains open.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The narrowed theorem is rigorous and appears genuinely novel. The planar interpolation construction in §8 is valid, and the exhaustive inequalities in §9 establish global optimality and uniqueness over all real triples. I independently verified the polynomial factorizations and all 16 scalar table entries using exact arithmetic. The scalar–planar minimax separation follows. The supplementary arguments also withstand review. The result remains a finite-horizon contribution, leaving the original all-horizons conjecture open.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (9)" data-zh="已核查先例与经典归约（9 项）">Prior Work &amp; Classical Reductions Checked (9)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Grimmer, Shu and Wang give the schedules, upper bounds and conjecture. RePEc confirms the journal volume, pages and DOI. I could not independently confirm the stated online-first date. <a href="https://arxiv.org/pdf/2410.16249v2#page=12" target="_blank" rel="noopener">https://arxiv.org/pdf/2410.16249v2#page=12</a> · <a href="https://ideas.repec.org/a/inm/ormoor/v51y2026i4p2838-2873.html" target="_blank" rel="noopener">https://ideas.repec.org/a/inm/ormoor/v51y2026i4p2838-2873.html</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2203.07305#page=35" target="_blank" rel="noopener">Das Gupta, Van Parys and Ryu, Tables 11–12</a> reports numerical global optimization results for the same three-step schedule. These do not establish exact uniqueness or planar optimality. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://evidencepress.org/releases/short-gradient-descent-schedules/" target="_blank" rel="noopener">Short gradient-descent schedules</a> proves the restricted two-step optimum and several three-step dimension phenomena. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Taylor, Hendrickx and Glineur’s Theorem 4 supports the interpolation criterion. Tsai et al.’s Lemma 3.1, equation (10), gives the single-cut lower bound with the stated normalization after doubling. <a href="https://arxiv.org/pdf/1502.05666#page=10" target="_blank" rel="noopener">https://arxiv.org/pdf/1502.05666#page=10</a> · <a href="https://arxiv.org/pdf/2607.02053#page=15" target="_blank" rel="noopener">https://arxiv.org/pdf/2607.02053#page=15</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2410.16249" target="_blank" rel="noopener">Grimmer, Shu and Wang, Composing Optimized Stepsize Schedules for Gradient Descent</a> establishes the candidate schedules and upper guarantees and states Conjecture 1. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://raw.githubusercontent.com/epicycloids/gradient-descent-dimension-gaps/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex" target="_blank" rel="noopener">Bell, Three-step dimension gaps for gradient descent</a> establishes the first scalar example and fixed-schedule planar gaps. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2609.11788" target="_blank" rel="noopener">Liu et al., Optimal Recursive Composition and Dyadic Phase Laws</a> treats optimization within recursive schedule families. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2611.30100" target="_blank" rel="noopener">Jeong and Hong, Silver rate is sharp for gradient descent</a> proves asymptotic lower bounds for real schedules. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> The cited Pullagurla Zenodo records, including <a href="https://doi.org/10.5281/zenodo.24586801" target="_blank" rel="noopener">the reported local optimality preprint</a>, were inaccessible during independent verification. This leaves residual priority uncertainty. No accessible source located establishes the full narrowed theorem. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)" data-zh="独立计算与符号验算（4 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/verify/check_cuts.py" target="_blank" rel="noopener">verify/check_cuts.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/verify/check_revision.py" target="_blank" rel="noopener">verify/check_revision.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">All 120 scalar orderings: exact value 25/301; planar witness 22201/133159.
+All 120 scalar orderings: exact value 50/583; planar witness 10082/99725.
+Strict two-step lower witnesses for 139 rational pairs.
+Strict three-step lower witnesses for 1493 rational triples.
+240 full GD trajectories with exact triangle projection passed.
+Four active scalar witnesses exclude every nonzero first-order direction at n=3.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_cuts.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">C.2 16 lifts passed, 16 needed repair
+C.3 48 lifts passed, 24 needed repair
+D left 15 lifts passed, 7 needed repair
+D right 15 lifts passed, 7 needed repair</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Three-step identities and strict comparisons passed.
+390 two-coordinate witnesses passed including all ordered pairs.
+672 balanced energy decompositions passed on formal data.
+200 pairs of leaf identities passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_revision.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Scalar and planar comparisons passed 25/301 22201/133159
+Scalar and planar comparisons passed 50/583 10082/99725
+48 weighted lifts passed, including repeated endpoints
+Review copies reproduce all 56109 bytes</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Lemma 3.3, the added coordinate starts at B and has doubled terminal value B. It therefore contributes exactly B² to each side of the comparison inequality. This cancellation justifies the suffix estimate used in Proposition 3.4.</li><li>In Theorem 4.1, check the direction of the failed residuals. Their first index lies in the suffix and their second in the prefix. The identity M(1+y/B)y/B=(1−c)c cancels every deficit with the same nonnegative weight.</li><li>For Theorem 1.1, trace the equality cases in Section 5. When x≤u, equality forces x=u and z=1/2. When x&gt;u and z≥ℓ(X), strict concavity leaves only X=2u with V at an endpoint. One endpoint has a scalar witness, and the planar polynomial excludes the other.</li><li>For the dimension gap in Theorem 1.1, check the −++ row of Proposition 6.1. The condition xy≤1+z forces the returning iterate x₂≤1, which permits the Lipschitz comparison with the initial gradient. At the first schedule, the cap attains 25/301 and all seven other rows are strictly smaller.</li><li>In Theorems A.1 and B.1, inspect the cross residuals on which the auxiliary trajectory has zero slack. The prescribed inner-product equations handle those pairs before the orthogonal repair. In A.1, the B=1 case uses the separate convex-combination identity.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:33:14Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:39:06Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:46:12Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:54:55Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:59:38Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:12:04Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proofs support the stated unique minimizers over all real schedules through three steps. The planar lower bound excludes every competing triple, and the scalar example proves a strict gap after minimization. The appendix converses account for empty blocks and zero steps. The manuscript states the finite-horizon scope accurately, leaves the general conjecture open, and uses an appropriate scholarly tone. The remaining revisions concern the bibliography.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no accessible prior work establishing the complete three-step theorem. <a href="https://arxiv.org/pdf/2410.16249v2#page=12" target="_blank" rel="noopener">Grimmer–Shu–Wang</a> supply the candidates and upper guarantees. <a href="https://arxiv.org/pdf/2203.07305#page=35" target="_blank" rel="noopener">Das Gupta–Van Parys–Ryu</a> provide numerical global optimization certificates. <a href="https://evidencepress.org/releases/short-gradient-descent-schedules/" target="_blank" rel="noopener">Evidence Press</a> establishes the restricted two-step result, and <a href="https://github.com/epicycloids/gradient-descent-dimension-gaps/blob/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex" target="_blank" rel="noopener">Bell</a> establishes fixed-schedule dimension gaps. The credible novelty is exact global uniqueness over real triples via planar interpolation, yielding separation after schedule optimization. The cited Pullagurla Zenodo records were inaccessible, so priority remains provisional. Five recent journal benchmarks support the calibration. <a href="https://doi.org/10.1007/s11075-024-01895-9" target="_blank" rel="noopener">Ferrandi–Hochstenbach (2025)</a> develop several gradient methods with numerical validation. <a href="https://doi.org/10.1007/s11075-024-01764-5" target="_blank" rel="noopener">Neumaier–Kimiaei–Azmi (2024)</a> establish global convergence and complexity guarantees. <a href="https://doi.org/10.1007/s11075-025-02244-0" target="_blank" rel="noopener">Exact-line-search convergence analysis (2025)</a> provides the closest precedent for specialized theoretical gradient-descent analysis. <a href="https://doi.org/10.1007/s11075-026-02367-y" target="_blank" rel="noopener">Adaptive proximal Barzilai–Borwein methods (2026)</a> offers broader algorithmic applicability and experimentation. <a href="https://doi.org/10.1002/nla.70051" target="_blank" rel="noopener">Sabi&#x27;u et al. (2026)</a> combines parameter optimization, convergence theory and applications. The present paper offers unusually sharp finite-horizon theory but substantially narrower applicability. Numerical Algorithms is realistic. The Wiley backup is a weaker topical fit given its <a href="https://onlinelibrary.wiley.com/page/journal/10991506/homepage/productinformation.html" target="_blank" rel="noopener">application emphasis</a>, with elevated rejection risk. Neither the scope nor demonstrated impact currently supports L3.</li><li><strong>Scope Integrity Check:</strong> The original conjecture covers every finite horizon. The manuscript proves only n = 0, 1, 2, 3, while retaining unrestricted real schedules and uniqueness at those horizons. It additionally establishes three-step planar sufficiency and strict scalar minimax separation. The balanced-cut results remain conditional, and the dyadic permutation theorem fixes the outer bridge and suffix. The manuscript explicitly acknowledges both limitations. The original L3 ambition and proposed unrestricted permutation fallback remain unmet.</li><li><strong>Caveat [MINOR]:</strong> Update the Grimmer–Shu–Wang entry to cite Mathematics of Operations Research 51(4), 2838–2873 (2026), DOI 10.1287/moor.2024.0764. Retain the arXiv v2 link and identify that version wherever its definition or conjecture numbering is used.</li><li><strong>Caveat [MINOR]:</strong> I could not independently authenticate the recent preprints, the anonymous Evidence Press note, or the pinned Bell revision. At sign-off, check the linked records against the specific priority claims, particularly Proposition 4 of Short and Theorem 2 of Local. The manuscript supplies its own proofs of the two-step optimum and Bell’s scalar value.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/grimmer-shu-wang-exact-gd-schedules/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_grimmer_shu_wang_exact_gd_sc,
+  author = {Fang, Yiheng},
+  title = {{Exact minimax stepsizes for gradient descent through three steps}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/grimmer-shu-wang-exact-gd-schedules.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.5281/zenodo.24586801" target="_blank" rel="noopener">10.5281/zenodo.24586801</a></li><li><a href="https://doi.org/10.5281/zenodo.25593072" target="_blank" rel="noopener">10.5281/zenodo.25593072</a></li><li><a href="https://doi.org/10.5281/zenodo.25751327" target="_blank" rel="noopener">10.5281/zenodo.25751327</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

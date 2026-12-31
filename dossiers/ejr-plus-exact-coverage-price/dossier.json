@@ -1,0 +1,209 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:23:32Z",
+  "project_id": "ejr-plus-exact-coverage-price",
+  "title": "The exact coverage price of extended justified representation",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For an approval election with n voters, candidate set C, approval sets A_i and committee size k≥2, write cov(W)=|{i:A_i∩W≠∅}|. A committee W satisfies EJR+ if, for every c∈C\\W and every integer 1≤ℓ≤k, fewer than ℓn/k voters approve c and have |A_i∩W|<ℓ. Determine the infimum, over all elections with positive optimal coverage, of max_{|W|=k, W satisfies EJR+} cov(W)/max_{|S|=k} cov(S). Conjecture that it equals 1−⌊(k−1)²/4⌋/[k(k−1)] for every k. This would also determine the exact coverage guarantee for ordinary EJR. Target journal is ACM Transactions on Economics and Computation.",
+    "final_statement": "For every integer k ≥ 2, the minimum coverage ratio under either EJR+ or ordinary EJR is exactly 1 − ⌊(k−1)²/4⌋/[k(k−1)]. The minimum is attained for every k.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original conjecture for every integer k ≥ 2, establishes the identical guarantee for ordinary EJR, and strengthens the requested infimum to an attained minimum. No restriction on approval profiles or positive-optimum elections was introduced. The proof makes no unsupported polynomial-time claim."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Social Choice and Welfare",
+    "backup_level": "L1",
+    "backup_venue": "Discrete Applied Mathematics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the exact finite-k formula. [Elkind et al. (2024)](https://doi.org/10.1145/3676953) establish the asymptotically tight 3/4 guarantee for EJR within a substantially broader study. [Brill and Peters](https://arxiv.org/pdf/2312.08187#page=10) extend that guarantee to EJR+, and [Baychkov (2026)](https://arxiv.org/pdf/2611.33521#page=12) still invokes 3/4. The odd-k extremal profile already appears in [Lackner and Skowron](https://arxiv.org/pdf/1801.01527#page=18), with a denominator error. The substantive novelty is the matching universal lower bound. Five additional journal benchmarks support the calibration. [Individual representation in approval-based committee voting](https://doi.org/10.1007/s00355-024-01563-w) develops a broader representation framework. [Approval-based voting with mixed goods](https://doi.org/10.1007/s00355-024-01511-8) combines new axioms, rules and tight proportionality bounds. [Dynamic proportional rankings](https://doi.org/10.1007/s00355-023-01498-8) combines axiomatic results with experiments. All three are broader Social Choice and Welfare contributions. [Voting profiles admitting all candidates as knockout winners](https://doi.org/10.1016/j.dam.2025.12.068) is a comparable focused extremal contribution, while [On weakly and strongly popular rankings](https://doi.org/10.1016/j.dam.2023.06.041) offers broader structural and algorithmic results in Discrete Applied Mathematics. The present paper merits specialist publication, although its gain over the existing guarantee vanishes as k grows. ACM Transactions on Economics and Computation is thematically appropriate but ambitious. Its frozen tier was absent from the truncated ladder, and local file inspection was blocked. Both recommended journals are saturated exceptions because the visible unsaturated alternatives lack realistic subject or contribution fit."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:31:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:34:53Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:38:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:41:29Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:37:00Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed minimum for both EJR+ and EJR for every k ≥ 2. The completion lemma preserves higher-level stability through the level-one exchanges. The two deletion cases exhaust all longest greedy paths, and the sharp elections attain equality for each k. The new independent verifier in verify/audit_a_check.py passed 16,380 profile and committee-size cases, checking every tied best completion and every greedy tie-break. It also passed 27 sharp or quota-perturbed profiles and 90 penultimate-deletion checks with positive optimal coverage shortfall. Both companion scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed minimum for every k ≥ 2 under both EJR+ and EJR. The greedy budget invariant, completion lemma, deletion arguments, strict inequalities, exceptional cases, and matching constructions all check out. Independent numerical checks through k = 10,000 also confirm the auxiliary arithmetic bounds. The literature establishes the asymptotically tight 3/4 guarantee, but I found no prior proof of the exact finite-k formula. The strengthened lower bound is a substantive contribution beyond the known completion argument."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Elkind et al., Theorem 3.6 and Example A.2, establish the 3/4 EJR guarantee and the earlier even-k example. https://doi.org/10.1145/3676953",
+    "Brill and Peters, Lemma 11 and Corollaries 12–13, give the completion inequality and the 3/4 EJR+ guarantee. https://arxiv.org/pdf/2312.08187#page=10",
+    "Brill and Peters, Algorithm 3 and Proposition 7, give the greedy rule and its budget argument. https://arxiv.org/pdf/2302.01989#page=14",
+    "Lackner and Skowron, proof of Theorem 9, already give the sharp odd-k profile. One list candidate and all k−1 singleton candidates cover all 2k voters, confirming the note’s denominator correction. https://arxiv.org/pdf/1801.01527#page=18",
+    "Baychkov, Corollary 11, gives the 3/4 coverage bound for completion of a deletion-stable committee. https://arxiv.org/pdf/2611.33521#page=12",
+    "[Elkind et al., The Price of Justified Representation (2024), Theorem 3.6 and Example A.2](https://doi.org/10.1145/3676953) establishes the 3/4 EJR guarantee and an asymptotically matching example.",
+    "[Brill and Peters, Completing Priceable Committees (2024), Lemma 11 and Corollaries 12–13](https://arxiv.org/pdf/2312.08187#page=10) establishes the completion inequality and the 3/4 EJR+ guarantee.",
+    "[Brill and Peters, Robust and Verifiable Proportionality Axioms for Multiwinner Voting (2023), Algorithm 3 and Proposition 7](https://arxiv.org/pdf/2302.01989#page=14) supplies the greedy rule and budget argument.",
+    "[Lackner and Skowron, Theorem 9](https://arxiv.org/pdf/1801.01527#page=18) supplies the predecessor extremal profiles. The manuscript correctly identifies the odd-k coverage denominator error and strengthens the even-k example.",
+    "[Baychkov, Beyond the Limits of Welfarism (2026), Corollary 11](https://arxiv.org/pdf/2611.33521#page=12) retains the 3/4 coverage guarantee."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_section5.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Profiles and sizes checked with all tied completions and greedy paths: 16380\nSharp profiles and one-voter quota perturbations: 27\nPenultimate deletions satisfying the strict budget premise: 90",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Positive E pairs checked through k=1000: 21095\nSampling outcomes checked: 39200\nPrior examples checked through k=1000, with committee enumeration through k=9\nSharp examples checked through k=12\nExhaustive anonymous elections and committee sizes checked: 49752\nRandom integer-weight profiles checked: 2000",
+        "stderr": ""
+      },
+      {
+        "script": "check_section5.py",
+        "exit_code": 0,
+        "stdout": "All five gap identities passed on all 512 binary vertices.\nStrict bounds passed on 1000 rational boundary tests.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 280806,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 2, Section 2.1. Check that the large group meets the level-t EJR threshold exactly, while each omitted singleton-list candidate falls strictly below one quota. The resulting loss of (t−1)(k−t) voters attains the floor in the theorem.",
+    "Lemmas 5–7. Follow the strict shortfall inequality into the disjointness argument. A shared candidate with the optimum would let the proof sample q of the other k−1 candidates and attain the target with a feasible completion.",
+    "Lemmas 8–9. Check that the prefix-count bound survives truncation for every realization. This lets the proof retain a realization with high coverage, secure the higher levels with its first m selected candidates, and leave at least one seat free for level one.",
+    "Lemmas 10–11. Check that the same deletion at final level three satisfies both d_x ≤ e and the bound on R_x. The identity C₂ = R_x − d_x then excludes a simultaneous level-two violation.",
+    "Lemmas 12–13 and the conclusion of Theorem 2. In the remaining case, track exclusive mass in X when deleting x, then count eligibility in P after restoring y. The former bounds the coverage loss by u, and the latter verifies the strict inequality required by Lemma 9."
+  ],
+  "minor_referee_comments": [
+    "At the end of Lemma 8, make the endpoint explicit. If s = k, the derived inequality E_s > 0 contradicts E_k ≤ 0 directly. For s < k, it contradicts the window in Lemma 6. The proof already contains both facts.",
+    "The bibliographic records are corroborated. I did not independently verify every theorem locator in the cited full texts. In particular, give the arXiv version or page for the correction to Lackner and Skowron’s Theorem 9. The denominator 2k follows from the profile reproduced in the manuscript."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the claimed minimum for both EJR+ and EJR for every k ≥ 2. The completion lemma preserves higher-level stability through the level-one exchanges. The two deletion cases exhaust all longest greedy paths, and the sharp elections attain equality for each k. The new independent verifier in verify/audit_a_check.py passed 16,380 profile and committee-size cases, checking every tied best completion and every greedy tie-break. It also passed 27 sharp or quota-perturbed profiles and 90 penultimate-deletion checks with positive optimal coverage shortfall. Both companion scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed minimum for every k ≥ 2 under both EJR+ and EJR. The greedy budget invariant, completion lemma, deletion arguments, strict inequalities, exceptional cases, and matching constructions all check out. Independent numerical checks through k = 10,000 also confirm the auxiliary arithmetic bounds. The literature establishes the asymptotically tight 3/4 guarantee, but I found no prior proof of the exact finite-k formula. The strengthened lower bound is a substantive contribution beyond the known completion argument."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Elkind et al., The Price of Justified Representation (2024), Theorem 3.6 and Example A.2](https://doi.org/10.1145/3676953) establishes the 3/4 EJR guarantee and an asymptotically matching example.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brill and Peters, Completing Priceable Committees (2024), Lemma 11 and Corollaries 12–13](https://arxiv.org/pdf/2312.08187#page=10) establishes the completion inequality and the 3/4 EJR+ guarantee.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Brill and Peters, Robust and Verifiable Proportionality Axioms for Multiwinner Voting (2023), Algorithm 3 and Proposition 7](https://arxiv.org/pdf/2302.01989#page=14) supplies the greedy rule and budget argument.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Lackner and Skowron, Theorem 9](https://arxiv.org/pdf/1801.01527#page=18) supplies the predecessor extremal profiles. The manuscript correctly identifies the odd-k coverage denominator error and strengthens the even-k example.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Baychkov, Beyond the Limits of Welfarism (2026), Corollary 11](https://arxiv.org/pdf/2611.33521#page=12) retains the 3/4 coverage guarantee.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Profiles and sizes checked with all tied completions and greedy paths: 16380\nSharp profiles and one-voter quota perturbations: 27\nPenultimate deletions satisfying the strict budget premise: 90"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Positive E pairs checked through k=1000: 21095\nSampling outcomes checked: 39200\nPrior examples checked through k=1000, with committee enumeration through k=9\nSharp examples checked through k=12\nExhaustive anonymous elections and committee sizes checked: 49752\nRandom integer-weight profiles checked: 2000"
+    },
+    {
+      "claim": "python3 verify/check_section5.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All five gap identities passed on all 512 binary vertices.\nStrict bounds passed on 1000 rational boundary tests."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:31:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:34:53Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:38:30Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:41:29Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:37:00Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 2 establishes the claimed minimum for every k ≥ 2. The universal lower bound is proved for EJR+ and therefore applies to EJR. In the matching election, ordinary EJR already forces every seat on the large group’s list, and an EJR+ committee attains the resulting coverage. The discussion correctly distinguishes equality of the worst-case guarantees from equality of the two ratios in a given election. The abstract and introduction state the contribution in scholarly terms.",
+  "calibration_summary": "Fresh searches found no prior proof of the exact finite-k formula. [Elkind et al. (2024)](https://doi.org/10.1145/3676953) establish the asymptotically tight 3/4 guarantee for EJR within a substantially broader study. [Brill and Peters](https://arxiv.org/pdf/2312.08187#page=10) extend that guarantee to EJR+, and [Baychkov (2026)](https://arxiv.org/pdf/2611.33521#page=12) still invokes 3/4. The odd-k extremal profile already appears in [Lackner and Skowron](https://arxiv.org/pdf/1801.01527#page=18), with a denominator error. The substantive novelty is the matching universal lower bound. Five additional journal benchmarks support the calibration. [Individual representation in approval-based committee voting](https://doi.org/10.1007/s00355-024-01563-w) develops a broader representation framework. [Approval-based voting with mixed goods](https://doi.org/10.1007/s00355-024-01511-8) combines new axioms, rules and tight proportionality bounds. [Dynamic proportional rankings](https://doi.org/10.1007/s00355-023-01498-8) combines axiomatic results with experiments. All three are broader Social Choice and Welfare contributions. [Voting profiles admitting all candidates as knockout winners](https://doi.org/10.1016/j.dam.2025.12.068) is a comparable focused extremal contribution, while [On weakly and strongly popular rankings](https://doi.org/10.1016/j.dam.2023.06.041) offers broader structural and algorithmic results in Discrete Applied Mathematics. The present paper merits specialist publication, although its gain over the existing guarantee vanishes as k grows. ACM Transactions on Economics and Computation is thematically appropriate but ambitious. Its frozen tier was absent from the truncated ladder, and local file inspection was blocked. Both recommended journals are saturated exceptions because the visible unsaturated alternatives lack realistic subject or contribution fit.",
+  "scope_audit": "The theorem resolves the original conjecture for every integer k ≥ 2, establishes the identical guarantee for ordinary EJR, and strengthens the requested infimum to an attained minimum. No restriction on approval profiles or positive-optimum elections was introduced. The proof makes no unsupported polynomial-time claim.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "At the end of Lemma 8, make the endpoint explicit. If s = k, the derived inequality E_s > 0 contradicts E_k ≤ 0 directly. For s < k, it contradicts the window in Lemma 6. The proof already contains both facts."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliographic records are corroborated. I did not independently verify every theorem locator in the cited full texts. In particular, give the arXiv version or page for the correction to Lackner and Skowron’s Theorem 9. The denominator 2k follows from the profile reproduced in the manuscript."
+    }
+  ],
+  "id": "ejr-plus-exact-coverage-price",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_section5.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/ejr-plus-exact-coverage-price/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:12:22Z",
+  "project_id": "fractional-perimeter-disk-quartic-deficit",
+  "title": "The sharp fractional perimeter deficit near the disk",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix 0<s<1 and let B be the unit disk. For measurable planar sets E of area π and finite perimeter, define δ(E)=P(E)/(2π)−1 and δ_s(E)=P_s(E)/P_s(B)−1, where P_s(E)=∫_E∫_{Eᶜ}|x−y|^(−2−s) dy dx. Set M_s(d)=sup{δ_s(E) : |E|=π, δ(E)=d}. Prove or disprove the sharp expansion M_s(d)=s(s+2)d/3+K_s d²+o(d²) as d↓0, where K_s=s(s+2)(1−s)(288+34s²−5s³)/(144(4−s)(12−s)). The proposed positive coefficient would also establish failure of local minimality at the critical coupling for the competing perimeter functional.",
+    "final_statement": "For every fixed 0<s<1, over all measurable planar sets of area π and finite perimeter, M_s(d)=s(s+2)d/3+K_s d²+o(d²), where K_s=s(s+2)(1−s)(288+34s²−5s³)/(144(4−s)(12−s)). The positive coefficient establishes failure of local minimality at the critical coupling, even among smooth strictly convex competitors.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers the original problem in full, retaining every fixed 0<s<1 and all measurable finite-perimeter competitors of area π. The coefficient agrees exactly. The smooth strictly convex recovery family strengthens the critical-coupling conclusion. The additional rigidity statement is appropriately restricted to small centered graphs. No substantive proof gap emerged from this editorial review."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Duke Mathematical Journal",
+    "backup_level": "L2",
+    "backup_venue": "Potential Analysis",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty appears genuine. [Mellet–Wu, Proposition 6.2 and Theorem 6.3](https://arxiv.org/pdf/2009.03794) leave local minimality at equality unresolved. [Frank–Ivanisvili](https://arxiv.org/abs/2609.14513) and [Lin et al.](https://arxiv.org/abs/2609.19052) optimize with area free. [Frank et al., Remark 2.10](https://arxiv.org/pdf/2612.22544) discuss global deficit constants. [Alberti et al.](https://arxiv.org/abs/2605.07543) establish near-spherical stability for two fractional orders. None supplies this sharp constrained quartic expansion. Six published benchmarks inform calibration. Duke's [Deng–Sun–Wei (2025)](https://doi.org/10.1215/00127094-2024-0026) obtains sharp multibubble stability, [Karpukhin–Stern (2024)](https://doi.org/10.1215/00127094-2023-0041) connects sharp spectral optimization with minimal-surface convergence, and [Nicola–Riccardi–Tilli (2026)](https://doi.org/10.1215/00127094-2025-0070) resolves an equality conjecture with quantitative stability. These have broader consequences than the present planar expansion. Potential Analysis provides closer benchmarks through [Amato et al. (2026)](https://link.springer.com/article/10.1007/s11118-026-10328-2) on constrained shape optimization and ball stability, [Cupini–Lanconelli (2025)](https://link.springer.com/article/10.1007/s11118-025-10200-9) on sharp sphere stability, and [Gimeno i Garcia–González-Ibáñez (2026)](https://link.springer.com/article/10.1007/s11118-025-10243-y) on geometric comparison inequalities. The unrestricted fourth-order upper bound makes this a strong specialist contribution, plausibly L3 in a suitable analysis journal. The supplied ladder ends mid-entry and leaves Duke as the only clearly relevant unsaturated option. Duke is therefore an ambitious primary with high rejection risk. Potential Analysis is a saturated-backup exception and a credible substantive fit, from a different publisher."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:25:22Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:28:25Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:29:13Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:35:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:38:51Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:34:16Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The expansion holds for every fixed 0<s<1. The graph calculation gives the stated K_s, and the smooth strictly convex family realizes every sufficiently small positive deficit. The unrestricted upper bound also closes: (22) charges the bad arcs to saved length and higher-mode coercivity, and (23) makes the fractional-perimeter error absorbable uniformly in the polygon. This uniformity justifies passage to arbitrary finite-perimeter sets. Since K_s>0, the critical energy decreases along the constructed family. The new verify/audit_a_check.py passed 54 exact rational quartic checks in conformal coordinates and 600 polygonal chord checks, including 318 with a reversed edge. Both existing verification scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed expansion for arbitrary planar finite-perimeter competitors. Independent verification confirms the spectral recurrence, optimal fourth harmonic, quartic coefficient, and critical-coupling normalization. The chord-replacement argument successfully absorbs the fractional-perimeter errors through the saved length and higher-mode coercivity, with a uniform remainder sufficient for passage to general measurable sets. The smooth strictly convex construction proves failure of local minimality at equality. The literature search found no previous proof or routine corollary yielding this expansion."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Mellet and Wu, Theorem 2.4(ii), Proposition 6.2 and equation (6.9). Their normalization gives the stated threshold. Their local-minimality theorem leaves equality open. https://arxiv.org/pdf/2009.03794",
+    "Frank and Ivanisvili, Theorem 1.1. The disk maximizes fractional perimeter at fixed planar perimeter with area free. https://arxiv.org/abs/2609.14513",
+    "Frank et al., Theorem 1.2 and Remarks 2.2 and 2.10. Their global deficit comparison has a larger linear coefficient and leaves optimal global constants open. https://arxiv.org/pdf/2612.22544",
+    "De Regibus, Grossi and Musso study bifurcation for liquid-drop interactions. https://arxiv.org/abs/2604.19170",
+    "[Mellet and Wu, An isoperimetric problem with a competing nonlocal singular term](https://arxiv.org/pdf/2009.03794), Proposition 6.2 and Theorem 6.3. Establishes the second-variation threshold and leaves local minimality at equality unresolved.",
+    "[Frank and Ivanisvili, Sharp comparison between the perimeter and its fractional analogue in two dimensions](https://arxiv.org/abs/2609.14513). Establishes maximization at fixed perimeter with unrestricted area.",
+    "[Frank et al., A Sharp Fractional Perimeter Inequality and a Comparison of Isoperimetric Deficits](https://arxiv.org/pdf/2612.22544), Theorem 1.2 and Remarks 2.2 and 2.10. Establishes global deficit comparisons with a larger linear coefficient and discusses optimal global constants.",
+    "[De Regibus, Grossi and Musso, Bifurcations in Isoperimetric Problems with Nonlocal Interactions](https://arxiv.org/abs/2604.19170). Studies related bifurcation phenomena for different nonlocal interactions."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_boundary.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "54 exact conformal quartic checks passed\n600 polygonal chord checks passed, including 318 reversed edges",
+        "stderr": ""
+      },
+      {
+        "script": "check_boundary.py",
+        "exit_code": 0,
+        "stdout": "s=0.2, fourth=0.375212, third=0.00, predicted=0.01577223, measured=0.01577223\ns=0.2, fourth=0.750000, third=0.00, predicted=-0.03128889, measured=-0.03128878\ns=0.2, fourth=0.375212, third=0.25, predicted=0.00891063, measured=0.00891065\ns=0.5, fourth=0.376359, third=0.00, predicted=0.03190509, measured=0.03190508\ns=0.5, fourth=0.750000, third=0.00, predicted=-0.06076389, measured=-0.06076368\ns=0.5, fourth=0.376359, third=0.25, predicted=0.01867757, measured=0.01867762\ns=0.8, fourth=0.378571, third=0.00, predicted=0.02666667, measured=0.02666667\ns=0.8, fourth=0.750000, third=0.00, predicted=-0.04728889, measured=-0.04728872\ns=0.8, fourth=0.378571, third=0.25, predicted=0.01629630, measured=0.01629632",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Eigenvalue, ellipse, optimizer and K identities passed.\ns=0.00001   beta=0.375000000   K=8.333319444e-07\ns=0.20000   beta=0.375211864   K=0.01577222718\ns=0.50000   beta=0.376358696   K=0.0319050854\ns=0.80000   beta=0.378571429   K=0.02666666667\ns=0.99999   beta=0.380681699   K=2.001224107e-06",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 305457,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 2.1 and 2.2. Check that translation of the disk fixes λ₁=s(2−s)/2 and that the decreasing ratios j_k/(2k+1) give an H¹ gap on every frequency k≥3.",
+    "Proposition 3.1. Track the factor ⟨cos²4θ⟩=1/2 when completing the square. The ellipse has fourth-mode amplitude 3t²/4, so its quartic coefficient gains g₄(β−3/4)²/2 upon optimization. This gives A=9K_s/16.",
+    "Lemmas 4.3 and 5.2. Check the cancellation of boundary flux on the retained parts of the curves. It yields the variation bound 2Rm, which combines with the O(m²) symmetric-difference estimate to give the O_s(m^{2−s}) fractional error.",
+    "Lemma 6.1. Follow the chord velocity in the frame about the new centroid. The variance identity controls tangent oscillation by the saved length σ, and the radial derivative contributes at most C_s(‖z‖²_H+dm). The relation d=o(η²) then permits absorption of dm.",
+    "Theorem 1.1 and Lemma 4.2. Check that the polygonal upper bound is uniform and continuous in the deficit. This permits passage to area-normalized polygons with D(E_n)→d and S(E_n)→S(E), closing the argument at the prescribed deficit."
+  ],
+  "minor_referee_comments": [
+    "The five 2026 preprint titles and arXiv identifiers are corroborated by external records. For final bibliographic sign-off, the precise theorem and remark numbers cited from Mellet–Wu and Frank et al. merit a check against the cited versions. The proof of Theorem 1.1 is self-contained."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The expansion holds for every fixed 0<s<1. The graph calculation gives the stated K_s, and the smooth strictly convex family realizes every sufficiently small positive deficit. The unrestricted upper bound also closes: (22) charges the bad arcs to saved length and higher-mode coercivity, and (23) makes the fractional-perimeter error absorbable uniformly in the polygon. This uniformity justifies passage to arbitrary finite-perimeter sets. Since K_s>0, the critical energy decreases along the constructed family. The new verify/audit_a_check.py passed 54 exact rational quartic checks in conformal coordinates and 600 polygonal chord checks, including 318 with a reversed edge. Both existing verification scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed expansion for arbitrary planar finite-perimeter competitors. Independent verification confirms the spectral recurrence, optimal fourth harmonic, quartic coefficient, and critical-coupling normalization. The chord-replacement argument successfully absorbs the fractional-perimeter errors through the saved length and higher-mode coercivity, with a uniform remainder sufficient for passage to general measurable sets. The smooth strictly convex construction proves failure of local minimality at equality. The literature search found no previous proof or routine corollary yielding this expansion."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Mellet and Wu, An isoperimetric problem with a competing nonlocal singular term](https://arxiv.org/pdf/2009.03794), Proposition 6.2 and Theorem 6.3. Establishes the second-variation threshold and leaves local minimality at equality unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Frank and Ivanisvili, Sharp comparison between the perimeter and its fractional analogue in two dimensions](https://arxiv.org/abs/2609.14513). Establishes maximization at fixed perimeter with unrestricted area.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Frank et al., A Sharp Fractional Perimeter Inequality and a Comparison of Isoperimetric Deficits](https://arxiv.org/pdf/2612.22544), Theorem 1.2 and Remarks 2.2 and 2.10. Establishes global deficit comparisons with a larger linear coefficient and discusses optimal global constants.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[De Regibus, Grossi and Musso, Bifurcations in Isoperimetric Problems with Nonlocal Interactions](https://arxiv.org/abs/2604.19170). Studies related bifurcation phenomena for different nonlocal interactions.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "54 exact conformal quartic checks passed\n600 polygonal chord checks passed, including 318 reversed edges"
+    },
+    {
+      "claim": "python3 verify/check_boundary.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "s=0.2, fourth=0.375212, third=0.00, predicted=0.01577223, measured=0.01577223\ns=0.2, fourth=0.750000, third=0.00, predicted=-0.03128889, measured=-0.03128878\ns=0.2, fourth=0.375212, third=0.25, predicted=0.00891063, measured=0.00891065\ns=0.5, fourth=0.376359, third=0.00, predicted=0.03190509, measured=0.03190508\ns=0.5, fourth=0.750000, third=0.00, predicted=-0.06076389, measured=-0.06076368\ns=0.5, fourth=0.376359, third=0.25, predicted=0.01867757, measured=0.01867762\ns=0.8, fourth=0.378571, third=0.00, predicted=0.02666667, measured=0.02666667\ns=0.8, fourth=0.750000, third=0.00, predicted=-0.04728889, measured=-0.04728872\ns=0.8, fourth=0.378571, third=0.25, predicted=0.01629630, measured=0.01629632"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Eigenvalue, ellipse, optimizer and K identities passed.\ns=0.00001   beta=0.375000000   K=8.333319444e-07\ns=0.20000   beta=0.375211864   K=0.01577222718\ns=0.50000   beta=0.376358696   K=0.0319050854\ns=0.80000   beta=0.378571429   K=0.02666666667\ns=0.99999   beta=0.380681699   K=2.001224107e-06"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:25:22Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:28:25Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:29:13Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:35:10Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:38:51Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:34:16Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1.1 proves the stated expansion for every fixed 0<s<1 over the full finite-perimeter class. The fourth-mode optimization gives the displayed positive coefficient K_s. The upper bound retains enough control of the higher Fourier modes to absorb the fractional-perimeter error from chord replacement, uniformly in the number of polygonal edges and components. The smooth strictly convex family realizes every sufficiently small prescribed deficit and proves Corollary 1.2. The abstract and introduction accurately describe the scope and use appropriate scholarly language.",
+  "calibration_summary": "Novelty appears genuine. [Mellet–Wu, Proposition 6.2 and Theorem 6.3](https://arxiv.org/pdf/2009.03794) leave local minimality at equality unresolved. [Frank–Ivanisvili](https://arxiv.org/abs/2609.14513) and [Lin et al.](https://arxiv.org/abs/2609.19052) optimize with area free. [Frank et al., Remark 2.10](https://arxiv.org/pdf/2612.22544) discuss global deficit constants. [Alberti et al.](https://arxiv.org/abs/2605.07543) establish near-spherical stability for two fractional orders. None supplies this sharp constrained quartic expansion. Six published benchmarks inform calibration. Duke's [Deng–Sun–Wei (2025)](https://doi.org/10.1215/00127094-2024-0026) obtains sharp multibubble stability, [Karpukhin–Stern (2024)](https://doi.org/10.1215/00127094-2023-0041) connects sharp spectral optimization with minimal-surface convergence, and [Nicola–Riccardi–Tilli (2026)](https://doi.org/10.1215/00127094-2025-0070) resolves an equality conjecture with quantitative stability. These have broader consequences than the present planar expansion. Potential Analysis provides closer benchmarks through [Amato et al. (2026)](https://link.springer.com/article/10.1007/s11118-026-10328-2) on constrained shape optimization and ball stability, [Cupini–Lanconelli (2025)](https://link.springer.com/article/10.1007/s11118-025-10200-9) on sharp sphere stability, and [Gimeno i Garcia–González-Ibáñez (2026)](https://link.springer.com/article/10.1007/s11118-025-10243-y) on geometric comparison inequalities. The unrestricted fourth-order upper bound makes this a strong specialist contribution, plausibly L3 in a suitable analysis journal. The supplied ladder ends mid-entry and leaves Duke as the only clearly relevant unsaturated option. Duke is therefore an ambitious primary with high rejection risk. Potential Analysis is a saturated-backup exception and a credible substantive fit, from a different publisher.",
+  "scope_audit": "The theorem answers the original problem in full, retaining every fixed 0<s<1 and all measurable finite-perimeter competitors of area π. The coefficient agrees exactly. The smooth strictly convex recovery family strengthens the critical-coupling conclusion. The additional rigidity statement is appropriately restricted to small centered graphs. No substantive proof gap emerged from this editorial review.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The five 2026 preprint titles and arXiv identifiers are corroborated by external records. For final bibliographic sign-off, the precise theorem and remark numbers cited from Mellet–Wu and Frank et al. merit a check against the cited versions. The proof of Theorem 1.1 is self-contained."
+    }
+  ],
+  "id": "fractional-perimeter-disk-quartic-deficit",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_boundary.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fractional-perimeter-disk-quartic-deficit/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

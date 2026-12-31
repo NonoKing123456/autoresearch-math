@@ -1,0 +1,278 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:24:43Z",
+  "project_id": "berge-fulkerson-cubic-six-cover",
+  "title": "Pentagons and cyclic five-cuts in a minimum counterexample to the Berge–Fulkerson conjecture",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "# Scout admission: Exact double coverage by six perfect matchings in every bridgeless cubic multigraph\n\nRound: 20261229T041434Z-wcaonqm7\n\n## Problem\n\nDoes every finite bridgeless cubic graph G admit six perfect matchings M₁, M₂, M₃, M₄, M₅, M₆, with repetitions permitted, such that for every edge e of G exactly two indices i ∈ {1,2,3,4,5,6} satisfy e ∈ Mᵢ? Parallel edges are permitted and are counted individually. No connectedness, planarity, girth or edge-colourability restriction is imposed.\n\n## Published source\n\nClaude Berge and Delbert R. Fulkerson, The Berge-Fulkerson conjecture, Open Problem Garden, posted by mdevos on 7 March 2007. Historical printed source identified there as D. R. Fulkerson, Blocking and anti-blocking pairs of polyhedra, Mathematical Programming 1 (1971), 168–194. (2007), Open Problem Garden, Graph Theory, Matchings. https://www.openproblemgarden.org/op/the_berge_fulkerson_conjecture. Opening conjecture and immediately following discussion of taking each colour-class matching twice. The six-matching formulation is independently recorded in Mohar's problem collection and Conjecture 1.1 of arXiv:2204.10021v2..\n\n## Why it was selected\n\n排名第一。[Kardoš–Máčajová–Zerafa](https://arxiv.org/pdf/2204.10021) 的 Conjecture 1.1 明确记载原题。其奇圈命中定理仍留下四正则剩余多重图的边着色障碍。完整解决将建立经典的整数匹配分解结论，具有可靠的 L3 以上价值。L2 保底为具有三个诱导圈组成的生成二因子、且圈间匹配满足明确排列限制的新无限 snark 子族建立精确六覆盖定理。首轮应检验奇圈命中条件是否足以保证剩余图可四色边着色。\n\n## Open status and collision check\n\nAppears open as of November 2026 and after the additio",
+    "final_statement": "Every minimum-order counterexample is simple, connected, of girth at least five and cyclically five-edge-connected. Its pentagons are vertex-disjoint, and each meets at most one hexagon, along exactly one edge. The five outside neighbours of any pentagon have pairwise distance at least three in its complement, with at most one three-edge path in total, necessarily between consecutive positions. The four possible boundary relations and their stronger position-specific distance restrictions are given in Table 2. Every nontrivial cyclic five-cut has the complementary relations Y30 and Y26, terminal separation at least six on each shore, at least 45 vertices per shore, and crossing circuits of length at least 14. Cyclic five-cuts do not cross. Distinct nontrivial ones share at most one edge, and when at least two exist their unique smaller shores are pairwise disjoint, equally large and equivalent in boundary relation. The independent enumeration gives order at least 30 when a pentagon exists. The published Petersen-colouring computation strengthens the minimum order to 40.",
+    "open_gap": "The general Berge–Fulkerson conjecture remains unresolved. Neither the four surviving pentagon relations nor the independently classified nontrivial five-cut relation pair has been eliminated. Graphs of girth at least six without cyclic five-cuts also remain untreated.",
+    "scope_diff_summary": "The original problem asks for a universal existence theorem. The manuscript establishes necessary structural conditions on a hypothetical minimum counterexample. It explicitly preserves the unresolved cases and correctly distinguishes independent computational bounds from stronger external results. The principal contribution is the geometry of pentagon neighbourhoods and nontrivial cyclic five-cuts. The four surviving pentagon relations are already reported by Li. The independent order bound of 30 has little publication value given the existing bounds of 38 and 40. The latter is supported by [Goedgebeur et al., Observation 10](https://arxiv.org/pdf/2608.10028v4#page=12), although I could verify only its preprint status."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Journal of Graph Theory",
+    "backup_level": "L1",
+    "backup_venue": "Ars Mathematica Contemporanea",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior work establishing the combined short-path, pentagon-intersection and multiple-cut restrictions. Six relevant published benchmarks support a specialist-journal submission. (1) [Máčajová, Mazzuoccolo and Tabarelli, AMC](https://doi.org/10.26493/1855-3974.3409.c13) classify thirteen candidate pairs. This manuscript substantially develops their geometric consequences. (2) [Karabáš and Škoviera, JGT 2025](https://doi.org/10.1002/jgt.23231) establish Berge's five-matching conjecture for defect-three graphs, a stronger positive conclusion within a restricted class. (3) [Luo et al., JGT 2026](https://doi.org/10.1002/jgt.70097) establish exact six-covers for permutation graphs with short alternating circuits, offering a stronger constructive benchmark. (4) [Luo et al., JGT 2026](https://doi.org/10.1002/jgt.70140) give sufficient conditions for matching cover index at most four, comparable in specialist relevance. (5) [Li et al., JGT 2026](https://doi.org/10.1002/jgt.70080) establish conditional bisection results for Halin snarks using multipole structure, comparable in methodological scope. (6) [Pereira and Campos, AMC 2025](https://doi.org/10.26493/1855-3974.3285.dc4) obtain parameter bounds for particular snark families, a credible L1 benchmark. [Hongmin Li's public manuscript discussion](https://rstation.ai/r/math/posts/11) creates a material priority issue concerning Case XIII. I independently reproduced the unique route assignments for all 11,700 and 11,520 labelled boundaries of the proposed complementary relations, their stability under switches, and the 701-state shared-edge exclusion. I could not independently inspect the printed appendix or execute the complete project verification suite. Both recommended journals are marked saturated, but every suitable graph-theory journal in the supplied ladder is saturated. These are explicit exceptions to that preference, from different publishers. L2 is defensible with a focused presentation and fully auditable computations. L3 is unsupported by the present results."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T12:59:33Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:05:44Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:10:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:25:43Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:33:03Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:38:04Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:23:06Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "All seven necessary conditions for a minimum-order counterexample pass the audit. The unrestricted five-cut search returned exactly the claimed 12 ordered pairs. Full enumeration without deletion certificates reproduced the joint-path projection sizes 0, 0, 15 and 34, all below the required 37. Both nontrivial five-cut relations gave zero projections at distance five. A new independent test in verify/audit_a_check.py enumerated matchings of the two-pentagon fragment and its replacement cap. It recovered 216 surviving boundary states, none compatible with the cap. All seven verification scripts passed. The order-40 bound follows from the cited Petersen-colouring computation and the verified Petersen six-cover. I checked the published bound and its application without repeating the external graph census. The general Berge–Fulkerson conjecture remains open."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The narrowed theorem is rigorous and contains substantial apparently novel structural restrictions. Independent computations reproduced the boundary classifications, all four joint projection sizes, both nine-terminal distance exclusions, the shared-edge obstruction, and all seven order-enumeration rows. The minimality, switching, restoration and cut arguments are sound. The general Berge–Fulkerson conjecture remains open. Workspace restrictions prevented execution of the supplied verification files, so I independently reimplemented the essential calculations in memory. I verified the external order-40 bound and Li’s public account, but could not directly inspect the original Case XIII appendix or Li’s v6 manuscript."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Máčajová and Mazzuoccolo established the cyclic five-edge-connectivity reduction. https://doi.org/10.1090/proc/15057",
+    "Máčajová, Mazzuoccolo and Tabarelli, Proposition 4.4 and Appendix. Cases I–XII match the manuscript’s transcription. Printed Case XIII repeats [45] on the left, and its right relation differs from Y26 under every terminal permutation. https://doi.org/10.26493/1855-3974.3409.c13",
+    "Hongmin Li, v6, already identifies the four surviving pentagon relations. Proposition 4.1 eliminates the printed Case XIII. Its switch obstruction permits (13)(45) in Y26, so the manuscript correctly retains that possibility. https://rstation.ai/api/v1/papers/math_7/versions/6/download",
+    "Brinkmann, Goedgebeur, Hägglund and Markström, Corollary 8.5, exclude counterexamples through order 36. https://arxiv.org/pdf/1206.6690#page=26",
+    "Goedgebeur et al., Observation 10 and the preceding computation, give the external lower bound of 40 for a graph without a Petersen colouring. https://arxiv.org/pdf/2608.10028v4#page=12",
+    "[Máčajová and Mazzuoccolo, Reduction of the Berge-Fulkerson conjecture to cyclically 5-edge-connected snarks (2020)](https://doi.org/10.1090/proc/15057) establishes the basic connectivity reduction.",
+    "[Máčajová, Mazzuoccolo and Tabarelli, Cycle separating cuts in possible counterexamples (2026)](https://repozitorij.upr.si/IzpisGradiva.php?id=22692&lang=eng) establishes the thirteen-candidate classification.",
+    "[Hongmin Li, Route-coherent Kempe closure, public discussion and version history](https://rstation.ai/r/math/posts/11) reports the four surviving pentagon classes and an isolation conclusion conditional on the printed classification.",
+    "[Goedgebeur et al., Observation 10](https://arxiv.org/pdf/2608.10028v4#page=12) establishes the external 40-vertex lower bound through Petersen colouring."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_comparison.py",
+      "check_cuts.py",
+      "check_joint.py",
+      "check_main.py",
+      "check_order.py",
+      "check_paths.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Petersen graph: all six perfect matchings, two uses on each of fifteen edges\nDouble pentagon: 147 initially forbidden, 216 Boolean survivors, 0 admit the cap\nTwo-path case 1 labelled boundaries 1024 extendible 474\nTwo-path case 2 labelled boundaries 1024 extendible 513\nTwo-path case 3 labelled boundaries 1024 extendible 222\nTwo-path case 4 labelled boundaries 1024 extendible 95\nBurnside orbit counts [10, 56, 701, 8421, 119610, 1718536]\nMembership models: 0 four-cut pairs, 71 pentagon candidates, 12 ordered five-cut pairs\nShared edges: 30 154 34 zero extendible survivors\nShared edges: 26 158 34 zero extendible survivors\nPrinted XIII star obstruction distinguishes it from equation (3)",
+        "stderr": ""
+      },
+      {
+        "script": "check_comparison.py",
+        "exit_code": 0,
+        "stdout": "rules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 153, 'leaves': 71})\nI 25 [401040, 46350, 37530, 37440] 24\nII 28 [467100, 77850, 38070, 37440] 24\nIII 32 [1274850, 92160, 51120, 37440] 24\nIV 32 [1279530, 99360] 32\nV 33 [1476810, 139860, 100260, 99810, 99360] 32\nVI 33 [1472130, 127530, 51570, 37440] 24\nVII 34 [1674090, 180360, 101160, 100260, 99360] 32\nVIII 36 [2296980, 164880, 84960, 83520, 80640, 67680, 44640, 37440] 24\nIX 37 [3075390, 248490, 198090] 37\nX 38 [3226230, 268200, 171000, 168840, 162720, 148320, 124560, 99360] 32\nXI 39 [4004640, 368460, 310140] 39\nXII 40 [4783050, 477450] 40\nXIII-L 29 [226980, 7560, 3330, 3240] 10\nXIII-R 26 [49680, 12960, 5760] 12\npentagon 16 [6570] 16\nY30 30 [11700] 30\nY26 26 [11520] 26",
+        "stderr": ""
+      },
+      {
+        "script": "check_cuts.py",
+        "exit_code": 0,
+        "stdout": "common edges 30 154 34 0\ncommon edges 26 158 34 0\npath 30 (0, 1) 1 0 19 0 0\npath 30 (0, 1) 2 0 453 34 0\npath 30 (0, 1) 3 0 7046 3927 0\npath 26 (0, 1) 1 0 14 0 0\npath 26 (0, 1) 2 0 444 34 0\npath 26 (0, 1) 3 0 6990 3927 0\nextended path 32 (0, 1) 4 (112718, 100944, 24)\nextended path 32 (2, 3) 4 (112548, 104821, 32)\nextended path 37 (0, 4) 4 (114345, 98137, 18)\nextended path 30 (0, 1) 4 (111166, 93748, 0)\nextended path 30 (0, 1) 5 (1668807, 1590942, 0)\nextended path 26 (0, 1) 4 (111035, 93748, 0)\nextended path 26 (0, 1) 5 (1667836, 1590942, 0)\nAll additional checks passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_joint.py",
+        "exit_code": 0,
+        "stdout": "count 2 40 (0, 1) (7654, 6141, 40)\n8 119610 83638 83638\n39023\n21875\n20165\n20113\n20113\nlive 901 15\n9 1718536 1496802 1496802\n1330659\nlive 24144 34",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "rules 22 Counter({3: 12, 9: 6, 6: 4})\nCounter({'calls': 16})\nrules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 153, 'leaves': 71})\ncount test Counter({32: 5, 37: 5, 39: 5, 34: 2, 28: 2, 40: 1})\ndihedral test Counter({32: 5, 37: 5, 39: 5, 40: 1})\nunmarked state counts [10, 56, 701, 8421]\nrules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 12178, 'leaves': 12})\nClassification passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_order.py",
+        "exit_code": 0,
+        "stdout": "26 1 720 1332 442 0\n28 0 192 700393 170392 0\n28 0 240 345622 112366 0\n28 1 96 489638 47790 0\n28 1 24 981396 119503 0\n28 1 48 312196 39217 0\n28 1 144 31652 12541 0",
+        "stderr": ""
+      },
+      {
+        "script": "check_paths.py",
+        "exit_code": 0,
+        "stdout": "path 40 (0, 2) 1 2 30 0 0\npath 40 (0, 2) 2 1 558 157 22\npath 40 (0, 1) 2 2 554 216 37\npath 37 (0, 4) 3 0 7565 4335 18\npath 37 (2, 3) 3 0 7579 5934 31\npath 32 (0, 1) 3 0 7273 4591 24\npath 32 (2, 3) 3 0 7335 5588 15\ncount 1 40 (0, 2) (7605, 6203, 28)\ncount 2 32 (1, 2) (7325, 5919, 29)\ncount 2 39 (0, 1) (7632, 4594, 27)\ncount 2 39 (0, 4) (7638, 6132, 37)\ncount 2 39 (2, 3) (7638, 5919, 29)\ncount 2 40 (0, 1) (7654, 6141, 40)\nsame 4011 1276 0\nshared 3573 156 0",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 296330,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Proposition 6 and Theorem 1(v). Compare page 22 and Figure 7 of MMT directly with the transcription of Case XIII. Then trace the star switch at position 2. The state (13)(45) belongs to the corrected Y26 and is the specific reason Li’s printed-case exclusion does not carry over.",
+    "Lemmas 7 and 8. Check the universal quantifier in the restoration test and the six-leg order in the cap for a two-edge path at consecutive positions. The contradiction requires that none of the 216 surviving states satisfies the necessary cap conditions.",
+    "Proposition 9 and Theorem 1(ii)–(iii). Trace case 4 in both restoration orders, especially the second terminal order 23401. The certificate gives an upper bound of 34 projected states, while Lemma 8 requires at least 37. This strict inequality proves uniqueness of the three-edge path.",
+    "Proposition 11 and Theorem 1(v). Check the two length-five certificate outputs. Once both projection unions are empty, endpoint separation follows. The five radius-two balls then contain 35 vertices and send at least 30 edges to at least ten further vertices.",
+    "Corollary 2. Verify that Observation 10 in the cited version covers the simple bridgeless cubic graphs allowed by Theorem 1(i) through order 38. The explicit Petersen matchings and their pullbacks supply the rest of the order-40 deduction."
+  ],
+  "minor_referee_comments": [
+    "I could not access the local verifier bundle or inspect the cited PDFs directly. The nine-terminal certificate runs, the completion totals in Proposition 15, and the page-level attributions to MMT, Li, and the Petersen-colouring preprint remain outside my independent checks.",
+    "In the five-terminal path-cap test, writing the middle label explicitly as the intersection of the two unions would remove a small ambiguity introduced by the preceding sentence about their complements."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "All seven necessary conditions for a minimum-order counterexample pass the audit. The unrestricted five-cut search returned exactly the claimed 12 ordered pairs. Full enumeration without deletion certificates reproduced the joint-path projection sizes 0, 0, 15 and 34, all below the required 37. Both nontrivial five-cut relations gave zero projections at distance five. A new independent test in verify/audit_a_check.py enumerated matchings of the two-pentagon fragment and its replacement cap. It recovered 216 surviving boundary states, none compatible with the cap. All seven verification scripts passed. The order-40 bound follows from the cited Petersen-colouring computation and the verified Petersen six-cover. I checked the published bound and its application without repeating the external graph census. The general Berge–Fulkerson conjecture remains open."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The narrowed theorem is rigorous and contains substantial apparently novel structural restrictions. Independent computations reproduced the boundary classifications, all four joint projection sizes, both nine-terminal distance exclusions, the shared-edge obstruction, and all seven order-enumeration rows. The minimality, switching, restoration and cut arguments are sound. The general Berge–Fulkerson conjecture remains open. Workspace restrictions prevented execution of the supplied verification files, so I independently reimplemented the essential calculations in memory. I verified the external order-40 bound and Li’s public account, but could not directly inspect the original Case XIII appendix or Li’s v6 manuscript."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Máčajová and Mazzuoccolo, Reduction of the Berge-Fulkerson conjecture to cyclically 5-edge-connected snarks (2020)](https://doi.org/10.1090/proc/15057) establishes the basic connectivity reduction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Máčajová, Mazzuoccolo and Tabarelli, Proposition 4.4 and Appendix. Cases I–XII match the manuscript’s transcription. Printed Case XIII repeats [45] on the left, and its right relation differs from Y26 under every terminal permutation. https://doi.org/10.26493/1855-3974.3409.c13",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Hongmin Li, v6, already identifies the four surviving pentagon relations. Proposition 4.1 eliminates the printed Case XIII. Its switch obstruction permits (13)(45) in Y26, so the manuscript correctly retains that possibility. https://rstation.ai/api/v1/papers/math_7/versions/6/download",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Brinkmann, Goedgebeur, Hägglund and Markström, Corollary 8.5, exclude counterexamples through order 36. https://arxiv.org/pdf/1206.6690#page=26",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Goedgebeur et al., Observation 10](https://arxiv.org/pdf/2608.10028v4#page=12) establishes the external 40-vertex lower bound through Petersen colouring.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Máčajová, Mazzuoccolo and Tabarelli, Cycle separating cuts in possible counterexamples (2026)](https://repozitorij.upr.si/IzpisGradiva.php?id=22692&lang=eng) establishes the thirteen-candidate classification.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hongmin Li, Route-coherent Kempe closure, public discussion and version history](https://rstation.ai/r/math/posts/11) reports the four surviving pentagon classes and an isolation conclusion conditional on the printed classification.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Petersen graph: all six perfect matchings, two uses on each of fifteen edges\nDouble pentagon: 147 initially forbidden, 216 Boolean survivors, 0 admit the cap\nTwo-path case 1 labelled boundaries 1024 extendible 474\nTwo-path case 2 labelled boundaries 1024 extendible 513\nTwo-path case 3 labelled boundaries 1024 extendible 222\nTwo-path case 4 labelled boundaries 1024 extendible 95\nBurnside orbit counts [10, 56, 701, 8421, 119610, 1718536]\nMembership models: 0 four-cut pairs, 71 pentagon candidates, 12 ordered five-cut pairs\nShared edges: 30 154 34 zero extendible survivors\nShared edges: 26 158 34 zero extendible survivors\nPrinted XIII star obstruction distinguishes it from equation (3)"
+    },
+    {
+      "claim": "python3 verify/check_comparison.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "rules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 153, 'leaves': 71})\nI 25 [401040, 46350, 37530, 37440] 24\nII 28 [467100, 77850, 38070, 37440] 24\nIII 32 [1274850, 92160, 51120, 37440] 24\nIV 32 [1279530, 99360] 32\nV 33 [1476810, 139860, 100260, 99810, 99360] 32\nVI 33 [1472130, 127530, 51570, 37440] 24\nVII 34 [1674090, 180360, 101160, 100260, 99360] 32\nVIII 36 [2296980, 164880, 84960, 83520, 80640, 67680, 44640, 37440] 24\nIX 37 [3075390, 248490, 198090] 37\nX 38 [3226230, 268200, 171000, 168840, 162720, 148320, 124560, 99360] 32\nXI 39 [4004640, 368460, 310140] 39\nXII 40 [4783050, 477450] 40\nXIII-L 29 [226980, 7560, 3330, 3240] 10\nXIII-R 26 [49680, 12960, 5760] 12\npentagon 16 [6570] 16\nY30 30 [11700] 30\nY26 26 [11520] 26"
+    },
+    {
+      "claim": "python3 verify/check_cuts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "common edges 30 154 34 0\ncommon edges 26 158 34 0\npath 30 (0, 1) 1 0 19 0 0\npath 30 (0, 1) 2 0 453 34 0\npath 30 (0, 1) 3 0 7046 3927 0\npath 26 (0, 1) 1 0 14 0 0\npath 26 (0, 1) 2 0 444 34 0\npath 26 (0, 1) 3 0 6990 3927 0\nextended path 32 (0, 1) 4 (112718, 100944, 24)\nextended path 32 (2, 3) 4 (112548, 104821, 32)\nextended path 37 (0, 4) 4 (114345, 98137, 18)\nextended path 30 (0, 1) 4 (111166, 93748, 0)\nextended path 30 (0, 1) 5 (1668807, 1590942, 0)\nextended path 26 (0, 1) 4 (111035, 93748, 0)\nextended path 26 (0, 1) 5 (1667836, 1590942, 0)\nAll additional checks passed"
+    },
+    {
+      "claim": "python3 verify/check_joint.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "count 2 40 (0, 1) (7654, 6141, 40)\n8 119610 83638 83638\n39023\n21875\n20165\n20113\n20113\nlive 901 15\n9 1718536 1496802 1496802\n1330659\nlive 24144 34"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "rules 22 Counter({3: 12, 9: 6, 6: 4})\nCounter({'calls': 16})\nrules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 153, 'leaves': 71})\ncount test Counter({32: 5, 37: 5, 39: 5, 34: 2, 28: 2, 40: 1})\ndihedral test Counter({32: 5, 37: 5, 39: 5, 40: 1})\nunmarked state counts [10, 56, 701, 8421]\nrules 350 Counter({9: 190, 3: 140, 6: 20})\nCounter({'calls': 12178, 'leaves': 12})\nClassification passed"
+    },
+    {
+      "claim": "python3 verify/check_order.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "26 1 720 1332 442 0\n28 0 192 700393 170392 0\n28 0 240 345622 112366 0\n28 1 96 489638 47790 0\n28 1 24 981396 119503 0\n28 1 48 312196 39217 0\n28 1 144 31652 12541 0"
+    },
+    {
+      "claim": "python3 verify/check_paths.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "path 40 (0, 2) 1 2 30 0 0\npath 40 (0, 2) 2 1 558 157 22\npath 40 (0, 1) 2 2 554 216 37\npath 37 (0, 4) 3 0 7565 4335 18\npath 37 (2, 3) 3 0 7579 5934 31\npath 32 (0, 1) 3 0 7273 4591 24\npath 32 (2, 3) 3 0 7335 5588 15\ncount 1 40 (0, 2) (7605, 6203, 28)\ncount 2 32 (1, 2) (7325, 5919, 29)\ncount 2 39 (0, 1) (7632, 4594, 27)\ncount 2 39 (0, 4) (7638, 6132, 37)\ncount 2 39 (2, 3) (7638, 5919, 29)\ncount 2 40 (0, 1) (7654, 6141, 40)\nsame 4011 1276 0\nshared 3573 156 0"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:59:33Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:05:44Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:10:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:25:43Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:33:03Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:38:04Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:23:06Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript is ready for human author review. Theorem 1 gives necessary conditions on a minimum counterexample and leaves the Berge–Fulkerson conjecture open. I found no blocking mathematical error. Independent enumeration reproduced the 12 ordered pairs for nontrivial five-cuts, the 71 candidates opposite a pentagon, and the 16 relations in four dihedral classes that survive the route test. It also reproduced both empty projection unions in Proposition 11 through path length four and the shared-edge calculation in Proposition 14. The abstract and introduction describe the contribution accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior work establishing the combined short-path, pentagon-intersection and multiple-cut restrictions. Six relevant published benchmarks support a specialist-journal submission. (1) [Máčajová, Mazzuoccolo and Tabarelli, AMC](https://doi.org/10.26493/1855-3974.3409.c13) classify thirteen candidate pairs. This manuscript substantially develops their geometric consequences. (2) [Karabáš and Škoviera, JGT 2025](https://doi.org/10.1002/jgt.23231) establish Berge's five-matching conjecture for defect-three graphs, a stronger positive conclusion within a restricted class. (3) [Luo et al., JGT 2026](https://doi.org/10.1002/jgt.70097) establish exact six-covers for permutation graphs with short alternating circuits, offering a stronger constructive benchmark. (4) [Luo et al., JGT 2026](https://doi.org/10.1002/jgt.70140) give sufficient conditions for matching cover index at most four, comparable in specialist relevance. (5) [Li et al., JGT 2026](https://doi.org/10.1002/jgt.70080) establish conditional bisection results for Halin snarks using multipole structure, comparable in methodological scope. (6) [Pereira and Campos, AMC 2025](https://doi.org/10.26493/1855-3974.3285.dc4) obtain parameter bounds for particular snark families, a credible L1 benchmark. [Hongmin Li's public manuscript discussion](https://rstation.ai/r/math/posts/11) creates a material priority issue concerning Case XIII. I independently reproduced the unique route assignments for all 11,700 and 11,520 labelled boundaries of the proposed complementary relations, their stability under switches, and the 701-state shared-edge exclusion. I could not independently inspect the printed appendix or execute the complete project verification suite. Both recommended journals are marked saturated, but every suitable graph-theory journal in the supplied ladder is saturated. These are explicit exceptions to that preference, from different publishers. L2 is defensible with a focused presentation and fully auditable computations. L3 is unsupported by the present results.",
+  "scope_audit": "The original problem asks for a universal existence theorem. The manuscript establishes necessary structural conditions on a hypothetical minimum counterexample. It explicitly preserves the unresolved cases and correctly distinguishes independent computational bounds from stronger external results. The principal contribution is the geometry of pentagon neighbourhoods and nontrivial cyclic five-cuts. The four surviving pentagon relations are already reported by Li. The independent order bound of 30 has little publication value given the existing bounds of 38 and 40. The latter is supported by [Goedgebeur et al., Observation 10](https://arxiv.org/pdf/2608.10028v4#page=12), although I could verify only its preprint status.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not access the local verifier bundle or inspect the cited PDFs directly. The nine-terminal certificate runs, the completion totals in Proposition 15, and the page-level attributions to MMT, Li, and the Petersen-colouring preprint remain outside my independent checks."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In the five-terminal path-cap test, writing the middle label explicitly as the intersection of the two unions would remove a small ambiguity introduced by the preceding sentence about their complements."
+    }
+  ],
+  "id": "berge-fulkerson-cubic-six-cover",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_comparison.py",
+    "check_cuts.py",
+    "check_joint.py",
+    "check_main.py",
+    "check_order.py",
+    "check_paths.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/berge-fulkerson-cubic-six-cover/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

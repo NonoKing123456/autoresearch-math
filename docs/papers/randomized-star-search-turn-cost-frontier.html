@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Exact Randomized Turn-Cost Frontier for Star Search — AutoResearch</title>
+  <meta name="description" content="A searcher looks for a target at unknown distance $D&gt;0$ on one of $m\ge 2$ rays. Each unsuccessful excursion costs its round-trip distance plus a fixed charge $d&gt;0$. We determine the least $b$ for which a randomized search guarantees expected cost at most $cD+bd$ against every fi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/randomized-star-search-turn-cost-frontier.html">
+  <meta name="citation_title" content="The Exact Randomized Turn-Cost Frontier for Star Search">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/randomized-star-search-turn-cost-frontier.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The Exact Randomized Turn-Cost Frontier for Star Search">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Exact Randomized Turn-Cost Frontier for Star Search",
+  "name": "The Exact Randomized Turn-Cost Frontier for Star Search",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/randomized-star-search-turn-cost-frontier.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/randomized-star-search-turn-cost-frontier.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "A searcher looks for a target at unknown distance $D>0$ on one of $m\\ge 2$ rays. Each unsuccessful excursion costs its round-trip distance plus a fixed charge $d>0$. We determine the least $b$ for which a randomized search guarantees expected cost at most $cD+bd$ against every fixed target. Write $P_m(r)=\\sum_{j=0}^{m-1}r^j$, and let $r_m$ minimize $P_m(r)/\\ln r$ over $r>1$. For $1<r\\le r_m$, the optimal coefficient at $c=1+2P_m(r)/(m\\ln r)$ is $(P_m(r)-m)/(m\\ln r)$. A randomly shifted geometric search in rescaled coordinates attains the bound. Below the slope at $r_m$ no finite additive term suffices. For each interior slope we construct an auxiliary distribution on search thresholds under which every fixed phase of the geometric search is optimal. Convexity of the survival function above its boundary atom permits a reduction to cyclic search, and a telescoping potential gives the exact expected cost. The lower bound allows adaptive choices of both rays and excursion lengths.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1006/inco.1996.0092",
+    "https://doi.org/10.1006/jagm.1998.0959",
+    "https://doi.org/10.1016/j.tcs.2006.05.018"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L3">L3</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The Exact Randomized Turn-Cost Frontier for Star Search</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/randomized-star-search-turn-cost-frontier/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">A searcher looks for a target at unknown distance $D&gt;0$ on one of $m\ge 2$ rays. Each unsuccessful excursion costs its round-trip distance plus a fixed charge $d&gt;0$. We determine the least $b$ for which a randomized search guarantees expected cost at most $cD+bd$ against every fixed target. Write $P_m(r)=\sum_{j=0}^{m-1}r^j$, and let $r_m$ minimize $P_m(r)/\ln r$ over $r&gt;1$. For $1&lt;r\le r_m$, the optimal coefficient at $c=1+2P_m(r)/(m\ln r)$ is $(P_m(r)-m)/(m\ln r)$. A randomly shifted geometric search in rescaled coordinates attains the bound. Below the slope at $r_m$ no finite additive term suffices. For each interior slope we construct an auxiliary distribution on search thresholds under which every fixed phase of the geometric search is optimal. Convexity of the survival function above its boundary atom permits a reduction to cyclic search, and a telescoping potential gives the exact expected cost. The lower bound allows adaptive choices of both rays and excursion lengths.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L3 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>SIAM Journal on Computing</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 4 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 4 篇文献">2 cold audits · 2 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 4" data-zh="关键步骤核查：4 步">Key Steps Audited: 4</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The equality holds for every stated m, d and r, including r_m, and the geometric strategy attains it. The lower bound covers adaptive ray orders: fixing the seed gives one failure sequence, and the adjacent exchange preserves or improves every later frontier after relabeling. The atom at y=1 is handled by the shift to Y+ε. At the critical slope, the proof takes a limit of scalar bounds from finite-mean distributions. Below that slope, those bounds diverge. Both verification scripts passed. The new independent test in verify/audit_a_check.py computed unrestricted lower bounds from four finite target distributions at strictly positive distances. Their additive gaps from the claimed frontier ranged from 0.00984 to 0.07399.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is mathematically rigorous. The measurable reduction to deterministic failure sequences, compactness argument, one-sided variation, adjacent exchange, telescoping potential, and critical-slope limit all check out. The formal threshold at 1 is handled correctly despite its atom. The finite-mean adversarial distribution and matching potential establish a genuinely nontrivial additive lower bound for unrestricted randomized strategies. Independent literature searches found no prior proof or routine corollary establishing this frontier.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://srtate.github.io/publications/1996-CowPath.pdf" target="_blank" rel="noopener">Kao, Reif and Tate (1996), Theorem 3.1</a> establishes SmartCow and its exact expected cost, supplying the upper-bound calculation. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/cs/0101028" target="_blank" rel="noopener">Kao, Ma, Sipser and Yin (1998), Theorem 3.3</a> establishes the classical optimal randomized multiplicative ratio. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/cs/0406045" target="_blank" rel="noopener">Demaine, Fekete and Gal (2006), Section 5, Theorem 8</a> explicitly leaves the randomized additive coefficient and tradeoff open. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2610.10253" target="_blank" rel="noopener">Ma and Yin (2026), Sections 4–6</a> establishes cyclicity for the classical power-law adversary. The submitted proof extends the exchange argument to its newly constructed survival functions. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1016/j.tcs.2017.01.013" target="_blank" rel="noopener">Angelopoulos, Arsénio and Dürr (2017)</a> corrects the infinite-LP argument for deterministic turn-cost search. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/randomized-star-search-turn-cost-frontier/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/randomized-star-search-turn-cost-frontier/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">27 labeled finite games passed (including the critical slope).
+48 fixed-phase Bayes equalities passed.
+Finite-adversary lower bound: m=2, r=1.5, additive gap=0.00983882
+Finite-adversary lower bound: m=2, r=2, additive gap=0.03366606
+Finite-adversary lower bound: m=3, r=1.3, additive gap=0.04614286
+Finite-adversary lower bound: m=4, r=1.15, additive gap=0.07398704</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">m= 2 r_m=3.591121477 phase checks passed DP states checked=126
+m= 3 r_m=2.010915520 phase checks passed DP states checked=735
+m= 4 r_m=1.621934813 phase checks passed DP states checked=4284
+m= 5 r_m=1.448266697 phase checks passed DP states checked=25137
+m= 8 r_m=1.243471024 phase checks passed 
+m=20 r_m=1.085969659 phase checks passed 
+All checks passed.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (4 steps)" data-zh="重点非平凡证明步骤核查（4 步）">Key Non-Trivial Proof Steps Audited (4 steps)</summary><ol class="dossier-list"><li>Lemma 2. Check the right derivative of the balance equation at y = r^j, where the lower integration limit crosses the atom at 1. Right continuity gives the stated derivative and the convexity estimate used in the exchange.</li><li>Lemmas 3 and 4. In Lemma 3, an unchanged ray bounds each radius in a minimizing sequence. In Lemma 4, deletion and a one-sided increase together give the strict inequality S(q) − S(b) &gt; b(−S′₊(b)). This makes an adjacent decrease strictly more expensive even when the exchanged first step is redundant.</li><li>Proposition 5. Check that the increment r^j occurs in exactly j potential weights, giving initial potential AM. For a ray still unvisited at step n &lt; j, the inequality r^(n+U) &lt; r^j gives equality in the step comparison before the first full cycle.</li><li>Theorem 1. The shift to Y + ε applies the guarantee only at admissible thresholds and requires a limit only in the scalar upper bound. At the critical slope the support correction is nonnegative. Below it, the positive slope gap and the divergence of M rule out every finite additive coefficient.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:37:34Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:40:21Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:40:39Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:43:20Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:46:38Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:08:20Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> Theorem 1 proves the stated frontier for arbitrary adaptive ray orders. The geometric strategy attains the claimed cost for each fixed target. The lower bound covers every deterministic all-failure sequence, survives averaging over the private seed, and extends to the critical slope. Corollary 6 follows by differentiation. The abstract and introduction accurately describe the result and use appropriate scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Five independently retrieved journal benchmarks support a credible, ambitious L3 submission. (1) <a href="https://doi.org/10.1137/24M1650223" target="_blank" rel="noopener">Competitive Analysis with a Sample and the Secretary Problem, SICOMP 2025</a> obtains optimal guarantees across sample sizes, closely comparable to the parameterized exact frontier here. (2) <a href="https://doi.org/10.1137/24M1708917" target="_blank" rel="noopener">Order-Competitive Ratio, SICOMP 2026</a> develops a broader competitive-analysis framework, making its conceptual reach stronger. (3) <a href="https://doi.org/10.1145/3681790" target="_blank" rel="noopener">Online Euclidean Spanners, TALG 2025</a> establishes geometric online bounds across multiple dimensions and norms. The submitted result is narrower but achieves exact constants throughout. (4) <a href="https://doi.org/10.1145/3728642" target="_blank" rel="noopener">Near-optimal Algorithms for Stochastic Online Bin Packing, TALG 2025</a> settles a substantial stochastic packing question with greater algorithmic breadth. (5) <a href="https://doi.org/10.1145/3758324" target="_blank" rel="noopener">Online Coalition Formation under Random Arrival or Coalition Dissolution, TALG 2026</a> obtains asymptotic competitive guarantees in two models. The submitted theorem offers stronger exactness in one classical model. Overall, resolving a twenty-year-old explicit question with a nontrivial distributional lower bound supports L3 consideration. The specialized problem and inherited upper-bound strategy limit broader impact. Both selected journals are unsaturated and have distinct publishers. TALG is the more natural specialist fallback, although neither venue is a safe acceptance.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the entire original conjecture for every m ≥ 2 and every requested parameter, including arbitrary adaptive ray orders. It additionally establishes attainment and impossibility below the critical slope. Cyclicity is derived within the lower-bound argument, so it introduces no restriction on admissible strategies. The proof appears internally consistent. Fresh literature searches found no prior resolution of the full frontier. <a href="https://arxiv.org/pdf/cs/0406045" target="_blank" rel="noopener">Demaine, Fekete and Gal (2006)</a> explicitly leave the randomized additive tradeoff open. <a href="https://doi.org/10.1016/j.tcs.2017.01.013" target="_blank" rel="noopener">Angelopoulos, Arsénio and Dürr (2017)</a> correct the earlier infinite-LP analysis. <a href="https://arxiv.org/abs/2610.10253" target="_blank" rel="noopener">Ma and Yin (2026)</a> establish classical cyclicity. The genuinely new contribution appears to be the finite-mean adversarial distribution and matching potential that certify the complete additive frontier. Literature searches cannot conclusively establish priority.</li><li><strong>Caveat [MINOR]:</strong> I could not independently verify the bibliography against external records. At sign-off, confirm the Ma–Yin arXiv identifier 2610.10253 and the cited section and theorem numbers. The manuscript supplies the full cyclic-reduction proof.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/randomized-star-search-turn-cost-frontier/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_randomized_star_search_turn_,
+  author = {Fang, Yiheng},
+  title = {{The Exact Randomized Turn-Cost Frontier for Star Search}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/randomized-star-search-turn-cost-frontier.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (3)" data-zh="引用文献 DOI（3 篇）">Cited Literature DOIs (3)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1006/inco.1996.0092" target="_blank" rel="noopener">10.1006/inco.1996.0092</a></li><li><a href="https://doi.org/10.1006/jagm.1998.0959" target="_blank" rel="noopener">10.1006/jagm.1998.0959</a></li><li><a href="https://doi.org/10.1016/j.tcs.2006.05.018" target="_blank" rel="noopener">10.1016/j.tcs.2006.05.018</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

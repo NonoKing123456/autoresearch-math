@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The critical bubble and ballistic self-avoiding walk on Cayley graphs — AutoResearch</title>
+  <meta name="description" content="Let $C_n(x,y)$ count the $n$-step self-avoiding walks from $x$ to $y$ on a Cayley graph with connective constant $\mu$. On a nonamenable Cayley graph we prove that the critical bubble is finite if and only if $\lVert C_k \rVert_{2\to2}&lt;\mu^k$ for some $k\ge1$. This inequality imp">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/nonamenable-cayley-saw-ballisticity.html">
+  <meta name="citation_title" content="The critical bubble and ballistic self-avoiding walk on Cayley graphs">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/nonamenable-cayley-saw-ballisticity.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The critical bubble and ballistic self-avoiding walk on Cayley graphs">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The critical bubble and ballistic self-avoiding walk on Cayley graphs",
+  "name": "The critical bubble and ballistic self-avoiding walk on Cayley graphs",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/nonamenable-cayley-saw-ballisticity.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/nonamenable-cayley-saw-ballisticity.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Analysis & Special Functions",
+  "abstract": "Let $C_n(x,y)$ count the $n$-step self-avoiding walks from $x$ to $y$ on a Cayley graph with connective constant $\\mu$. On a nonamenable Cayley graph we prove that the critical bubble is finite if and only if $\\lVert C_k \\rVert_{2\\to2}<\\mu^k$ for some $k\\ge1$. This inequality implies exponential ballisticity. If it fails, the bubble at fugacity $(1-1/N)/\\mu$ is at least $c_X N^{a/(2a+2b)}$ for every sufficiently large integer $N$, where $a=-\\log\\rho$, $b=\\log(1+\\rho)$ and $\\rho$ is the spectral radius of simple random walk. The proof joins two walks along a loop-erased random path and counts the possible deletions at both ends of the join. We also give a weighted quotient criterion and prove the norm inequality for every generating set when a quotient admits a nonelementary tree action with locally finite tree or finite edge stabilizers. The latter result applies to one-ended Cayley graphs with infinite projection fibres.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1002/jgt.23087",
+    "https://doi.org/10.1007/978-981-15-0302-3_8",
+    "https://doi.org/10.1007/s00220-013-1811-1",
+    "https://doi.org/10.1016/j.jcta.2020.105257",
+    "https://doi.org/10.1017/fms.2025.10131",
+    "https://doi.org/10.1214/18-AOP1322"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The critical bubble and ballistic self-avoiding walk on Cayley graphs</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $C_n(x,y)$ count the $n$-step self-avoiding walks from $x$ to $y$ on a Cayley graph with connective constant $\mu$. On a nonamenable Cayley graph we prove that the critical bubble is finite if and only if $\lVert C_k \rVert_{2\to2}&lt;\mu^k$ for some $k\ge1$. This inequality implies exponential ballisticity. If it fails, the bubble at fugacity $(1-1/N)/\mu$ is at least $c_X N^{a/(2a+2b)}$ for every sufficiently large integer $N$, where $a=-\log\rho$, $b=\log(1+\rho)$ and $\rho$ is the spectral radius of simple random walk. The proof joins two walks along a loop-erased random path and counts the possible deletions at both ends of the join. We also give a weighted quotient criterion and prove the norm inequality for every generating set when a quotient admits a nonelementary tree action with locally finite tree or finite edge stabilizers. The latter result applies to one-ended Cayley graphs with infinite projection fibres.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Geometric and Functional Analysis</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 5 scripts · 9 refs" data-zh="2 轮独立冷审 · 5 份脚本 · 9 篇文献">2 cold audits · 5 scripts · 9 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 8" data-zh="先例与归约核查：8 项">Prior Work Checked: 8</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 5" data-zh="可运行脚本：5 份">Runnable Scripts: 5</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>Theorems A–C pass as stated. The marked join in §8 accounts for both deleted pieces and counts repeated occurrences by position. Its cutoff limit is taken at fixed subcritical weight and connector length. In §9 the strict inequality b_* &lt; b absorbs the logarithmic factors, giving the claimed exponent for every sufficiently large integer N. The tree argument also covers repeated projections, unvisited junctions, and infinite-degree vertices under the finite-edge-stabilizer hypothesis. All four verification entry points passed. The new independent tests in verify/audit_a_check.py checked 36,522 weighted segment bounds and 1,442 infinite-degree junctions across 784 bridges. The previous checks are preserved in verify/audit_a_regressions.py. Grimmett–Li Question 9.1 remains unresolved by this manuscript because nonamenability alone has not been shown to force finite critical bubble or positive speed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The claimed Theorems A–C withstand independent mathematical scrutiny. The weighted joining lemma correctly accounts for both deleted pieces, intersection costs and inverse multiplicities. The quantitative bubble bound follows with the stated exponent and uniform constants. The tree argument handles arbitrary generator jumps, infinite fibers and finite edge stabilizers, with a valid contraction at finite cutoff. The effective searches are sound under their stated hypotheses. The literature search found related results and methodological precedents, but no existing theorem establishing the claimed bubble equivalence, quantitative obstruction or general tree-quotient criterion. These constitute substantial contributions. The original unrestricted Grimmett–Li question remains unresolved, as the manuscript explicitly acknowledges. The supplementary computational checks were not independently executed and are unnecessary for the mathematical conclusions.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (8)" data-zh="已核查先例与经典归约（8 项）">Prior Work &amp; Classical Reductions Checked (8)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1704.05884v2" target="_blank" rel="noopener">Grimmett–Li, Self-Avoiding Walks and Connective Constants, Question 9.1</a> establishes the original problem and earlier spectral criteria. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1207.1480v2" target="_blank" rel="noopener">Nachmias–Peres, Non-amenable Cayley graphs of high girth have critical probability less than uniqueness probability and mean-field exponents</a> proves ballisticity and bubble convergence under additional spectral and girth hypotheses. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1709.10515v2" target="_blank" rel="noopener">Hutchcroft, Self-avoiding walk on nonunimodular transitive graphs</a> establishes ballisticity and bubble convergence for nonunimodular actions and supplies the susceptibility estimates used here. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1908.00127v2" target="_blank" rel="noopener">Panagiotis, Self-avoiding walks and polygons on hyperbolic graphs, Theorem 4</a> establishes the polygon-growth-gap implication for ballisticity. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Lehner–Lindorfer–Panagiotis, Theorem 1.3, proves ballisticity when the transitive graph itself has infinitely many ends. Its hypothesis does not cover the one-ended examples in §13. <a href="https://arxiv.org/pdf/2403.13121" target="_blank" rel="noopener">https://arxiv.org/pdf/2403.13121</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://hexagonmath.org/pdf/2611.00251v1" target="_blank" rel="noopener">Pei, Nonuniqueness of site percolation on nonamenable quasi-transitive graphs, Section 6</a> provides a closely related percolation methodology and attributes its bond-percolation antecedent to OpenAI. The weighted SAW reconstruction requires additional arguments. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2601.01128v1" target="_blank" rel="noopener">Grimmett, On counting polygons in a crystal, Theorem 3.3</a> establishes the corresponding uniform polygon-growth equivalence. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2403.13121" target="_blank" rel="noopener">Lehner–Lindorfer–Panagiotis, Self-avoiding walk is ballistic on graphs with more than one end</a> covers infinitely many ends of the graph itself. The manuscript&#x27;s tree-quotient criterion also covers one-ended graphs. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (5 scripts · 5 checks)" data-zh="独立计算与符号验算（5 份脚本 · 5 项实测）">Independent Computational &amp; Symbolic Verification (5 scripts · 5 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/verify/audit_a_regressions.py" target="_blank" rel="noopener">verify/audit_a_regressions.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/verify/check_audit_b.py" target="_blank" rel="noopener">verify/check_audit_b.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/verify/check_joins.py" target="_blank" rel="noopener">verify/check_joins.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/verify/check_tree.py" target="_blank" rel="noopener">verify/check_tree.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Infinite-degree padding: {&#x27;bridges&#x27;: 784, &#x27;infinite-degree tops&#x27;: 1442, &#x27;order-sensitive lifts&#x27;: 4545} uniform length bound 7
+Exact weighted retained-segment bounds: 36522
+Quotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]
+Operator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9
+Regular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12
+Susceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]
+Tree cuts: {&#x27;positive_length_zero_diameter&#x27;: 1094, &#x27;general_cuts&#x27;: 18827, &#x27;two_bridge_cuts&#x27;: 148}
+Padded bridges: {&#x27;unvisited_top&#x27;: 6, &#x27;paddings&#x27;: 72, &#x27;third_leaf_top&#x27;: 6}</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_regressions.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Quotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]
+Operator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9
+Regular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12
+Susceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]
+Tree cuts: {&#x27;positive_length_zero_diameter&#x27;: 1094, &#x27;general_cuts&#x27;: 18827, &#x27;two_bridge_cuts&#x27;: 148}
+Padded bridges: {&#x27;unvisited_top&#x27;: 6, &#x27;paddings&#x27;: 72, &#x27;third_leaf_top&#x27;: 6}</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_audit_b.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Infinite stationary subgroup, lift coefficients: [1, 8, 52, 320, 1952, 11892, 72428]
+m=0 L=2 trials=9 kept=6 both_trimmed=0 repeated_interval=0 marks=6 max_preimages=1
+m=3 L=5 trials=54675 kept=30947 both_trimmed=1339 repeated_interval=13244 marks=4889 max_preimages=309
+All lift, matrix-coefficient and marked inverse checks passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_joins.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Vector-weighted visits: 38 inputs, 22 endpoints passed
+weighted=False n&lt;=5 r=1 words=70 connectors=81 trials=396900 survivors=47864 both_trimmed=1842 marked_outputs=42812
+connector, scored product, exclusions, output, score and mark mass bounds OK
+weighted=False n&lt;=3 r=2 words=20 connectors=6561 trials=2624400 survivors=424542 both_trimmed=12582 marked_outputs=46776
+connector, scored product, exclusions, output, score and mark mass bounds OK
+weighted=True n&lt;=5 r=1 words=70 connectors=81 trials=396900 survivors=161924 both_trimmed=3570 marked_outputs=49621
+connector, scored product, exclusions, output, score and mark mass bounds OK
+weighted=True n&lt;=3 r=2 words=20 connectors=6561 trials=2624400 survivors=1668956 both_trimmed=127468 marked_outputs=47653
+connector, scored product, exclusions, output, score and mark mass bounds OK
+ALL CHECKS PASSED</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_tree.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Schur bounds, run and clique sums, spectral inequalities and collisions passed
+1700 bridges, 207332 ordered joins, maximum multiplicity 1</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemmas 3.1 and 3.2. Fix an output word and one marked interval. Its offset and length determine the surviving prefix and suffix. For fixed random path and retained indices, the two deleted words then determine both inputs. Summing over offsets counts identical inserted words at distinct positions.</li><li>Lemmas 2.2 and 2.3 and Theorem A. Check that the operator lower bound uses t = 1−2/N while the bubble upper bounds use t′ = 1−1/N. The strict inequality b_* &lt; b absorbs the powers of log N and gives the claimed exponent without a logarithmic loss.</li><li>Theorem B. At z &lt; s, distinct quotient vertices put the stationary runs in distinct fibres. The resulting lower bound gives sF_Y(s) ≤ 1/μ_{H,w} on taking the limit, which is exactly the estimate needed for the operator-norm series.</li><li>Lemmas 7.1 and 7.2 and Proposition 7.3. Rebase at the actual start of each remaining bridge before counting deviations. For a fixed row x, reversing and translating a bridge retains the endpoint y⁻¹x, which determines y and justifies the row bound.</li><li>Lemma 8.1, Proposition 8.2, and Theorem C. In the infinite-degree case, finite edge stabilizers bound the length needed to reach a missing direction. In the subsequent cut, both new walks share a prefix of at most m steps. Removing that prefix recovers the bridge, and at least one new walk carries half the original tree displacement.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (6 events)" data-zh="对抗审查与修订轨迹（6 条记录）">Adversarial Audit &amp; Revision Trail (6 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:32:18Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:39:33Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:42:54Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T12:56:00Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:00:06Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:11:36Z</code> — <code>prove</code> R2 returned <strong><code>NARROWED_PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (6)" data-zh="模拟审稿意见、范围核查与注意事项（6 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (6)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proofs support the critical-bubble equivalence, the stated polynomial lower bound, and both quotient criteria. The marked-interval count in Theorem A accounts for repeated occurrences of the same word, and the tree argument in Theorem C allows repeated visits to a projection fibre. The effective searches in the appendices use the stated hypotheses. The abstract and introduction describe the contribution accurately and leave the universal ballisticity question open. I found no mathematical blocker.</li><li><strong>Venue Calibration Benchmark:</strong> The supplied benchmark and prior-work lists were empty. Independent searches found no existing proof of the complete bubble equivalence, polynomial divergence alternative, or tree-quotient theorem. <a href="https://arxiv.org/abs/1709.10515" target="_blank" rel="noopener">Hutchcroft</a> establishes bubble convergence and ballisticity under nonunimodularity. <a href="https://doi.org/10.1002/jgt.23087" target="_blank" rel="noopener">Panagiotis, JGT 2024</a> already supplies the polygon-gap implication for ballisticity. <a href="https://arxiv.org/abs/2403.13121" target="_blank" rel="noopener">Lehner–Lindorfer–Panagiotis, Forum Math. Sigma 2025</a> requires infinitely many ends upstairs. Theorem C reaches one-ended extensions. <a href="https://hexagonmath.org/pdf/2611.00251v1" target="_blank" rel="noopener">Pei 2026</a> provides related percolation machinery, making the SAW-specific weighted reconstruction central to novelty. Five verified candidate-journal benchmarks inform calibration. (1) <a href="https://doi.org/10.1007/s00039-025-00726-w" target="_blank" rel="noopener">Easo, GAFA 2025</a> establishes substantially broader sharpness and locality results. (2) <a href="https://doi.org/10.1007/s00039-024-00672-z" target="_blank" rel="noopener">Dembin–Elboim–Peled, GAFA 2024</a> offers a comparable combination of geometric techniques and quantitative conditional conclusions. (3) <a href="https://doi.org/10.4171/JEMS/1453" target="_blank" rel="noopener">Hutchcroft–Tointon, JEMS 2025</a> derives a major percolation conclusion from geometric hypotheses across broad graph families. (4) <a href="https://ems.press/journals/jems/articles/10525918" target="_blank" rel="noopener">Salez, JEMS 2024</a> demonstrates the editorial value of a powerful conditional criterion with broad applications. (5) <a href="https://ems.press/journals/jems/articles/14298293" target="_blank" rel="noopener">Salehi Golsefidy–Srinivas, JEMS 2026</a> establishes a structurally comparable transfer of expansion through group projections. The manuscript&#x27;s strongest contribution is the combination of Theorems A and C. Its natural calibration is strong L3, but the supplied ladder excludes the relevant L3 specialist journals through saturation. Both selected unsaturated L4 venues are ambitious, particularly the backup. A complete independent proof audit remains outstanding.</li><li><strong>Scope Integrity Check:</strong> The original <a href="https://www.statslab.cam.ac.uk/~grg1000/papers/rev-final11.pdf" target="_blank" rel="noopener">Grimmett–Li Question 9.1</a> asks for unconditional exponential ballisticity on every nonamenable Cayley graph. Theorem A establishes an equivalent operator criterion for finite critical bubble, a quantitative obstruction when that criterion fails, and conditional ballisticity. Theorems B–C establish additional sufficient hypotheses. Sections 1 and 17 explicitly acknowledge the unresolved universal question and correctly distinguish failure of (K) from failure of ballisticity. This is substantial partial progress with honest scope.</li><li><strong>Caveat [MINOR]:</strong> In Lemma 3.2, specify that Δ⁻ᵈPˡ⁻ᵈ(1,1) is the probability that the selected letters spell γ and the remaining letters have product 1. Retention also constrains the individual gaps. The proof uses the displayed probability only as an upper bound.</li><li><strong>Caveat [MINOR]:</strong> In Proposition 9.1, specify that unimodularity of a transitive subgroup means equality of the paired stabilizer-orbit sizes. This makes the statement precise for subgroups that need not be closed.</li><li><strong>Caveat [MINOR]:</strong> I could not independently verify the two 2026 preprints. Before sign-off, check Theorem 3.3 in Grimmett, Propositions 6.8 and 6.12 in Pei, and the title and authorship of Pei’s reference [15]. These citations concern prior work and attribution. The manuscript supplies its own proofs of the results under review.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_nonamenable_cayley_saw_balli,
+  author = {Fang, Yiheng},
+  title = {{The critical bubble and ballistic self-avoiding walk on Cayley graphs}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/nonamenable-cayley-saw-ballisticity.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (6)" data-zh="引用文献 DOI（6 篇）">Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/jgt.23087" target="_blank" rel="noopener">10.1002/jgt.23087</a></li><li><a href="https://doi.org/10.1007/978-981-15-0302-3_8" target="_blank" rel="noopener">10.1007/978-981-15-0302-3_8</a></li><li><a href="https://doi.org/10.1007/s00220-013-1811-1" target="_blank" rel="noopener">10.1007/s00220-013-1811-1</a></li><li><a href="https://doi.org/10.1016/j.jcta.2020.105257" target="_blank" rel="noopener">10.1016/j.jcta.2020.105257</a></li><li><a href="https://doi.org/10.1017/fms.2025.10131" target="_blank" rel="noopener">10.1017/fms.2025.10131</a></li><li><a href="https://doi.org/10.1214/18-AOP1322" target="_blank" rel="noopener">10.1214/18-AOP1322</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

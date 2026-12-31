@@ -1,0 +1,45 @@
+# Verification & Adversarial Audit Dossier
+## `torus-nearest-neighbor-coalescent-above-six`
+
+> **Verification Status**: Automated Dual-Model Cold Audit (`gpt-6.2-astra` + `gpt-6.3-astra`) + Host LaTeX Build + Cold Referee (`MINOR_REVISION`) — **Pending Final Human Mathematician Sign-Off**.
+> **Target Calibration**: **L4 (Probability Theory and Related Fields)** · Backup: **L3 (Annals of Probability)** · Desk-Reject Risk: `UNKNOWN`
+
+---
+
+## 1. Main Theorem & Scope Integrity
+- **Scope Narrowed from Motivating Problem**: `NO`
+- **Proved Theorem**: For nearest-neighbor bond percolation in every integer dimension d>6, finiteness of the critical triangle is equivalent to τ_c(x)=O((1+|x|)^(2−d)). Under this hypothesis, the ranked torus component masses converge on compact scaling windows in Skorokhod J1 to the multiplicative coalescent with marginals ρ^(−1/3)Γ(ρ^(−2/3)p_cθ/Cχ). The centered empirical displacement count tracks the squared mass norm in expected uniform distance precisely when S(1+|w|)^(4−d)→0 among growing displacements. The exact first-order lattice correction yields convergence of corrected path increments for every growing displacement. The sharp simultaneous entrance criterion is VL_d(n)=o(s⁴), with L_7(n)=n, L_8(n)=log n and L_d(n)=1 for d≥9. Established triangle-condition results supply unconditional applications for d≥11.
+
+## 2. Adversarial Stress-Test Record (What Tried to Break This Proof)
+### Caught & Resolved During Pipeline Review
+- `2026-12-29T15:48:46Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision
+
+### Independent Cold-Review Clearances
+- **[Cold Audit A (gpt-6.2-astra, Adversarial + Code)] Verdict: PASS**: The finite-triangle implication, the corrected displacement process and the sharp entrance criterion merit the rating. The lattice bootstrap avoids circularity: the qualitative equation (31) supplies the power saving (38) before (33) is used to identify the spatial scale. For growing displacements, (W3) and the strictly positive coefficient in (L) give necessity of the tracking threshold by comparing the two endpoints of the window. In dimension eight, (120) accumulates a contribution from each of order log n annuli, and (124)–(128) transfer it to a positive-probability lower bound for the first absolute error itself. The one-time mass law already appears in Blanc-Renaudie–Nachmias in sufficiently high dimensions, and Blanc-Renaudie–Hutchcroft give the derivative asymptotic under stronger inputs. The finite checks support the identities they exercise. The asymptotic verdict rests on the proof. Established unconditional coverage is d ≥ 11. I did not certify the separate dimension-ten numerical claim.
+- **[Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)] Verdict: PASS**: The supplied proof survives my independent mathematical audit, including both appendices. The crucial dependency chain (11) → (13) → (19) → (26a) → (31) → (38) → (33) is noncircular. The subsequent moment and spatial estimates close without assuming the desired decay. The torus contact cancellation, stopped coupling, first-connection comparison, short-displacement variance decomposition and dimension-eight lower bound are internally consistent. In particular, (120)–(128) establish a genuine first-absolute-error obstruction in probability. Live literature confirms substantial existing results for [fixed-time torus masses](https://arxiv.org/abs/2512.19672), [conditional spatial asymptotics](https://arxiv.org/abs/2609.20764) and [the critical derivative](https://arxiv.org/abs/2607.22387). I found no prior proof of the principal combined advances. The random plateau also resolves the nearest-neighbor specialization of [Liu–Park–Slade, Conjecture 4, equation (42)](https://arxiv.org/pdf/2412.08814#page=7) under the stated hypothesis. The established [d≥11 input](https://arxiv.org/pdf/1506.07977#page=6) is correctly scoped. This is L4-worthy for the stated journals, subject to normal independent refereeing. The literature search cannot guarantee exhaustive priority, and I did not independently certify Graham's numerical inequalities.
+
+## 4. Reproducible Computational Verification
+All verification scripts are bundled in `./verify/` and were executed by the host in isolation:
+
+| Script | Command | Exit | Key Output |
+|---|---|---:|---|
+| `check_finite.py` | `python3 verify/check_finite.py` | `0` | `n=6 steps=(1,) configurations=64 coefficients=7 exit orders=[0, 1, 2] pivotal/green/triple/contacts OK / n=5 steps=(1, 2) configurations=102` |
+| `check_master.py` | `python3 verify/check_master.py` | `0` | `MASTER_PROOF.md: 21 sections, 2 appendices, 182 unique tags / (88a) on 4 weighted atoms, all refining triples and 5 policies: 2020 cases / (` |
+| `check_three_marks.py` | `python3 verify/check_three_marks.py` | `0` | `n=5 edges=10 configurations=1024 derivative coefficients=55 exterior checks=5 OK / n=6 edges=9 configurations=512 derivative coefficients=60` |
+| `check_transfer.py` | `python3 verify/check_transfer.py` | `0` | `n=5, steps=(1,), 243 nested states, all shifts, {'transcripts': 52, 'grouped': 1320, 'conditional': 170} / n=6, steps=(1,), 729 nested state` |
+| `check_window_pairs.py` | `python3 verify/check_window_pairs.py` | `0` | `n=6 steps=(1,) configurations=64 jump checks=1152 displacement laws=18 OK / n=5 steps=(1, 2) configurations=1024 jump checks=25600 displacem` |
+| `top_audit_a.py` | `python3 verify/top_audit_a.py` | `0` | `n=6 steps=(1,) p=1/5 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK / n=6 steps=(1,) p=1/5 displaceme` |
+
+## 5. Manuscript Build & Cold Referee Summary
+- **LaTeX Build**: `pdflatex + bibtex` passed (`main.pdf`: `756,486` bytes, `0` undefined citations, `0` undefined references, `0` severe overfull boxes).
+- **Cold Referee (`gpt-6.2-astra`)**: **`MINOR_REVISION`** — The triangle-to-spatial-decay implication, the labelled process comparison and the sharp entrance criterion warrant PTRF consideration. I found no blocking mathematical error. The manuscript credits Blanc-Renaudie and Nachmias for the existing one-time limit in sufficiently high dimensions and identifies the earlier endpoint and pivotal estimates with care. The tone is scholarly. My principal editorial request is to put the triangle hypothesis in the title or subtitle. It is the organizing assumption of the paper, and the distinction between the conditional results in dimensions 7–10 and the unconditional results in dimensions at least 11 should be visible at first reading.
+
+## 6. 20-Minute Human Expert Reading Map
+1. The implication (T) ⇒ (A) avoids a circular bootstrap. Integrability of G first gives G/s → 0. This suffices for qualitative Fourier factorization and frequency doubling. Choosing 3 < D < min(4,d/2) then gives G/s = s³I₄ = O(s^{3−D}). The quantitative factorization used to identify the diffusion scale enters only after this power saving has been proved.
+2. The contact second-moment argument uses the third mark in an essential way. It gives square-norm control of the projected, size-weighted displacement law. The diagonal upper bound, the mixed moment and the product moment then have exactly the coefficients needed for cancellation. At a jointly varying entrance, the clipping error is controlled by VG(p)/s⁴. This separate estimate justifies moving beyond the fixed-K limit.
+3. The coalescent entrance requires the absolute error σ₂⁻¹−K to vanish. The variance estimate gives K²(σ₂−1/K) → 0 in the required iterated limit, which supplies that precision. The clock and mass rescalings agree with the stated Brownian marginal. The switching argument also controls the stronger first-connection-time assertion because it takes the time supremum separately for each labelled pair.
+4. The plateau proof distinguishes mean identification from pathwise concentration. Two subcritical observations identify the mean slope in (W3). The variance bound for the restricted contact rate supplies the additional input for (W6), and the first-hit estimate supplies the maximal control in (W4+). For readability, state the consequence for the random initial value alongside these results. The condition S b_d(w) → 0 is sufficient for absolute tracking after correction, while corrected increments converge for every growing displacement.
+5. The dimension-eight necessity argument reaches the first absolute moment. Each separated annulus contributes a positive amount to the tilted contact sum. The second-moment estimate preserves a positive fraction of that sum on distinct clusters, and the transcript change of density has bounded cost because only O(v²) bonds are queried on the selected event. This addresses the boundary s = n²(log n)^{1/4}, where the integrality argument alone gives no obstruction.
+
+---
+_AI Assistance Transparency: This manuscript and verification dossier were developed with OpenAI Codex (`gpt-6.3-astra` / `gpt-6.2-astra`) under an isolated dual-model cold-audit pipeline. All artifacts are published openly for independent community inspection._

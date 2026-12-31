@@ -1,0 +1,241 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:12:20Z",
+  "project_id": "critical-beta-leaf-profile-fluctuations",
+  "title": "Random translations of the critical beta-splitting leaf profile",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Start with n leaves and recursively split each block of size m≥2 into ordered blocks of sizes i and m−i with probability m/[2H_{m−1}i(m−i)], where H_j is the jth harmonic number. Let P_n(k) be the fraction of leaves at graph depth k, M_n=Σ_k kP_n(k), L=log n, μ_n=E[M_n], s_n²=2ζ(3)L³/[3ζ(2)³], and x_{n,k}=(k−μ_n)/s_n. Prove that sup_{k≥0}|(s_n²/L)(P_n(k)−E[P_n(k)])−((M_n−μ_n)/L)x_{n,k}φ(x_{n,k})| converges to zero in probability, where φ is the standard normal density. Establish jointly that (M_n−μ_n)/L converges in distribution to the nondegenerate entropy martingale limit Z=lim_{t→∞}[t+Σ_j p_j(t)log p_j(t)/ζ(2)], where p_j(t) are the masses of the homogeneous binary fragmentation with dislocation measure du/[2u(1−u)]. This would identify the leading fluctuations of the entire lattice profile through a single random translation.",
+    "final_statement": "The full conjecture holds. Under a common fragmentation coupling, (M_n−μ_n)/L converges in L¹ to the nondegenerate entropy martingale limit Z, and the expected supremum of the scaled profile translation error converges to zero. Consequently, the requested joint convergence holds. Both annealed local limit estimates, including the first lattice difference, are also proved.",
+    "open_gap": "",
+    "scope_diff_summary": "The stated theorem preserves every original requirement, including the full lattice supremum, exact centering, normalization, joint convergence and specified nondegenerate entropy limit. It strengthens both convergence assertions to L¹ and adds two uniform annealed local limit estimates. The supplied proof excerpt ends during Section 6, and workspace policy prevented reading the remainder. This is a scope and novelty assessment, with final proof verification outstanding."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Annals of Applied Probability",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Theoretical Probability",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no existing theorem establishing this uniform random translation for critical beta-splitting trees. Five recent published benchmarks support the calibration. (1) [Aldous–Pittel, AAP 2025](https://doi.org/10.1214/24-AAP2112) establish tagged-height CLTs, moments and correlations in exactly this model. The proposed result substantially advances their fluctuation theory. (2) [Bellin et al., AAP 2025](https://doi.org/10.1214/25-AAP2190) develop height asymptotics under freezing, with broader structural analysis but a less directly comparable observable. (3) [Iksanov–Nikitin–Yakymiv, ECP 2026](https://doi.org/10.1214/26-ECP766) establish joint tagged-height CLTs through occupancy methods. Their representation substantially overlaps the preliminary machinery here. (4) [Stufler, JTP 2025](https://doi.org/10.1007/s10959-025-01419-8) obtains geometric scaling and local limits for supertrees, supporting the backup's appetite for substantial model-specific tree asymptotics. (5) [Althaus–Hartung–Steiner, JTP 2026](https://doi.org/10.1007/s10959-026-01519-z) analyze broadcasting across recursive tree families, offering greater model breadth but a different fluctuation problem. The closest conceptual precedent is [Kabluchko–Marynych–Sulzbach, AAP 2017](https://doi.org/10.1214/17-AAP1285), whose Edgeworth expansions already exhibit analogous random profile corrections for one-split branching random walks. Their framework does not directly cover the present critical depth scales. The December 2026 [Schubr preprint](https://research.luminaryoddities.org/LO-2026-0603/v/4) establishes a related martingale limit for within-tree variance, a distinct statistic. The strongest novelty is the uniform Fourier decay and its conversion into a whole-profile entropy-driven fluctuation theorem. L3 is defensible given the exact-model precedent and technical advance. The single-model scope and established conceptual precedents make L4 unrealistic."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:58:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:02:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:10:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:31:05Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
+      "`2026-12-29T14:38:56Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both L¹ conclusions in (1), their joint convergence, and both uniform lattice estimates in (2). The key conditioning in (17) is valid: after the early large jump sizes are fixed, their times remain independent uniforms, and the later count depends on those sizes only through their sum. The resulting Fourier decay controls the full inversion range, including the first-difference multiplier. At the growing cut, the concentration and bad-line bounds remain negligible after scaling by s²/L. All three verification scripts passed. The new verify/audit_a_check.py independently matched the exact joint law of (D_m,D_n) for all 28 pairs with 1 ≤ m ≤ n ≤ 7, checked the Fourier time factorization in 24 cases, and verified the entropy variance constant numerically."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. The tagged-leaf coupling, compensated Poisson estimates, Fourier decay lemma, uniform lattice inversion, and sampled-cut concentration establish the claimed stronger L¹ conclusions. In particular, the conditioning argument in (17) preserves the independence needed for Fourier cancellation, and the error bounds in (18)–(20) are sufficient uniformly over all depths. The entropy martingale and Sackin limit have prior attribution. The uniform random-translation theorem appears genuinely novel and is not a routine consequence of the existing tagged-depth CLTs or general profile expansions. The original Zenodo manuscripts by He and Shmalo were inaccessible, so their attribution was verified through Schubr's explicit discussion."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Aldous and Pittel prove the tagged edge-depth CLT. https://arxiv.org/abs/2302.05066",
+    "Aldous and Janson develop the homogeneous fragmentation representation and identify its dislocation measure. https://arxiv.org/abs/2412.09655",
+    "Iksanov, Nikitin and Yakymiv use occupied gaps to obtain joint tagged-height CLTs. https://arxiv.org/abs/2510.17343",
+    "Schubr, edition 7, Remark 1.6, explicitly credits Z. He with the entropy martingale identification and records the same limit for the Sackin index. I verified the attribution in the remark. The primary Zenodo record it cites has been removed. https://doi.org/10.5281/zenodo.25646369",
+    "Shmalo independently gives convergence with all moments for the centered Sackin index on the n log n scale. https://doi.org/10.5281/zenodo.24237789",
+    "Schubr reports an L² martingale limit for fluctuations of the within-tree variance. https://doi.org/10.5281/zenodo.25644860",
+    "Kabluchko, Marynych and Sulzbach give profile expansions for other random tree models. I found no uniform random-translation theorem for the critical beta-splitting lattice profile in the sources checked. https://arxiv.org/abs/1606.03920",
+    "[Aldous and Pittel, The Critical Beta-splitting Random Tree: Heights and Related Results](https://arxiv.org/abs/2302.05066) establishes tagged-depth moments and CLTs.",
+    "[Aldous and Janson, The Critical Beta-splitting Random Tree III](https://arxiv.org/abs/2412.09655) develops the exchangeable fragmentation representation.",
+    "[Iksanov, Nikitin and Yakymiv, Some central limit theorems for critical beta-splitting tree](https://arxiv.org/abs/2510.17343) establishes the occupied-gap representation and joint tagged-leaf CLTs.",
+    "[Barbour and Gnedin, Regenerative Compositions in the Case of Slow Variation](https://arxiv.org/abs/math/0505171) provides prior work on Poissonized occupied-gap fluctuations.",
+    "[Schubr, edition 7, Remark 1.6](https://research.luminaryoddities.org/LO-2026-0590/v/7/files/b2_index_limit_law_critical_beta_splitting_ed7_package.pdf) explicitly attributes the entropy-martingale identification and Sackin limit to Z. He and an independent limit law to Y. Shmalo.",
+    "[Schubr, edition 4, Theorem 8.1](https://research.luminaryoddities.org/LO-2026-0603/v/4/files/leaf_height_variance_critical_beta_splitting_ed4.pdf) reports a related within-tree variance fluctuation theorem.",
+    "[Kabluchko, Marynych and Sulzbach, General Edgeworth expansions with applications to profiles of random trees](https://arxiv.org/abs/1606.03920) establishes general profile expansions under analytic convergence and Fourier decay hypotheses that are not automatically available for this model."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_entropy.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact joint depth laws from pruned trees and ordered jump occupancies agree for all 28 pairs 1 <= m <= n <= 7.\nDirect two-jump quadrature agrees with the Fourier time factorization in 24 cases.\nEntropy quadratic variation agrees with (2*zeta(3)-zeta(2))/zeta(2)^2.",
+        "stderr": ""
+      },
+      {
+        "script": "check_entropy.py",
+        "exit_code": 0,
+        "stdout": "Entropy identity, Jensen bound and sampled log-mass variance passed (80 cases).",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact split, tagged-depth, and occupancy checks passed through n=32.\nExact tagged block checks passed through n=32.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 332138,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 3.2 and 3.3. The common occupancy marks give an expected error of O(√L log L) for the nested depth difference. The integrated tagged process used for the central approximation has variance exactly s_n².",
+    "Lemma 4.1. On the good event, replacing the early large-point tests by their count leaves the later characteristic function dependent only on the total early loss. Conditional on the fractions, the jump times are still independent uniforms. Their average supplies the intermediate-frequency decay.",
+    "Proposition 5.1 and Theorem 1.2. In the profile comparison, the nested coupling supplies the displacement factor before Gaussian approximation. Under the stated inversion convention, the shift multiplier gives +xφ(x), while the forward lattice difference gives −xφ(x).",
+    "Lemmas 6.1 and 6.2. The T term from visible depth cancels the leading entropy contribution. The exceptional-line estimate is for the expected fraction of labels on those lines, which is the weight needed even after multiplying profile errors by O(L²).",
+    "Lemma 6.3 and Theorem 1.1. Summing conditional coordinate variances bounds the squared supremum by the sum of squared sample weights in expectation. At T = 8 log L this permits removal of the conditional means at the claimed scale and gives both convergences on the common coupling."
+  ],
+  "minor_referee_comments": [
+    "The citation details are internally consistent. I could not independently verify the external records. At sign-off, check the edition-specific attributions to Schubr’s Remark 1.6 and Theorem 8.1 and to Shmalo’s Theorem 1.2. The proofs are independent of these attributions."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both L¹ conclusions in (1), their joint convergence, and both uniform lattice estimates in (2). The key conditioning in (17) is valid: after the early large jump sizes are fixed, their times remain independent uniforms, and the later count depends on those sizes only through their sum. The resulting Fourier decay controls the full inversion range, including the first-difference multiplier. At the growing cut, the concentration and bad-line bounds remain negligible after scaling by s²/L. All three verification scripts passed. The new verify/audit_a_check.py independently matched the exact joint law of (D_m,D_n) for all 28 pairs with 1 ≤ m ≤ n ≤ 7, checked the Fourier time factorization in 24 cases, and verified the entropy variance constant numerically."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The tagged-leaf coupling, compensated Poisson estimates, Fourier decay lemma, uniform lattice inversion, and sampled-cut concentration establish the claimed stronger L¹ conclusions. In particular, the conditioning argument in (17) preserves the independence needed for Fourier cancellation, and the error bounds in (18)–(20) are sufficient uniformly over all depths. The entropy martingale and Sackin limit have prior attribution. The uniform random-translation theorem appears genuinely novel and is not a routine consequence of the existing tagged-depth CLTs or general profile expansions. The original Zenodo manuscripts by He and Shmalo were inaccessible, so their attribution was verified through Schubr's explicit discussion."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Aldous and Pittel, The Critical Beta-splitting Random Tree: Heights and Related Results](https://arxiv.org/abs/2302.05066) establishes tagged-depth moments and CLTs.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Aldous and Janson, The Critical Beta-splitting Random Tree III](https://arxiv.org/abs/2412.09655) develops the exchangeable fragmentation representation.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Iksanov, Nikitin and Yakymiv, Some central limit theorems for critical beta-splitting tree](https://arxiv.org/abs/2510.17343) establishes the occupied-gap representation and joint tagged-leaf CLTs.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Schubr, edition 7, Remark 1.6, explicitly credits Z. He with the entropy martingale identification and records the same limit for the Sackin index. I verified the attribution in the remark. The primary Zenodo record it cites has been removed. https://doi.org/10.5281/zenodo.25646369",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Shmalo independently gives convergence with all moments for the centered Sackin index on the n log n scale. https://doi.org/10.5281/zenodo.24237789",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Schubr reports an L² martingale limit for fluctuations of the within-tree variance. https://doi.org/10.5281/zenodo.25644860",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kabluchko, Marynych and Sulzbach, General Edgeworth expansions with applications to profiles of random trees](https://arxiv.org/abs/1606.03920) establishes general profile expansions under analytic convergence and Fourier decay hypotheses that are not automatically available for this model.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Barbour and Gnedin, Regenerative Compositions in the Case of Slow Variation](https://arxiv.org/abs/math/0505171) provides prior work on Poissonized occupied-gap fluctuations.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, edition 7, Remark 1.6](https://research.luminaryoddities.org/LO-2026-0590/v/7/files/b2_index_limit_law_critical_beta_splitting_ed7_package.pdf) explicitly attributes the entropy-martingale identification and Sackin limit to Z. He and an independent limit law to Y. Shmalo.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, edition 4, Theorem 8.1](https://research.luminaryoddities.org/LO-2026-0603/v/4/files/leaf_height_variance_critical_beta_splitting_ed4.pdf) reports a related within-tree variance fluctuation theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact joint depth laws from pruned trees and ordered jump occupancies agree for all 28 pairs 1 <= m <= n <= 7.\nDirect two-jump quadrature agrees with the Fourier time factorization in 24 cases.\nEntropy quadratic variation agrees with (2*zeta(3)-zeta(2))/zeta(2)^2."
+    },
+    {
+      "claim": "python3 verify/check_entropy.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Entropy identity, Jensen bound and sampled log-mass variance passed (80 cases)."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact split, tagged-depth, and occupancy checks passed through n=32.\nExact tagged block checks passed through n=32."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:58:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:02:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:10:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:31:05Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
+    "`2026-12-29T14:38:56Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the full conjecture. The nested-sample comparison gives the precision needed for a first-order translation, and the fragmentation cut identifies its coefficient with the same entropy martingale limit as the centered mean depth. The Fourier bounds support both annealed local limits, including the sign of the first lattice difference. The expected-supremum bound, joint convergence, and rounded integer translation follow at the stated scales. The abstract and introduction accurately describe the results and distinguish the profile theorem from prior work on the Sackin index.",
+  "calibration_summary": "Fresh searches found no existing theorem establishing this uniform random translation for critical beta-splitting trees. Five recent published benchmarks support the calibration. (1) [Aldous–Pittel, AAP 2025](https://doi.org/10.1214/24-AAP2112) establish tagged-height CLTs, moments and correlations in exactly this model. The proposed result substantially advances their fluctuation theory. (2) [Bellin et al., AAP 2025](https://doi.org/10.1214/25-AAP2190) develop height asymptotics under freezing, with broader structural analysis but a less directly comparable observable. (3) [Iksanov–Nikitin–Yakymiv, ECP 2026](https://doi.org/10.1214/26-ECP766) establish joint tagged-height CLTs through occupancy methods. Their representation substantially overlaps the preliminary machinery here. (4) [Stufler, JTP 2025](https://doi.org/10.1007/s10959-025-01419-8) obtains geometric scaling and local limits for supertrees, supporting the backup's appetite for substantial model-specific tree asymptotics. (5) [Althaus–Hartung–Steiner, JTP 2026](https://doi.org/10.1007/s10959-026-01519-z) analyze broadcasting across recursive tree families, offering greater model breadth but a different fluctuation problem. The closest conceptual precedent is [Kabluchko–Marynych–Sulzbach, AAP 2017](https://doi.org/10.1214/17-AAP1285), whose Edgeworth expansions already exhibit analogous random profile corrections for one-split branching random walks. Their framework does not directly cover the present critical depth scales. The December 2026 [Schubr preprint](https://research.luminaryoddities.org/LO-2026-0603/v/4) establishes a related martingale limit for within-tree variance, a distinct statistic. The strongest novelty is the uniform Fourier decay and its conversion into a whole-profile entropy-driven fluctuation theorem. L3 is defensible given the exact-model precedent and technical advance. The single-model scope and established conceptual precedents make L4 unrealistic.",
+  "scope_audit": "The stated theorem preserves every original requirement, including the full lattice supremum, exact centering, normalization, joint convergence and specified nondegenerate entropy limit. It strengthens both convergence assertions to L¹ and adds two uniform annealed local limit estimates. The supplied proof excerpt ends during Section 6, and workspace policy prevented reading the remainder. This is a scope and novelty assessment, with final proof verification outstanding.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citation details are internally consistent. I could not independently verify the external records. At sign-off, check the edition-specific attributions to Schubr’s Remark 1.6 and Theorem 8.1 and to Shmalo’s Theorem 1.2. The proofs are independent of these attributions."
+    }
+  ],
+  "id": "critical-beta-leaf-profile-fluctuations",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_entropy.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:24:21Z",
+  "project_id": "renyi-parking-joint-extremes-poisson",
+  "title": "A sharp joint Poisson approximation for large gaps and late cars in Rényi parking",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Run unit-length Rényi parking on [0,L] using a Poisson process of attempted left endpoints and times with intensity dx dt on [0,L−1]×[0,∞). Accept each interval that fits. For each final gap of length g and left endpoint y, place an atom at (y/L,L(g−1)). For each accepted car with left endpoint x and arrival time t, place an atom at (x/L,L/t). Let Ξ_L be the combined point process. Prove that for every fixed A,B>0, the total variation distance between Ξ_L restricted to [0,1]×[−A,B] and a homogeneous Poisson point process of intensity e^(−2γ) du dz on that rectangle is Θ_{A,B}(L^(−1)), where γ is Euler’s constant. Consequently, if M_L is the largest final gap and T_L the last acceptance time, then L(1−M_L) and L/T_L converge jointly to independent exponential variables of rate e^(−2γ).",
+    "final_statement": "For every fixed A,B>0, the total variation distance between the restricted joint marked process and the homogeneous Poisson process of intensity e^(−2γ) is Θ_{A,B}(L^(−1)). Consequently, L(1−M_L) and L/T_L converge jointly to independent exponential variables of rate e^(−2γ).",
+    "open_gap": "",
+    "scope_diff_summary": "The proved theorem matches the original problem exactly, including both mark types, spatial locations, every fixed positive A and B, the sharp total variation order, and joint convergence to independent exponentials. No additional hypotheses or substantive narrowing were introduced. The supplement provides a useful count-normalized extension."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Theory of Computing",
+    "backup_level": "L3",
+    "backup_venue": "SIAM Journal on Computing",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty appears genuine. [Dong and Mani (ECP, 2023)](https://doi.org/10.1214/23-ECP552) establish largest-gap thresholds. [Kumar (2026), Theorem 7.7](https://arxiv.org/pdf/2608.22671#page=84) explicitly assumes the crucial nearby-pair estimate and treats the largest-gap marginal. [Coffman et al.](https://www.ee.columbia.edu/~predrag/mypub/packingAlgorithmica.pdf) establish fixed-length absorption-time tails. The fresh search found no equivalent unconditional joint marked-process theorem with the sharp rate. Five further published benchmarks support an intrinsic L2 assessment. [Otto (EJP, 2023)](https://doi.org/10.1214/23-EJP1049) develops marked geometric extreme-value approximation in higher dimensions. [Dörr and Heiny (JTP, 2025)](https://doi.org/10.1007/s10959-025-01407-y) establish asymptotic independence of dependent permutation extremes. [Kolliopoulos, Larsson and Zhang (JTP, 2025)](https://doi.org/10.1007/s10959-024-01397-3) establish weak extreme-process convergence under interaction. [Pianoforte and Schulte (EJP, 2021)](https://doi.org/10.1214/21-EJP723) provide more general Poisson approximation machinery. [Fulman and Röllin (ECP, 2026)](https://doi.org/10.1214/26-ECP797) give focused quantitative approximation results. This manuscript has an unusually clean model-specific rate, although its lower bound follows immediately from boundary exclusion. The supplied ladder ends mid-entry and excludes every visible probability journal. The two listed unsaturated venues, published respectively by the University of Chicago and SIAM, are high-risk alternatives. [Tran and Vu (ToC, 2023)](https://theoryofcomputing.org/articles/v019a006/) provide a precedent for probabilistic dynamics, while [Miracle et al. (ToC, 2025)](https://theoryofcomputing.org/articles/v021a003/) develop reusable Markov-chain machinery and [Bansal and Feldheim (SICOMP, 2024)](https://doi.org/10.1137/22M1541800) derive algorithmic allocation guarantees. The present paper lacks comparable computational implications. Neither available L3 choice is a genuinely comfortable fit. Electronic Communications in Probability and Journal of Theoretical Probability would be the realistic L2 calibration if saturation restrictions were relaxed."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:40:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:43:20Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:48:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:51:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:51:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed total variation rate for every fixed A,B>0. Shared endpoints and finite walls preserve both distance integrals in the two-object bound. The random search radii remain summable after accounting for dependence, giving the O(1/L) upper bound. The forbidden right-edge strip gives the matching lower bound. Joint vacancy probabilities then yield independent exponential limits with rate e^(−2γ). All four verification scripts passed. The new verify/audit_a_check.py checked 20,358 overlapping-void inequalities and independently computed finite-interval gap means by conditioning on the first car."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed sharp total variation rate and joint exponential limit. The local candidate estimates correctly handle shared endpoints, mixed object types and boundary walls. The random localization argument preserves the O(L^{-1}) rate, and the mean-measure calculation and matching lower bound are valid. The supplement is also correct. Live literature searches found substantial related work, including a conditional largest-gap limit, but no prior proof of the joint marked-process theorem or its sharp rate. The contribution appears genuinely nontrivial and novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Dong and Mani, Theorem 1.3, gives threshold bounds for the largest gap. https://arxiv.org/pdf/2210.10088#page=2",
+    "Kumar, Theorem 7.7, addresses the count-normalized largest gap. Page 84 explicitly identifies the nearby-pair estimate as a hypothesis. https://arxiv.org/pdf/2608.22671#page=84",
+    "Coffman, Flatto and Jelenković study the vacant interval distribution. https://doi.org/10.1214/aoap/1019737671",
+    "Talbot et al., equations (6)–(10), give the gap kinetics and the late-time constant e^(−2γ). https://www.lptmc.jussieu.fr/user/viot/ARTICLES/41.pdf#page=3",
+    "Coffman et al., Theorem 1, gives inverse-time absorption-tail bounds for each fixed interval length greater than two. https://www.ee.columbia.edu/~predrag/mypub/packingAlgorithmica.pdf#page=4",
+    "[Dong and Mani, Maximum gaps in one-dimensional hard-core models, Theorem 1.3](https://arxiv.org/pdf/2210.10088#page=2) establishes largest-gap threshold bounds.",
+    "[Kumar, Exact Finite-Length Theory of Uniform Car Parking, Theorem 7.7](https://arxiv.org/pdf/2608.22671#page=84) states the count-normalized largest-gap limit and explicitly assumes the nearby-pair estimate in its proof.",
+    "[Coffman, Flatto, Jelenković and Poonen, Packing Random Intervals On-Line](https://www.ee.columbia.edu/~predrag/mypub/packingAlgorithmica.pdf#page=4) establishes fixed-length absorption-time tail bounds.",
+    "[Coffman et al., Interval packing: the vacant interval distribution](https://doi.org/10.1214/aoap/1019737671) develops the classical vacant-interval distribution theory.",
+    "[Talbot et al., From car parking to protein adsorption](https://www.lptmc.jussieu.fr/user/viot/ARTICLES/41.pdf#page=3) records the classical kinetic formulas and late-time asymptotics.",
+    "[Barbour and Brown, Stein’s method and point process approximation](https://user.math.uzh.ch/barbour/pub/Barbour/BBrown_PointProcess.pdf) provides the general Poisson-process approximation framework underlying Lemma 2."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_mark_densities.py",
+      "check_revision.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact void-area inequalities: 20358; minimum observed V/cost: 0.257272 (required 0.1)\nL=  8 finite mean=0.377242726, L*(mean-exp(-2 gamma))=0.496048\nL= 16 finite mean=0.345240088, L*(mean-exp(-2 gamma))=0.480053\nL= 32 finite mean=0.330001849, L*(mean-exp(-2 gamma))=0.472483\nL= 64 finite mean=0.322561709, L*(mean-exp(-2 gamma))=0.468797\nL=128 finite mean=0.318885017, L*(mean-exp(-2 gamma))=0.466978\nL=256 finite mean=0.317057352, L*(mean-exp(-2 gamma))=0.466074",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Geometry checks passed {'prefixes': 45540, 'wide': 32015, 'right wall': 5678, 'interior': 15268, 'shared +-': 1836, 'shared --': 1044, 'shared ++': 2268, 'left wall': 9829}\nh(1)=0.315236751686, F(40)=0.315236751687, exp(-2 gamma)=0.315236751687",
+        "stderr": ""
+      },
+      {
+        "script": "check_mark_densities.py",
+        "exit_code": 0,
+        "stdout": "L=12 A=3 B=12 gap error 0.1300579296, car error 0.4687615841\nL=16 A=2 B=8 gap error 0.04018010826, car error 0.05568150352\nL=64 A=2 B=8 gap error 0.009530095711, car error 1.77940074e-05\nL=256 A=2 B=8 gap error 0.002352590924, car error 0",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "Jacobian checks by (vertices, walls) {(3, 0): 6, (3, 1): 12, (4, 0): 6, (4, 1): 12, (4, 2): 4}\nExact joint vacancy checks 239643",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 330917,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 3.1 and 3.2. Check the identity F′(t) = 2t e⁻ᵗ f(t). Its integral gives h(1) = lim F(t) = e⁻²ᵞ, which explains why the intensities agree across mark zero.",
+    "Lemma 4.1. Trace two defining pairs that share a real endpoint and have one wall. Rooting the path at the wall leaves two independent integration coordinates with unit absolute Jacobian. The union-area bound controls both distance integrals even when the required empty rectangles overlap.",
+    "Lemma 5.1. In the longer of the two searches, discard the bounded number of steps meeting the other cell’s fixed neighborhood. The remaining failures are independent of the two-candidate event. This preserves the geometric factor used in the Poisson bound.",
+    "Lemma 6.1 and Proposition 6.2. Check that each marked summand is independent of the entire family outside its neighborhood. For fixed search lengths r and s, only O(1+r+s) cells have intersecting input intervals, so the double sum gives O(L⁻¹).",
+    "Theorem 1.1. The rightmost strip of width 1/L excludes every positive parking mark and gives the matching lower bound. For the limiting law, vacancy of the closed mark interval [−a,b] is exactly the event that both scaled extremes exceed their respective thresholds."
+  ],
+  "minor_referee_comments": [
+    "The bibliography is internally consistent. I could not independently verify the version-specific attribution to Kumar. At sign-off, check Theorem 7.7 on p. 84 of arXiv:2608.22671v1 for the normalization and the precise hypothesis on nearby gaps. The manuscript proves its own count-normalized result in Corollary 7.1."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the claimed total variation rate for every fixed A,B>0. Shared endpoints and finite walls preserve both distance integrals in the two-object bound. The random search radii remain summable after accounting for dependence, giving the O(1/L) upper bound. The forbidden right-edge strip gives the matching lower bound. Joint vacancy probabilities then yield independent exponential limits with rate e^(−2γ). All four verification scripts passed. The new verify/audit_a_check.py checked 20,358 overlapping-void inequalities and independently computed finite-interval gap means by conditioning on the first car."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed sharp total variation rate and joint exponential limit. The local candidate estimates correctly handle shared endpoints, mixed object types and boundary walls. The random localization argument preserves the O(L^{-1}) rate, and the mean-measure calculation and matching lower bound are valid. The supplement is also correct. Live literature searches found substantial related work, including a conditional largest-gap limit, but no prior proof of the joint marked-process theorem or its sharp rate. The contribution appears genuinely nontrivial and novel."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dong and Mani, Maximum gaps in one-dimensional hard-core models, Theorem 1.3](https://arxiv.org/pdf/2210.10088#page=2) establishes largest-gap threshold bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kumar, Exact Finite-Length Theory of Uniform Car Parking, Theorem 7.7](https://arxiv.org/pdf/2608.22671#page=84) states the count-normalized largest-gap limit and explicitly assumes the nearby-pair estimate in its proof.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Coffman et al., Interval packing: the vacant interval distribution](https://doi.org/10.1214/aoap/1019737671) develops the classical vacant-interval distribution theory.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Talbot et al., From car parking to protein adsorption](https://www.lptmc.jussieu.fr/user/viot/ARTICLES/41.pdf#page=3) records the classical kinetic formulas and late-time asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Coffman, Flatto, Jelenković and Poonen, Packing Random Intervals On-Line](https://www.ee.columbia.edu/~predrag/mypub/packingAlgorithmica.pdf#page=4) establishes fixed-length absorption-time tail bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Barbour and Brown, Stein’s method and point process approximation](https://user.math.uzh.ch/barbour/pub/Barbour/BBrown_PointProcess.pdf) provides the general Poisson-process approximation framework underlying Lemma 2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact void-area inequalities: 20358; minimum observed V/cost: 0.257272 (required 0.1)\nL=  8 finite mean=0.377242726, L*(mean-exp(-2 gamma))=0.496048\nL= 16 finite mean=0.345240088, L*(mean-exp(-2 gamma))=0.480053\nL= 32 finite mean=0.330001849, L*(mean-exp(-2 gamma))=0.472483\nL= 64 finite mean=0.322561709, L*(mean-exp(-2 gamma))=0.468797\nL=128 finite mean=0.318885017, L*(mean-exp(-2 gamma))=0.466978\nL=256 finite mean=0.317057352, L*(mean-exp(-2 gamma))=0.466074"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Geometry checks passed {'prefixes': 45540, 'wide': 32015, 'right wall': 5678, 'interior': 15268, 'shared +-': 1836, 'shared --': 1044, 'shared ++': 2268, 'left wall': 9829}\nh(1)=0.315236751686, F(40)=0.315236751687, exp(-2 gamma)=0.315236751687"
+    },
+    {
+      "claim": "python3 verify/check_mark_densities.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "L=12 A=3 B=12 gap error 0.1300579296, car error 0.4687615841\nL=16 A=2 B=8 gap error 0.04018010826, car error 0.05568150352\nL=64 A=2 B=8 gap error 0.009530095711, car error 1.77940074e-05\nL=256 A=2 B=8 gap error 0.002352590924, car error 0"
+    },
+    {
+      "claim": "python3 verify/check_revision.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Jacobian checks by (vertices, walls) {(3, 0): 6, (3, 1): 12, (4, 0): 6, (4, 1): 12, (4, 2): 4}\nExact joint vacancy checks 239643"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:40:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:43:20Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:48:07Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:51:08Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:51:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated sharp total variation bound for the full marked process on every fixed rectangle. The shared-endpoint estimate retains both factors of L⁻¹, and the stabilization argument preserves enough geometric decay to sum the dependence errors. The joint exponential limit, interior sharpness result, and car-count normalization follow as stated. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.",
+  "calibration_summary": "Novelty appears genuine. [Dong and Mani (ECP, 2023)](https://doi.org/10.1214/23-ECP552) establish largest-gap thresholds. [Kumar (2026), Theorem 7.7](https://arxiv.org/pdf/2608.22671#page=84) explicitly assumes the crucial nearby-pair estimate and treats the largest-gap marginal. [Coffman et al.](https://www.ee.columbia.edu/~predrag/mypub/packingAlgorithmica.pdf) establish fixed-length absorption-time tails. The fresh search found no equivalent unconditional joint marked-process theorem with the sharp rate. Five further published benchmarks support an intrinsic L2 assessment. [Otto (EJP, 2023)](https://doi.org/10.1214/23-EJP1049) develops marked geometric extreme-value approximation in higher dimensions. [Dörr and Heiny (JTP, 2025)](https://doi.org/10.1007/s10959-025-01407-y) establish asymptotic independence of dependent permutation extremes. [Kolliopoulos, Larsson and Zhang (JTP, 2025)](https://doi.org/10.1007/s10959-024-01397-3) establish weak extreme-process convergence under interaction. [Pianoforte and Schulte (EJP, 2021)](https://doi.org/10.1214/21-EJP723) provide more general Poisson approximation machinery. [Fulman and Röllin (ECP, 2026)](https://doi.org/10.1214/26-ECP797) give focused quantitative approximation results. This manuscript has an unusually clean model-specific rate, although its lower bound follows immediately from boundary exclusion. The supplied ladder ends mid-entry and excludes every visible probability journal. The two listed unsaturated venues, published respectively by the University of Chicago and SIAM, are high-risk alternatives. [Tran and Vu (ToC, 2023)](https://theoryofcomputing.org/articles/v019a006/) provide a precedent for probabilistic dynamics, while [Miracle et al. (ToC, 2025)](https://theoryofcomputing.org/articles/v021a003/) develop reusable Markov-chain machinery and [Bansal and Feldheim (SICOMP, 2024)](https://doi.org/10.1137/22M1541800) derive algorithmic allocation guarantees. The present paper lacks comparable computational implications. Neither available L3 choice is a genuinely comfortable fit. Electronic Communications in Probability and Journal of Theoretical Probability would be the realistic L2 calibration if saturation restrictions were relaxed.",
+  "scope_audit": "The proved theorem matches the original problem exactly, including both mark types, spatial locations, every fixed positive A and B, the sharp total variation order, and joint convergence to independent exponentials. No additional hypotheses or substantive narrowing were introduced. The supplement provides a useful count-normalized extension.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. I could not independently verify the version-specific attribution to Kumar. At sign-off, check Theorem 7.7 on p. 84 of arXiv:2608.22671v1 for the normalization and the precise hypothesis on nearby gaps. The manuscript proves its own count-normalized result in Corollary 7.1."
+    }
+  ],
+  "id": "renyi-parking-joint-extremes-poisson",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_mark_densities.py",
+    "check_revision.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/renyi-parking-joint-extremes-poisson/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

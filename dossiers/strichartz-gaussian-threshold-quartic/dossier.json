@@ -1,0 +1,171 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:33:37Z",
+  "project_id": "strichartz-gaussian-threshold-quartic",
+  "title": "Sharp quartic Gaussian stability at the planar Strichartz threshold",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let g(x)=π^(-1/2)exp(-|x|²/2) on R², U(t)=exp(itΔ/2), and G={c exp(-z|x-a|²+ib·x) : Re z>0, a,b∈R², c∈C}. For nonzero complex f∈L²(R²), define d(f)=dist₂(f,G)/||f||₂ and D(f)=1-||Uf||_{L³_tL⁶_x}³/(||Ug||_{L³_tL⁶_x}³||f||₂³). Prove or disprove the sharp asymptotic formula lim_{ε↓0} inf_{0<d(f)≤ε} D(f)/d(f)⁴=43/342. In the affirmative case, characterize the asymptotically minimizing perturbations modulo Gaussian symmetries.",
+    "final_statement": "The sharp asymptotic limit is 43/342. After normalization by Gaussian symmetries, every asymptotically minimizing sequence has the form g+sP_vg+w with s→0, |v|=1, v·v→0, and ‖w−s²Z_v‖₂=o(s²), where Z_v is given explicitly in equation (1) of PROOF_NOTE.md. These conditions are also sufficient.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers both original questions for arbitrary complex L² data, with the original normalized distance and deficit. It additionally establishes uniqueness of the nearest Gaussian and two-sided anisotropic local stability. The manuscript correctly limits its conclusions to local maximality. No substantive proof gap was identified in the supplied note."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Mathematische Annalen",
+    "backup_level": "L2",
+    "backup_venue": "Proceedings of the American Mathematical Society",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty appears genuine. [Gonçalves–Negro–Oliveira e Silva (2026)](https://arxiv.org/pdf/2609.11644), Remarks 1.3(c) and 3.2, explicitly leave the threshold unresolved and identify its kernel. Fresh searches found no subsequent proof of the stated formula. [Frank–Peteranderl](https://arxiv.org/abs/2308.07917) establish analogous quartic stability for Caffarelli–Kohn–Nirenberg inequalities, so the general higher-order strategy has precedent. The sharp coefficient and complete minimizing-sequence classification are the distinctive contributions here. Five published comparisons support calibration. In Mathematische Annalen, [Schippa (2025)](https://link.springer.com/article/10.1007/s00208-024-03001-9) develops broader Strichartz estimates with nonlinear applications, [Haddad–Ludwig (2024)](https://link.springer.com/article/10.1007/s00208-022-02540-3) establish a family of sharp affine Sobolev inequalities, and [Dai–Hu–Peng (2026)](https://link.springer.com/article/10.1007/s00208-026-03576-5) obtain sharp stability rates across multiple bubble regimes. All three have substantially broader reach. In Proceedings of the AMS, [Negro–Oliveira e Silva (2023)](https://arxiv.org/abs/2107.14273) give a closely comparable spectral stability and maximizer classification, while [Carneiro–Oliveira–Sousa (2022)](https://arxiv.org/abs/1911.11796) resolve a focused Gaussian extremizer question. The present paper requires deeper perturbative analysis than the latter. L2 is the strongest natural fit, with L3 a defensible stretch. Both recommended journals are disclosed saturation exceptions because the supplied ladder is truncated and contains no suitable unsaturated analysis journal. Their publishers are Springer Nature and AMS respectively."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T15:08:03Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:10:20Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:10:30Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:14:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:19:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:13:34Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the sharp limit 43/342 and both directions of the minimizing-sequence characterization. The uniform remainder in (23) covers arbitrary L² perturbations. The transverse gap of 1/9 forces ‖w‖₂ = O(s²) on every sequence with bounded quotient. Equation (25) then shows that attaining the limit is equivalent to v·v → 0 and ‖w − s²Z_v‖₂ = o(s²). The explicit family with v = (1,i)/√2 attains the limit. The new independent script at verify/audit_a_check.py passed exact spectral checks, seven finite-amplitude families, and three boundary paths. Its largest extrapolated quartic error was 5.2 × 10⁻¹¹. The existing check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes both the sharp limit 43/342 and the necessary and sufficient characterization of asymptotically minimizing perturbations. I independently verified the nearest-Gaussian normalization, the uniform expansion for unrestricted L² remainders, the spectral gap, the resonant cubic couplings, the radial moments, and the completed-square coefficients. The argument correctly handles concentration in time and the possibility s=0. Live literature searches confirm that the cited 2026 paper explicitly leaves this threshold unresolved. The optimized quartic coefficient and classification constitute a nontrivial contribution beyond its second-variation analysis."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Felipe Gonçalves, Giuseppe Negro, and Diogo Oliveira e Silva, “Gaussians Do Not Always Maximize Mixed-Norm Strichartz Inequalities for the Schrödinger Equation” (2026). Theorem 1.2 treats the adjacent exponent ranges. Remark 1.3(c) explicitly leaves the threshold open. Proposition 2.11 and Remark 3.2 identify the planar kernel used here. https://arxiv.org/pdf/2609.11644",
+    "Gonçalves, Negro and Oliveira e Silva, [Gaussians Do Not Always Maximize Mixed-Norm Strichartz Inequalities for the Schrödinger Equation](https://arxiv.org/pdf/2609.11644), 2026. Remark 1.3(c) explicitly leaves the threshold open. Proposition 2.11 and Remark 3.2 identify the relevant second-variation degeneracy.",
+    "Frank, [Degenerate stability of some Sobolev inequalities](https://arxiv.org/abs/2107.11608), 2021. Establishes an analogous quartic stability mechanism for different functionals.",
+    "Frank and Peteranderl, [Degenerate Stability of the Caffarelli–Kohn–Nirenberg Inequality along the Felli–Schneider Curve](https://arxiv.org/abs/2308.07917), 2023. Provides methodological precedent for quartic stability in a different setting."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact low-degree Hessian and tail bound verified. Seven finite-amplitude\nfamilies and three boundary paths passed. Max quartic error 4.7e-11.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Spectrum checked through degree 100, direct integration through 14.\nDirect expansion agrees with completed squares in 40 cases.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 293625,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. The Gaussian overlap formula forces every parameter sequence whose images converge to g to approach the base parameter. This makes the locally unique projection the unique nearest Gaussian and gives the exact distance formula.",
+    "Lemma 4.1 and Proposition 4.2. The transverse Taylor remainder uses only the third power of the spatial L⁶ norm of Lw, which Lemma 3.1 makes integrable in time. The higher-order expansion uses the uniform spatial bound on the kernel direction.",
+    "Proposition 5.1. Check the radial mean term in the eigenvalue formula. It gives the gap 1/9 at H₂₂ and the degree-six weights 19/27 at H₄₂ and H₂₄ and 5/27 at H₃₃.",
+    "Lemma 6.1. The mean subtraction gives C₃₃ = (14/243)αβ. Completing the three squares with the weights from Proposition 5.1 gives the stated Z_v and leaves 43/342 + (461/2565)|v·v|².",
+    "Theorem 1.1. Proposition 1.2 forces ‖w‖₂ = O(s²) whenever the quotient stays bounded. In this regime the normalized error tends to zero, so the two nonnegative excess terms give both directions of the classification."
+  ],
+  "minor_referee_comments": [
+    "At sign-off, confirm the bibliographic record for arXiv:2609.11644 and the attribution of the open threshold case to Remark 1.3(c). I could not independently verify that source. The manuscript derives the spectral facts it uses."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the sharp limit 43/342 and both directions of the minimizing-sequence characterization. The uniform remainder in (23) covers arbitrary L² perturbations. The transverse gap of 1/9 forces ‖w‖₂ = O(s²) on every sequence with bounded quotient. Equation (25) then shows that attaining the limit is equivalent to v·v → 0 and ‖w − s²Z_v‖₂ = o(s²). The explicit family with v = (1,i)/√2 attains the limit. The new independent script at verify/audit_a_check.py passed exact spectral checks, seven finite-amplitude families, and three boundary paths. Its largest extrapolated quartic error was 5.2 × 10⁻¹¹. The existing check_main.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes both the sharp limit 43/342 and the necessary and sufficient characterization of asymptotically minimizing perturbations. I independently verified the nearest-Gaussian normalization, the uniform expansion for unrestricted L² remainders, the spectral gap, the resonant cubic couplings, the radial moments, and the completed-square coefficients. The argument correctly handles concentration in time and the possibility s=0. Live literature searches confirm that the cited 2026 paper explicitly leaves this threshold unresolved. The optimized quartic coefficient and classification constitute a nontrivial contribution beyond its second-variation analysis."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gonçalves, Negro and Oliveira e Silva, [Gaussians Do Not Always Maximize Mixed-Norm Strichartz Inequalities for the Schrödinger Equation](https://arxiv.org/pdf/2609.11644), 2026. Remark 1.3(c) explicitly leaves the threshold open. Proposition 2.11 and Remark 3.2 identify the relevant second-variation degeneracy.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Frank, [Degenerate stability of some Sobolev inequalities](https://arxiv.org/abs/2107.11608), 2021. Establishes an analogous quartic stability mechanism for different functionals.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Frank and Peteranderl, [Degenerate Stability of the Caffarelli–Kohn–Nirenberg Inequality along the Felli–Schneider Curve](https://arxiv.org/abs/2308.07917), 2023. Provides methodological precedent for quartic stability in a different setting.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact low-degree Hessian and tail bound verified. Seven finite-amplitude\nfamilies and three boundary paths passed. Max quartic error 4.7e-11."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Spectrum checked through degree 100, direct integration through 14.\nDirect expansion agrees with completed squares in 40 cases."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:08:03Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:10:20Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:10:30Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:14:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:19:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:13:34Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the sharp local constant 43/342 and gives necessary and sufficient conditions for a sequence to attain it. The Taylor remainder is uniform for arbitrary L² perturbations, and the spectral gap justifies passing from the expansion to the classification. Independent recalculation of the radial moments, degree-six weights, and completed square reproduces both 43/342 and the excess coefficient 461/2565. The abstract and introduction state the local scope accurately and use appropriate scholarly language.",
+  "calibration_summary": "Novelty appears genuine. [Gonçalves–Negro–Oliveira e Silva (2026)](https://arxiv.org/pdf/2609.11644), Remarks 1.3(c) and 3.2, explicitly leave the threshold unresolved and identify its kernel. Fresh searches found no subsequent proof of the stated formula. [Frank–Peteranderl](https://arxiv.org/abs/2308.07917) establish analogous quartic stability for Caffarelli–Kohn–Nirenberg inequalities, so the general higher-order strategy has precedent. The sharp coefficient and complete minimizing-sequence classification are the distinctive contributions here. Five published comparisons support calibration. In Mathematische Annalen, [Schippa (2025)](https://link.springer.com/article/10.1007/s00208-024-03001-9) develops broader Strichartz estimates with nonlinear applications, [Haddad–Ludwig (2024)](https://link.springer.com/article/10.1007/s00208-022-02540-3) establish a family of sharp affine Sobolev inequalities, and [Dai–Hu–Peng (2026)](https://link.springer.com/article/10.1007/s00208-026-03576-5) obtain sharp stability rates across multiple bubble regimes. All three have substantially broader reach. In Proceedings of the AMS, [Negro–Oliveira e Silva (2023)](https://arxiv.org/abs/2107.14273) give a closely comparable spectral stability and maximizer classification, while [Carneiro–Oliveira–Sousa (2022)](https://arxiv.org/abs/1911.11796) resolve a focused Gaussian extremizer question. The present paper requires deeper perturbative analysis than the latter. L2 is the strongest natural fit, with L3 a defensible stretch. Both recommended journals are disclosed saturation exceptions because the supplied ladder is truncated and contains no suitable unsaturated analysis journal. Their publishers are Springer Nature and AMS respectively.",
+  "scope_audit": "The theorem answers both original questions for arbitrary complex L² data, with the original normalized distance and deficit. It additionally establishes uniqueness of the nearest Gaussian and two-sided anisotropic local stability. The manuscript correctly limits its conclusions to local maximality. No substantive proof gap was identified in the supplied note.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "At sign-off, confirm the bibliographic record for arXiv:2609.11644 and the attribution of the open threshold case to Remark 1.3(c). I could not independently verify that source. The manuscript derives the spectral facts it uses."
+    }
+  ],
+  "id": "strichartz-gaussian-threshold-quartic",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/strichartz-gaussian-threshold-quartic/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

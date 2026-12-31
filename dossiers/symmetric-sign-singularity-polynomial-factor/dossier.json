@@ -1,0 +1,238 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:16:49Z",
+  "project_id": "symmetric-sign-singularity-polynomial-factor",
+  "title": "Short relations and singular completions of symmetric Bernoulli matrices",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "# Scout admission: The sharp polynomial factor in the singularity probability of symmetric random sign matrices\n\nRound: 20261226T192947Z-7aeyn6cr\n\n## Problem\n\nFor each positive integer n, let M_n be chosen uniformly from all symmetric n × n matrices with entries in {−1,1}. Equivalently, the entries on and above the diagonal are independent uniform signs and the remaining entries are determined by symmetry. Prove that P(det M_n = 0) = Θ(n² 2^(−n)) as n tends to infinity.\n\n## Published source\n\nMarcelo Campos, Letícia Mattos, Robert Morris and Natasha Morrison, On the singularity of random symmetric matrices, Duke Mathematical Journal 170(5) (2021), 881–907. (2021), Duke Mathematical Journal. https://doi.org/10.1215/00127094-2020-0054. Abstract and Section 1, opening discussion of the symmetric model immediately before equation (1), arXiv:1904.11478v2, p. 1. Full public text at https://arxiv.org/pdf/1904.11478..\n\n## Why it was selected\n\nRank 2. Campos, Mattos, Morris and Morrison explicitly formulate the two-sided Θ(n²2^−n) conjecture in their Duke Mathematical Journal paper, DOI 10.1215/00127094-2020-0054, with the statement independently checked at https://arxiv.org/pdf/1904.11478. Recovering the polynomial factor requires controlling dense dependencies and higher coranks beyond the accessible exponential-rate result. The same-model JAMS precedent, DOI 10.1090/jams/1042, supports L4 for a complete resolution. A concrete lower-tier fallback is a polynomial bound on the expected",
+    "final_statement": "The revised manuscript proves the lower bound (1−o(1))n²2⁻ⁿ and Theorems 1–4. In particular, writing D=√(N/log₂N), for every fixed b>0 and positive integer h, the probability that a symmetric fair-bit matrix has a dense minimal kernel vector with at least C_{b,h}D disjoint ternary relations of length at most h is at most 2⁻ᵇᴺ. It also proves the conditional deterministic-subspace bound 2^{−(κ−o(1))d²}, where κ=½log₂(π/2), throughout log N=o(d) and d=o(√(N log N)), together with the diagonal exclusion and weighted completion reduction.",
+    "open_gap": "The unrestricted upper bound O(n²2⁻ⁿ) remains unproved. It is equivalent to E W_*(B)=O(N). The proved separation and logarithmic class-size bounds do not yet control the expected number of surviving classes.",
+    "scope_diff_summary": "The original Θ(n²2⁻ⁿ) conjecture remains unresolved. The manuscript honestly identifies the missing upper bound and its equivalent weighted expectation problem. The substantive contribution is the exclusion of dense minimal kernel vectors with many short relations, the conditional codimension-dependent estimate, and the structural restrictions on surviving completions. The lower bound is elementary and carries little novelty. The logarithmic class-size bound does not control the number of classes. The supplied proof excerpt ends during (8), and workspace access was blocked, so the subsequent arguments remain independently unverified."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Combinatorics, Probability and Computing",
+    "backup_level": "L2",
+    "backup_venue": "Electronic Journal of Combinatorics",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no direct precedent for the complete narrowed theorem. [OpenAI (2026)](https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026) already establishes the exponential rate, binary transfer and admissible-column reduction. [Liang, Yu and Yu (2026)](https://arxiv.org/abs/2610.39424) substantially supersedes the auxiliary corank estimate. [Campos et al.](https://arxiv.org/abs/2011.03013) supplies an important inverse Littlewood–Offord precedent. The strongest apparent novelty is the conditional subspace theorem and its superexponential regime when √N=o(d), together with the short-relation exclusion. Six published benchmarks were independently located. In CPC, [Jain, Sah and Sawhney (2022)](https://doi.org/10.1017/S0963548321000511) improves unconditional least-singular-value bounds, [Ferber et al. (2023)](https://doi.org/10.1017/S0963548322000256) determines a sparse-dependence threshold, and [Coja-Oghlan et al. (2024)](https://doi.org/10.1017/S096354832400021X) establishes a broad full-rank criterion. All three have more immediately conclusive applications. In EJC, [Esmailian and Ghorbani (2024)](https://doi.org/10.37236/11956) develops discrete Littlewood–Offord estimates with rank applications, [Coja-Oghlan et al. (2024)](https://doi.org/10.37236/11815) establishes sparse finite-field rank thresholds, and [Aigner-Horev, Hefetz and Trushkin (2025)](https://doi.org/10.37236/13213) proves a sharp discrepancy result under Rademacher perturbations. The manuscript has comparable technical substance but a less complete application. CPC is an ambitious, defensible submission if the structural theorems lead the paper. EJC is the more conservative fit. L4 is unjustified."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T12:33:04Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:39:30Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:52:26Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:15:44Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
+      "`2026-12-29T13:28:01Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The narrowed Theorems 1–4 pass the audit. The conditional subspace estimate reaches κ = ½log₂(π/2) throughout the stated range. The exposure arguments preserve the independence of the remaining tests, and splitting mass among tied maximal coordinates gives the exact weighted identity in Theorem 4. The original upper bound remains open in the manuscript. Its remaining requirement is E W_*(B) = O(N). The new independent script at verify/audit_a_check.py passed 12,786 exact cases and 520 numerical Fourier checks. Both existing verification scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The narrowed Theorems 1–4 are mathematically sound on the supplied proof. The Fourier prefix estimate, modular transfer, conditional exposure arguments, disjoint-relation exclusion, diagonal exclusion and weighted recurrence withstand independent scrutiny. The conditional subspace estimate and short-relation exclusion appear genuinely novel. The original polynomial upper bound remains unresolved, as explicitly acknowledged. The supplied text ends at the Section 11 heading, and workspace policy blocked read-only retrieval of the missing ending. All four claimed proofs conclude by Section 10."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Campos, Mattos, Morris and Morrison state the Θ(n²2⁻ⁿ) conjecture in the opening discussion before equation (1). https://arxiv.org/pdf/1904.11478v2",
+    "Campos, Jenssen, Michelen and Sahasrabudhe give the cited modular inverse and concentration estimates in Theorems 2 and 4. https://arxiv.org/pdf/2011.03013",
+    "Their JAMS Theorem 1.1 gives an exponential singularity bound, which already implies the unconditional subspace estimate when d = o(√N). https://doi.org/10.1090/jams/1042",
+    "OpenAI, Theorem 1.1 and Lemmas 2.1, 2.4 and 2.5, establish the sharp exponential rate, sign-to-bit transfer, corank reduction and admissible-column count. The manuscript credits these steps. https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026",
+    "Liang, Yu and Yu, Theorem 1.1, covers the translated independent entries obtained after conditioning in equation (6) and gives the stronger bound 2 exp(−Ω(Nr)). https://arxiv.org/pdf/2610.39424v1",
+    "[Campos, Mattos, Morris and Morrison (2021)](https://arxiv.org/abs/1904.11478) formulate the original conjecture.",
+    "[Campos, Jenssen, Michelen and Sahasrabudhe (2020)](https://arxiv.org/abs/2011.03013) establish related modular concentration estimates.",
+    "[Campos, Jenssen, Michelen and Sahasrabudhe (2021)](https://arxiv.org/abs/2105.11384) establish exponential singularity bounds, covering the weaker unconditional small-codimension regime.",
+    "[OpenAI (October 2026)](https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026) establish the sharp exponential rate and the unweighted admissible-column reduction in Lemmas 2.4–2.5.",
+    "[Liang, Yu and Yu (2026), Theorem 1.1](https://arxiv.org/abs/2610.39424) imply the compressed corank estimate (6).",
+    "[Hu, Song and Wu (2026)](https://arxiv.org/abs/2609.39463) establish sharp asymptotics for independent-entry matrices. Their hypotheses exclude the symmetric model."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_revision.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Conditional rectangular cases: 7344\nNumerical Fourier histories: 520\nExact compression and pivot-equation fibers: 4864\nEndpoint resampling fibers: 132\nCompetitor row and root cases: 446",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "N=1  singular=1  full=1  total border mass=1\nN=2  singular=4  full=1  total border mass=1/2\nN=3  singular=32  full=0  total border mass=0\nN=4  singular=496  full=12  total border mass=3\nN=5  singular=14172  full=180  total border mass=36\nAll checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_revision.py",
+        "exit_code": 0,
+        "stdout": "N=1: singular=1, scaled diagonal checks=0\nN=2: singular=4, scaled diagonal checks=0\nN=3: singular=32, scaled diagonal checks=0\nN=4: singular=496, scaled diagonal checks=0\nN=5: singular=14172, scaled diagonal checks=0\nOrder-six pair with a singleton difference passed both scalings.\nm=1: discarded=1, pairs=1, total weight=1/2\nm=2: discarded=0, pairs=0, total weight=0\nm=3: discarded=12, pairs=24, total weight=3\nm=4: discarded=156, pairs=336, total weight=156/5",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 372561,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 3.1 and Theorem 2. Check that Cauchy–Davenport bounds the number of nonzero letters with Y(a) near one. With log₂ p = d/(2c) + O(log N), the quadratic exponent is −d²/(4c) + o(d²) before the ηd² allowance, giving κ in the limit.",
+    "Lemmas 4.1 and 5.1 and Theorem 1. Once the compression and the determining groups fix a candidate line, its atom bounds are measurable. The remaining groups supply independent tests. Adding the exceptional probability from Lemma 4.1 separately preserves that independence.",
+    "Lemmas 6.1 and 6.2 and Theorem 3. For bounded difference support S, the exterior annihilation event is measurable from the columns in S. This justifies multiplying its probability by the uniform conditional endpoint bound, which supplies the extra 2^{−Ω(g)}.",
+    "Theorem 4. A retained matrix with k maximal coordinates assigns mass 1/k to each, and a counted border has one completing corner. These facts give the exact factor N2^{−N}. In the recurrence, a prescribed duplicate column at nullity at least two contributes 2^{−N}P_{N−1} because deletion preserves rank.",
+    "Theorem 4 and Proposition 9.1. In the class-size argument, the exterior tests are measurable from the columns in the support union and the border, so Lemma 6.2 applies conditionally. In the diagonal-pair argument, counting each unordered edge twice gives the factor 2^{N−1} in the sufficient condition."
+  ],
+  "minor_referee_comments": [
+    "After Theorem 4, qualify “The expected number of surviving classes remains uncontrolled” by adding “at the polynomial scale needed here.” Each surviving class contains an admissible column, and the cited OpenAI preprint already bounds the expected number of admissible columns by 2^{o(N)}."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The narrowed Theorems 1–4 pass the audit. The conditional subspace estimate reaches κ = ½log₂(π/2) throughout the stated range. The exposure arguments preserve the independence of the remaining tests, and splitting mass among tied maximal coordinates gives the exact weighted identity in Theorem 4. The original upper bound remains open in the manuscript. Its remaining requirement is E W_*(B) = O(N). The new independent script at verify/audit_a_check.py passed 12,786 exact cases and 520 numerical Fourier checks. Both existing verification scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The narrowed Theorems 1–4 are mathematically sound on the supplied proof. The Fourier prefix estimate, modular transfer, conditional exposure arguments, disjoint-relation exclusion, diagonal exclusion and weighted recurrence withstand independent scrutiny. The conditional subspace estimate and short-relation exclusion appear genuinely novel. The original polynomial upper bound remains unresolved, as explicitly acknowledged. The supplied text ends at the Section 11 heading, and workspace policy blocked read-only retrieval of the missing ending. All four claimed proofs conclude by Section 10."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Campos, Mattos, Morris and Morrison state the Θ(n²2⁻ⁿ) conjecture in the opening discussion before equation (1). https://arxiv.org/pdf/1904.11478v2",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Campos, Jenssen, Michelen and Sahasrabudhe give the cited modular inverse and concentration estimates in Theorems 2 and 4. https://arxiv.org/pdf/2011.03013",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Their JAMS Theorem 1.1 gives an exponential singularity bound, which already implies the unconditional subspace estimate when d = o(√N). https://doi.org/10.1090/jams/1042",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[OpenAI (October 2026)](https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026) establish the sharp exponential rate and the unweighted admissible-column reduction in Lemmas 2.4–2.5.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Liang, Yu and Yu, Theorem 1.1, covers the translated independent entries obtained after conditioning in equation (6) and gives the stronger bound 2 exp(−Ω(Nr)). https://arxiv.org/pdf/2610.39424v1",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Campos, Mattos, Morris and Morrison (2021)](https://arxiv.org/abs/1904.11478) formulate the original conjecture.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Campos, Jenssen, Michelen and Sahasrabudhe (2020)](https://arxiv.org/abs/2011.03013) establish related modular concentration estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Campos, Jenssen, Michelen and Sahasrabudhe (2021)](https://arxiv.org/abs/2105.11384) establish exponential singularity bounds, covering the weaker unconditional small-codimension regime.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Liang, Yu and Yu (2026), Theorem 1.1](https://arxiv.org/abs/2610.39424) imply the compressed corank estimate (6).",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hu, Song and Wu (2026)](https://arxiv.org/abs/2609.39463) establish sharp asymptotics for independent-entry matrices. Their hypotheses exclude the symmetric model.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 10,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Conditional rectangular cases: 7344\nNumerical Fourier histories: 520\nExact compression and pivot-equation fibers: 4864\nEndpoint resampling fibers: 132\nCompetitor row and root cases: 446"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "N=1  singular=1  full=1  total border mass=1\nN=2  singular=4  full=1  total border mass=1/2\nN=3  singular=32  full=0  total border mass=0\nN=4  singular=496  full=12  total border mass=3\nN=5  singular=14172  full=180  total border mass=36\nAll checks passed."
+    },
+    {
+      "claim": "python3 verify/check_revision.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "N=1: singular=1, scaled diagonal checks=0\nN=2: singular=4, scaled diagonal checks=0\nN=3: singular=32, scaled diagonal checks=0\nN=4: singular=496, scaled diagonal checks=0\nN=5: singular=14172, scaled diagonal checks=0\nOrder-six pair with a singleton difference passed both scalings.\nm=1: discarded=1, pairs=1, total weight=1/2\nm=2: discarded=0, pairs=0, total weight=0\nm=3: discarded=12, pairs=24, total weight=3\nm=4: discarded=156, pairs=336, total weight=156/5"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:33:04Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:39:30Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:52:26Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:15:44Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision",
+    "`2026-12-29T13:28:01Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs support Theorems 1–4 and Proposition 9.1. The transfer to the bit model gives the stated leading constant in the lower bound. The manuscript clearly identifies the missing step for the conjectured upper bound as the estimate E W_*(B) = O(N). The cited preprints are identifiable and support the results attributed to them. The abstract and introduction are suitable for the target venue.",
+  "calibration_summary": "Fresh searches found no direct precedent for the complete narrowed theorem. [OpenAI (2026)](https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026) already establishes the exponential rate, binary transfer and admissible-column reduction. [Liang, Yu and Yu (2026)](https://arxiv.org/abs/2610.39424) substantially supersedes the auxiliary corank estimate. [Campos et al.](https://arxiv.org/abs/2011.03013) supplies an important inverse Littlewood–Offord precedent. The strongest apparent novelty is the conditional subspace theorem and its superexponential regime when √N=o(d), together with the short-relation exclusion. Six published benchmarks were independently located. In CPC, [Jain, Sah and Sawhney (2022)](https://doi.org/10.1017/S0963548321000511) improves unconditional least-singular-value bounds, [Ferber et al. (2023)](https://doi.org/10.1017/S0963548322000256) determines a sparse-dependence threshold, and [Coja-Oghlan et al. (2024)](https://doi.org/10.1017/S096354832400021X) establishes a broad full-rank criterion. All three have more immediately conclusive applications. In EJC, [Esmailian and Ghorbani (2024)](https://doi.org/10.37236/11956) develops discrete Littlewood–Offord estimates with rank applications, [Coja-Oghlan et al. (2024)](https://doi.org/10.37236/11815) establishes sparse finite-field rank thresholds, and [Aigner-Horev, Hefetz and Trushkin (2025)](https://doi.org/10.37236/13213) proves a sharp discrepancy result under Rademacher perturbations. The manuscript has comparable technical substance but a less complete application. CPC is an ambitious, defensible submission if the structural theorems lead the paper. EJC is the more conservative fit. L4 is unjustified.",
+  "scope_audit": "The original Θ(n²2⁻ⁿ) conjecture remains unresolved. The manuscript honestly identifies the missing upper bound and its equivalent weighted expectation problem. The substantive contribution is the exclusion of dense minimal kernel vectors with many short relations, the conditional codimension-dependent estimate, and the structural restrictions on surviving completions. The lower bound is elementary and carries little novelty. The logarithmic class-size bound does not control the number of classes. The supplied proof excerpt ends during (8), and workspace access was blocked, so the subsequent arguments remain independently unverified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "After Theorem 4, qualify “The expected number of surviving classes remains uncontrolled” by adding “at the polynomial scale needed here.” Each surviving class contains an admissible column, and the cited OpenAI preprint already bounds the expected number of admissible columns by 2^{o(N)}."
+    }
+  ],
+  "id": "symmetric-sign-singularity-polynomial-factor",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_revision.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/symmetric-sign-singularity-polynomial-factor/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

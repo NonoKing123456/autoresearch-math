@@ -1,0 +1,174 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:43:55Z",
+  "project_id": "haar-unitary-hadamard-tail-asymptotics",
+  "title": "The upper tail of the entrywise $\\ell^1$-norm of a Haar unitary of order four",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let U be Haar distributed on U(4), and put D(U)=8−∑_{i,j}|U_{ij}|=∑_{i,j}(|U_{ij}|−1/2)². Determine the asymptotic expansion of P(D(U)≤ε) through order ε^{17/4} as ε↓0. Specifically, prove or refute the prediction P(D(U)≤ε)=9Γ(1/4)³ ε^{15/4}/(4Γ(19/4))+Bε^{17/4}+o(ε^{17/4}), with no ε⁴ or logarithmic term, and compute B explicitly.",
+    "final_statement": "For Haar-distributed U in U(4), P(D(U)≤ε) = 9Γ(1/4)³ ε^{15/4}/(4Γ(19/4)) − 135Γ(3/4)³ ε^{17/4}/(4Γ(21/4)) + O(ε^{19/4}). Thus B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.7637590605. The ε⁴ coefficient vanishes, and there are no logarithmic terms through the requested order.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem answers the original problem completely, confirms the predicted leading coefficient, computes B explicitly, and excludes the order-four and logarithmic terms. The O(ε^{19/4}) remainder strengthens the requested o(ε^{17/4}) estimate. No substantive proof gap was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Linear Algebra and its Applications",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior publication establishing the full expansion. [Hexagon Theorem 7.7](https://hexagonmath.org/pdf/2612.00763v1#page=21) establishes the transferable leading exponent and absence of a leading logarithm for a related product integral. The explicit constants, order-four cancellation and second-order asymptotics appear genuinely new. Five published benchmarks were independently located. In Linear Algebra and its Applications, [Nechita–Ouyang–Szczepanek (2025)](https://doi.org/10.1016/j.laa.2024.05.019) develops substantially broader Haar-induced unistochastic geometry, [Kim et al. (2026)](https://doi.org/10.1016/j.laa.2025.09.010) develops a more transferable Hadamard-related framework, and [Clark et al. (2024)](https://doi.org/10.1016/j.laa.2024.06.001) connects equal-modulus matrices to several structural problems. The present paper has narrower scope but substantial asymptotic depth. In Electronic Journal of Linear Algebra, [Hopkins–Nicoara (2026)](https://doi.org/10.13001/ela.2026.9703) proves a focused complex Hadamard finiteness theorem and [Sin (2025)](https://doi.org/10.13001/ela.2025.9615) computes Smith normal forms for a particular Hadamard construction. The present contribution compares favorably in technical complexity with these specialist papers. L2 is defensible and L1 realistic. Both recommendations are conditional saturation exceptions because the supplied ladder is truncated and every visible suitable matrix or probability journal is flagged as saturated. They retain their frozen levels and have different publishers. No credible unsaturated pair could be identified from the supplied entries."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:37:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:40:12Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:41:25Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:45:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:49:10Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:49:18Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:24:14Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The expansion holds with leading coefficient 9Γ(1/4)³/(4Γ(19/4)) and B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.7637590605. The ε⁴ terms from the 36 vertex ends and 18 truncated arcs cancel exactly for every sufficiently small fixed cutoff because V₆(π/4) = V₈. The integrated vertex remainder is O(ε^{19/4}), including along the unbounded rescaled axes, which excludes logarithmic terms through the requested order. The new verify/audit_a_check.py independently checked the transverse arc density and endpoint ranks using the full modulus differential. Direct cube quadrature recovered B = −1.7637590605 after extrapolation. Both verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous. I independently verified the Haar normalization, six vertices and 18 arcs, transverse determinants, quartic moment evaluations, uniform remainder estimates, and exact cancellation of the order-four term. The coefficient B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.763759060479056 and the O(ε^{19/4}) remainder are correct. The closest prior work establishes the leading exponent for a related product integral. The explicit coefficients, cutoff cancellation, and second-order expansion constitute a nontrivial advance. No prior proof of the full statement was found."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Tadej and Życzkowski, A concise guide to complex Hadamard matrices, §5.4, p. 18. Establishes the order-four classification. https://arxiv.org/pdf/quant-ph/0512154#page=18",
+    "Bengtsson et al., Birkhoff’s polytope and unistochastic matrices, N = 3 and N = 4, equation (31) and ensuing differential analysis. https://arxiv.org/pdf/math/0402325#page=17",
+    "Unitary group integrals via Gaussian conditioning, Theorem 7.7, pp. 21–22. Establishes the exponent 15/4 without a leading logarithm for the normalized product integral. It leaves the leading constant unspecified and gives no second coefficient. https://hexagonmath.org/pdf/2612.00763v1#page=21",
+    "[Unitary group integrals via Gaussian conditioning, Theorem 7.7, pp. 21–22 (2026)](https://hexagonmath.org/pdf/2612.00763v1#page=21) establishes the related quartic model and leading exponent 15/4 without a leading logarithm, leaving the constant and subsequent terms undetermined.",
+    "[Tadej and Życzkowski, A concise guide to complex Hadamard matrices, §5.4](https://arxiv.org/pdf/quant-ph/0512154#page=18) supplies the classical order-four classification.",
+    "[Bengtsson et al., Birkhoff's polytope and unistochastic matrices, N=3 and N=4, equation (31) and subsequent analysis](https://arxiv.org/pdf/math/0402325#page=17) describes the flat family and differential degeneracy."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Intrinsic arc volume and endpoint ranks passed in all three blocks.\nL= 8 to 16: B=-1.7647729146\nL=16 to 32: B=-1.7638857936\nL=32 to 64: B=-1.7637749021\nCube slopes, leading mass, and finite part passed. Extrapolated B=-1.7637590605",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Six vertices, 18 arcs and 36 oriented ends passed.\nExact moduli and signed permutation symmetries passed.\nExact axis Jacobians and transverse forms passed (12 samples).\nTaylor moments, cutoff cancellation and coefficient factors passed.\nSubtracted moment matches the gamma expression, I2 = -0.6271143326148.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 316978,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemmas 3.1 and 3.2, trace the coefficient −3T to the cubic moment and check that four of the six orthonormal modulus derivatives acquire a factor of cos t. Together with J = cos²t, this gives the axis density W(s) = (1−s²)^(−3/2).",
+    "In Lemma 5.1, check the factor of two from the two signs of u₁ in the finite part. The beta integral then gives I₂ = −12I_T, which determines the sign of B.",
+    "In Lemma 5.2, check that the Taylor expansion of W is applied to the integral containing A₀(t)−C₀. Its O(t⁻⁴) decay makes the integrated error O(λ⁴), while the unsubtracted C₀ term retains the full cutoff dependence.",
+    "In Proposition 6.1 and Theorem 1.1, match the 36 vertex ends from Lemma 2.1 to the 18 truncated arcs in Proposition 4.3. The identity V₆C₀ = V₈ cancels their λ¹⁶ terms, and the O(λ⁴) error inside the scaled vertex integral becomes O(ε¹⁹⁄⁴)."
+  ],
+  "minor_referee_comments": [
+    "Confirm the author and contributor credits for the Gaussian-conditioning preprint and the precise statement of its Theorem 7.7 against the version of record. A secondary listing corroborates the title and Hexagon identifier, but I could not independently verify the theorem text or byline. Both Theorem 1.1 and Corollary 7.1 have self-contained proofs. [Hexagon version record](https://hexagonmath.org/abs/2612.00763v1)"
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The expansion holds with leading coefficient 9Γ(1/4)³/(4Γ(19/4)) and B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.7637590605. The ε⁴ terms from the 36 vertex ends and 18 truncated arcs cancel exactly for every sufficiently small fixed cutoff because V₆(π/4) = V₈. The integrated vertex remainder is O(ε^{19/4}), including along the unbounded rescaled axes, which excludes logarithmic terms through the requested order. The new verify/audit_a_check.py independently checked the transverse arc density and endpoint ranks using the full modulus differential. Direct cube quadrature recovered B = −1.7637590605 after extrapolation. Both verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous. I independently verified the Haar normalization, six vertices and 18 arcs, transverse determinants, quartic moment evaluations, uniform remainder estimates, and exact cancellation of the order-four term. The coefficient B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.763759060479056 and the O(ε^{19/4}) remainder are correct. The closest prior work establishes the leading exponent for a related product integral. The explicit coefficients, cutoff cancellation, and second-order expansion constitute a nontrivial advance. No prior proof of the full statement was found."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Tadej and Życzkowski, A concise guide to complex Hadamard matrices, §5.4](https://arxiv.org/pdf/quant-ph/0512154#page=18) supplies the classical order-four classification.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bengtsson et al., Birkhoff's polytope and unistochastic matrices, N=3 and N=4, equation (31) and subsequent analysis](https://arxiv.org/pdf/math/0402325#page=17) describes the flat family and differential degeneracy.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Unitary group integrals via Gaussian conditioning, Theorem 7.7, pp. 21–22 (2026)](https://hexagonmath.org/pdf/2612.00763v1#page=21) establishes the related quartic model and leading exponent 15/4 without a leading logarithm, leaving the constant and subsequent terms undetermined.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Intrinsic arc volume and endpoint ranks passed in all three blocks.\nL= 8 to 16: B=-1.7647729146\nL=16 to 32: B=-1.7638857936\nL=32 to 64: B=-1.7637749021\nCube slopes, leading mass, and finite part passed. Extrapolated B=-1.7637590605"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Six vertices, 18 arcs and 36 oriented ends passed.\nExact moduli and signed permutation symmetries passed.\nExact axis Jacobians and transverse forms passed (12 samples).\nTaylor moments, cutoff cancellation and coefficient factors passed.\nSubtracted moment matches the gamma expression, I2 = -0.6271143326148."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:37:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:40:12Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:41:25Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:45:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:49:10Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:49:18Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:24:14Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proof establishes Theorem 1.1 with the stated remainder. The vertex and arc contributions cancel exactly at order ε⁴ for each sufficiently small fixed cutoff. The finite-part calculation gives B = −135Γ(3/4)³/(4Γ(21/4)) ≈ −1.7637590605. The uniform estimates exclude logarithmic terms through the requested order. The abstract and introduction accurately describe the result and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior publication establishing the full expansion. [Hexagon Theorem 7.7](https://hexagonmath.org/pdf/2612.00763v1#page=21) establishes the transferable leading exponent and absence of a leading logarithm for a related product integral. The explicit constants, order-four cancellation and second-order asymptotics appear genuinely new. Five published benchmarks were independently located. In Linear Algebra and its Applications, [Nechita–Ouyang–Szczepanek (2025)](https://doi.org/10.1016/j.laa.2024.05.019) develops substantially broader Haar-induced unistochastic geometry, [Kim et al. (2026)](https://doi.org/10.1016/j.laa.2025.09.010) develops a more transferable Hadamard-related framework, and [Clark et al. (2024)](https://doi.org/10.1016/j.laa.2024.06.001) connects equal-modulus matrices to several structural problems. The present paper has narrower scope but substantial asymptotic depth. In Electronic Journal of Linear Algebra, [Hopkins–Nicoara (2026)](https://doi.org/10.13001/ela.2026.9703) proves a focused complex Hadamard finiteness theorem and [Sin (2025)](https://doi.org/10.13001/ela.2025.9615) computes Smith normal forms for a particular Hadamard construction. The present contribution compares favorably in technical complexity with these specialist papers. L2 is defensible and L1 realistic. Both recommendations are conditional saturation exceptions because the supplied ladder is truncated and every visible suitable matrix or probability journal is flagged as saturated. They retain their frozen levels and have different publishers. No credible unsaturated pair could be identified from the supplied entries.",
+  "scope_audit": "The theorem answers the original problem completely, confirms the predicted leading coefficient, computes B explicitly, and excludes the order-four and logarithmic terms. The O(ε^{19/4}) remainder strengthens the requested o(ε^{17/4}) estimate. No substantive proof gap was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Confirm the author and contributor credits for the Gaussian-conditioning preprint and the precise statement of its Theorem 7.7 against the version of record. A secondary listing corroborates the title and Hexagon identifier, but I could not independently verify the theorem text or byline. Both Theorem 1.1 and Corollary 7.1 have self-contained proofs. [Hexagon version record](https://hexagonmath.org/abs/2612.00763v1)"
+    }
+  ],
+  "id": "haar-unitary-hadamard-tail-asymptotics",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/haar-unitary-hadamard-tail-asymptotics/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,235 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:35:08Z",
+  "project_id": "connected-cake-proportionality-additive-gap",
+  "title": "The Exact Price of Envy-Freeness and Bounds for Proportionality in Connected Cake Cutting",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "For n normalized nonatomic additive valuations on [0,1], let OPT be the maximum sum of utilities over partitions assigning each agent one interval, and let PROP be the corresponding maximum subject to every agent receiving utility at least 1/n. Define P_n = sup OPT/PROP over valuation profiles. Prove or refute the asymptotic formula P_n = sqrt(n)/2 + 3/4 + o(1). If false, determine the correct additive constant.",
+    "final_statement": "For r=√n≥1000, the exact connected envy-free price is E_n=max (k+(n−k)/n)/((n−k)/n+Σ_i 1/(d_i+1)), over positive integer counts summing to n−1, and equals r/2+1+O(1/r). Unconditionally, r/2+3/4−O(1/r)≤P_n≤r/2+1+O(1/r). Restricted to profiles admitting an optimal allocation and grid satisfying condition (1b), the proportionality price is r/2+3/4+O(1/r), with explicit upper remainder 42/r.",
+    "open_gap": "The unrestricted proportionality additive constant remains unresolved. Theorem 3 establishes a necessary matching obstruction for any asymptotic counterexample, but the welfare cost of overcoming that obstruction by moving cuts remains unknown.",
+    "scope_diff_summary": "The original unrestricted proportionality conjecture remains unresolved. The manuscript establishes an unconditional additive gap of 1/4, closes that gap under condition (1b), and derives a necessary matching obstruction for counterexamples. Its strongest independent contribution is the exact connected envy-free price for n ≥ 10^6. The title, theorem statements and concluding discussion accurately distinguish these results. The paper merits consideration as an exact envy-freeness result with partial progress on proportionality."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "SIAM Journal on Computing",
+    "backup_level": "L3",
+    "backup_venue": "Theory of Computing",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior statement of the exact connected envy-free formula or the restricted proportionality constant. [Aumann and Dombb](https://ccc.cs.uni-duesseldorf.de/COMSOC-2010/papers/26-aumann.pdf) already establish the leading term and additive upper bound. [Arzi, Aumann and Dombb](https://arxiv.org/pdf/1101.4401) anticipate the boundary-counting and forced-grid arguments. The December 2026 [entitlements paper](https://arxiv.org/pdf/2612.44728) permits disconnected pieces. The principal novelty is realizing the optimized integer bound through a rigid construction, supported by the private-prefix lower bound and quantitative exchange analysis. Five published comparisons support calibration. (1) [Dividing a Graphical Cake](https://epubs.siam.org/doi/10.1137/22M1500502), SIAM Journal on Discrete Mathematics 2025, establishes sharp connected proportionality guarantees across graphs. This is the closest benchmark in mathematical depth. (2) [Nearly tight bounds on the price of fairness for indivisible items under budget constraints](https://www.sciencedirect.com/science/article/abs/pii/S0304397526002860), Theoretical Computer Science 2026, studies comparable extremal welfare ratios across several fairness regimes. The exact envy-free formula is competitive with this contribution. (3) [FIXP-Membership via Convex Optimization](https://epubs.siam.org/doi/10.1137/22M1472656), SIAM Journal on Computing 2023, contributes a broadly applicable computational framework and cake-cutting completeness results, exceeding this manuscript's methodological reach. (4) [Consensus-Halving: Does It Ever Get Easier?](https://epubs.siam.org/doi/10.1137/20M1387493), SIAM Journal on Computing 2023, combines new reductions, hardness and algorithms across valuation classes, offering substantially broader computational significance. (5) [Max-Min Greedy Matching](https://theoryofcomputing.org/articles/v018a006/), Theory of Computing 2022, resolves a matching guarantee constructively with a polynomial-time algorithm. The present matching obstruction remains conditional and supplies no comparable algorithm. (6) [Constant Inapproximability for PPA](https://epubs.siam.org/toc/smjcat/54/1), SIAM Journal on Computing 2025, establishes hardness with consequences across multiple problems, well above the present paper's breadth. Overall calibration is strong L1 to credible L2. Every explicitly listed L1 and L2 journal is saturated, and the supplied ladder ends mid-entry. The two selected unsaturated journals have different publishers and are ambitious options with high desk-rejection risk. Neither is a genuinely safe backup. PASS reflects mathematical novelty and honest scope, rather than likely L3 acceptance."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:44:44Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:47:59Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:56:33Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:59:11Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:00:59Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:57:22Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T07:09:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:13:35Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The stated theorems pass. The original problem remains open: the proof places the liminf and limsup of P_n − √n/2 between 3/4 and 1, and proves convergence to 3/4 under condition (1b). Theorem 3 identifies a Hall obstruction that any sequence exceeding 3/4 by a fixed margin must exhibit. It does not rule out such a sequence. I found no gap in the exact envy-free formula, the fixed-n limit as a approaches 1 from below, or the restricted upper remainder 42/√n. The new verify/audit_a_check.py passed exact cut-count checks for 45 values of n and checked all 450 agent orders with arbitrary real cuts across nine private-prefix profiles, including a=1. Both existing companion scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed partial results are mathematically sound and appear genuinely novel. I verified the exact envy-free formula, the rigidity construction, the private-prefix proportionality lower bound, the exchange and matching arguments, the asymptotic estimates, and the explicit 42/r remainder. The original unrestricted proportionality problem remains unresolved, as the proof correctly acknowledges. This verdict applies to the claimed final theorem."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Aumann and Dombb, COMSOC 2010, Theorem 1, Corollary 2 and Proposition 3. Page 5 explicitly gives the integer cut-count inequality. The new step in Theorem 1 is realizing the optimized bound against every envy-free allocation of the constructed profile. https://ccc.cs.uni-duesseldorf.de/COMSOC-2010/papers/26-aumann.pdf",
+    "Aumann and Dombb, The Efficiency of Fair Division with Connected Pieces (2015). I verified the journal record and abstract. The theorem-level comparison above uses the accessible COMSOC text. https://doi.org/10.1145/2781776",
+    "Arzi, Aumann and Dombb, Throw One’s Cake — and Eat It Too, Theorems 6–7. These establish the boundary-count obstruction to strict improvement for every agent and an earlier forced-grid example. https://arxiv.org/pdf/1101.4401",
+    "Caragiannis et al., The Efficiency of Fair Division, Theorem 2. Its lower-bound construction uses specialists and uniform background agents for divisible goods. https://ora.ox.ac.uk/objects/uuid%3Ac3914713-dc3f-4109-aaa9-20b84eb89a1a/files/mf6e5879c6e3ed45e21e9e84287f66f8a",
+    "Su, Rental Harmony, Sections 2–4. These sections give the Sperner argument and Simmons’s connected cake-cutting construction used for existence. https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf",
+    "[Aumann and Dombb, The Efficiency of Fair Division with Connected Pieces (2010), Theorem 1, Corollary 2 and Proposition 3](https://comsoc-community.org/archive/comsoc-2010/papers/26-aumann.pdf) establish the earlier cut-count upper bound and specialist construction. The exact integer optimum and matching rigidity construction go beyond these results.",
+    "[Arzi, Aumann and Dombb, Throw One’s Cake — and Eat It Too (2011), Theorems 6–7](https://arxiv.org/pdf/1101.4401#page=12) establish the boundary-count obstruction and an earlier forced-grid example. The balanced specialist construction requires additional arguments.",
+    "[Caragiannis et al., The Efficiency of Fair Division, Theorem 2](https://ora.ox.ac.uk/objects/uuid%3Ac3914713-dc3f-4109-aaa9-20b84eb89a1a/files/mf6e5879c6e3ed45e21e9e84287f66f8a#page=5) provide the classical divisible-goods specialist example.",
+    "[The Price of Fairness for Cake Cutting with Entitlements (2026)](https://arxiv.org/pdf/2612.44728#page=2) permits finite unions of intervals. Its exact characterizations do not establish the connected results here."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "check_remainder.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Cut relaxation attained the balanced formula for all 45 tested n.\nExact mesh welfare passed on all 9 profiles.\nContinuous-cut searches skipped (z3-solver unavailable).",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "All cut partitions for n=2..25 passed.\nChecked 91125 shared-cell combinations.\nRobust matching equivalence passed on all 4-cell graphs.\nChecked (1b) on 173040 graphs, including 27108 failing (1a) but passing (1b).\nCut identity and proportional lower-bound algebra passed.\nn=      100 k_EF=    10 EF offset 0.9950000 PROP lower offset 0.7065045\nn=      999 k_EF=    32 EF offset 0.9973147 PROP lower offset 0.7299377\nn=     1000 k_EF=    32 EF offset 0.9972606 PROP lower offset 0.7303006\nn=     1001 k_EF=    32 EF offset 0.9972182 PROP lower offset 0.7306592\nn=    10000 k_EF=   100 EF offset 0.9999500 PROP lower offset 0.7461934\nn=    99999 k_EF=   316 EF offset 0.9997619 PROP lower offset 0.7491268\nn=  1000000 k_EF=  1000 EF offset 0.9999995 PROP lower offset 0.7496244\nn=  1000123 k_EF=  1000 EF offset 0.9999721 PROP lower offset 0.7496543\nn=100000000 k_EF= 10000 EF offset 1.0000000 PROP lower offset 0.7499625",
+        "stderr": ""
+      },
+      {
+        "script": "check_remainder.py",
+        "exit_code": 0,
+        "stdout": "r=1000: 21952 local cases, 368 feasible moves, bounds passed\nr=1001: 21952 local cases, 368 feasible moves, bounds passed\nr=10000: 21952 local cases, 368 feasible moves, bounds passed\nr=1000000: 21952 local cases, 368 feasible moves, bounds passed",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 283744,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Theorem 1 and Lemma 3.1 (4 minutes). Check both directions of the exact formula. Moving a cut to a smallest count in K gains at least 1/n in the upper estimate. For sharpness, a displaced grid cut forces every background agent above 1/n, and the constant-density interior then forces each specialist above its grid maximum.",
+    "Theorem 2, private-prefix lower bound (3 minutes). Check that every proportional piece needs positive suffix length, so at most one background agent can collect private mass. The common quantile grid witnesses condition (1), and taking a up to 1 from below preserves the lower-bound argument.",
+    "Proposition 7.1 and Lemma 7.2 (4 minutes). Check why deleting distinct chosen cells costs a background set S at most ρ(S) neighbors, even when specialists choose the same cell. In a two-cell exchange, the right specialist's qualifying fragment accounts for the shared cell used by both participants.",
+    "Lemmas 5.1 and 6.1 in the proof of Theorem 2 (5 minutes). Trace the excess D−n through the shared-cell estimate and the two alternating edge classes. Each class uses at most G in positive gains, and retaining the negative U term gives the quadratic bound that yields 42/r.",
+    "Theorem 3 (4 minutes). Check that 2rV covers the number of edges discarded for outside high owners up to o(r). Then check the final welfare comparison for a nonempty selection of exchanges. The possible loss on L₀ is charged only once, so even one selected exchange suffices to force the Hall deficiency."
+  ],
+  "minor_referee_comments": [
+    "The citations are consistent with their stated uses. In particular, the introduction credits Aumann and Dombb for the cut inequality and identifies the integer optimization and sharpness construction as the new steps. I did not independently verify the cited theorem and page numbers."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The stated theorems pass. The original problem remains open: the proof places the liminf and limsup of P_n − √n/2 between 3/4 and 1, and proves convergence to 3/4 under condition (1b). Theorem 3 identifies a Hall obstruction that any sequence exceeding 3/4 by a fixed margin must exhibit. It does not rule out such a sequence. I found no gap in the exact envy-free formula, the fixed-n limit as a approaches 1 from below, or the restricted upper remainder 42/√n. The new verify/audit_a_check.py passed exact cut-count checks for 45 values of n and checked all 450 agent orders with arbitrary real cuts across nine private-prefix profiles, including a=1. Both existing companion scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed partial results are mathematically sound and appear genuinely novel. I verified the exact envy-free formula, the rigidity construction, the private-prefix proportionality lower bound, the exchange and matching arguments, the asymptotic estimates, and the explicit 42/r remainder. The original unrestricted proportionality problem remains unresolved, as the proof correctly acknowledges. This verdict applies to the claimed final theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Aumann and Dombb, COMSOC 2010, Theorem 1, Corollary 2 and Proposition 3. Page 5 explicitly gives the integer cut-count inequality. The new step in Theorem 1 is realizing the optimized bound against every envy-free allocation of the constructed profile. https://ccc.cs.uni-duesseldorf.de/COMSOC-2010/papers/26-aumann.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Aumann and Dombb, The Efficiency of Fair Division with Connected Pieces (2015). I verified the journal record and abstract. The theorem-level comparison above uses the accessible COMSOC text. https://doi.org/10.1145/2781776",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Arzi, Aumann and Dombb, Throw One’s Cake — and Eat It Too, Theorems 6–7. These establish the boundary-count obstruction to strict improvement for every agent and an earlier forced-grid example. https://arxiv.org/pdf/1101.4401",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Caragiannis et al., The Efficiency of Fair Division, Theorem 2. Its lower-bound construction uses specialists and uniform background agents for divisible goods. https://ora.ox.ac.uk/objects/uuid%3Ac3914713-dc3f-4109-aaa9-20b84eb89a1a/files/mf6e5879c6e3ed45e21e9e84287f66f8a",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Su, Rental Harmony, Sections 2–4. These sections give the Sperner argument and Simmons’s connected cake-cutting construction used for existence. https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Aumann and Dombb, The Efficiency of Fair Division with Connected Pieces (2010), Theorem 1, Corollary 2 and Proposition 3](https://comsoc-community.org/archive/comsoc-2010/papers/26-aumann.pdf) establish the earlier cut-count upper bound and specialist construction. The exact integer optimum and matching rigidity construction go beyond these results.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Arzi, Aumann and Dombb, Throw One’s Cake — and Eat It Too (2011), Theorems 6–7](https://arxiv.org/pdf/1101.4401#page=12) establish the boundary-count obstruction and an earlier forced-grid example. The balanced specialist construction requires additional arguments.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Caragiannis et al., The Efficiency of Fair Division, Theorem 2](https://ora.ox.ac.uk/objects/uuid%3Ac3914713-dc3f-4109-aaa9-20b84eb89a1a/files/mf6e5879c6e3ed45e21e9e84287f66f8a#page=5) provide the classical divisible-goods specialist example.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[The Price of Fairness for Cake Cutting with Entitlements (2026)](https://arxiv.org/pdf/2612.44728#page=2) permits finite unions of intervals. Its exact characterizations do not establish the connected results here.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 9,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Cut relaxation attained the balanced formula for all 45 tested n.\nExact mesh welfare passed on all 9 profiles.\nContinuous-cut searches skipped (z3-solver unavailable)."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All cut partitions for n=2..25 passed.\nChecked 91125 shared-cell combinations.\nRobust matching equivalence passed on all 4-cell graphs.\nChecked (1b) on 173040 graphs, including 27108 failing (1a) but passing (1b).\nCut identity and proportional lower-bound algebra passed.\nn=      100 k_EF=    10 EF offset 0.9950000 PROP lower offset 0.7065045\nn=      999 k_EF=    32 EF offset 0.9973147 PROP lower offset 0.7299377\nn=     1000 k_EF=    32 EF offset 0.9972606 PROP lower offset 0.7303006\nn=     1001 k_EF=    32 EF offset 0.9972182 PROP lower offset 0.7306592\nn=    10000 k_EF=   100 EF offset 0.9999500 PROP lower offset 0.7461934\nn=    99999 k_EF=   316 EF offset 0.9997619 PROP lower offset 0.7491268\nn=  1000000 k_EF=  1000 EF offset 0.9999995 PROP lower offset 0.7496244\nn=  1000123 k_EF=  1000 EF offset 0.9999721 PROP lower offset 0.7496543\nn=100000000 k_EF= 10000 EF offset 1.0000000 PROP lower offset 0.7499625"
+    },
+    {
+      "claim": "python3 verify/check_remainder.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "r=1000: 21952 local cases, 368 feasible moves, bounds passed\nr=1001: 21952 local cases, 368 feasible moves, bounds passed\nr=10000: 21952 local cases, 368 feasible moves, bounds passed\nr=1000000: 21952 local cases, 368 feasible moves, bounds passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:44:44Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:47:59Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:56:33Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:59:11Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:00:59Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:57:22Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-31T07:09:33Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:13:35Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs support the exact finite formula for the connected envy-free price and its additive constant of 1. For proportionality, the private-prefix construction gives the unconditional lower constant 3/4, and the matching argument proves the corresponding upper bound with remainder 42/r under condition (1b). The manuscript accurately states that the unrestricted constant remains open. The abstract and introduction present these distinctions clearly and use appropriate scholarly language.",
+  "calibration_summary": "Fresh literature searches found no prior statement of the exact connected envy-free formula or the restricted proportionality constant. [Aumann and Dombb](https://ccc.cs.uni-duesseldorf.de/COMSOC-2010/papers/26-aumann.pdf) already establish the leading term and additive upper bound. [Arzi, Aumann and Dombb](https://arxiv.org/pdf/1101.4401) anticipate the boundary-counting and forced-grid arguments. The December 2026 [entitlements paper](https://arxiv.org/pdf/2612.44728) permits disconnected pieces. The principal novelty is realizing the optimized integer bound through a rigid construction, supported by the private-prefix lower bound and quantitative exchange analysis. Five published comparisons support calibration. (1) [Dividing a Graphical Cake](https://epubs.siam.org/doi/10.1137/22M1500502), SIAM Journal on Discrete Mathematics 2025, establishes sharp connected proportionality guarantees across graphs. This is the closest benchmark in mathematical depth. (2) [Nearly tight bounds on the price of fairness for indivisible items under budget constraints](https://www.sciencedirect.com/science/article/abs/pii/S0304397526002860), Theoretical Computer Science 2026, studies comparable extremal welfare ratios across several fairness regimes. The exact envy-free formula is competitive with this contribution. (3) [FIXP-Membership via Convex Optimization](https://epubs.siam.org/doi/10.1137/22M1472656), SIAM Journal on Computing 2023, contributes a broadly applicable computational framework and cake-cutting completeness results, exceeding this manuscript's methodological reach. (4) [Consensus-Halving: Does It Ever Get Easier?](https://epubs.siam.org/doi/10.1137/20M1387493), SIAM Journal on Computing 2023, combines new reductions, hardness and algorithms across valuation classes, offering substantially broader computational significance. (5) [Max-Min Greedy Matching](https://theoryofcomputing.org/articles/v018a006/), Theory of Computing 2022, resolves a matching guarantee constructively with a polynomial-time algorithm. The present matching obstruction remains conditional and supplies no comparable algorithm. (6) [Constant Inapproximability for PPA](https://epubs.siam.org/toc/smjcat/54/1), SIAM Journal on Computing 2025, establishes hardness with consequences across multiple problems, well above the present paper's breadth. Overall calibration is strong L1 to credible L2. Every explicitly listed L1 and L2 journal is saturated, and the supplied ladder ends mid-entry. The two selected unsaturated journals have different publishers and are ambitious options with high desk-rejection risk. Neither is a genuinely safe backup. PASS reflects mathematical novelty and honest scope, rather than likely L3 acceptance.",
+  "scope_audit": "The original unrestricted proportionality conjecture remains unresolved. The manuscript establishes an unconditional additive gap of 1/4, closes that gap under condition (1b), and derives a necessary matching obstruction for counterexamples. Its strongest independent contribution is the exact connected envy-free price for n ≥ 10^6. The title, theorem statements and concluding discussion accurately distinguish these results. The paper merits consideration as an exact envy-freeness result with partial progress on proportionality.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The citations are consistent with their stated uses. In particular, the introduction credits Aumann and Dombb for the cut inequality and identifies the integer optimization and sharpness construction as the new steps. I did not independently verify the cited theorem and page numbers."
+    }
+  ],
+  "id": "connected-cake-proportionality-additive-gap",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "check_remainder.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/connected-cake-proportionality-additive-gap/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

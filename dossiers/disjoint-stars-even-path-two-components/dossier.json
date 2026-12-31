@@ -1,0 +1,245 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:34:07Z",
+  "project_id": "disjoint-stars-even-path-two-components",
+  "title": "Counting disjoint stars in graphs excluding an even path",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For fixed integers h≥2 and d≥h+1, let H=(h+1)K_{1,d} and J_h(s)=K_h∨\\overline{K}_{s-h}. Prove that, for all sufficiently large n, ex(n,H,P_{2h+2}) equals max_{h≤s≤n-h} N(H,J_h(s)⊔J_h(n-s)), where N counts unlabelled, non-induced copies and P_k has k vertices. Characterize the maximizing component sizes. In particular, when h=2 and d=3, conjecturally every maximizing split satisfies |n−2s|=√(5n)+O(1).",
+    "final_statement": "For every fixed h≥2 and d≥h+1, the conjectured extremal formula holds for all sufficiently large n. Every extremal graph is a disjoint union J_h(s)⊔J_h(n−s). The proof gives an exact two-candidate rule for all maximizing component sizes. For h=2 and d=3, the maximizing unordered split is unique, with imbalance equal to the nearest integer of parity n to √(5n−59), choosing the larger integer at equal distances. In particular, |n−2s|=√(5n)+O(1).",
+    "open_gap": "None for the stated sufficiently-large-n problem. No explicit threshold for extremality is claimed.",
+    "scope_diff_summary": "The theorem resolves the entire original problem with unchanged parameter ranges and quantifiers. It additionally characterizes every extremal graph, gives an exact two-candidate optimization rule, and strengthens the three-claw conjecture to unique parity-sensitive rounding. The absence of an explicit threshold is consistent with the original question."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Journal of Combinatorial Theory, Series B",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Graph Theory",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior theorem implying this result. The closest preprint, [Kittipassorn–Tulabadee (December 2026)](https://arxiv.org/abs/2612.43713), treats two stars under P6 exclusion, whereas this paper crosses the available-center threshold and requires two macroscopic components. [Huang–Qian (2022)](https://arxiv.org/abs/2112.13202) treats single stars. Five published benchmarks support the calibration. JCTB's [Every graph is eventually Turán-good](https://www.sciencedirect.com/science/article/abs/pii/S0095895623000485) has substantially greater generality. Its [Turán graphs with bounded matching number](https://www.sciencedirect.com/science/article/pii/S0095895623001107) achieves exact results throughout the admissible parameter range. Its [The inducibility of oriented stars](https://www.sciencedirect.com/science/article/abs/pii/S0095895624000285) offers a comparable family-wide optimization phenomenon, although the present result additionally resolves finite integer rounding. JGT's [Counting Cliques Without Generalized Theta Graphs (2026)](https://doi.org/10.1002/jgt.70001) is comparable in specialized exact extremal scope. Its [The Maximum Number of Triangles in Graphs Without Cycles of Length 0 mod 5 (2026)](https://doi.org/10.1002/jgt.70111) similarly obtains exact counts and extremal structure, with stronger coverage of small orders. My assessment is strong L2 to borderline L3. JCTB is an ambitious Elsevier submission justified by the structural transition and exceptional square-root imbalance. Wiley's JGT is the more realistic backup. It is saturated, an explicitly disclosed exception because the supplied ladder contains no second suitable unsaturated graph-theory journal from another publisher. The finite product table and exceptional secant coefficients were independently checked, but this is not a complete referee certification."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:10:46Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:13:57Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:19:21Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:22:37Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:10:33Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the extremal formula, the characterization of every extremal graph, and the two-candidate rule for each fixed h ≥ 2 and d ≥ h+1 once n is sufficiently large. The uniform tail bound justifies the limit exchange in (2). The strict merge gain excludes a third component of linear size, and the final leaf-count comparison excludes even one leftover vertex. For three claws, the discrete secant is strictly positive at an exact midpoint, confirming uniqueness and the larger-imbalance tie rule. All three scripts passed. The new verify/audit_a_check.py independently checked 60 graph counts and edge deletions, 7,972 forced-cycle cases, 1,680 merge comparisons, and every feasible three-claw split for 12 ≤ n ≤ 1500. It recovered exactly the seven reported small exceptions. The proof gives no explicit threshold for extremality among all graphs."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed extremal formula, equality characterization, two-candidate rule, and exceptional parity-rounding formula. The compactness argument, strict uncovered-component bound, merging inequality, and transition from asymptotic stability to exact extremality are valid. Independent calculations reproduce every finite product-table entry, the exceptional quartic coefficients, the secant expansion, and the reported small-order exceptions. The literature search found related results but no previous proof or routine implication of the claimed theorem. The contribution appears genuinely nontrivial and novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Kittipassorn and Tulabadee, Theorem 3, treats two disjoint stars under P₆ exclusion for d ≥ 5. The present P₆ result counts three stars. https://arxiv.org/abs/2612.43713",
+    "Győri, Salia, Tompkins and Zamora, Theorem 15, treats one star. Their path with 2h+1 edges has 2h+2 vertices, and their extremal graph in this case is J_h(n). https://arxiv.org/abs/1803.03240",
+    "Huang and Qian, Theorem 1.1, counts a single star with a forbidden linear forest. https://arxiv.org/abs/2112.13202",
+    "Gerbner, Theorem 2.3, counts matchings under path exclusion. https://dmlett.com/archive/v14/DML24_v14_pp44-49.pdf",
+    "Gerbner, Methuku and Vizer study disjoint copies on the forbidden side. https://arxiv.org/abs/1712.07072",
+    "Letzter determines the order of magnitude for a general forbidden tree. https://doi.org/10.1137/19M1239052",
+    "[Kittipassorn and Tulabadee, Counting disjoint stars in graphs without long paths or large matchings, Theorem 3 (2026)](https://arxiv.org/pdf/2612.43713#page=2) treats two disjoint stars under P6 exclusion for d≥5. The present P6 case requires three stars and permits d≥3.",
+    "[Győri, Salia, Tompkins and Zamora, Theorem 15](https://arxiv.org/pdf/1803.03240#page=12) determines the single-star extremal problem under path exclusion.",
+    "[Huang and Qian, Theorem 1.1](https://arxiv.org/pdf/2112.13202#page=3) treats single stars with forbidden linear forests.",
+    "[Gerbner, Generalized Turán results for matchings, Theorem 2.3 (2024)](https://www.dmlett.com/archive/v14/DML24_v14_pp44-49.pdf#page=4) determines matching counts under path exclusion.",
+    "[Letzter, Many H-Copies in Graphs with a Forbidden Tree, Theorem 1](https://arxiv.org/pdf/1811.04287#page=2) establishes the general order of magnitude without determining the exact extremal structure or maximizing splits."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_exceptional.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Graph counts and individual edge deletions: 60\nOrdered grid cases forcing an auxiliary cycle: 7972\nExact merge comparisons, including zero and equal masses: 1680\nQuartic interpolation, four exact midpoint cases and all splits for 12..1500 passed.\nSmall exceptional orders: [12, 13, 14, 16, 17, 20, 31]",
+        "stderr": ""
+      },
+      {
+        "script": "check_exceptional.py",
+        "exit_code": 0,
+        "stdout": "Exceptions to the rounding rule among splits for 12 <= n <= 1000: [12, 13, 14, 16, 17, 20, 31]\nExpansion, derivatives, adjacent differences and midpoint tests passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "k, product bound, maximizing m, ceiling(1000 * ratio)\n3 1/27 3 16\n4 1/16 4 124\n5 1/16 5 401\n6 108/3125 7 135\n7 1/32 8 177\n8 1/32 9 379\n9 1/64 10 7\n10 1/64 12 10\n11 1/128 13 1\n12 1/128 14 1\nUniform bound on d Var(I): 2237883142950/3616098553549\n(2, 4) at n = 4000 bracket = (1466, 1467) winners = {1467}\n(3, 4) at n = 4000 bracket = (1044, 1045) winners = {1044}\n(4, 5) at n = 4000 bracket = (804, 805) winners = {804}\n(5, 6) at n = 4000 bracket = (666, 667) winners = {667}\n(6, 9) at n = 4000 bracket = (571, 572) winners = {571}\n(8, 9) at n = 4000 bracket = (444, 445) winners = {444}\n(12, 13) at n = 4000 bracket = (307, 308) winners = {307}\nn = 100 maximizing imbalances = [22] floor(sqrt(5n)) = 22\nn = 501 maximizing imbalances = [49] floor(sqrt(5n)) = 50\nn = 1000 maximizing imbalances = [70] floor(sqrt(5n)) = 70\nn = 10001 maximizing imbalances = [223] floor(sqrt(5n)) = 223\nn = 100000 maximizing imbalances = [708] floor(sqrt(5n)) = 707",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 296380,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 3 and Proposition 4. Trace the greedy construction of the forbidden path, including h=2. Then check how the absence of an auxiliary h-cycle bounds the sum of the limiting normalized degrees by h−1.",
+    "Proposition 4. In the exceptional product estimate for k=6 and i=3, verify that an edge among indices 3 through 6 would complete a 5-cycle when x₂+x₆>1. This is the refinement used in the k=6 row of Table 1.",
+    "Lemma 5 and Theorem 1. Check that the coefficient surplus from the third join covers the loss at degree h+1. In the final absorption step, the gain Ω(qn^{D−1}) dominates the loss O(qᵈn^{D−d}) even for q=1. The edge-completion argument then gives the equality cases for the original graph.",
+    "Theorem 2(i). For k≥5, the summand bound excludes the interval from 3/(2k) to 1/2, and the variance bound makes the derivative change sign exactly once on the remaining candidate interval. Local strict concavity then justifies comparing the two adjacent integers.",
+    "Theorem 2(ii). At a midpoint m between feasible imbalances, put w=m²−5n+59. The secant slope is 1440n⁴+O(n³) at w=0 and −12n⁵+O(n⁴) at w=1. Its strict decrease and the integrality of w give uniqueness and select the larger imbalance at a tie."
+  ],
+  "minor_referee_comments": [
+    "The Kittipassorn–Tulabadee title, arXiv identifier, and P₆ result are corroborated by secondary records. My citation check did not include direct inspection of every cited original."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the extremal formula, the characterization of every extremal graph, and the two-candidate rule for each fixed h ≥ 2 and d ≥ h+1 once n is sufficiently large. The uniform tail bound justifies the limit exchange in (2). The strict merge gain excludes a third component of linear size, and the final leaf-count comparison excludes even one leftover vertex. For three claws, the discrete secant is strictly positive at an exact midpoint, confirming uniqueness and the larger-imbalance tie rule. All three scripts passed. The new verify/audit_a_check.py independently checked 60 graph counts and edge deletions, 7,972 forced-cycle cases, 1,680 merge comparisons, and every feasible three-claw split for 12 ≤ n ≤ 1500. It recovered exactly the seven reported small exceptions. The proof gives no explicit threshold for extremality among all graphs."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed extremal formula, equality characterization, two-candidate rule, and exceptional parity-rounding formula. The compactness argument, strict uncovered-component bound, merging inequality, and transition from asymptotic stability to exact extremality are valid. Independent calculations reproduce every finite product-table entry, the exceptional quartic coefficients, the secant expansion, and the reported small-order exceptions. The literature search found related results but no previous proof or routine implication of the claimed theorem. The contribution appears genuinely nontrivial and novel."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Kittipassorn and Tulabadee, Theorem 3, treats two disjoint stars under P₆ exclusion for d ≥ 5. The present P₆ result counts three stars. https://arxiv.org/abs/2612.43713",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Győri, Salia, Tompkins and Zamora, Theorem 15, treats one star. Their path with 2h+1 edges has 2h+2 vertices, and their extremal graph in this case is J_h(n). https://arxiv.org/abs/1803.03240",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Huang and Qian, Theorem 1.1, counts a single star with a forbidden linear forest. https://arxiv.org/abs/2112.13202",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gerbner, Theorem 2.3, counts matchings under path exclusion. https://dmlett.com/archive/v14/DML24_v14_pp44-49.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Gerbner, Methuku and Vizer study disjoint copies on the forbidden side. https://arxiv.org/abs/1712.07072",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Letzter determines the order of magnitude for a general forbidden tree. https://doi.org/10.1137/19M1239052",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Kittipassorn and Tulabadee, Counting disjoint stars in graphs without long paths or large matchings, Theorem 3 (2026)](https://arxiv.org/pdf/2612.43713#page=2) treats two disjoint stars under P6 exclusion for d≥5. The present P6 case requires three stars and permits d≥3.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Győri, Salia, Tompkins and Zamora, Theorem 15](https://arxiv.org/pdf/1803.03240#page=12) determines the single-star extremal problem under path exclusion.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Huang and Qian, Theorem 1.1](https://arxiv.org/pdf/2112.13202#page=3) treats single stars with forbidden linear forests.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gerbner, Generalized Turán results for matchings, Theorem 2.3 (2024)](https://www.dmlett.com/archive/v14/DML24_v14_pp44-49.pdf#page=4) determines matching counts under path exclusion.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Letzter, Many H-Copies in Graphs with a Forbidden Tree, Theorem 1](https://arxiv.org/pdf/1811.04287#page=2) establishes the general order of magnitude without determining the exact extremal structure or maximizing splits.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 11,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Graph counts and individual edge deletions: 60\nOrdered grid cases forcing an auxiliary cycle: 7972\nExact merge comparisons, including zero and equal masses: 1680\nQuartic interpolation, four exact midpoint cases and all splits for 12..1500 passed.\nSmall exceptional orders: [12, 13, 14, 16, 17, 20, 31]"
+    },
+    {
+      "claim": "python3 verify/check_exceptional.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exceptions to the rounding rule among splits for 12 <= n <= 1000: [12, 13, 14, 16, 17, 20, 31]\nExpansion, derivatives, adjacent differences and midpoint tests passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "k, product bound, maximizing m, ceiling(1000 * ratio)\n3 1/27 3 16\n4 1/16 4 124\n5 1/16 5 401\n6 108/3125 7 135\n7 1/32 8 177\n8 1/32 9 379\n9 1/64 10 7\n10 1/64 12 10\n11 1/128 13 1\n12 1/128 14 1\nUniform bound on d Var(I): 2237883142950/3616098553549\n(2, 4) at n = 4000 bracket = (1466, 1467) winners = {1467}\n(3, 4) at n = 4000 bracket = (1044, 1045) winners = {1044}\n(4, 5) at n = 4000 bracket = (804, 805) winners = {804}\n(5, 6) at n = 4000 bracket = (666, 667) winners = {667}\n(6, 9) at n = 4000 bracket = (571, 572) winners = {571}\n(8, 9) at n = 4000 bracket = (444, 445) winners = {444}\n(12, 13) at n = 4000 bracket = (307, 308) winners = {307}\nn = 100 maximizing imbalances = [22] floor(sqrt(5n)) = 22\nn = 501 maximizing imbalances = [49] floor(sqrt(5n)) = 50\nn = 1000 maximizing imbalances = [70] floor(sqrt(5n)) = 70\nn = 10001 maximizing imbalances = [223] floor(sqrt(5n)) = 223\nn = 100000 maximizing imbalances = [708] floor(sqrt(5n)) = 707"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:10:46Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:13:57Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:19:21Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:22:37Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:10:33Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs establish the exact extremal count, characterize every equality case, and determine all maximizing splits for fixed h and d and sufficiently large n. I independently reproduced every row of Table 1 and the quartic coefficients that decide the three-claw rounding rule, including the sign at an exact tie. The abstract and introduction state the scope accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior theorem implying this result. The closest preprint, [Kittipassorn–Tulabadee (December 2026)](https://arxiv.org/abs/2612.43713), treats two stars under P6 exclusion, whereas this paper crosses the available-center threshold and requires two macroscopic components. [Huang–Qian (2022)](https://arxiv.org/abs/2112.13202) treats single stars. Five published benchmarks support the calibration. JCTB's [Every graph is eventually Turán-good](https://www.sciencedirect.com/science/article/abs/pii/S0095895623000485) has substantially greater generality. Its [Turán graphs with bounded matching number](https://www.sciencedirect.com/science/article/pii/S0095895623001107) achieves exact results throughout the admissible parameter range. Its [The inducibility of oriented stars](https://www.sciencedirect.com/science/article/abs/pii/S0095895624000285) offers a comparable family-wide optimization phenomenon, although the present result additionally resolves finite integer rounding. JGT's [Counting Cliques Without Generalized Theta Graphs (2026)](https://doi.org/10.1002/jgt.70001) is comparable in specialized exact extremal scope. Its [The Maximum Number of Triangles in Graphs Without Cycles of Length 0 mod 5 (2026)](https://doi.org/10.1002/jgt.70111) similarly obtains exact counts and extremal structure, with stronger coverage of small orders. My assessment is strong L2 to borderline L3. JCTB is an ambitious Elsevier submission justified by the structural transition and exceptional square-root imbalance. Wiley's JGT is the more realistic backup. It is saturated, an explicitly disclosed exception because the supplied ladder contains no second suitable unsaturated graph-theory journal from another publisher. The finite product table and exceptional secant coefficients were independently checked, but this is not a complete referee certification.",
+  "scope_audit": "The theorem resolves the entire original problem with unchanged parameter ranges and quantifiers. It additionally characterizes every extremal graph, gives an exact two-candidate optimization rule, and strengthens the three-claw conjecture to unique parity-sensitive rounding. The absence of an explicit threshold is consistent with the original question.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The Kittipassorn–Tulabadee title, arXiv identifier, and P₆ result are corroborated by secondary records. My citation check did not include direct inspection of every cited original."
+    }
+  ],
+  "id": "disjoint-stars-even-path-two-components",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_exceptional.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

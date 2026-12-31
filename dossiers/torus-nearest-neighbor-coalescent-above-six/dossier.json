@@ -1,0 +1,174 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:22:39Z",
+  "project_id": "torus-nearest-neighbor-coalescent-above-six",
+  "title": "Critical percolation on tori in dimensions $d>6$ and the multiplicative coalescent scaling limit",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Prove an L4-caliber theorem (PTRF / Annals of Probability) for critical nearest-neighbor percolation and multiplicative coalescent scaling on high-dimensional tori (d > 6), closing the full scaling-window / plateau-to-coalescent gap beyond fixed-degree or conditional special cases.",
+    "final_statement": "For nearest-neighbor bond percolation in every integer dimension d>6, finiteness of the critical triangle is equivalent to τ_c(x)=O((1+|x|)^(2−d)). Under this hypothesis, the ranked torus component masses converge on compact scaling windows in Skorokhod J1 to the multiplicative coalescent with marginals ρ^(−1/3)Γ(ρ^(−2/3)p_cθ/Cχ). The centered empirical displacement count tracks the squared mass norm in expected uniform distance precisely when S(1+|w|)^(4−d)→0 among growing displacements. The exact first-order lattice correction yields convergence of corrected path increments for every growing displacement. The sharp simultaneous entrance criterion is VL_d(n)=o(s⁴), with L_7(n)=n, L_8(n)=log n and L_d(n)=1 for d≥9. Established triangle-condition results supply unconditional applications for d≥11.",
+    "open_gap": "",
+    "scope_diff_summary": ""
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Probability Theory and Related Fields",
+    "backup_level": "L3",
+    "backup_venue": "Annals of Probability",
+    "desk_reject_risk": "UNKNOWN",
+    "benchmark_comparison": ""
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T15:48:46Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The finite-triangle implication, the corrected displacement process and the sharp entrance criterion merit the rating. The lattice bootstrap avoids circularity: the qualitative equation (31) supplies the power saving (38) before (33) is used to identify the spatial scale. For growing displacements, (W3) and the strictly positive coefficient in (L) give necessity of the tracking threshold by comparing the two endpoints of the window. In dimension eight, (120) accumulates a contribution from each of order log n annuli, and (124)–(128) transfer it to a positive-probability lower bound for the first absolute error itself. The one-time mass law already appears in Blanc-Renaudie–Nachmias in sufficiently high dimensions, and Blanc-Renaudie–Hutchcroft give the derivative asymptotic under stronger inputs. The finite checks support the identities they exercise. The asymptotic verdict rests on the proof. Established unconditional coverage is d ≥ 11. I did not certify the separate dimension-ten numerical claim."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The supplied proof survives my independent mathematical audit, including both appendices. The crucial dependency chain (11) → (13) → (19) → (26a) → (31) → (38) → (33) is noncircular. The subsequent moment and spatial estimates close without assuming the desired decay. The torus contact cancellation, stopped coupling, first-connection comparison, short-displacement variance decomposition and dimension-eight lower bound are internally consistent. In particular, (120)–(128) establish a genuine first-absolute-error obstruction in probability. Live literature confirms substantial existing results for [fixed-time torus masses](https://arxiv.org/abs/2512.19672), [conditional spatial asymptotics](https://arxiv.org/abs/2609.20764) and [the critical derivative](https://arxiv.org/abs/2607.22387). I found no prior proof of the principal combined advances. The random plateau also resolves the nearest-neighbor specialization of [Liu–Park–Slade, Conjecture 4, equation (42)](https://arxiv.org/pdf/2412.08814#page=7) under the stated hypothesis. The established [d≥11 input](https://arxiv.org/pdf/1506.07977#page=6) is correctly scoped. This is L4-worthy for the stated journals, subject to normal independent refereeing. The literature search cannot guarantee exhaustive priority, and I did not independently certify Graham's numerical inequalities."
+      }
+    ]
+  },
+  "prior_work_checked": [],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "check_finite.py",
+      "check_master.py",
+      "check_three_marks.py",
+      "check_transfer.py",
+      "check_window_pairs.py",
+      "top_audit_a.py"
+    ],
+    "runs": [
+      {
+        "script": "check_finite.py",
+        "exit_code": 0,
+        "stdout": "n=6 steps=(1,) configurations=64 coefficients=7 exit orders=[0, 1, 2] pivotal/green/triple/contacts OK\nn=5 steps=(1, 2) configurations=1024 coefficients=11 exit orders=[0, 1, 2, 3] pivotal/green/triple/contacts OK\nn=7 steps=(1, 2) configurations=16384 coefficients=15 exit orders=[0, 1, 2, 3] pivotal/green/triple/contacts OK\nconfigurations covered: 17472\nExponent margin above 7/30, l=1, coefficients ascending: 444,9933,2810,200\nExponent margin above 7/30, l=2, coefficients ascending: 10737,22673,5820,400\nExponent margin above 7/30, l=3, coefficients ascending: 21030,35413,8830,600\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "check_master.py",
+        "exit_code": 0,
+        "stdout": "MASTER_PROOF.md: 21 sections, 2 appendices, 182 unique tags\n(88a) on 4 weighted atoms, all refining triples and 5 policies: 2020 cases\n(88a) on 5 weighted atoms, all refining triples and 5 policies: 28200 cases",
+        "stderr": ""
+      },
+      {
+        "script": "check_three_marks.py",
+        "exit_code": 0,
+        "stdout": "n=5 edges=10 configurations=1024 derivative coefficients=55 exterior checks=5 OK\nn=6 edges=9 configurations=512 derivative coefficients=60 exterior checks=6 OK\nn=8 edges=8 configurations=256 derivative coefficients=72 exterior checks=8 OK",
+        "stderr": ""
+      },
+      {
+        "script": "check_transfer.py",
+        "exit_code": 0,
+        "stdout": "n=5, steps=(1,), 243 nested states, all shifts, {'transcripts': 52, 'grouped': 1320, 'conditional': 170}\nn=6, steps=(1,), 729 nested states, all shifts, {'transcripts': 126, 'grouped': 6468, 'conditional': 288}\nn=6, steps=(1, 3), 19683 nested states, all shifts, {'transcripts': 298, 'grouped': 43080, 'conditional': 612}",
+        "stderr": ""
+      },
+      {
+        "script": "check_window_pairs.py",
+        "exit_code": 0,
+        "stdout": "n=6 steps=(1,) configurations=64 jump checks=1152 displacement laws=18 OK\nn=5 steps=(1, 2) configurations=1024 jump checks=25600 displacement laws=15 OK\nn=7 steps=(1,) configurations=128 jump checks=3136 displacement laws=21 OK",
+        "stderr": ""
+      },
+      {
+        "script": "top_audit_a.py",
+        "exit_code": 0,
+        "stdout": "n=6 steps=(1,) p=1/5 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=1/5 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=6 steps=(1,) p=1/2 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=1/2 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=6 steps=(1,) p=4/5 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=4/5 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=5 steps=(1, 2) p=1/5 roots=4 genuine cut cases=9152 deletion, contact mean, and two-sided variance drift OK\nn=5 steps=(1, 2) p=1/5 displacements=4: (111) and the zero-shared-cluster identity OK, one-site deletion raised 60 and lowered 240 event probabilities with all endpoints retained\nn=5 steps=(1, 2) p=1/2 roots=4 genuine cut cases=9152 deletion, contact mean, and two-sided variance drift OK\nn=5 steps=(1, 2) p=1/2 displacements=4: (111) and the zero-shared-cluster identity OK, one-site deletion raised 300 and lowered 0 event probabilities with all endpoints retained\nn=5 steps=(1, 2) p=4/5 roots=4 genuine cut cases=9152 deletion, contact mean, and two-sided variance drift OK\nn=5 steps=(1, 2) p=4/5 displacements=4: (111) and the zero-shared-cluster identity OK, one-site deletion raised 300 and lowered 0 event probabilities with all endpoints retained\ncoupled generator (88): 225 ordered partition pairs OK\n(115b): 1957 ordered histories, 4 size caps, 125 endpoint triples, 3 exact densities OK",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 756486,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "The implication (T) ⇒ (A) avoids a circular bootstrap. Integrability of G first gives G/s → 0. This suffices for qualitative Fourier factorization and frequency doubling. Choosing 3 < D < min(4,d/2) then gives G/s = s³I₄ = O(s^{3−D}). The quantitative factorization used to identify the diffusion scale enters only after this power saving has been proved.",
+    "The contact second-moment argument uses the third mark in an essential way. It gives square-norm control of the projected, size-weighted displacement law. The diagonal upper bound, the mixed moment and the product moment then have exactly the coefficients needed for cancellation. At a jointly varying entrance, the clipping error is controlled by VG(p)/s⁴. This separate estimate justifies moving beyond the fixed-K limit.",
+    "The coalescent entrance requires the absolute error σ₂⁻¹−K to vanish. The variance estimate gives K²(σ₂−1/K) → 0 in the required iterated limit, which supplies that precision. The clock and mass rescalings agree with the stated Brownian marginal. The switching argument also controls the stronger first-connection-time assertion because it takes the time supremum separately for each labelled pair.",
+    "The plateau proof distinguishes mean identification from pathwise concentration. Two subcritical observations identify the mean slope in (W3). The variance bound for the restricted contact rate supplies the additional input for (W6), and the first-hit estimate supplies the maximal control in (W4+). For readability, state the consequence for the random initial value alongside these results. The condition S b_d(w) → 0 is sufficient for absolute tracking after correction, while corrected increments converge for every growing displacement.",
+    "The dimension-eight necessity argument reaches the first absolute moment. Each separated annulus contributes a positive amount to the tilted contact sum. The second-moment estimate preserves a positive fraction of that sum on distinct clusters, and the transcript change of density has bounded cost because only O(v²) bonds are queried on the selected event. This addresses the boundary s = n²(log n)^{1/4}, where the integrality argument alone gives no obstruction."
+  ],
+  "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The finite-triangle implication, the corrected displacement process and the sharp entrance criterion merit the rating. The lattice bootstrap avoids circularity: the qualitative equation (31) supplies the power saving (38) before (33) is used to identify the spatial scale. For growing displacements, (W3) and the strictly positive coefficient in (L) give necessity of the tracking threshold by comparing the two endpoints of the window. In dimension eight, (120) accumulates a contribution from each of order log n annuli, and (124)–(128) transfer it to a positive-probability lower bound for the first absolute error itself. The one-time mass law already appears in Blanc-Renaudie–Nachmias in sufficiently high dimensions, and Blanc-Renaudie–Hutchcroft give the derivative asymptotic under stronger inputs. The finite checks support the identities they exercise. The asymptotic verdict rests on the proof. Established unconditional coverage is d ≥ 11. I did not certify the separate dimension-ten numerical claim."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The supplied proof survives my independent mathematical audit, including both appendices. The crucial dependency chain (11) → (13) → (19) → (26a) → (31) → (38) → (33) is noncircular. The subsequent moment and spatial estimates close without assuming the desired decay. The torus contact cancellation, stopped coupling, first-connection comparison, short-displacement variance decomposition and dimension-eight lower bound are internally consistent. In particular, (120)–(128) establish a genuine first-absolute-error obstruction in probability. Live literature confirms substantial existing results for [fixed-time torus masses](https://arxiv.org/abs/2512.19672), [conditional spatial asymptotics](https://arxiv.org/abs/2609.20764) and [the critical derivative](https://arxiv.org/abs/2607.22387). I found no prior proof of the principal combined advances. The random plateau also resolves the nearest-neighbor specialization of [Liu–Park–Slade, Conjecture 4, equation (42)](https://arxiv.org/pdf/2412.08814#page=7) under the stated hypothesis. The established [d≥11 input](https://arxiv.org/pdf/1506.07977#page=6) is correctly scoped. This is L4-worthy for the stated journals, subject to normal independent refereeing. The literature search cannot guarantee exhaustive priority, and I did not independently certify Graham's numerical inequalities."
+    }
+  ],
+  "reductions_ruled_out": 0,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/check_finite.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=6 steps=(1,) configurations=64 coefficients=7 exit orders=[0, 1, 2] pivotal/green/triple/contacts OK\nn=5 steps=(1, 2) configurations=1024 coefficients=11 exit orders=[0, 1, 2, 3] pivotal/green/triple/contacts OK\nn=7 steps=(1, 2) configurations=16384 coefficients=15 exit orders=[0, 1, 2, 3] pivotal/green/triple/contacts OK\nconfigurations covered: 17472\nExponent margin above 7/30, l=1, coefficients ascending: 444,9933,2810,200\nExponent margin above 7/30, l=2, coefficients ascending: 10737,22673,5820,400\nExponent margin above 7/30, l=3, coefficients ascending: 21030,35413,8830,600\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/check_master.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "MASTER_PROOF.md: 21 sections, 2 appendices, 182 unique tags\n(88a) on 4 weighted atoms, all refining triples and 5 policies: 2020 cases\n(88a) on 5 weighted atoms, all refining triples and 5 policies: 28200 cases"
+    },
+    {
+      "claim": "python3 verify/check_three_marks.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=5 edges=10 configurations=1024 derivative coefficients=55 exterior checks=5 OK\nn=6 edges=9 configurations=512 derivative coefficients=60 exterior checks=6 OK\nn=8 edges=8 configurations=256 derivative coefficients=72 exterior checks=8 OK"
+    },
+    {
+      "claim": "python3 verify/check_transfer.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=5, steps=(1,), 243 nested states, all shifts, {'transcripts': 52, 'grouped': 1320, 'conditional': 170}\nn=6, steps=(1,), 729 nested states, all shifts, {'transcripts': 126, 'grouped': 6468, 'conditional': 288}\nn=6, steps=(1, 3), 19683 nested states, all shifts, {'transcripts': 298, 'grouped': 43080, 'conditional': 612}"
+    },
+    {
+      "claim": "python3 verify/check_window_pairs.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=6 steps=(1,) configurations=64 jump checks=1152 displacement laws=18 OK\nn=5 steps=(1, 2) configurations=1024 jump checks=25600 displacement laws=15 OK\nn=7 steps=(1,) configurations=128 jump checks=3136 displacement laws=21 OK"
+    },
+    {
+      "claim": "python3 verify/top_audit_a.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=6 steps=(1,) p=1/5 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=1/5 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=6 steps=(1,) p=1/2 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=1/2 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=6 steps=(1,) p=4/5 roots=5 genuine cut cases=128 deletion, contact mean, and two-sided variance drift OK\nn=6 steps=(1,) p=4/5 displacements=5: (111) and the zero-shared-cluster identity OK, one-site deletion raised 192 and lowered 108 event probabilities with all endpoints retained\nn=5 steps=(1, 2) p=1/5 roots=4 genuine cut cases=9152 deletion, contact mean, and two-sided variance drift OK\nn=5 steps=(1, 2) p=1/5 displacements=4: (111) and the zero-shared-cluster identity OK, one-site deletion raised 60 and lowered 240 event probabilities with all endpoints retained\nn=5 steps=(1, 2) p=1/2 roots=4 genuine cut cases=9152 de"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:48:46Z` — `referee_draft` flagged **`MAJOR_REVISION`**, triggering targeted manuscript revision"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The triangle-to-spatial-decay implication, the labelled process comparison and the sharp entrance criterion warrant PTRF consideration. I found no blocking mathematical error. The manuscript credits Blanc-Renaudie and Nachmias for the existing one-time limit in sufficiently high dimensions and identifies the earlier endpoint and pivotal estimates with care. The tone is scholarly. My principal editorial request is to put the triangle hypothesis in the title or subtitle. It is the organizing assumption of the paper, and the distinction between the conditional results in dimensions 7–10 and the unconditional results in dimensions at least 11 should be visible at first reading.",
+  "scope_audit": "Final proved statement: For nearest-neighbor bond percolation in every integer dimension d>6, finiteness of the critical triangle is equivalent to τ_c(x)=O((1+|x|)^(2−d)). Under this hypothesis, the ranked torus component masses converge on compact scaling windows in Skorokhod J1 to the multiplicative coalescent with marginals ρ^(−1/3)Γ(ρ^(−2/3)p_cθ/Cχ). The centered empirical displacement count tracks the squared mass norm in expected uniform distance precisely when S(1+|w|)^(4−d)→0 among growing displacements. The exact first-order lattice correction yields convergence of corrected path increments for every growing displacement. The sharp simultaneous entrance criterion is VL_d(n)=o(s⁴), with L_7(n)=n, L_8(n)=log n and L_d(n)=1 for d≥9. Established triangle-condition results supply unconditional applications for d≥11.",
+  "id": "torus-nearest-neighbor-coalescent-above-six",
+  "verify_scripts": [
+    "check_finite.py",
+    "check_master.py",
+    "check_three_marks.py",
+    "check_transfer.py",
+    "check_window_pairs.py",
+    "top_audit_a.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/torus-nearest-neighbor-coalescent-above-six/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

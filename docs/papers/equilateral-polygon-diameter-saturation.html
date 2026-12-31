@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Asymptotic diameter saturation for equilateral polygons — AutoResearch</title>
+  <meta name="description" content="Let $E_n$ be the supremal perimeter of a convex equilateral $n$-gon of diameter one, and let $D_n$ be the corresponding supremum when at least $n-2$ vertex pairs must realize the diameter. For all sufficiently large powers of two we prove \[ 0\le E_n-D_n\le Cn^3(U_n-E_n)^2, \qqua">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/equilateral-polygon-diameter-saturation.html">
+  <meta name="citation_title" content="Asymptotic diameter saturation for equilateral polygons">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/equilateral-polygon-diameter-saturation.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Asymptotic diameter saturation for equilateral polygons">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Asymptotic diameter saturation for equilateral polygons",
+  "name": "Asymptotic diameter saturation for equilateral polygons",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/equilateral-polygon-diameter-saturation.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/equilateral-polygon-diameter-saturation.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Geometry",
+  "abstract": "Let $E_n$ be the supremal perimeter of a convex equilateral $n$-gon of diameter one, and let $D_n$ be the corresponding supremum when at least $n-2$ vertex pairs must realize the diameter. For all sufficiently large powers of two we prove \\[ 0\\le E_n-D_n\\le Cn^3(U_n-E_n)^2, \\qquad U_n=2n\\sin\\frac{\\pi}{2n}. \\] The two deficits from Reinhardt's bound $U_n$ are positive, asymptotically equivalent and smaller than every fixed inverse power of $n$. For any sufficiently large integer $n$, a polygon with deficit $\\Delta\\le\\kappa n^{-3}$ admits an equilateral replacement with at least $n-2$ diameter pairs and perimeter loss at most $Cn^3\\Delta^2$. We vary the vertex radii of the difference polygon while keeping its edges equal. A uniform estimate for the differential of the closure equation allows us to concentrate the radial deficit on at most two antipodal pairs at quadratic cost in perimeter.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00013-022-01745-x",
+    "https://doi.org/10.1007/s10107-025-02244-x"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Geometry">Geometry</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Asymptotic diameter saturation for equilateral polygons</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/equilateral-polygon-diameter-saturation/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $E_n$ be the supremal perimeter of a convex equilateral $n$-gon of diameter one, and let $D_n$ be the corresponding supremum when at least $n-2$ vertex pairs must realize the diameter. For all sufficiently large powers of two we prove \[ 0\le E_n-D_n\le Cn^3(U_n-E_n)^2, \qquad U_n=2n\sin\frac{\pi}{2n}. \] The two deficits from Reinhardt&#x27;s bound $U_n$ are positive, asymptotically equivalent and smaller than every fixed inverse power of $n$. For any sufficiently large integer $n$, a polygon with deficit $\Delta\le\kappa n^{-3}$ admits an equilateral replacement with at least $n-2$ diameter pairs and perimeter loss at most $Cn^3\Delta^2$. We vary the vertex radii of the difference polygon while keeping its edges equal. A uniform estimate for the differential of the closure equation allows us to concentrate the radial deficit on at most two antipodal pairs at quadratic cost in perimeter.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of the European Mathematical Society</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 8 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 8 篇文献">2 cold audits · 2 scripts · 8 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 9" data-zh="先例与归约核查：9 项">Prior Work Checked: 9</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="MINOR_REVISION" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: MINOR_REVISION</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The quadratic bound and ratio limit follow. Lemma 3 gives the uniform inradius 1/(2n). In Lemma 4, increasing the allowed radial mass by 10Mn²t² absorbs the full closure error of 5Mnt², while the lift uses at most two nonzero coordinates. Reconstruction therefore gives at least n−2 distinct diameter pairs. The perimeter cost is O(nt²), and t ≤ CnΔ gives the claimed O(n³Δ²). The dyadic sign product gives n³(U_n−E_n) → 0, and irreducibility gives strict positivity. The passage to the supremum takes the polygon limit at fixed n before the dyadic limit. Both verification scripts passed. The new independent test in verify/audit_a_check.py checked 48 directly constructed equilateral polygons at n = 64, 128, 256 and verified the replacement perimeters and diameter pairs from vertex coordinates.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes both requested conclusions. The localization, uniform Taylor estimates, derivative convex-hull bound, sparse fixed-point construction, and reconstruction are valid. The constants remain uniform in n and the sign choices. The dyadic construction supplies the required starting deficit, and irreducibility ensures positivity. Passage to the suprema requires no attainment assumption. The literature search found related techniques and fixed-order results, but no previous proof or routine implication of the uniform quadratic replacement estimate.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (9)" data-zh="已核查先例与经典归约（9 项）">Prior Work &amp; Classical Reductions Checked (9)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Mulansky and Potschka study the zonogon formulation and the signed-root minimum. <a href="https://arxiv.org/abs/2404.01841" target="_blank" rel="noopener">https://arxiv.org/abs/2404.01841</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2108.13284" target="_blank" rel="noopener">Xue et al., A note on the maximal perimeter and maximal width of a convex small polygon</a> establishes strong unrestricted constructions. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Guo and Luo, Lemma 3.2, preserve signed closure under vertex perturbations that can change edge lengths. Their global results cover the unrestricted orders 16, 32 and 64. <a href="https://arxiv.org/abs/2608.08001" target="_blank" rel="noopener">https://arxiv.org/abs/2608.08001</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2105.10618" target="_blank" rel="noopener">Bingane and Audet, Tight bounds on the maximal perimeter of convex equilateral small polygons</a> provides the earlier equilateral construction with deficit O(n⁻⁴). <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2611.23066" target="_blank" rel="noopener">Ayala Hoffmann and Ayala Coppola, First Order Geometry of Equilateral Small Polygons</a> establishes sufficient conditions for strict local maximality and verifies individual examples. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://github.com/Wangzhonghan311/reinhardt16/blob/5843daf6edfa39c8b808efa573f400c3ae302eb5/REPORT.md" target="_blank" rel="noopener">Wang, The maximum perimeter of a convex equilateral 16-gon of diameter at most one</a> uses radial displacement and signed closure for order 16. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://airr.science/papers/ARR-2026-4PJX52SSBK9X8B5N/" target="_blank" rel="noopener">Eriksson, The minimum diameter of a convex equilateral 32-gon</a> reports single-pair radial deficit concentration for order 32 in a working paper. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://link.springer.com/article/10.1007/s10107-025-02244-x" target="_blank" rel="noopener">Mulansky and Potschka, A zonogon approach for computing small convex polygons of maximum perimeter</a> develops the zonogon and sign-code framework. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2608.08001" target="_blank" rel="noopener">Guo and Luo, Reinhardt&#x27;s Maximum-Perimeter Polygon Problem for n=16, 32, and 64</a> proves unrestricted saturation using perturbations that need not preserve equal edge lengths. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/equilateral-polygon-diameter-saturation/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/equilateral-polygon-diameter-saturation/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Zero-mass closures and all diameter pairs verified for n=9,12,18.
+n=64  boundary samples=172  winding=1  min outward projection=7.862e-06
+n=128  boundary samples=340  winding=1  min outward projection=4.729e-09
+n=256  boundary samples=684  winding=1  min outward projection=7.117e-13
+n=96  boundary samples=260  winding=1  min outward projection=2.823e-07
+n=64: 16 directly closed inputs, smallest deficit=1.89302e-05, sparse replacement deficit=4.80528e-07
+n=128: 16 directly closed inputs, smallest deficit=3.62903e-07, sparse replacement deficit=4.003e-08
+n=256: 16 directly closed inputs, smallest deficit=1.76287e-09, sparse replacement deficit=9.04383e-12</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">n=  8  qualifying sign classes=    8  min n*inradius=10.5074
+n= 10  qualifying sign classes=   22  min n*inradius=15.3477
+n= 12  qualifying sign classes=  116  min n*inradius=11.0879
+n= 14  qualifying sign classes=  674  min n*inradius=16.6277
+n= 16  qualifying sign classes= 2992  min n*inradius=13.8879
+max errors divided by n*s^2  perimeter=0.318276  edges=0.909835
+n= 32  closure=1.07e-14  unit pairs= 31  deficit=3.7512e-05
+n= 64  closure=2.28e-16  unit pairs= 62  deficit=4.8053e-07
+n=128  closure=8.36e-15  unit pairs=126  deficit=2.9492e-09
+n=256  closure=2.05e-15  unit pairs=255  deficit=9.0439e-12</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 2.1. A padded zero or a turn at most θ/2 contributes at least cθ³ to the tangent-line error. Excluding both gives all 2n edges and makes the radial term control t by CnΔ.</li><li>Lemma 3.1. Check the total variation estimate for qʲpⱼ. Taking successive differences keeps the cumulative angle error at O(ns²), uniformly over the signs. Proposition 3.2 then recovers exactly n−r diameter pairs from a displacement supported on r coordinates.</li><li>Lemma 4.1. Rotating one edge and adding the uniform contraction gives v ≥ 0 with ‖v‖₁ ≤ na and projection of Av at least a/2 in the prescribed direction. Normalization gives the disk radius 1/(2n).</li><li>Lemma 5.1 and Theorem 1.2. The affine lifts agree on shared radii and use at most two coordinates. The identity (T−t)/(2n) = 5Mnt² absorbs both closure errors, so Brouwer’s theorem gives exact closure within the claimed perimeter budget.</li><li>Lemma 6.1 and Theorem 1.1. The binary product puts the dyadic supremum within the range of Theorem 1.2. Take the maximizing-sequence limit at fixed n. The lower bound cηₙ/n² and dyadic irreducibility then justify division by Uₙ−Eₙ.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:56:04Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:59:38Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:02:31Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:05:45Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:21:14Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (5)" data-zh="模拟审稿意见、范围核查与注意事项（5 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (5)</summary><ul class="dossier-list"><li><strong>Mock Referee (MINOR_REVISION):</strong> The proofs establish the quadratic bound and the dyadic limit. The decisive estimate is that exact signed closure costs only O(n²t²) in additional radial displacement. This gives O(nt²) in perimeter loss, and localization gives t = O(nΔ). The passage to the two suprema is valid without assuming attainment. The introduction uses an appropriate scholarly tone. One phrase in the abstract needs a scope clarification.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of the quadratic replacement theorem. <a href="https://arxiv.org/abs/2105.10618" target="_blank" rel="noopener">Bingane–Audet</a> obtained an O(n⁻⁴) equilateral deficit. <a href="https://link.springer.com/article/10.1007/s10107-025-02244-x" target="_blank" rel="noopener">Mulansky–Potschka</a> developed the zonogon formulation for unrestricted polygons. <a href="https://arxiv.org/abs/2608.08001" target="_blank" rel="noopener">Guo–Luo</a> established unrestricted finite-order results. <a href="https://arxiv.org/abs/2611.23066" target="_blank" rel="noopener">Ayala Hoffmann–Ayala Coppola</a> certified individual local maxima, while <a href="https://airr.science/papers/ARR-2026-4PJX52SSBK9X8B5N/" target="_blank" rel="noopener">Eriksson</a> reports radial concentration at n=32. The uniform equilateral replacement argument appears genuinely new. Five independently retrieved journal benchmarks establish a substantially higher general-interest threshold. <a href="https://ems.press/content/serial-article-files/42575?nt=1" target="_blank" rel="noopener">Sharp quantitative stability of the planar Brunn–Minkowski inequality</a> (JEMS, 2024) establishes broader geometric stability. <a href="https://ems.press/journals/jems/articles/12753574" target="_blank" rel="noopener">Milman</a> (JEMS, 2025) resolves an isomorphic log-Minkowski problem. <a href="https://ems.press/journals/jems/articles/14298440" target="_blank" rel="noopener">Adamczak et al.</a> (JEMS, 2024 online) unify families of isoperimetric inequalities. <a href="https://ems.press/journals/jems/articles/14299304" target="_blank" rel="noopener">Guang–Li–Wang</a> (JEMS, 2026) resolve supercritical Minkowski existence. <a href="https://doi.org/10.1215/00127094-2024-0034" target="_blank" rel="noopener">Pohoata–Zakharov</a> (Duke, 2025) establish subexponential Erdős–Szekeres bounds in every dimension at least three. This manuscript has an elegant, substantial specialist contribution, realistically L2 with an arguable specialist L3 ceiling. The supplied ladder is truncated and excludes the suitable specialist journals. Both named venues are consequently stretch candidates from distinct publishers, with no realistic unsaturated alternative identifiable in the visible ladder. The mathematical PASS does not imply L4 competitiveness.</li><li><strong>Scope Integrity Check:</strong> Both original claims are proved with the requested quantifiers and absolute constant. The manuscript additionally establishes two-sided bounds involving η_n and a local replacement theorem for all sufficiently large integers. It correctly avoids claiming exact equality of the suprema or classification of maximizers.</li><li><strong>Caveat [MINOR]:</strong> In the abstract, replace “a polygon with deficit” with “a convex equilateral n-gon of diameter one with deficit.” Theorem 1.2 uses equilaterality of the input when it identifies a common chord length in the difference polygon.</li><li><strong>Caveat [MINOR]:</strong> The bibliography distinguishes published articles, preprints, a project report, and a working paper. I could not independently verify the external citation records. At sign-off, check the exact theorem attributions in the 2026 sources, particularly the uniqueness statements attributed to Wang and Eriksson.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/equilateral-polygon-diameter-saturation/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_equilateral_polygon_diameter,
+  author = {Fang, Yiheng},
+  title = {{Asymptotic diameter saturation for equilateral polygons}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/equilateral-polygon-diameter-saturation.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (2)" data-zh="引用文献 DOI（2 篇）">Cited Literature DOIs (2)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00013-022-01745-x" target="_blank" rel="noopener">10.1007/s00013-022-01745-x</a></li><li><a href="https://doi.org/10.1007/s10107-025-02244-x" target="_blank" rel="noopener">10.1007/s10107-025-02244-x</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

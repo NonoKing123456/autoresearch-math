@@ -1,0 +1,193 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:28:25Z",
+  "project_id": "unistochastic-hypocycloid-cusp-radius",
+  "title": "The escape radius for unistochastic eigenvalues at a hypocycloid cusp",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let Σ_n be the union of the spectra of all matrices B=(|U_ij|²) with U∈U(n). Let H_n be the closed region bounded by h_n(t)=((n−1)e^{it}+e^{−i(n−1)t})/n, and let ζ_n=e^{2πi/n}. Define ρ_n=inf{|λ−ζ_n|: λ∈Σ_n∖H_n}, with inf ∅=∞. Prove or disprove that ρ_n=Θ(n^{−3}) as n→∞. Equivalently, establish absolute constants c,C>0 giving local hypocycloid containment within distance c/n³ of ζ_n and an escaping eigenvalue within distance C/n³ for every sufficiently large n.",
+    "final_statement": "For every n ≥ 64, ρₙ ≥ 10⁻¹²n⁻³. For all sufficiently large n, an orthostochastic matrix has an eigenvalue outside Hₙ at distance (4π² + o(1))n⁻³ from ζₙ. Consequently ρₙ = Θ(n⁻³), with admissible constants c = 10⁻¹² and C = 40.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original problem in full. The lower bound covers every unistochastic matrix for n ≥ 64, and the escaping examples belong to the smaller orthostochastic class for every sufficiently large n. The constant 4π² describes the constructed examples. The manuscript correctly refrains from claiming that n³ρₙ converges to 4π²."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Electronic Transactions on Numerical Analysis",
+    "backup_level": "L2",
+    "backup_venue": "BIT Numerical Mathematics",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior proof of the stated Θ(n⁻³) theorem. [Życzkowski et al.](https://arxiv.org/abs/nlin/0112036) supply the interpolation construction, [Rajchel-Mieldzioć et al., Theorem 20](https://arxiv.org/abs/2101.11288) establish containment for doubly circulant unistochastic matrices, and [Jiang, Lemma 5.1](https://arxiv.org/abs/2611.01597) gives the shuffle eigenvalue's leading displacement. The genuinely substantial contribution is uniform containment for arbitrary unistochastic matrices through the quadratic stability and cancellation estimates. The upper bound is a comparatively modest refinement of known work. Five independently retrieved benchmarks support specialist L2 calibration. [Liesen and Ramme, ETNA 2024](https://doi.org/10.1553/etna_vol60s276) derive structural spectral restrictions for nonsymmetric matrices, comparable in depth. [Miodragović et al., ETNA 2024](https://doi.org/10.1553/etna_vol60s364) develop more broadly applicable eigenspace perturbation bounds. [Hadjidimos et al., ETNA 2024](https://doi.org/10.1553/etna_vol60sA1) determine a precise cyclic spectral convergence domain with greater direct computational relevance. [Huhtanen and Nevanlinna, BIT 2025](https://doi.org/10.1007/s10543-025-01064-x) offer a broader eigenvalue framework. [Kressner and Plestenjak, BIT 2024](https://doi.org/10.1007/s10543-024-01033-w) connect perturbation theory to three numerical algorithms. This manuscript has competitive technical depth but narrower applicability. Both selected journals are unsaturated and have different publishers. Their numerical emphasis creates substantial editorial risk because the manuscript currently establishes a purely theoretical spectral result. Neither is an ideal topical fit under the frozen exclusions."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:14:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:17:18Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:17:51Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:30:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:33:02Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:33:25Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:08:10Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes ρₙ ≥ 10⁻¹²n⁻³ for every n ≥ 64. The trace-error estimate retains the factor d², including at d = 0, and the final error coefficient is below 0.01 < 1/72. For the upper bound, the analytic root exists for every sufficiently large n. At the same real part, its height divided by the cusp height tends to 3/√2 > 1, proving escape at distance (4π² + o(1))n⁻³. Both verification scripts passed. The new verify/audit_a_check.py checked 84 signed trace estimates, 16 local eigenpairs with direct row residuals below 10⁻⁹⁵, and four escape examples through n = 10⁷."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically rigorous. The quantitative trace deficit, eigenvector modulus estimates, reference diagonalization, weighted cancellation, and final constants all check out, including the degenerate cases a=0 and d=0. The orthostochastic construction yields the stated uniform asymptotic expansion and escapes the hypocycloid because the vertical-coordinate ratio tends to 3/√2. The principal novel contribution is the dimension-uniform local containment theorem for arbitrary unistochastic matrices. Live literature searches found established antecedents for the circulant case, interpolation construction, and leading Rudvalis eigenvalue displacement, but no prior proof or routine corollary establishing the claimed escape-radius asymptotics."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Rajchel-Mieldzioć et al., Theorem 20 and Eq. (73), establish global containment for matrices arising from circulant unitaries. The proof here establishes local containment uniformly over all unitaries. https://arxiv.org/pdf/2101.11288#page=11",
+    "Życzkowski et al., Appendix D, give the orthostochastic interpolation used in the escape construction and describe its extension to adjacent dimensions. https://arxiv.org/pdf/nlin/0112036#page=20",
+    "Jonasson, §4.1.1 with k = 2, gives the characteristic equation and the leading displacement of the single-card root. https://arxiv.org/pdf/math/0607124#page=13",
+    "Jiang, Lemma 5.1, gives the same root with log λₙ = 2πi/n − 4π²/n³ + O(n⁻⁴). The proof here computes the imaginary term needed for the cusp comparison. https://arxiv.org/pdf/2611.01597#page=15",
+    "Wilson, Lemma 3, gives the corresponding leading displacement for the lifted Rudvalis shuffle at p = 1/2. https://emis.de/ft/41557#page=5",
+    "[Rajchel-Mieldzioć et al., Algebraic and geometric structures inside the Birkhoff polytope, Theorem 20 and Eq. (73)](https://arxiv.org/pdf/2101.11288#page=11) establishes hypocycloid containment for doubly circulant unistochastic matrices.",
+    "[Życzkowski et al., Random unistochastic matrices, Appendix D](https://arxiv.org/pdf/nlin/0112036#page=20) gives the orthostochastic interpolation underlying the escape construction.",
+    "[Jonasson, Biased random-to-top shuffling, §4.1.1](https://arxiv.org/pdf/math/0607124#page=13) derives the characteristic equation and leading displacement for k=2.",
+    "[Wilson, Mixing time of the Rudvalis shuffle, Lemma 3](https://emis.de/ft/41557#page=5) establishes the corresponding lifted eigenvalue asymptotics.",
+    "[Jiang, Cutoff and a Gaussian-shift profile for the Rudvalis shuffle, Lemma 5.1](https://arxiv.org/pdf/2611.01597#page=15) gives the same spectral equation and leading displacement."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "84 signed trace estimates passed\nlocal n=64, sign=-1, separation=1, factor=0, boundary slack=1.90637e-111\nlocal n=64, sign=-1, separation=1, factor=1e-18, boundary slack=1.78036e-62\nlocal n=64, sign=-1, separation=63, factor=-.07, boundary slack=8.71969e-29\nlocal n=64, sign=-1, separation=32, factor=.08, boundary slack=4.81279e-26\nlocal n=64, sign=1, separation=1, factor=0, boundary slack=-4.37723e-111\nlocal n=64, sign=1, separation=1, factor=1e-18, boundary slack=1.78036e-62\nlocal n=64, sign=1, separation=63, factor=-.07, boundary slack=8.72144e-29\nlocal n=64, sign=1, separation=32, factor=.08, boundary slack=4.77287e-26\nlocal n=65, sign=-1, separation=1, factor=0, boundary slack=-1.94077e-111\nlocal n=65, sign=-1, separation=1, factor=1e-18, boundary slack=1.64839e-62\nlocal n=65, sign=-1, separation=64, factor=-.07, boundary slack=8.07347e-29\nlocal n=65, sign=-1, separation=32, factor=.08, boundary slack=4.59359e-26\nlocal n=65, sign=1, separation=1, factor=0, boundary slack=-1.22232e-111\nlocal n=65, sign=1, separation=1, factor=1e-18, boundary slack=1.64839e-62\nlocal n=65, sign=1, separation=64, factor=-.07, boundary slack=8.07503e-29\nlocal n=65, sign=1, separation=32, factor=.08, boundary slack=4.55552e-26\nescape n=64, scaled distance=39.273084409754, height ratio=2.1091124182298\nescape n=65, scaled distance=39.279085724622, height ratio=2.1092369537349\nescape n=1024, scaled distance=39.477554231496, height ratio=2.1203022231798\nescape n=10000000, scaled distance=39.478417604348, height ratio=2.1213202374938",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "n=    64  n^3 distance=39.2730844098  y/F=2.1091124182\nn=   100  n^3 distance=39.3917195618  y/F=2.1125287443\nn=   200  n^3 distance=39.4561972979  y/F=2.1164763768\nn=  1000  n^3 distance=39.4775123853  y/F=2.1202782219\nn= 10000  n^3 distance=39.4784085167  y/F=2.1212144633\nn=100000  n^3 distance=39.4784175134  y/F=2.1213097388\npositive  rotation/scale=    0  d=4.228e-16  F-|y|=-5.6583e-91  n|z-tau|=1.1520e-82\nnegative  rotation/scale=    0  d=3.907e-16  F-|y|=-5.4722e-91  n|z-tau|=1.1520e-82\nnegative  rotation/scale= 1e-7  d=2.369e-7  F-|y|=2.8282e-38  n|z-tau|=1.4841e-51\npositive  rotation/scale= 1e-3  d=2.369e-3  F-|y|=2.8282e-30  n|z-tau|=2.2296e-44\nnegative  rotation/scale=  0.2  d=4.256e-1  F-|y|=1.1955e-25  n|z-tau|=9.0491e-35\nrandom    rotation/scale=mixed  d=9.452e-1  F-|y|=2.7297e-25  n|z-tau|=1.0490e-34\nAll checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 301574,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemma 3.1, check the sign of the imaginary trace for d ≤ 1/2. This is what allows the fifth-order remainders to be subtracted while retaining the d² factor.",
+    "In Lemma 5.1, follow the coupled inequalities for L and R through absorption of the R term. The resulting bound ‖δ‖₂ ≤ 5a²d supplies one factor of d in the trace error.",
+    "In Lemmas 6.1–6.3, check how cyclic symmetry gives constant row and column sums for C⁰, and how the common row norm of Q⁰, at most a/√n, cancels the √n in the perturbation estimate.",
+    "In Proposition 7.2 and Theorem 1.1, check the cancellation of C⁰ and the final inequality a² + a + 3000na < 1/72. The proof retains d² throughout and never divides by it.",
+    "In Proposition 8.1, check the positive sign of the imaginary term 8π³/n⁴ and evaluate F at x(zₙ). Lemma 2.1 then turns the limiting height ratio into strict exclusion from Hₙ."
+  ],
+  "minor_referee_comments": [
+    "External bibliographic records were unavailable for independent verification. At sign-off, confirm the arXiv identifier and Lemma 5.1 locator for Jiang’s 2026 preprint. The manuscript derives the root equation and its expansion in full."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes ρₙ ≥ 10⁻¹²n⁻³ for every n ≥ 64. The trace-error estimate retains the factor d², including at d = 0, and the final error coefficient is below 0.01 < 1/72. For the upper bound, the analytic root exists for every sufficiently large n. At the same real part, its height divided by the cusp height tends to 3/√2 > 1, proving escape at distance (4π² + o(1))n⁻³. Both verification scripts passed. The new verify/audit_a_check.py checked 84 signed trace estimates, 16 local eigenpairs with direct row residuals below 10⁻⁹⁵, and four escape examples through n = 10⁷."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically rigorous. The quantitative trace deficit, eigenvector modulus estimates, reference diagonalization, weighted cancellation, and final constants all check out, including the degenerate cases a=0 and d=0. The orthostochastic construction yields the stated uniform asymptotic expansion and escapes the hypocycloid because the vertical-coordinate ratio tends to 3/√2. The principal novel contribution is the dimension-uniform local containment theorem for arbitrary unistochastic matrices. Live literature searches found established antecedents for the circulant case, interpolation construction, and leading Rudvalis eigenvalue displacement, but no prior proof or routine corollary establishing the claimed escape-radius asymptotics."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Rajchel-Mieldzioć et al., Algebraic and geometric structures inside the Birkhoff polytope, Theorem 20 and Eq. (73)](https://arxiv.org/pdf/2101.11288#page=11) establishes hypocycloid containment for doubly circulant unistochastic matrices.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Życzkowski et al., Random unistochastic matrices, Appendix D](https://arxiv.org/pdf/nlin/0112036#page=20) gives the orthostochastic interpolation underlying the escape construction.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Jonasson, Biased random-to-top shuffling, §4.1.1](https://arxiv.org/pdf/math/0607124#page=13) derives the characteristic equation and leading displacement for k=2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Jiang, Cutoff and a Gaussian-shift profile for the Rudvalis shuffle, Lemma 5.1](https://arxiv.org/pdf/2611.01597#page=15) gives the same spectral equation and leading displacement.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Wilson, Mixing time of the Rudvalis shuffle, Lemma 3](https://emis.de/ft/41557#page=5) establishes the corresponding lifted eigenvalue asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "84 signed trace estimates passed\nlocal n=64, sign=-1, separation=1, factor=0, boundary slack=1.90637e-111\nlocal n=64, sign=-1, separation=1, factor=1e-18, boundary slack=1.78036e-62\nlocal n=64, sign=-1, separation=63, factor=-.07, boundary slack=8.71969e-29\nlocal n=64, sign=-1, separation=32, factor=.08, boundary slack=4.81279e-26\nlocal n=64, sign=1, separation=1, factor=0, boundary slack=-4.37723e-111\nlocal n=64, sign=1, separation=1, factor=1e-18, boundary slack=1.78036e-62\nlocal n=64, sign=1, separation=63, factor=-.07, boundary slack=8.72144e-29\nlocal n=64, sign=1, separation=32, factor=.08, boundary slack=4.77287e-26\nlocal n=65, sign=-1, separation=1, factor=0, boundary slack=-1.94077e-111\nlocal n=65, sign=-1, separation=1, factor=1e-18, boundary slack=1.64839e-62\nlocal n=65, sign=-1, separation=64, factor=-.07, boundary slack=8.07347e-29\nlocal n=65, sign=-1, separation=32, factor=.08, boundary slack=4.59359e-26\nlocal n=65, sign=1, separation=1, factor=0, boundary slack=-1.22232e-111\nlocal n=65, sign=1, separation=1, factor=1e-18, boundary slack=1.64839e-62\nlocal n=65, sign=1, separation=64, factor=-.07, boundary slack=8.07503e-29\nlocal n=65, sign=1, separation=32, factor=.08,"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n=    64  n^3 distance=39.2730844098  y/F=2.1091124182\nn=   100  n^3 distance=39.3917195618  y/F=2.1125287443\nn=   200  n^3 distance=39.4561972979  y/F=2.1164763768\nn=  1000  n^3 distance=39.4775123853  y/F=2.1202782219\nn= 10000  n^3 distance=39.4784085167  y/F=2.1212144633\nn=100000  n^3 distance=39.4784175134  y/F=2.1213097388\npositive  rotation/scale=    0  d=4.228e-16  F-|y|=-5.6583e-91  n|z-tau|=1.1520e-82\nnegative  rotation/scale=    0  d=3.907e-16  F-|y|=-5.4722e-91  n|z-tau|=1.1520e-82\nnegative  rotation/scale= 1e-7  d=2.369e-7  F-|y|=2.8282e-38  n|z-tau|=1.4841e-51\npositive  rotation/scale= 1e-3  d=2.369e-3  F-|y|=2.8282e-30  n|z-tau|=2.2296e-44\nnegative  rotation/scale=  0.2  d=4.256e-1  F-|y|=1.1955e-25  n|z-tau|=9.0491e-35\nrandom    rotation/scale=mixed  d=9.452e-1  F-|y|=2.7297e-25  n|z-tau|=1.0490e-34\nAll checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:14:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:17:18Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:17:51Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:30:18Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:33:02Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:33:25Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:08:10Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes both bounds in Theorem 1.1. For containment, the trace margin and the comparison error both carry the factor d², so the argument remains valid when the eigenangles coalesce, including at d=0. For escape, Proposition 8.1 compares heights at the same real part and obtains a limiting ratio of 3/√2 > 1. The constant 4π² describes the constructed eigenvalue, and the manuscript correctly leaves the optimal constant for ρₙ open. I independently reproduced all four numerical rows of Table 1 to the displayed precision. The abstract and introduction use appropriate scholarly language.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the stated Θ(n⁻³) theorem. [Życzkowski et al.](https://arxiv.org/abs/nlin/0112036) supply the interpolation construction, [Rajchel-Mieldzioć et al., Theorem 20](https://arxiv.org/abs/2101.11288) establish containment for doubly circulant unistochastic matrices, and [Jiang, Lemma 5.1](https://arxiv.org/abs/2611.01597) gives the shuffle eigenvalue's leading displacement. The genuinely substantial contribution is uniform containment for arbitrary unistochastic matrices through the quadratic stability and cancellation estimates. The upper bound is a comparatively modest refinement of known work. Five independently retrieved benchmarks support specialist L2 calibration. [Liesen and Ramme, ETNA 2024](https://doi.org/10.1553/etna_vol60s276) derive structural spectral restrictions for nonsymmetric matrices, comparable in depth. [Miodragović et al., ETNA 2024](https://doi.org/10.1553/etna_vol60s364) develop more broadly applicable eigenspace perturbation bounds. [Hadjidimos et al., ETNA 2024](https://doi.org/10.1553/etna_vol60sA1) determine a precise cyclic spectral convergence domain with greater direct computational relevance. [Huhtanen and Nevanlinna, BIT 2025](https://doi.org/10.1007/s10543-025-01064-x) offer a broader eigenvalue framework. [Kressner and Plestenjak, BIT 2024](https://doi.org/10.1007/s10543-024-01033-w) connect perturbation theory to three numerical algorithms. This manuscript has competitive technical depth but narrower applicability. Both selected journals are unsaturated and have different publishers. Their numerical emphasis creates substantial editorial risk because the manuscript currently establishes a purely theoretical spectral result. Neither is an ideal topical fit under the frozen exclusions.",
+  "scope_audit": "The theorem resolves the original problem in full. The lower bound covers every unistochastic matrix for n ≥ 64, and the escaping examples belong to the smaller orthostochastic class for every sufficiently large n. The constant 4π² describes the constructed examples. The manuscript correctly refrains from claiming that n³ρₙ converges to 4π².",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "External bibliographic records were unavailable for independent verification. At sign-off, confirm the arXiv identifier and Lemma 5.1 locator for Jiang’s 2026 preprint. The manuscript derives the root equation and its expansion in full."
+    }
+  ],
+  "id": "unistochastic-hypocycloid-cusp-radius",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unistochastic-hypocycloid-cusp-radius/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:20:12Z",
+  "project_id": "toeplitz-schur-one-column-asymptotics",
+  "title": "Exponentially small norm growth for a Toeplitz Schur multiplier with an added column",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let f(θ)=∑ₖaₖe^{ikθ} and g(θ)=∑ₖbₖe^{ikθ} be trigonometric polynomials. Assume every zero of f on the circle is simple and g is nonzero at some such zero. Form Bₜ=[(aᵢ₋ⱼ)ᵢ,ⱼ∈ℤ | t(bᵢ)ᵢ∈ℤ] and let γ(t) be the operator norm of entrywise multiplication by Bₜ on operators from ℓ²(ℤ⊔{★}) to ℓ²(ℤ). Put m=(2π)⁻¹∫₀²π|f(θ)|dθ and A=π⁻¹∑_{f(θ)=0}|g(θ)|²/|f′(θ)|, counting each zero once. Prove or disprove that γ(t)−m=Θ_{f,g}(exp(−2m/(At²))) as t↓0. In particular, determine whether adding one pendant edge of weight t to the bi-infinite path raises its Schur multiplier norm by Θ(exp(−8/t²)).",
+    "final_statement": "Under the stated hypotheses, γ(0)=m and γ(t)−m=Θ_{f,g}(exp(−2m/(At²))) as t↓0. Moreover, γ(t)>m for every t>0. For a single weighted pendant edge on the bi-infinite path, the increase is Θ(exp(−8/t²)).",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the entire original problem under exactly the stated hypotheses, including complex symbols, multiple simple zeros, and the pendant-edge exponent 8. It additionally establishes strict growth for every t>0. The two-sided Θ estimate is honestly distinguished from an asymptotic equivalent. No substantive proof gap was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Numerical Linear Algebra with Applications",
+    "backup_level": "L3",
+    "backup_venue": "Numerische Mathematik",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior theorem establishing this exponential one-column perturbation law. [Levene (2014)](https://nyjm.albany.edu/j/2014/20-19p.pdf) establishes the unperturbed path norm, and [Levene (2026), Lemma 2.3](https://arxiv.org/pdf/2611.08419) supplies the weighted trace-norm characterization. Neither establishes the claimed small-weight asymptotics. The principal contribution is preserving the exact logarithmic coefficient through finite localization, which yields matching exponential bounds. Six independently retrieved journal benchmarks were considered because the supplied benchmark list was empty. In Numerical Linear Algebra with Applications, [Toeplitz eigenvector asymptotics (2026)](https://doi.org/10.1002/nla.70074) develops explicit approximations with computational validation, [generalized locally Toeplitz operators (2025)](https://doi.org/10.1002/nla.70021) connects operator theory to symbol computation, [banded inverse decay (2025)](https://doi.org/10.1002/nla.70044) establishes computable exponential bounds, and [low-rank square-root updates (2024)](https://doi.org/10.1002/nla.2528) combines perturbation estimates with algorithms. The present theorem has comparable focused analytical originality but substantially weaker computational relevance. In Numerische Mathematik, [double-layer operator spectra](https://doi.org/10.1007/s00211-023-01353-z) establishes convergent finite approximations with explicit error control, and [outlier-free Laplace discretizations](https://doi.org/10.1007/s00211-025-01470-x) derives explicit spectral formulas for a numerical problem. Both offer broader numerical consequences. Editorial assessment is L2 mathematical substance. The unsaturated ladder contains no natural specialist operator-theory venue. Wiley's primary journal is a conditional fit if the finite-section estimates receive numerical development. Springer's backup is a higher-risk stretch requiring substantial additional work. Neither is a convincing submission target for the unchanged manuscript."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:17:06Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:19:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:22:58Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:25:16Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:34:59Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The two-sided estimate holds. On 1/N ≤ s ≤ 1, the integrated errors from the resolvent cutoff and the logarithm are both O(1/N), so the trace gain retains the coefficient A/2 even when the finite section is singular. Normalization costs at most m/(2Nt²). Choosing N = ⌈K exp(m/(At²))⌉ with fixed, sufficiently large K gives the claimed lower bound, and the Fourier factorization gives the matching upper bound. Equation (9) also proves strict growth for every fixed t > 0. For the pendant edge, m = 4/π and A = 1/π give exponent 8 under either adjacency convention. Both verification scripts passed. The new verify/audit_a_check.py checked 11 Laurent cases, including a zero finite section and cancellation at one circle zero, and independently tested the path lower bound down to t = 0.16."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed sharp exponential order, including strict increase for every t>0 and the pendant-edge exponent 8. The local integral coefficients, complex Schur factorization, finite trace-norm test, determinant identity, resolvent comparison, and normalization all check out. Crucially, the integrated localization error is O(1/N) uniformly in N, preserving the logarithmic coefficient required for the exact exponent. Independent literature searches found established results for the unperturbed norm and weighted trace-norm formula, but no prior proof or routine corollary yielding the one-column asymptotics. The matching lower bound appears to be a genuinely nontrivial contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "G. Bennett, Schur multipliers, Duke Math. J. 44 (1977), 603–639, Theorem 8.1. The bibliographic record and Levene’s explicit restatements confirm the unperturbed Toeplitz norm formula. The original theorem text was checked indirectly. https://doi.org/10.1215/S0012-7094-77-04426-X",
+    "R. H. Levene, Norms of idempotent Schur multipliers, New York J. Math. 20 (2014), 325–352. Theorem 4.2 gives the finite path norms. Corollary 4.6 gives 4/π for the one-sided infinite matrix, and translation of finite sections gives the same value for the bi-infinite path. https://nyjm.albany.edu/j/2014/20-19p.pdf",
+    "R. H. Levene, A half-line of Schur idempotent norms, Lemma 2.3(a). The finite weighted trace-norm formula directly implies (4). None of the three cited results gives the single weighted column asymptotic. https://arxiv.org/abs/2611.08419",
+    "G. Bennett, [Schur multipliers](https://doi.org/10.1215/S0012-7094-77-04426-X), Duke Math. J. 44 (1977), Theorem 8.1. Establishes the unperturbed Toeplitz multiplier norm.",
+    "R. H. Levene, [Norms of idempotent Schur multipliers](https://nyjm.albany.edu/j/2014/20-19p.pdf), New York J. Math. 20 (2014), Theorem 4.2 and Corollary 4.6. Establishes the finite path norms and infinite path value 4/π.",
+    "R. H. Levene, [A half-line of Schur idempotent norms](https://arxiv.org/pdf/2611.08419), Lemma 2.3 (2026). Provides the weighted trace-norm characterization and studies symmetric tree attachments. The single weighted-column asymptotics are outside its established results."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "11 Laurent cases passed the resolvent and rank-one checks.\npath t=1.00, Dirichlet lower estimate for N^2*(gamma-m): 0.21808424\npath t=0.60, Dirichlet lower estimate for N^2*(gamma-m): 0.21808376\npath t=0.40, Dirichlet lower estimate for N^2*(gamma-m): 0.21808373\npath t=0.25, Dirichlet lower estimate for N^2*(gamma-m): 0.21808355\npath t=0.16, Dirichlet lower estimate for N^2*(gamma-m): 0.21808355",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "SVD method: NumPy\n\npath  m=1.2732395  A=0.31830989\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       0.49869004           0.47864137         0.12596951\n  16       0.51437298           0.48402818         0.19066205\n  32       0.52238708           0.48697087         0.22252661\n  64       0.52643735           0.48851268         0.23828777\n 128       0.52847331           0.48930314         0.24611342\n\nsingular sections  m=1.2732395  A=0.31830989\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       0.85743801           0.52470004         2.09065433\n  16       0.85293085           0.50762716         2.16960707\n  32       0.85082892           0.49889566         2.21126188\n  64       0.84981527           0.49450399         2.23248660\n 128       0.84931773           0.49230600         2.24317089\n\ntwo zeros  m=3.9818059  A=0.56637735\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       2.93377750           0.34202018         9.15205145\n  16       3.16832649           0.34737067         9.96140057\n  32       3.29144454           0.34676741        10.39828708\n  64       3.35438834           0.34449353        10.62858469\n 128       3.38619602           0.34217676        10.74908544\n\none cancelled zero  m=3.9818059  A=0.45015816\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       2.93377750           0.41280668        11.20037824\n  16       3.16832649           0.41384513        12.23783822\n  32       3.29144454           0.41590993        12.77566366\n  64       3.35438834           0.41684630        13.05115541\n 128       3.38619602           0.41696874        13.19192922\n\nAll numerical checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 267544,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1 and Theorem 1.1. Check the normalized measure on both sides of each zero. It gives A as the logarithmic coefficient and πA/2 as the coefficient of 1/s in Q(s). The O(δ²) row-norm cost then gives the factor 2 in the upper-bound exponent.",
+    "Lemmas 3.1 and 3.2. Check the entrywise conjugation in the singular-value test and the squared-difference identity for the taper. The latter bounds the unnormalized baseline loss by O(1/N), the precision needed for the final balance.",
+    "Lemmas 4.2 and 4.3. Check the factor 1/π in the determinant integral and the identity ⟨b,Pw⟩ = Q(s). The commutator estimate then gives the comparison factor (1 + L/(Ns))⁻².",
+    "Proposition 4.1. Check that the proof applies the resolvent lower bound before expanding the logarithm. The resulting error integrates to O(1/N) on [1/N,1], preserving the gain A log(N)/(2N).",
+    "Theorem 1.1 and Corollary 5.1. In the normalization inequality, a sufficiently large constant K makes the bracket at least one for N = ⌈K exp(m/(At²))⌉. Dividing by the remaining factor of order N gives the required N⁻² excess in the finite section itself."
+  ],
+  "minor_referee_comments": [
+    "I could not independently verify the bibliographic records. At sign-off, confirm in particular that arXiv:2611.08419 has the listed title and that its Lemma 2.3(a) gives the cited formula. The manuscript proves the inequality it uses in Lemma 3.1."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The two-sided estimate holds. On 1/N ≤ s ≤ 1, the integrated errors from the resolvent cutoff and the logarithm are both O(1/N), so the trace gain retains the coefficient A/2 even when the finite section is singular. Normalization costs at most m/(2Nt²). Choosing N = ⌈K exp(m/(At²))⌉ with fixed, sufficiently large K gives the claimed lower bound, and the Fourier factorization gives the matching upper bound. Equation (9) also proves strict growth for every fixed t > 0. For the pendant edge, m = 4/π and A = 1/π give exponent 8 under either adjacency convention. Both verification scripts passed. The new verify/audit_a_check.py checked 11 Laurent cases, including a zero finite section and cancellation at one circle zero, and independently tested the path lower bound down to t = 0.16."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed sharp exponential order, including strict increase for every t>0 and the pendant-edge exponent 8. The local integral coefficients, complex Schur factorization, finite trace-norm test, determinant identity, resolvent comparison, and normalization all check out. Crucially, the integrated localization error is O(1/N) uniformly in N, preserving the logarithmic coefficient required for the exact exponent. Independent literature searches found established results for the unperturbed norm and weighted trace-norm formula, but no prior proof or routine corollary yielding the one-column asymptotics. The matching lower bound appears to be a genuinely nontrivial contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "G. Bennett, [Schur multipliers](https://doi.org/10.1215/S0012-7094-77-04426-X), Duke Math. J. 44 (1977), Theorem 8.1. Establishes the unperturbed Toeplitz multiplier norm.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "R. H. Levene, [Norms of idempotent Schur multipliers](https://nyjm.albany.edu/j/2014/20-19p.pdf), New York J. Math. 20 (2014), Theorem 4.2 and Corollary 4.6. Establishes the finite path norms and infinite path value 4/π.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "R. H. Levene, A half-line of Schur idempotent norms, Lemma 2.3(a). The finite weighted trace-norm formula directly implies (4). None of the three cited results gives the single weighted column asymptotic. https://arxiv.org/abs/2611.08419",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "R. H. Levene, [A half-line of Schur idempotent norms](https://arxiv.org/pdf/2611.08419), Lemma 2.3 (2026). Provides the weighted trace-norm characterization and studies symmetric tree attachments. The single weighted-column asymptotics are outside its established results.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "11 Laurent cases passed the resolvent and rank-one checks.\npath t=1.00, Dirichlet lower estimate for N^2*(gamma-m): 0.21808424\npath t=0.60, Dirichlet lower estimate for N^2*(gamma-m): 0.21808376\npath t=0.40, Dirichlet lower estimate for N^2*(gamma-m): 0.21808373\npath t=0.25, Dirichlet lower estimate for N^2*(gamma-m): 0.21808355\npath t=0.16, Dirichlet lower estimate for N^2*(gamma-m): 0.21808355"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "SVD method: NumPy\n\npath  m=1.2732395  A=0.31830989\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       0.49869004           0.47864137         0.12596951\n  16       0.51437298           0.48402818         0.19066205\n  32       0.52238708           0.48697087         0.22252661\n  64       0.52643735           0.48851268         0.23828777\n 128       0.52847331           0.48930314         0.24611342\n\nsingular sections  m=1.2732395  A=0.31830989\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       0.85743801           0.52470004         2.09065433\n  16       0.85293085           0.50762716         2.16960707\n  32       0.85082892           0.49889566         2.21126188\n  64       0.84981527           0.49450399         2.23248660\n 128       0.84931773           0.49230600         2.24317089\n\ntwo zeros  m=3.9818059  A=0.56637735\n   N   N*(mS-||X||_1)    N*gain-A/2*log(N)    log K threshold\n   8       2.93377750           0.34202018         9.15205145\n  16       3.16832649           0.34737067         9.96140057\n  32       3.29144454           0.34676741        10.39828708\n  64       3.35438834           0.34449353        10.62858469\n 128       "
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:17:06Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:19:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:22:58Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:25:16Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:34:59Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the claimed two-sided bound and strict growth for every positive weight. The lower bound preserves the logarithmic coefficient through localization and controls the error uniformly at the section size used in the theorem. For the path, the single circle zero gives A = 1/π and m = 4/π, hence 2m/A = 8. The abstract and introduction accurately describe the results and use appropriate scholarly language.",
+  "calibration_summary": "Fresh literature searches found no prior theorem establishing this exponential one-column perturbation law. [Levene (2014)](https://nyjm.albany.edu/j/2014/20-19p.pdf) establishes the unperturbed path norm, and [Levene (2026), Lemma 2.3](https://arxiv.org/pdf/2611.08419) supplies the weighted trace-norm characterization. Neither establishes the claimed small-weight asymptotics. The principal contribution is preserving the exact logarithmic coefficient through finite localization, which yields matching exponential bounds. Six independently retrieved journal benchmarks were considered because the supplied benchmark list was empty. In Numerical Linear Algebra with Applications, [Toeplitz eigenvector asymptotics (2026)](https://doi.org/10.1002/nla.70074) develops explicit approximations with computational validation, [generalized locally Toeplitz operators (2025)](https://doi.org/10.1002/nla.70021) connects operator theory to symbol computation, [banded inverse decay (2025)](https://doi.org/10.1002/nla.70044) establishes computable exponential bounds, and [low-rank square-root updates (2024)](https://doi.org/10.1002/nla.2528) combines perturbation estimates with algorithms. The present theorem has comparable focused analytical originality but substantially weaker computational relevance. In Numerische Mathematik, [double-layer operator spectra](https://doi.org/10.1007/s00211-023-01353-z) establishes convergent finite approximations with explicit error control, and [outlier-free Laplace discretizations](https://doi.org/10.1007/s00211-025-01470-x) derives explicit spectral formulas for a numerical problem. Both offer broader numerical consequences. Editorial assessment is L2 mathematical substance. The unsaturated ladder contains no natural specialist operator-theory venue. Wiley's primary journal is a conditional fit if the finite-section estimates receive numerical development. Springer's backup is a higher-risk stretch requiring substantial additional work. Neither is a convincing submission target for the unchanged manuscript.",
+  "scope_audit": "The theorem resolves the entire original problem under exactly the stated hypotheses, including complex symbols, multiple simple zeros, and the pendant-edge exponent 8. It additionally establishes strict growth for every t>0. The two-sided Θ estimate is honestly distinguished from an asymptotic equivalent. No substantive proof gap was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently verify the bibliographic records. At sign-off, confirm in particular that arXiv:2611.08419 has the listed title and that its Lemma 2.3(a) gives the cited formula. The manuscript proves the inequality it uses in Lemma 3.1."
+    }
+  ],
+  "id": "toeplitz-schur-one-column-asymptotics",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/toeplitz-schur-one-column-asymptotics/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:41:48Z",
+  "project_id": "numerical-range-sharp-width-stability",
+  "title": "Sharp stability for numerical ranges of nearly constant width in dimension four",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For A in M_4(C), let W(A)={x*Ax : ||x||=1}, H_A(θ)=Re(e^{-iθ}A), and w_A(θ)=λ_max(H_A(θ))−λ_min(H_A(θ)). Normalize max_θ w_A(θ)=2. Define δ(A)=2−min_θ w_A(θ) and D(A)=inf_{z∈C} d_H(W(A),z+closed_unit_disk), where d_H is Hausdorff distance. Determine the largest exponent α for which D(A)≤Cδ(A)^α holds uniformly. The concrete conjecture is α=3/10, with matching examples even when both extreme eigenvalues remain uniformly separated from the interior spectrum.",
+    "final_statement": "The largest uniform exponent is α = 3/10. Every normalized 4×4 complex matrix satisfies D(A) ≤ Cδ(A)^(3/10). Sharp examples satisfy D(A) = t³/4 + O(t⁵) and δ(A) ≍ t¹⁰, with both extreme eigenvalue gaps exceeding 1/5 uniformly.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original problem in full. The upper bound covers every normalized complex 4×4 matrix without spectral-gap assumptions. The sharp family establishes the conjectured exponent even with both extreme gaps exceeding 1/5. The manuscript correctly distinguishes previously known exact rigidity from its quantitative contribution."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Linear Algebra and its Applications",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the sharp 3/10 exponent or matching gapped examples. [Jiang–Kim (2026)](https://arxiv.org/abs/2611.13461) establish exact rigidity in every finite dimension. Their theorem supplies no sharp quantitative modulus. Six independently retrieved journal benchmarks support L2 calibration. [Chien–Nakazato (2025)](https://doi.org/10.1016/j.laa.2025.06.006) study algebraic boundary degrees for 4×4 Davis–Wielandt shells, a close dimensional and methodological comparison. [Chien–Nakazato (2026)](https://doi.org/10.1016/j.laa.2025.12.004) compare norms of symmetric realizations sharing numerical ranges. [O’Loughlin (2026)](https://doi.org/10.1016/j.laa.2026.09.015) obtains explicit numerical-range descriptions in small dimensions. [Wiggins–Xie (2025)](https://doi.org/10.1016/j.laa.2025.05.005) develop a geometric representation with applications to Berezin ranges. [Blaschke (2026)](https://doi.org/10.13001/ela.2026.10001) develops algebraic tangent-line descriptions of numerical-range boundaries. [Drury (2024)](https://doi.org/10.13001/ela.2024.8491) studies quantitative containment for matrix products. The present paper compares favorably through its optimal exponent, treatment of degenerating pencils and matching construction. Its dimension-specific argument limits broader appeal. Both recommended journals are saturated and are therefore conditional fit benchmarks only. The supplied ladder ends mid-entry and contains no realistic unsaturated cross-publisher pair. I cannot honestly recommend the remaining visible numerical-analysis or computing journals for this manuscript."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T15:50:35Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:53:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T15:54:12Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:56:50Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:00:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:22:48Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The largest uniform exponent is 3/10. The rescaling argument covers collapsing spectral gaps and the limit L→0. After the sixth and eighth Fourier coefficients force cancellation, the tenth coefficient stays nonzero throughout the limiting range 0≤L≤2. The realized quartics attain D=t³/4+O(t⁵) and δ=((83+20√10)/(6L))t¹⁰+O(t¹¹), with L=2−√10/2 and both extreme gaps above 1/5 in every direction for sufficiently small t. The new independent verifier in verify/audit_a_check.py and the existing verify/check_main.py both passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the sharp exponent 3/10 rigorously. The singular and degenerating quadratic cases, subsequence arguments, divisions, uniform remainder estimates, Fourier obstruction, and local determinantal realization all check out. Independent exact arithmetic confirms the decisive tenth-order Fourier coefficient and the sharp family's width-loss coefficient. The examples also satisfy the stated midpoint asymptotic and uniform spectral gaps. The literature search found the qualitative rigidity theorem but no prior proof or routine derivation of the sharp quantitative result."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Chien, Nakazato and Meng, The diameter and width of numerical ranges (2019). The publication record confirms the citation. Jiang and Kim explicitly attribute the constant-width conjecture to this paper. https://doi.org/10.1016/j.laa.2019.07.036",
+    "Jiang and Kim, A proof of the constant-width numerical range conjecture (2026), Theorem 1. The theorem establishes exact rigidity in every finite dimension. It gives no quantitative exponent. https://arxiv.org/pdf/2611.13461",
+    "Chien, Nakazato and Meng, [The diameter and width of numerical ranges](https://doi.org/10.1016/j.laa.2019.07.036), Linear Algebra and its Applications 582 (2019), 76–98. Origin of the qualitative conjecture.",
+    "Jiang and Kim, [A proof of the constant-width numerical range conjecture](https://arxiv.org/abs/2611.13461v4), Theorem 1 (2026). Establishes exact rigidity in arbitrary finite dimension without a quantitative stability exponent.",
+    "Chien, Li and Nakazato, [The diameter and width of higher rank numerical ranges](https://doi.org/10.1080/03081087.2019.1710105), Linear and Multilinear Algebra 69 (2021), 871–887. Related qualitative extension."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Centering inequalities passed at repeated eigenvalues and near h=0.\nScalar determinant interpolation confirmed the forced tenth coefficient for all L.\nWidth loss and cubic midpoint confirmed directly from the quartic.\nBoth extreme gaps exceed 1/5 over the entire interval |x| <= 1/1000.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Tenth mode confirmed: 27*(L+20)*t^10/(16*(L-4)^3)\nExample confirmed: G = 2*x^4 - (83+20*sqrt(10))*x^10/6 + O(x^12)\nScaled trace minor confirmed: 512*p^3*q^5*r^3\nAll exact checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 269945,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.2. The estimate |v| ≤ 2h controls the division by h in the bound for |V−v|. At h=0 both midpoints vanish. This gives the O(δ) error without a spectral gap assumption.",
+    "Lemma 3.3. After division by E(M+E), the quartic approximation error tends to zero even when m tends to zero. At a nonreal zero of q₀, failure of proportionality gives a double pole for η>0 and a simple pole for η=0. This forces k₀>0.",
+    "Lemma 4.1 and Theorem 1.1. Frequency six gives 2ξb/γ=4−L+o(1), and frequency eight then gives 3ξ²+4b=o(|b|). Substitution into the tenth coefficient leaves 27(L+20)/(16(L−4)³) multiplying ξ¹⁰. Its nonvanishing throughout [0,2] closes the uniform estimate.",
+    "Lemma 5.1. The six coefficient functionals have ranks 2, 2, 1, and 1 on the diagonal and three successive superdiagonals. The first-superdiagonal minor pqr² is nonzero, so the inverse function theorem applies with N fixed.",
+    "Theorem 1.1, sharpness. The cancellation at orders six and eight leaves opposite outer-root shifts of magnitude K_*x¹⁰/(2L_*), giving width loss K_*x¹⁰/L_* to leading order. The six-point functional annihilates every translation and takes value one on cos(3θ), which certifies the factor 1/4 in D(A_t)."
+  ],
+  "minor_referee_comments": [],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The largest uniform exponent is 3/10. The rescaling argument covers collapsing spectral gaps and the limit L→0. After the sixth and eighth Fourier coefficients force cancellation, the tenth coefficient stays nonzero throughout the limiting range 0≤L≤2. The realized quartics attain D=t³/4+O(t⁵) and δ=((83+20√10)/(6L))t¹⁰+O(t¹¹), with L=2−√10/2 and both extreme gaps above 1/5 in every direction for sufficiently small t. The new independent verifier in verify/audit_a_check.py and the existing verify/check_main.py both passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the sharp exponent 3/10 rigorously. The singular and degenerating quadratic cases, subsequence arguments, divisions, uniform remainder estimates, Fourier obstruction, and local determinantal realization all check out. Independent exact arithmetic confirms the decisive tenth-order Fourier coefficient and the sharp family's width-loss coefficient. The examples also satisfy the stated midpoint asymptotic and uniform spectral gaps. The literature search found the qualitative rigidity theorem but no prior proof or routine derivation of the sharp quantitative result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chien, Nakazato and Meng, [The diameter and width of numerical ranges](https://doi.org/10.1016/j.laa.2019.07.036), Linear Algebra and its Applications 582 (2019), 76–98. Origin of the qualitative conjecture.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jiang and Kim, A proof of the constant-width numerical range conjecture (2026), Theorem 1. The theorem establishes exact rigidity in every finite dimension. It gives no quantitative exponent. https://arxiv.org/pdf/2611.13461",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jiang and Kim, [A proof of the constant-width numerical range conjecture](https://arxiv.org/abs/2611.13461v4), Theorem 1 (2026). Establishes exact rigidity in arbitrary finite dimension without a quantitative stability exponent.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chien, Li and Nakazato, [The diameter and width of higher rank numerical ranges](https://doi.org/10.1080/03081087.2019.1710105), Linear and Multilinear Algebra 69 (2021), 871–887. Related qualitative extension.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 4,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Centering inequalities passed at repeated eigenvalues and near h=0.\nScalar determinant interpolation confirmed the forced tenth coefficient for all L.\nWidth loss and cubic midpoint confirmed directly from the quartic.\nBoth extreme gaps exceed 1/5 over the entire interval |x| <= 1/1000."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Tenth mode confirmed: 27*(L+20)*t^10/(16*(L-4)^3)\nExample confirmed: G = 2*x^4 - (83+20*sqrt(10))*x^10/6 + O(x^12)\nScaled trace minor confirmed: 512*p^3*q^5*r^3\nAll exact checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T15:50:35Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:53:56Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T15:54:12Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:56:50Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:00:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:22:48Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1.1 establishes the uniform exponent 3/10, including for pencils with multiple extreme eigenvalues. The sharp family attains the stated distance and width asymptotics while keeping both extreme gaps above 1/5. The three citations are consistent with their uses, and the abstract and introduction accurately describe the result in scholarly terms.",
+  "calibration_summary": "Fresh searches found no prior proof of the sharp 3/10 exponent or matching gapped examples. [Jiang–Kim (2026)](https://arxiv.org/abs/2611.13461) establish exact rigidity in every finite dimension. Their theorem supplies no sharp quantitative modulus. Six independently retrieved journal benchmarks support L2 calibration. [Chien–Nakazato (2025)](https://doi.org/10.1016/j.laa.2025.06.006) study algebraic boundary degrees for 4×4 Davis–Wielandt shells, a close dimensional and methodological comparison. [Chien–Nakazato (2026)](https://doi.org/10.1016/j.laa.2025.12.004) compare norms of symmetric realizations sharing numerical ranges. [O’Loughlin (2026)](https://doi.org/10.1016/j.laa.2026.09.015) obtains explicit numerical-range descriptions in small dimensions. [Wiggins–Xie (2025)](https://doi.org/10.1016/j.laa.2025.05.005) develop a geometric representation with applications to Berezin ranges. [Blaschke (2026)](https://doi.org/10.13001/ela.2026.10001) develops algebraic tangent-line descriptions of numerical-range boundaries. [Drury (2024)](https://doi.org/10.13001/ela.2024.8491) studies quantitative containment for matrix products. The present paper compares favorably through its optimal exponent, treatment of degenerating pencils and matching construction. Its dimension-specific argument limits broader appeal. Both recommended journals are saturated and are therefore conditional fit benchmarks only. The supplied ladder ends mid-entry and contains no realistic unsaturated cross-publisher pair. I cannot honestly recommend the remaining visible numerical-analysis or computing journals for this manuscript.",
+  "scope_audit": "The theorem resolves the original problem in full. The upper bound covers every normalized complex 4×4 matrix without spectral-gap assumptions. The sharp family establishes the conjectured exponent even with both extreme gaps exceeding 1/5. The manuscript correctly distinguishes previously known exact rigidity from its quantitative contribution.",
+  "id": "numerical-range-sharp-width-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/numerical-range-sharp-width-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:26:21Z",
+  "project_id": "inexact-gradient-two-cycle-rigidity",
+  "title": "Sharp asymptotics and two-cycle rigidity for relatively inexact gradient descent",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix 0<δ<1 and 0<h<2/(1+δ). Consider convex differentiable functions f on arbitrary finite-dimensional Euclidean spaces with 1-Lipschitz gradient and attained minimum f*. Set g_k=∇f(x_k), x_{k+1}=x_k−h(g_k+e_k), with ||e_k||≤δ||g_k||. Let M_N be the infimum of f(x_0)−f* over trajectories satisfying min_{1≤k≤N}||g_k||≥1. Put r=2/h−1 and D=h min_{0≤u≤δ²/r²}[1−u−√((1−u)(δ²−r²u))]. Prove M_N=ND+O_{h,δ}(1). Moreover, in the oscillatory regime δ<r<√(2δ−δ²), prove quantitative rigidity: every normalized trajectory with f(x_0)−f*≤ND+K, K≥0, satisfies Σ_{k=0}^{N−2}||g_{k+2}−g_k||²≤C_{h,δ}(1+K), independently of dimension and N. This would identify both the sharp asymptotic worst-case constant and the geometry of nearly extremal trajectories.",
+    "final_statement": "For every admissible fixed pair (h, δ), there exist dimension-independent constants m and C such that (N−m)D ≤ M_N ≤ ND+1/2 for every N ≥ 1. Every normalized trajectory with initial gap at most ND+K satisfies Σ||g_{k+2}−g_k||² ≤ C(1+K). Both conclusions hold throughout the admissible stepsize range, including the oscillatory regime.",
+    "open_gap": "None. Both assertions of the original problem are proved.",
+    "scope_diff_summary": "The final theorem preserves every original hypothesis and strengthens rigidity to the entire admissible stepsize range. The proof correctly handles the unnormalized initial gradient and dimension-independent constants. No substantive proof gap was detected. The rigidity estimate controls cumulative squared two-step differences, without establishing uniform proximity to a single fixed two-cycle. The manuscript appropriately distinguishes its fixed-step result from the remaining moving-threshold conjectures."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Numerische Mathematik",
+    "backup_level": "L3",
+    "backup_venue": "SIAM Journal on Numerical Analysis",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of the complete theorem. [Vernimmen–Glineur](https://arxiv.org/abs/2506.17145) establish the small-step exact rate, and [Zhao](https://arxiv.org/abs/2610.00156) resolves the intermediate one-step problem. The [Evidence Press manuscript](https://evidencepress.org/releases/relatively-inexact-gradient-descent-exact-worst-case/) already contains the alternating construction, finite-horizon characterization and conditional asymptotics. The present proof removes its parameter restrictions and establishes the fixed-step portion of Conjecture 7. [Fakhry, Appendix B.1](https://hexagonmath.org/pdf/2612.07570v1#page=12) anticipates the certificate at two selected error levels. Universal near-extremizer rigidity is the strongest independent contribution. Five published venue benchmarks were independently retrieved. In Numerische Mathematik, [Boţ–Nguyen–Zong (2026)](https://doi.org/10.1007/s00211-026-01564-0) develop a broader accelerated splitting theory, [Alimisis et al. (2026)](https://doi.org/10.1007/s00211-026-01525-7) obtain a comparable geometric convergence improvement for inverse iteration, and [Shao–Chen (2025)](https://doi.org/10.1007/s00211-025-01451-0) provide a substantially broader preconditioning framework with sharp acceleration. In SIAM Journal on Numerical Analysis, [Garner–Lerman–Zhang (2026)](https://doi.org/10.1137/24M1643591) establish convergence-factor improvements for Anderson acceleration with nonlinear extensions, while [Ding–Guerra–Li–Tadmor (2024)](https://doi.org/10.1137/24M1657808) introduce an optimizer with mean-field analysis and computational validation. The present paper is comparatively narrow but unusually concise and analytically sharp. Its natural strength is L2, potentially borderline L3. Both recommended L3 journals are ambitious because every suitable lower-tier optimization or numerical-analysis venue on the supplied ladder is saturated. Neither is a safe fallback."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:25:03Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:27:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:28:15Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:33:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:37:08Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:33:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T06:44:13Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:08:43Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both bounds for every fixed admissible pair. The prefix minimum absorbs the negative endpoint term even when the initial gradient norm is below one. Three-point interpolation controls the two-step variation when β vanishes, including at the regime boundary. All constants are independent of dimension and horizon. The new verify/audit_a_check.py passed exact checks on 19 parameter pairs, 132 trajectories, and 2,010 endpoint tests. The existing trajectory checks and all 35 previously skipped interpolation SDPs also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. The scalar minimization, attaining construction, interpolation inequalities, one-step identity, initial-gradient absorption, and two-step telescoping estimate all check out. The argument handles N=1, N<m, the regime boundary β=0, and the absence of normalization at g₀. All denominators are positive under the stated strict hypotheses, and the constants depend only on h and δ. The unrestricted fixed-step asymptotic resolves the corresponding part of Evidence Press Conjecture 7. The quantitative rigidity estimate for every near-extremal trajectory is a distinct, nontrivial contribution. Live literature searches found no prior proof of the complete result."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "The Evidence Press manuscript gives the same alternating construction in Proposition 3 and the bounded additive error under parameter restrictions in Theorem 5. Conjecture 7 explicitly leaves the full oscillatory fixed-step limit open. The audited proof resolves that part and proves quantitative rigidity. https://doi.org/10.5281/zenodo.25459820",
+    "Vernimmen and Glineur, Theorems 3.1–3.2, give the exact small-step value through matching bounds and a Huber trajectory. https://arxiv.org/pdf/2506.17145#page=31",
+    "Zhao gives the quadratic-plus-Huber extremizer and square certificate for the intermediate one-step problem. https://arxiv.org/abs/2610.00156",
+    "Fakhry, Appendix B.1, gives matching one-step weights at the two selected parameter pairs identified in the proof note. https://hexagonmath.org/pdf/2612.07570#page=12",
+    "[Vernimmen and Glineur, Theorems 3.1–3.2](https://arxiv.org/abs/2506.17145) establish the exact short-step case and multistep bounds.",
+    "[Zhao, A Two-Dimensional Extremizer for Relatively Inexact Gradient Descent](https://arxiv.org/abs/2610.00156) establishes the intermediate one-step extremizer and a square certificate.",
+    "[Evidence Press, Relatively inexact gradient descent, Proposition 3, Theorem 5 and Conjecture 7](https://evidencepress.org/releases/relatively-inexact-gradient-descent-exact-worst-case/) gives the alternating construction and conditional asymptotics, explicitly leaving the unrestricted fixed-step limit conjectural.",
+    "[Fakhry, Appendix B.1](https://hexagonmath.org/pdf/2612.07570#page=12) gives closely related one-step weights and alternating examples at two selected error levels and stepsizes."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact scalar and attaining-path checks passed for 19 parameter pairs.\nExact triangle trajectories passed: 132 (2 stationary hits, 3 subunit normalized starts).\nExact endpoint relaxation checks passed: 2010.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact one-step coefficients passed for 5 parameter triples\nTrajectory checks passed: 484 total, 393 with N < m and 91 with N >= m",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 262947,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1 and Proposition 2.2. Check that the scalar square vanishes at the unique feasible u_* and that βu_*=0, including at the transition. The constructed trajectory then has unit gradient norms, cost D per step, and terminal gap 1/2.",
+    "Lemma 3.2. Track the endpoint sign when passing from F to f using 4⟨z_k,w_k⟩=n_k−n_{k+1}. The coefficient is −A on this difference, and every term in R_k remains nonnegative when β=0.",
+    "Lemmas 4.1 and 4.2. Choosing the smallest n_j among the first m terms gives A n_j≤(ρ/2)∑_{k<m}n_k. This controls n_0 without assuming n_0≥1 and allows the remainder budget to include step zero.",
+    "Lemma 5.1 and Theorem 1.1. Check the direction of interpolation across the two endpoints. It yields 0≤2c_k+⟨g_k−g_{k+2},d_{k+1}⟩. The resulting difference of squared gradient averages telescopes with the sign needed to discard the final term.",
+    "Corollary 5.2. For the normalized gradients, verify b_k²−δ²=(r²−t²)(1−2u_*−⟨p_k,p_{k+1}⟩)/2. The bound b_k≤r converts control of b_k−δ into the stated squared cosine bound."
+  ],
+  "minor_referee_comments": [
+    "The bibliography and prior-work comparisons are internally consistent. I could not independently verify the external records for the Evidence Press, Fakhry, and Zhao manuscripts. Before sign-off, confirm their identifiers and check the wording of Evidence Press Conjecture 7, since the abstract’s conjecture claim depends on its fixed-step assertion."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both bounds for every fixed admissible pair. The prefix minimum absorbs the negative endpoint term even when the initial gradient norm is below one. Three-point interpolation controls the two-step variation when β vanishes, including at the regime boundary. All constants are independent of dimension and horizon. The new verify/audit_a_check.py passed exact checks on 19 parameter pairs, 132 trajectories, and 2,010 endpoint tests. The existing trajectory checks and all 35 previously skipped interpolation SDPs also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The scalar minimization, attaining construction, interpolation inequalities, one-step identity, initial-gradient absorption, and two-step telescoping estimate all check out. The argument handles N=1, N<m, the regime boundary β=0, and the absence of normalization at g₀. All denominators are positive under the stated strict hypotheses, and the constants depend only on h and δ. The unrestricted fixed-step asymptotic resolves the corresponding part of Evidence Press Conjecture 7. The quantitative rigidity estimate for every near-extremal trajectory is a distinct, nontrivial contribution. Live literature searches found no prior proof of the complete result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "The Evidence Press manuscript gives the same alternating construction in Proposition 3 and the bounded additive error under parameter restrictions in Theorem 5. Conjecture 7 explicitly leaves the full oscillatory fixed-step limit open. The audited proof resolves that part and proves quantitative rigidity. https://doi.org/10.5281/zenodo.25459820",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Vernimmen and Glineur, Theorems 3.1–3.2, give the exact small-step value through matching bounds and a Huber trajectory. https://arxiv.org/pdf/2506.17145#page=31",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Zhao, A Two-Dimensional Extremizer for Relatively Inexact Gradient Descent](https://arxiv.org/abs/2610.00156) establishes the intermediate one-step extremizer and a square certificate.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Fakhry, Appendix B.1](https://hexagonmath.org/pdf/2612.07570#page=12) gives closely related one-step weights and alternating examples at two selected error levels and stepsizes.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Vernimmen and Glineur, Theorems 3.1–3.2](https://arxiv.org/abs/2506.17145) establish the exact short-step case and multistep bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Evidence Press, Relatively inexact gradient descent, Proposition 3, Theorem 5 and Conjecture 7](https://evidencepress.org/releases/relatively-inexact-gradient-descent-exact-worst-case/) gives the alternating construction and conditional asymptotics, explicitly leaving the unrestricted fixed-step limit conjectural.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact scalar and attaining-path checks passed for 19 parameter pairs.\nExact triangle trajectories passed: 132 (2 stationary hits, 3 subunit normalized starts).\nExact endpoint relaxation checks passed: 2010."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact one-step coefficients passed for 5 parameter triples\nTrajectory checks passed: 484 total, 393 with N < m and 91 with N >= m"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:25:03Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:27:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:28:15Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:33:12Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:37:08Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:33:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-31T06:44:13Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:08:43Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1.1 proves both requested conclusions. The prefix estimate handles the unnormalized initial gradient, and the three-iterate interpolation argument proves the rigidity bound even where the one-step difference penalty vanishes. The constants are independent of dimension and horizon. Corollary 5.2 also justifies the claimed limiting cosine. The abstract and introduction describe the local nature of the rigidity accurately and use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no prior proof of the complete theorem. [Vernimmen–Glineur](https://arxiv.org/abs/2506.17145) establish the small-step exact rate, and [Zhao](https://arxiv.org/abs/2610.00156) resolves the intermediate one-step problem. The [Evidence Press manuscript](https://evidencepress.org/releases/relatively-inexact-gradient-descent-exact-worst-case/) already contains the alternating construction, finite-horizon characterization and conditional asymptotics. The present proof removes its parameter restrictions and establishes the fixed-step portion of Conjecture 7. [Fakhry, Appendix B.1](https://hexagonmath.org/pdf/2612.07570v1#page=12) anticipates the certificate at two selected error levels. Universal near-extremizer rigidity is the strongest independent contribution. Five published venue benchmarks were independently retrieved. In Numerische Mathematik, [Boţ–Nguyen–Zong (2026)](https://doi.org/10.1007/s00211-026-01564-0) develop a broader accelerated splitting theory, [Alimisis et al. (2026)](https://doi.org/10.1007/s00211-026-01525-7) obtain a comparable geometric convergence improvement for inverse iteration, and [Shao–Chen (2025)](https://doi.org/10.1007/s00211-025-01451-0) provide a substantially broader preconditioning framework with sharp acceleration. In SIAM Journal on Numerical Analysis, [Garner–Lerman–Zhang (2026)](https://doi.org/10.1137/24M1643591) establish convergence-factor improvements for Anderson acceleration with nonlinear extensions, while [Ding–Guerra–Li–Tadmor (2024)](https://doi.org/10.1137/24M1657808) introduce an optimizer with mean-field analysis and computational validation. The present paper is comparatively narrow but unusually concise and analytically sharp. Its natural strength is L2, potentially borderline L3. Both recommended L3 journals are ambitious because every suitable lower-tier optimization or numerical-analysis venue on the supplied ladder is saturated. Neither is a safe fallback.",
+  "scope_audit": "The final theorem preserves every original hypothesis and strengthens rigidity to the entire admissible stepsize range. The proof correctly handles the unnormalized initial gradient and dimension-independent constants. No substantive proof gap was detected. The rigidity estimate controls cumulative squared two-step differences, without establishing uniform proximity to a single fixed two-cycle. The manuscript appropriately distinguishes its fixed-step result from the remaining moving-threshold conjectures.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography and prior-work comparisons are internally consistent. I could not independently verify the external records for the Evidence Press, Fakhry, and Zhao manuscripts. Before sign-off, confirm their identifiers and check the wording of Evidence Press Conjecture 7, since the abstract’s conjecture claim depends on its fixed-step assertion."
+    }
+  ],
+  "id": "inexact-gradient-two-cycle-rigidity",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/inexact-gradient-two-cycle-rigidity/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

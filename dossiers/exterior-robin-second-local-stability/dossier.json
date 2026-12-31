@@ -1,0 +1,193 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:23:15Z",
+  "project_id": "exterior-robin-second-local-stability",
+  "title": "Local stability of the second exterior Robin eigenvalue at fixed perimeter",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Fix b>1 and let B be the unit disk. For a bounded planar domain Ω, let λ₂(Ωᵉˣᵗ) denote the second min–max level of the Laplacian on ℝ²∖Ω̄ with outward Robin condition ∂νv−bv=0. Prove that there exist c_b,C_b,ε_b>0 such that every radial perturbation Ω_u={re^{iθ}:0≤r<1+u(θ)} with perimeter 2π, Fourier coefficient û(1)=0 and ‖u‖_{W^{1,∞}(S¹)}<ε_b satisfies c_b(|û(2)|+‖u‖_{H¹(S¹)}²)≤λ₂(Bᵉˣᵗ)−λ₂(Ω_uᵉˣᵗ)≤C_b(|û(2)|+‖u‖_{H¹(S¹)}²). No convexity assumption is imposed.",
+    "final_statement": "For every b>1, there exist c_b,C_b,ε_b>0 such that every real radial Lipschitz perturbation with perimeter 2π, û(1)=0 and ‖u‖_{W^{1,∞}}<ε_b satisfies c_b(|û(2)|+‖u‖_{H¹}²)≤λ₂(Bᵉˣᵗ)−λ₂(Ω_uᵉˣᵗ)≤C_b(|û(2)|+‖u‖_{H¹}²), without convexity assumptions.",
+    "open_gap": "None for the stated local theorem. The global fixed-perimeter conjecture remains outside its scope.",
+    "scope_diff_summary": "The proved theorem matches the original problem exactly. The Lipschitz formulation is equivalent to the prescribed W^{1,∞} regularity. All parameter restrictions, centering, perimeter normalization, both quantitative bounds and absence of convexity are preserved. The manuscript explicitly leaves the global conjecture open. No substantive proof gap was identified in the supplied argument."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Applied Mathematics Letters",
+    "backup_level": "L4",
+    "backup_venue": "Communications on Pure and Applied Mathematics",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of this theorem. [Krejčiřík–Lotoreichik (2024)](https://doi.org/10.1007/s00526-024-02824-3) establish an isoelastic comparison and formulate the perimeter conjecture. Their [2026 preprint, Remark 6.3](https://arxiv.org/pdf/2610.34320#page=10) explicitly leaves fixed perimeter unresolved. [Bundrock (2024)](https://arxiv.org/abs/2404.10886) studies the first exterior Robin eigenvalue. The present contribution is genuinely nontrivial because it resolves local maximality with sharp two-sided control of a multiple eigenvalue under Lipschitz perturbations. Six published benchmarks were independently located. In Applied Mathematics Letters, [Gissler–Auger–Hansen (2024)](https://doi.org/10.1016/j.aml.2023.108951) derive matrix perturbation estimates, [Chorfi–Papageorgiou–Rădulescu (2025)](https://doi.org/10.1016/j.aml.2025.109548) characterize nonlinear spectral ranges, and [Biswas–Gambera–Guarnotta (2025)](https://doi.org/10.1016/j.aml.2025.109549) establish eigenfunction independence conditions. This manuscript compares favorably in mathematical substance but requires substantial compression to meet the journal's [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). [Bundrock et al. (2026), Journal of Spectral Theory](https://ems.press/journals/jst/articles/14300078), establish broader exterior Steklov results including a global planar comparison, making L2 the natural substantive calibration. In CPAM, [Bucur et al. (2026)](https://doi.org/10.1002/cpa.70021) obtain sharp stability across the Dirichlet spectrum, while [Frank–Larson](https://doi.org/10.1002/cpa.70019) extend semiclassical inequalities across convex domains. Both substantially exceed this manuscript's breadth. The supplied ladder ends mid-entry and excludes the natural L2 specialist journals through saturation. Consequently CPAM is a nominal different-publisher stretch only. No genuinely realistic second unsaturated venue is identifiable on the visible ladder. The PASS reflects mathematical merit, with an honest underlying L2 assessment."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:32:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:35:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:38:29Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:41:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:08:30Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both bounds for every fixed b>1. The trace decomposition leaves one scalar constraint, so every two-dimensional trial space contains a vector satisfying the lower estimate. For the upper estimate, inequality (20) includes the factor of two from pairing Fourier modes and remains strictly coercive at n=3. The second-harmonic splitting and the radial coupling estimate then give the claimed deficit, including when its linear and quadratic terms have comparable size. All smallness requirements depend only on b, and the boundary calculations require only Lipschitz regularity. Both verification scripts passed. The new independent tests in verify/audit_a_check.py cover four families of graphs with corners, including one whose slope is supported on just 0.02% of the circle."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed two-sided estimate for every fixed b>1. The radial inequalities, Lipschitz coordinate transformation, trace coercivity, boundary expansions, Fourier corrections, and both min–max arguments check out. All error estimates are uniform over admissible perturbations, with constants allowed to depend on b. The finite-mode correction in (19)–(20) provides a substantive coercivity argument. Independent literature searches found no previous proof or routine implication of this quantitative fixed-perimeter result."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Krejčiřík and Lotoreichik, Calc. Var. Partial Differential Equations 63, 223 (2024). Conjecture 1.2(b) states the fixed-perimeter comparison for simply connected obstacles. https://doi.org/10.1007/s00526-024-02824-3",
+    "Krejčiřík and Lotoreichik, arXiv:2610.34320 (2026). Theorem 1.1 proves the fixed-area comparison for smooth convex obstacles. Remark 6.3 explicitly leaves the fixed-perimeter comparison open. https://arxiv.org/abs/2610.34320",
+    "[Krejčiřík and Lotoreichik, 2024, Conjecture 1.2(b)](https://doi.org/10.1007/s00526-024-02824-3) formulates the fixed-perimeter comparison and proves related results under different geometric constraints.",
+    "[Krejčiřík and Lotoreichik, 2026, Theorem 1.1 and Remark 6.3](https://arxiv.org/pdf/2610.34320#page=10) establishes the fixed-area comparison for smooth convex obstacles and explicitly identifies fixed perimeter as unresolved.",
+    "[The exterior Steklov problem for Euclidean domains, 2025, §1](https://arxiv.org/pdf/2511.09490#page=9) establishes relevant comparisons for the critical Robin coupling. These do not imply the claimed estimate for fixed b>1.",
+    "[Bundrock, Geometric Optimization of the First Robin Eigenvalue in Exterior Domains](https://arxiv.org/abs/2404.10886) treats local optimization of the first exterior eigenvalue under prescribed measure.",
+    "[Chen, Song and Zou, Sharp stability on the second Robin eigenvalue with negative boundary parameters, Theorem 1.1](https://arxiv.org/pdf/2512.04584#page=3) treats bounded interior domains of fixed volume and a different parameter regime."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "corner graph k=0.12, repeats=2, slope support=0.46, shifted form deficit/Delta=1.016819\ncorner graph k=0.6, repeats=3, slope support=0.82, shifted form deficit/Delta=0.2538172\ncorner graph k=0.03, repeats=96, slope support=0.004, shifted form deficit/Delta=0.002822453\ncorner graph k=16, repeats=192, slope support=0.0002, shifted form deficit/Delta=7.989574\nnear-threshold third harmonic: k=0.05, finest Ritz deficit/Delta=0.1037864\nrotated ellipse: k=1.4, finest Ritz deficit/Delta=3.724676\nlinear and quadratic effects of the same order: k=1, finest Ritz deficit/Delta=1.687931\nstrong coupling, mixed phases: k=16, finest Ritz deficit/Delta=285.0774\nhigh harmonic: k=0.7, finest Ritz deficit/Delta=0.5417693",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "k=0.01 b=1.00047225 D=0.0008447185 T=0.9996275 passed\nk=0.2 b=1.07339673 D=0.1121805 T=0.9612162 passed\nk=1.5 b=2.15617321 D=1.399083 T=0.7570903 passed\nk=10 b=10.5341725 D=9.96879 T=0.5653821 passed\nk=40 b=40.509148 D=39.99107 T=0.5180761 passed",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 238211,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2. Check the two variance identities giving 0 < T < 1 and the direction of the log-convexity inequality giving d_m − b ≤ m − 1. Both enter the finite-mode estimate.",
+    "Lemma 3. Check that the radial energy decomposition gives coercivity when the trace coefficients at 0 and ±1 vanish. Vanishing of the mean trace alone gives the nonnegativity needed to identify the second disk level.",
+    "Lemma 4. Check the exterior-normal sign in the flux formula and the substitution of the perimeter constraint into the diagonal expansion. The resulting coefficient of ⟨u′²⟩ is −D/2, with remainder O(δh²) for Lipschitz data.",
+    "Theorem 1, lower bound on the level. After the two trace coefficients at ±1 determine Z, only one scalar constraint remains on v. The mass estimate on the common annulus then permits absorption of the error in the min–max bound.",
+    "Theorem 1, upper bound on the level. Check the factor of 1/2 when the correction from P_{1−n} is shared between the conjugate Fourier coefficients. In the final trial plane, the O(h²) coupling to G costs O(h⁴), which is absorbed by the negative term of order Δ."
+  ],
+  "minor_referee_comments": [
+    "The bibliography is internally consistent. I could not independently verify the cited source texts. At sign-off, confirm the pointer to Conjecture 1.2(b) in the 2024 paper and the pointers to Theorem 1.1 and Remark 6.3 in arXiv:2610.34320."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both bounds for every fixed b>1. The trace decomposition leaves one scalar constraint, so every two-dimensional trial space contains a vector satisfying the lower estimate. For the upper estimate, inequality (20) includes the factor of two from pairing Fourier modes and remains strictly coercive at n=3. The second-harmonic splitting and the radial coupling estimate then give the claimed deficit, including when its linear and quadratic terms have comparable size. All smallness requirements depend only on b, and the boundary calculations require only Lipschitz regularity. Both verification scripts passed. The new independent tests in verify/audit_a_check.py cover four families of graphs with corners, including one whose slope is supported on just 0.02% of the circle."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed two-sided estimate for every fixed b>1. The radial inequalities, Lipschitz coordinate transformation, trace coercivity, boundary expansions, Fourier corrections, and both min–max arguments check out. All error estimates are uniform over admissible perturbations, with constants allowed to depend on b. The finite-mode correction in (19)–(20) provides a substantive coercivity argument. Independent literature searches found no previous proof or routine implication of this quantitative fixed-perimeter result."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Krejčiřík and Lotoreichik, 2024, Conjecture 1.2(b)](https://doi.org/10.1007/s00526-024-02824-3) formulates the fixed-perimeter comparison and proves related results under different geometric constraints.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Krejčiřík and Lotoreichik, arXiv:2610.34320 (2026). Theorem 1.1 proves the fixed-area comparison for smooth convex obstacles. Remark 6.3 explicitly leaves the fixed-perimeter comparison open. https://arxiv.org/abs/2610.34320",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Krejčiřík and Lotoreichik, 2026, Theorem 1.1 and Remark 6.3](https://arxiv.org/pdf/2610.34320#page=10) establishes the fixed-area comparison for smooth convex obstacles and explicitly identifies fixed perimeter as unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[The exterior Steklov problem for Euclidean domains, 2025, §1](https://arxiv.org/pdf/2511.09490#page=9) establishes relevant comparisons for the critical Robin coupling. These do not imply the claimed estimate for fixed b>1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bundrock, Geometric Optimization of the First Robin Eigenvalue in Exterior Domains](https://arxiv.org/abs/2404.10886) treats local optimization of the first exterior eigenvalue under prescribed measure.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen, Song and Zou, Sharp stability on the second Robin eigenvalue with negative boundary parameters, Theorem 1.1](https://arxiv.org/pdf/2512.04584#page=3) treats bounded interior domains of fixed volume and a different parameter regime.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "corner graph k=0.12, repeats=2, slope support=0.46, shifted form deficit/Delta=1.016819\ncorner graph k=0.6, repeats=3, slope support=0.82, shifted form deficit/Delta=0.2538172\ncorner graph k=0.03, repeats=96, slope support=0.004, shifted form deficit/Delta=0.002822453\ncorner graph k=16, repeats=192, slope support=0.0002, shifted form deficit/Delta=7.989574\nnear-threshold third harmonic: k=0.05, finest Ritz deficit/Delta=0.1037864\nrotated ellipse: k=1.4, finest Ritz deficit/Delta=3.724676\nlinear and quadratic effects of the same order: k=1, finest Ritz deficit/Delta=1.687931\nstrong coupling, mixed phases: k=16, finest Ritz deficit/Delta=285.0774\nhigh harmonic: k=0.7, finest Ritz deficit/Delta=0.5417693"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "k=0.01 b=1.00047225 D=0.0008447185 T=0.9996275 passed\nk=0.2 b=1.07339673 D=0.1121805 T=0.9612162 passed\nk=1.5 b=2.15617321 D=1.399083 T=0.7570903 passed\nk=10 b=10.5341725 D=9.96879 T=0.5653821 passed\nk=40 b=40.509148 D=39.99107 T=0.5180761 passed"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:32:13Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:35:47Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:38:29Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:41:36Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:08:30Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes both deficit bounds for the stated centered Lipschitz graphs. The splitting of the double disk eigenvalue controls the second Fourier coefficient, and the finite-mode correction gives uniform quadratic control of the remaining frequencies. Neither argument uses convexity. The abstract and introduction accurately describe the local result and distinguish it from the global conjecture. The scholarly tone is appropriate.",
+  "calibration_summary": "Fresh searches found no prior proof of this theorem. [Krejčiřík–Lotoreichik (2024)](https://doi.org/10.1007/s00526-024-02824-3) establish an isoelastic comparison and formulate the perimeter conjecture. Their [2026 preprint, Remark 6.3](https://arxiv.org/pdf/2610.34320#page=10) explicitly leaves fixed perimeter unresolved. [Bundrock (2024)](https://arxiv.org/abs/2404.10886) studies the first exterior Robin eigenvalue. The present contribution is genuinely nontrivial because it resolves local maximality with sharp two-sided control of a multiple eigenvalue under Lipschitz perturbations. Six published benchmarks were independently located. In Applied Mathematics Letters, [Gissler–Auger–Hansen (2024)](https://doi.org/10.1016/j.aml.2023.108951) derive matrix perturbation estimates, [Chorfi–Papageorgiou–Rădulescu (2025)](https://doi.org/10.1016/j.aml.2025.109548) characterize nonlinear spectral ranges, and [Biswas–Gambera–Guarnotta (2025)](https://doi.org/10.1016/j.aml.2025.109549) establish eigenfunction independence conditions. This manuscript compares favorably in mathematical substance but requires substantial compression to meet the journal's [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). [Bundrock et al. (2026), Journal of Spectral Theory](https://ems.press/journals/jst/articles/14300078), establish broader exterior Steklov results including a global planar comparison, making L2 the natural substantive calibration. In CPAM, [Bucur et al. (2026)](https://doi.org/10.1002/cpa.70021) obtain sharp stability across the Dirichlet spectrum, while [Frank–Larson](https://doi.org/10.1002/cpa.70019) extend semiclassical inequalities across convex domains. Both substantially exceed this manuscript's breadth. The supplied ladder ends mid-entry and excludes the natural L2 specialist journals through saturation. Consequently CPAM is a nominal different-publisher stretch only. No genuinely realistic second unsaturated venue is identifiable on the visible ladder. The PASS reflects mathematical merit, with an honest underlying L2 assessment.",
+  "scope_audit": "The proved theorem matches the original problem exactly. The Lipschitz formulation is equivalent to the prescribed W^{1,∞} regularity. All parameter restrictions, centering, perimeter normalization, both quantitative bounds and absence of convexity are preserved. The manuscript explicitly leaves the global conjecture open. No substantive proof gap was identified in the supplied argument.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. I could not independently verify the cited source texts. At sign-off, confirm the pointer to Conjecture 1.2(b) in the 2024 paper and the pointers to Theorem 1.1 and Remark 6.3 in arXiv:2610.34320."
+    }
+  ],
+  "id": "exterior-robin-second-local-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/exterior-robin-second-local-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

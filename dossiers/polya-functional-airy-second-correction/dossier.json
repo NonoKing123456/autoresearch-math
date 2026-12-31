@@ -1,0 +1,204 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:41:47Z",
+  "project_id": "polya-functional-airy-second-correction",
+  "title": "The second correction to the planar Pólya functional at small width",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For bounded open convex Ω⊂ℝ², let λ₁ be its first Dirichlet eigenvalue, T=∫Ωu where −Δu=1 and u|∂Ω=0, and w its minimum width. Define m(ε)=inf{λ₁T/|Ω| : w/diam(Ω)=ε}. Let (μ,φ) be the lowest normalized eigenpair of H=−d²/dt²+4π²|t| on ℝ. Prove or disprove the sharp expansion m(ε)=π²/24+(μ/24)ε^{2/3}+[12π²∫ℝt²|φ(t)|²dt−μ²/(9π²)]ε^{4/3}/24+o(ε^{4/3}) as ε↓0. The proposed second coefficient predicts that suitably truncated rhombi improve on untruncated rhombi.",
+    "final_statement": "The proposed expansion holds: m(ε) = π²/24 + (μ/24)ε^{2/3} + [12π²∫ℝ t²|φ(t)|²dt − μ²/(9π²)]ε^{4/3}/24 + o(ε^{4/3}). Symmetric truncated rhombi with relative end height με^{2/3}/(3π²) attain this expansion and strictly improve on untruncated rhombi for sufficiently small ε.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original problem in full, including both sharp coefficients, the little-o remainder, and strict improvement over untruncated rhombi at equal aspect ratio. The lower bound covers arbitrary varying planar convex domains. The construction establishes asymptotic optimality without claiming exact minimizers or uniqueness. No fatal proof gap was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Journal of Spectral Theory",
+    "backup_level": "L2",
+    "backup_venue": "Potential Analysis",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Novelty appears genuine. [Amato et al. (2026), Theorem 1.2 and Section 6](https://arxiv.org/html/2612.39408v1) establish the optimal thickness exponent and employ related truncated profiles, leaving the sharp constant unspecified. [Zhang–Zhou (2026)](https://arxiv.org/abs/2612.37164) establish global endpoint bounds. [Freitas (2007)](https://doi.org/10.1016/j.jfa.2007.04.012) treats rhombus eigenvalue asymptotics. None establishes this optimized second correction. Five verified journal benchmarks support L2 calibration. [Ghanta–Junge–Morin (2024)](https://ems.press/journals/jst/articles/14297651) obtain a comparable quantitative spectral refinement. [Pankrashkin–Vogel (2023)](https://ems.press/journals/jst/articles/11502182) develop broader singular-domain spectral asymptotics. [Le (2026)](https://ems.press/journals/jst/articles/14300149) resolves a convex eigenvalue equality problem of comparable focus. [Frank–Larson–Pfeiffer (2026)](https://ems.press/journals/jst/articles/14299322) obtain spectral improvements of substantially wider applicability. [Amato–Nitsch–Trombetti–Villone (2026)](https://link.springer.com/article/10.1007/s11118-026-10328-2) study closely related eigenvalue–torsion optimization under different constraints. The strongest contribution here is the uniform second-order lower bound over varying convex profiles. Both recommended journals are flagged as saturated, but the supplied ladder is truncated and its remaining fully specified unsaturated L1–L4 choices lack a realistic subject fit. These recommendations preserve the frozen tiers and use distinct publishers, EMS and Springer."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:08:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:10:53Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:11:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:18:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:22:59Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:23:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The expansion and the strict improvement over untruncated rhombi both hold. In the lower bound, (15) forces P=o(q), and (13) excludes maxima drifting to an endpoint. This justifies the improved torsion estimate before the proof uses it at second order. The moment bound (17) needs only local convergence and nonnegativity. Completing the square then gives the claimed correction, and the matching family realizes it at the prescribed width-to-diameter ratio. Both verification scripts passed. The new verify/audit_a_check.py independently tested asymmetric tents, flat maxima, and two-sided variational estimates. At ε^{2/3}=1/8192, the numerical bounds for the second-order residual of F were [6.084287, 6.090586] for optimized truncation and [7.655338, 7.661638] for the rhombus, consistent with the predicted 6.089298 and 7.660056."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed expansion. The level-length representation, refined torsion estimate, rearranged spectral bound, exclusion of endpoint concentration, and second-order optimization all withstand scrutiny. The matching construction correctly enforces the prescribed aspect ratio and proves strict improvement over untruncated rhombi. Independent literature searches found no prior proof of the optimized coefficients or the uniform second-order lower bound. The contribution appears genuinely nontrivial and novel."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Amato, Della Pietra, Gavitone and Sannipoli, Theorem 1.2 and Proposition 6.1. The theorem gives the optimal exponent 2/3 with an unspecified constant. The proposition uses the same planar height profiles after rescaling, with sections based on a line. Neither gives the optimized second coefficient. https://arxiv.org/html/2612.39408v1",
+    "Van den Berg, Ferone, Nitsch and Trombetti established the sharp leading lower bound for rhombi and isosceles triangles. https://doi.org/10.4171/RMI/1192",
+    "Friedlander and Solomyak derived eigenvalue asymptotics for narrow strips with a fixed width profile. https://arxiv.org/abs/0705.4058",
+    "Deng established the sharp leading planar convex-domain bound for the Pólya functional. https://arxiv.org/abs/2609.13221",
+    "[Amato, Della Pietra, Gavitone and Sannipoli (2026), Theorem 1.2 and Proposition 6.1](https://arxiv.org/html/2612.39408v1) establish the optimal thickness exponent and study related truncated profiles, leaving the sharp coefficient undetermined.",
+    "[Van den Berg, Buttazzo and Pratelli, Section 5](https://arxiv.org/abs/1910.14593) derive the leading thin-domain functional and characterize optimal cone profiles.",
+    "[Friedlander and Solomyak (2007)](https://arxiv.org/abs/0705.4058) establish two-term spectral asymptotics for narrow strips with fixed profiles.",
+    "[Freitas (2007)](https://doi.org/10.1016/j.jfa.2007.04.012) establishes two-term eigenvalue asymptotics for degenerating rhombi, with remainder bounds.",
+    "[Van den Berg, Ferone, Nitsch and Trombetti (2020)](https://ems.press/journals/rmi/articles/16815) establish sharp leading lower bounds for rhombi and isosceles triangles."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Drifting tent apex: energy 17.076236, half-line limit 17.077238\nSix compensated plateau penalties positive\nr=1/128 residual bounds [7.355945, 7.762420] [5.768349, 6.172305] [7.348291, 7.749802]\nr=1/512 residual bounds [7.584443, 7.685433] [6.009111, 6.109945] [7.581821, 7.682499]\nr=1/2048 residual bounds [7.641178, 7.666387] [6.069254, 6.094453] [7.640478, 7.665667]\nr=1/8192 residual bounds [7.655338, 7.661638] [6.084287, 6.090586] [7.655160, 7.661459]\nPredicted limits 7.660055823, 6.089297844, 7.660055823",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "157 exact rational mixture checks passed\nmu=11.812063274  half-line=17.077237527  c_star=0.398937411\nB=7.660055823  corrected B=6.089297844\nc=0.000000  7.727805  7.676911  7.664262  7.661104  predicted=7.660056\nc=0.398937  6.108280  6.094094  6.090499  6.089597  predicted=6.089298\nc=0.797875  7.696998  7.669498  7.662429  7.660650  predicted=7.660056",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 292509,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 2.1–2.2. Check that the atom at b = 1 accounts for a plateau at maximum height and that 2P/A ≤ D₁. This inequality pays for the constant potential shift in the lower bound.",
+    "Lemma 4.2 and Proposition 6.1. Trace how the retained positive-part remainder R_q and the positive Airy ground-state mass near zero force P = o(q). This is what allows the quadratic potential term to recover the full coefficient B.",
+    "Lemmas 3.1 and 4.1 in Proposition 6.1. Check that a widest section approaching an endpoint would give a normalized half-line limit with energy at most μ. The strict half-line inequality excludes it, allowing the torsion error to improve to O(q³).",
+    "Proposition 5.1 and Theorem 1.1. Check the two c-dependent contributions in 24G, namely π²c² from torsion and −2μc/3 from the Airy energy. Their minimum gives c* and, after division by 24, the stated gain μ²/(216π²) over the rhombus.",
+    "Proposition 6.1 and Corollary 7.1. Check that the completed square forces M₀ = c*(1+M)q + o(q) along asymptotically optimal sequences. Together with N = o(q), this gives the claimed superlevel-length estimate uniformly up to level one."
+  ],
+  "minor_referee_comments": [
+    "I could assess the citations from the supplied bibliography only. At sign-off, verify the two 2026 arXiv records, particularly the attribution of the sharp exponent to ADGS Theorem 1.2 and the profile comparison to ADGS Proposition 6.1. The proof of Theorem 1.1 is independent of these attributions."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The expansion and the strict improvement over untruncated rhombi both hold. In the lower bound, (15) forces P=o(q), and (13) excludes maxima drifting to an endpoint. This justifies the improved torsion estimate before the proof uses it at second order. The moment bound (17) needs only local convergence and nonnegativity. Completing the square then gives the claimed correction, and the matching family realizes it at the prescribed width-to-diameter ratio. Both verification scripts passed. The new verify/audit_a_check.py independently tested asymmetric tents, flat maxima, and two-sided variational estimates. At ε^{2/3}=1/8192, the numerical bounds for the second-order residual of F were [6.084287, 6.090586] for optimized truncation and [7.655338, 7.661638] for the rhombus, consistent with the predicted 6.089298 and 7.660056."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed expansion. The level-length representation, refined torsion estimate, rearranged spectral bound, exclusion of endpoint concentration, and second-order optimization all withstand scrutiny. The matching construction correctly enforces the prescribed aspect ratio and proves strict improvement over untruncated rhombi. Independent literature searches found no prior proof of the optimized coefficients or the uniform second-order lower bound. The contribution appears genuinely nontrivial and novel."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Amato, Della Pietra, Gavitone and Sannipoli (2026), Theorem 1.2 and Proposition 6.1](https://arxiv.org/html/2612.39408v1) establish the optimal thickness exponent and study related truncated profiles, leaving the sharp coefficient undetermined.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Van den Berg, Ferone, Nitsch and Trombetti established the sharp leading lower bound for rhombi and isosceles triangles. https://doi.org/10.4171/RMI/1192",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Friedlander and Solomyak (2007)](https://arxiv.org/abs/0705.4058) establish two-term spectral asymptotics for narrow strips with fixed profiles.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Deng established the sharp leading planar convex-domain bound for the Pólya functional. https://arxiv.org/abs/2609.13221",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Van den Berg, Buttazzo and Pratelli, Section 5](https://arxiv.org/abs/1910.14593) derive the leading thin-domain functional and characterize optimal cone profiles.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Freitas (2007)](https://doi.org/10.1016/j.jfa.2007.04.012) establishes two-term eigenvalue asymptotics for degenerating rhombi, with remainder bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Van den Berg, Ferone, Nitsch and Trombetti (2020)](https://ems.press/journals/rmi/articles/16815) establish sharp leading lower bounds for rhombi and isosceles triangles.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Drifting tent apex: energy 17.076236, half-line limit 17.077238\nSix compensated plateau penalties positive\nr=1/128 residual bounds [7.355945, 7.762420] [5.768349, 6.172305] [7.348291, 7.749802]\nr=1/512 residual bounds [7.584443, 7.685433] [6.009111, 6.109945] [7.581821, 7.682499]\nr=1/2048 residual bounds [7.641178, 7.666387] [6.069254, 6.094453] [7.640478, 7.665667]\nr=1/8192 residual bounds [7.655338, 7.661638] [6.084287, 6.090586] [7.655160, 7.661459]\nPredicted limits 7.660055823, 6.089297844, 7.660055823"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "157 exact rational mixture checks passed\nmu=11.812063274  half-line=17.077237527  c_star=0.398937411\nB=7.660055823  corrected B=6.089297844\nc=0.000000  7.727805  7.676911  7.664262  7.661104  predicted=7.660056\nc=0.398937  6.108280  6.094094  6.090499  6.089597  predicted=6.089298\nc=0.797875  7.696998  7.669498  7.662429  7.660650  predicted=7.660056"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:08:57Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:10:53Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:11:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:18:51Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:22:59Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:23:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The model expansion and the lower bound for arbitrary convex domains give the same second coefficient. The proof also establishes the claimed improvement over every rhombus at the same sufficiently small width-to-diameter ratio. The manuscript distinguishes attainment of the asymptotic expansion from minimization at fixed positive width. The abstract and introduction use appropriate scholarly language.",
+  "calibration_summary": "Novelty appears genuine. [Amato et al. (2026), Theorem 1.2 and Section 6](https://arxiv.org/html/2612.39408v1) establish the optimal thickness exponent and employ related truncated profiles, leaving the sharp constant unspecified. [Zhang–Zhou (2026)](https://arxiv.org/abs/2612.37164) establish global endpoint bounds. [Freitas (2007)](https://doi.org/10.1016/j.jfa.2007.04.012) treats rhombus eigenvalue asymptotics. None establishes this optimized second correction. Five verified journal benchmarks support L2 calibration. [Ghanta–Junge–Morin (2024)](https://ems.press/journals/jst/articles/14297651) obtain a comparable quantitative spectral refinement. [Pankrashkin–Vogel (2023)](https://ems.press/journals/jst/articles/11502182) develop broader singular-domain spectral asymptotics. [Le (2026)](https://ems.press/journals/jst/articles/14300149) resolves a convex eigenvalue equality problem of comparable focus. [Frank–Larson–Pfeiffer (2026)](https://ems.press/journals/jst/articles/14299322) obtain spectral improvements of substantially wider applicability. [Amato–Nitsch–Trombetti–Villone (2026)](https://link.springer.com/article/10.1007/s11118-026-10328-2) study closely related eigenvalue–torsion optimization under different constraints. The strongest contribution here is the uniform second-order lower bound over varying convex profiles. Both recommended journals are flagged as saturated, but the supplied ladder is truncated and its remaining fully specified unsaturated L1–L4 choices lack a realistic subject fit. These recommendations preserve the frozen tiers and use distinct publishers, EMS and Springer.",
+  "scope_audit": "The theorem resolves the original problem in full, including both sharp coefficients, the little-o remainder, and strict improvement over untruncated rhombi at equal aspect ratio. The lower bound covers arbitrary varying planar convex domains. The construction establishes asymptotic optimality without claiming exact minimizers or uniqueness. No fatal proof gap was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could assess the citations from the supplied bibliography only. At sign-off, verify the two 2026 arXiv records, particularly the attribution of the sharp exponent to ADGS Theorem 1.2 and the profile comparison to ADGS Proposition 6.1. The proof of Theorem 1.1 is independent of these attributions."
+    }
+  ],
+  "id": "polya-functional-airy-second-correction",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/polya-functional-airy-second-correction/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

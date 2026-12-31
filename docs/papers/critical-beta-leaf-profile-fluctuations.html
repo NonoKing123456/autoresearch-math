@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Random translations of the critical beta-splitting leaf profile — AutoResearch</title>
+  <meta name="description" content="Let $P_n(k)$ be the fraction of leaves at depth $k$ in a critical beta-splitting tree and let $M_n$ be their average depth. We prove that a single random translation describes the leading fluctuations of the whole profile. Translating $\mathbb{E} P_n$ by $M_n-\mathbb{E} M_n$, rou">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/critical-beta-leaf-profile-fluctuations.html">
+  <meta name="citation_title" content="Random translations of the critical beta-splitting leaf profile">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/critical-beta-leaf-profile-fluctuations.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Random translations of the critical beta-splitting leaf profile">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Random translations of the critical beta-splitting leaf profile",
+  "name": "Random translations of the critical beta-splitting leaf profile",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/critical-beta-leaf-profile-fluctuations.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/critical-beta-leaf-profile-fluctuations.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Probability & Statistics",
+  "abstract": "Let $P_n(k)$ be the fraction of leaves at depth $k$ in a critical beta-splitting tree and let $M_n$ be their average depth. We prove that a single random translation describes the leading fluctuations of the whole profile. Translating $\\mathbb{E} P_n$ by $M_n-\\mathbb{E} M_n$, rounded to the nearest integer, gives an expected supremum error of $o((\\log n)^{-2})$. The first-order correction is proportional to $x\\phi(x)$ at standardized depth $x$, where $\\phi$ is the standard normal density. Under a common fragmentation coupling, $(M_n-\\mathbb{E} M_n)/\\log n$ converges in $L^1$ to a nondegenerate entropy martingale limit. We also obtain uniform local limits for the depth of a uniform leaf and the first lattice difference of its mass function. The proof uses the jump times of a tagged fragment to control the characteristic function on the full lattice interval and compares mean profiles for nested samples at a deterministic fragmentation time.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1016/j.spa.2005.12.006",
+    "https://doi.org/10.1214/17-AAP1285",
+    "https://doi.org/10.1214/24-AAP2112",
+    "https://doi.org/10.1214/25-ECP661",
+    "https://doi.org/10.1214/26-ECP766",
+    "https://doi.org/10.5281/zenodo.24237789",
+    "https://doi.org/10.5281/zenodo.25644860",
+    "https://doi.org/10.5281/zenodo.25646369"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L3">L3</span> · <span data-field-en="Probability &amp; Statistics">Probability &amp; Statistics</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Random translations of the critical beta-splitting leaf profile</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $P_n(k)$ be the fraction of leaves at depth $k$ in a critical beta-splitting tree and let $M_n$ be their average depth. We prove that a single random translation describes the leading fluctuations of the whole profile. Translating $\mathbb{E} P_n$ by $M_n-\mathbb{E} M_n$, rounded to the nearest integer, gives an expected supremum error of $o((\log n)^{-2})$. The first-order correction is proportional to $x\phi(x)$ at standardized depth $x$, where $\phi$ is the standard normal density. Under a common fragmentation coupling, $(M_n-\mathbb{E} M_n)/\log n$ converges in $L^1$ to a nondegenerate entropy martingale limit. We also obtain uniform local limits for the depth of a uniform leaf and the first lattice difference of its mass function. The proof uses the jump times of a tagged fragment to control the characteristic function on the full lattice interval and compares mean profiles for nested samples at a deterministic fragmentation time.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L3 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Annals of Applied Probability</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 10 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 10 篇文献">2 cold audits · 3 scripts · 10 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 10" data-zh="先例与归约核查：10 项">Prior Work Checked: 10</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes both L¹ conclusions in (1), their joint convergence, and both uniform lattice estimates in (2). The key conditioning in (17) is valid: after the early large jump sizes are fixed, their times remain independent uniforms, and the later count depends on those sizes only through their sum. The resulting Fourier decay controls the full inversion range, including the first-difference multiplier. At the growing cut, the concentration and bad-line bounds remain negligible after scaling by s²/L. All three verification scripts passed. The new verify/audit_a_check.py independently matched the exact joint law of (D_m,D_n) for all 28 pairs with 1 ≤ m ≤ n ≤ 7, checked the Fourier time factorization in 24 cases, and verified the entropy variance constant numerically.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is mathematically sound. The tagged-leaf coupling, compensated Poisson estimates, Fourier decay lemma, uniform lattice inversion, and sampled-cut concentration establish the claimed stronger L¹ conclusions. In particular, the conditioning argument in (17) preserves the independence needed for Fourier cancellation, and the error bounds in (18)–(20) are sufficient uniformly over all depths. The entropy martingale and Sackin limit have prior attribution. The uniform random-translation theorem appears genuinely novel and is not a routine consequence of the existing tagged-depth CLTs or general profile expansions. The original Zenodo manuscripts by He and Shmalo were inaccessible, so their attribution was verified through Schubr&#x27;s explicit discussion.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (10)" data-zh="已核查先例与经典归约（10 项）">Prior Work &amp; Classical Reductions Checked (10)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2302.05066" target="_blank" rel="noopener">Aldous and Pittel, The Critical Beta-splitting Random Tree: Heights and Related Results</a> establishes tagged-depth moments and CLTs. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2412.09655" target="_blank" rel="noopener">Aldous and Janson, The Critical Beta-splitting Random Tree III</a> develops the exchangeable fragmentation representation. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2510.17343" target="_blank" rel="noopener">Iksanov, Nikitin and Yakymiv, Some central limit theorems for critical beta-splitting tree</a> establishes the occupied-gap representation and joint tagged-leaf CLTs. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Schubr, edition 7, Remark 1.6, explicitly credits Z. He with the entropy martingale identification and records the same limit for the Sackin index. I verified the attribution in the remark. The primary Zenodo record it cites has been removed. <a href="https://doi.org/10.5281/zenodo.25646369" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25646369</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Shmalo independently gives convergence with all moments for the centered Sackin index on the n log n scale. <a href="https://doi.org/10.5281/zenodo.24237789" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24237789</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Schubr reports an L² martingale limit for fluctuations of the within-tree variance. <a href="https://doi.org/10.5281/zenodo.25644860" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25644860</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/1606.03920" target="_blank" rel="noopener">Kabluchko, Marynych and Sulzbach, General Edgeworth expansions with applications to profiles of random trees</a> establishes general profile expansions under analytic convergence and Fourier decay hypotheses that are not automatically available for this model. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/math/0505171" target="_blank" rel="noopener">Barbour and Gnedin, Regenerative Compositions in the Case of Slow Variation</a> provides prior work on Poissonized occupied-gap fluctuations. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://research.luminaryoddities.org/LO-2026-0590/v/7/files/b2_index_limit_law_critical_beta_splitting_ed7_package.pdf" target="_blank" rel="noopener">Schubr, edition 7, Remark 1.6</a> explicitly attributes the entropy-martingale identification and Sackin limit to Z. He and an independent limit law to Y. Shmalo. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://research.luminaryoddities.org/LO-2026-0603/v/4/files/leaf_height_variance_critical_beta_splitting_ed4.pdf" target="_blank" rel="noopener">Schubr, edition 4, Theorem 8.1</a> reports a related within-tree variance fluctuation theorem. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/verify/check_entropy.py" target="_blank" rel="noopener">verify/check_entropy.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact joint depth laws from pruned trees and ordered jump occupancies agree for all 28 pairs 1 &lt;= m &lt;= n &lt;= 7.
+Direct two-jump quadrature agrees with the Fourier time factorization in 24 cases.
+Entropy quadratic variation agrees with (2*zeta(3)-zeta(2))/zeta(2)^2.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_entropy.py (exit_code=0) — Entropy identity, Jensen bound and sampled log-mass variance passed (80 cases).</li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact split, tagged-depth, and occupancy checks passed through n=32.
+Exact tagged block checks passed through n=32.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemmas 3.2 and 3.3. The common occupancy marks give an expected error of O(√L log L) for the nested depth difference. The integrated tagged process used for the central approximation has variance exactly s_n².</li><li>Lemma 4.1. On the good event, replacing the early large-point tests by their count leaves the later characteristic function dependent only on the total early loss. Conditional on the fractions, the jump times are still independent uniforms. Their average supplies the intermediate-frequency decay.</li><li>Proposition 5.1 and Theorem 1.2. In the profile comparison, the nested coupling supplies the displacement factor before Gaussian approximation. Under the stated inversion convention, the shift multiplier gives +xφ(x), while the forward lattice difference gives −xφ(x).</li><li>Lemmas 6.1 and 6.2. The T term from visible depth cancels the leading entropy contribution. The exceptional-line estimate is for the expected fraction of labels on those lines, which is the weight needed even after multiplying profile errors by O(L²).</li><li>Lemma 6.3 and Theorem 1.1. Summing conditional coordinate variances bounds the squared supremum by the sum of squared sample weights in expectation. At T = 8 log L this permits removal of the conditional means at the claimed scale and gives both convergences on the common coupling.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:58:39Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:02:14Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:10:27Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:31:05Z</code> — <code>referee_draft</code> flagged <strong><code>MAJOR_REVISION</code></strong>, triggering targeted manuscript revision</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T14:38:56Z</code> — <code>referee_draft</code> flagged <strong><code>MAJOR_REVISION</code></strong>, triggering targeted manuscript revision</li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the full conjecture. The nested-sample comparison gives the precision needed for a first-order translation, and the fragmentation cut identifies its coefficient with the same entropy martingale limit as the centered mean depth. The Fourier bounds support both annealed local limits, including the sign of the first lattice difference. The expected-supremum bound, joint convergence, and rounded integer translation follow at the stated scales. The abstract and introduction accurately describe the results and distinguish the profile theorem from prior work on the Sackin index.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no existing theorem establishing this uniform random translation for critical beta-splitting trees. Five recent published benchmarks support the calibration. (1) <a href="https://doi.org/10.1214/24-AAP2112" target="_blank" rel="noopener">Aldous–Pittel, AAP 2025</a> establish tagged-height CLTs, moments and correlations in exactly this model. The proposed result substantially advances their fluctuation theory. (2) <a href="https://doi.org/10.1214/25-AAP2190" target="_blank" rel="noopener">Bellin et al., AAP 2025</a> develop height asymptotics under freezing, with broader structural analysis but a less directly comparable observable. (3) <a href="https://doi.org/10.1214/26-ECP766" target="_blank" rel="noopener">Iksanov–Nikitin–Yakymiv, ECP 2026</a> establish joint tagged-height CLTs through occupancy methods. Their representation substantially overlaps the preliminary machinery here. (4) <a href="https://doi.org/10.1007/s10959-025-01419-8" target="_blank" rel="noopener">Stufler, JTP 2025</a> obtains geometric scaling and local limits for supertrees, supporting the backup&#x27;s appetite for substantial model-specific tree asymptotics. (5) <a href="https://doi.org/10.1007/s10959-026-01519-z" target="_blank" rel="noopener">Althaus–Hartung–Steiner, JTP 2026</a> analyze broadcasting across recursive tree families, offering greater model breadth but a different fluctuation problem. The closest conceptual precedent is <a href="https://doi.org/10.1214/17-AAP1285" target="_blank" rel="noopener">Kabluchko–Marynych–Sulzbach, AAP 2017</a>, whose Edgeworth expansions already exhibit analogous random profile corrections for one-split branching random walks. Their framework does not directly cover the present critical depth scales. The December 2026 <a href="https://research.luminaryoddities.org/LO-2026-0603/v/4" target="_blank" rel="noopener">Schubr preprint</a> establishes a related martingale limit for within-tree variance, a distinct statistic. The strongest novelty is the uniform Fourier decay and its conversion into a whole-profile entropy-driven fluctuation theorem. L3 is defensible given the exact-model precedent and technical advance. The single-model scope and established conceptual precedents make L4 unrealistic.</li><li><strong>Scope Integrity Check:</strong> The stated theorem preserves every original requirement, including the full lattice supremum, exact centering, normalization, joint convergence and specified nondegenerate entropy limit. It strengthens both convergence assertions to L¹ and adds two uniform annealed local limit estimates. The supplied proof excerpt ends during Section 6, and workspace policy prevented reading the remainder. This is a scope and novelty assessment, with final proof verification outstanding.</li><li><strong>Caveat [MINOR]:</strong> The citation details are internally consistent. I could not independently verify the external records. At sign-off, check the edition-specific attributions to Schubr’s Remark 1.6 and Theorem 8.1 and to Shmalo’s Theorem 1.2. The proofs are independent of these attributions.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/critical-beta-leaf-profile-fluctuations/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_critical_beta_leaf_profile_f,
+  author = {Fang, Yiheng},
+  title = {{Random translations of the critical beta-splitting leaf profile}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/critical-beta-leaf-profile-fluctuations.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (8)" data-zh="引用文献 DOI（8 篇）">Cited Literature DOIs (8)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1016/j.spa.2005.12.006" target="_blank" rel="noopener">10.1016/j.spa.2005.12.006</a></li><li><a href="https://doi.org/10.1214/17-AAP1285" target="_blank" rel="noopener">10.1214/17-AAP1285</a></li><li><a href="https://doi.org/10.1214/24-AAP2112" target="_blank" rel="noopener">10.1214/24-AAP2112</a></li><li><a href="https://doi.org/10.1214/25-ECP661" target="_blank" rel="noopener">10.1214/25-ECP661</a></li><li><a href="https://doi.org/10.1214/26-ECP766" target="_blank" rel="noopener">10.1214/26-ECP766</a></li><li><a href="https://doi.org/10.5281/zenodo.24237789" target="_blank" rel="noopener">10.5281/zenodo.24237789</a></li><li><a href="https://doi.org/10.5281/zenodo.25644860" target="_blank" rel="noopener">10.5281/zenodo.25644860</a></li><li><a href="https://doi.org/10.5281/zenodo.25646369" target="_blank" rel="noopener">10.5281/zenodo.25646369</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

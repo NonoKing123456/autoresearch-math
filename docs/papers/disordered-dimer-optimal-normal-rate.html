@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Optimal normal approximation for the quenched mean dimer count — AutoResearch</title>
+  <meta name="description" content="Give the edges of a finite graph independent real weights with a common nondegenerate law. Choose a matching with probability proportional to the exponential of its total weight, and let $F_G$ be its mean size conditional on the weights. We prove that on graphs of bounded degree ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/disordered-dimer-optimal-normal-rate.html">
+  <meta name="citation_title" content="Optimal normal approximation for the quenched mean dimer count">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/disordered-dimer-optimal-normal-rate.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Optimal normal approximation for the quenched mean dimer count">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Optimal normal approximation for the quenched mean dimer count",
+  "name": "Optimal normal approximation for the quenched mean dimer count",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/disordered-dimer-optimal-normal-rate.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/disordered-dimer-optimal-normal-rate.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "Give the edges of a finite graph independent real weights with a common nondegenerate law. Choose a matching with probability proportional to the exponential of its total weight, and let $F_G$ be its mean size conditional on the weights. We prove that on graphs of bounded degree with $m$ edges, the variance of $F_G$ is of order $m$ and its standardized law has Kolmogorov distance $O(m^{-1/2})$ from the standard normal law. The constants depend only on the degree bound and the weight law. There are no moment or volume growth assumptions. The rate is sharp even for disjoint edges with two-point weights. The main estimate bounds in $L^2$ the sum of absolute mixed resampling differences at a fixed edge. We obtain it by summing perturbations on the tree of simple paths, using separate activity thresholds to control the total mass at each depth and the number of large perturbations.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1002/jgt.3190050310",
+    "https://doi.org/10.1002/rsa.21256",
+    "https://doi.org/10.1007/s10955-023-03159-7",
+    "https://doi.org/10.1145/1250790.1250809",
+    "https://doi.org/10.1214/07-AOP370",
+    "https://doi.org/10.1214/16-AAP1218"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Optimal normal approximation for the quenched mean dimer count</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disordered-dimer-optimal-normal-rate/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Give the edges of a finite graph independent real weights with a common nondegenerate law. Choose a matching with probability proportional to the exponential of its total weight, and let $F_G$ be its mean size conditional on the weights. We prove that on graphs of bounded degree with $m$ edges, the variance of $F_G$ is of order $m$ and its standardized law has Kolmogorov distance $O(m^{-1/2})$ from the standard normal law. The constants depend only on the degree bound and the weight law. There are no moment or volume growth assumptions. The rate is sharp even for disjoint edges with two-point weights. The main estimate bounds in $L^2$ the sum of absolute mixed resampling differences at a fixed edge. We obtain it by summing perturbations on the tree of simple paths, using separate activity thresholds to control the total mass at each depth and the number of large perturbations.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Combinatorial Theory, Series B</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 6 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 6 篇文献">2 cold audits · 3 scripts · 6 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the linear variance bounds and the optimal Kolmogorov rate with constants depending only on D and μ. The two cutoffs can be chosen in the stated order, and Hölder’s inequality controls the mixed-difference sum without assuming independence between path mass and exceptional-edge counts. The variance argument allows negative one-edge responses. The Stein argument handles atoms at the threshold, and the binomial jump gives the claimed lower bound of 1/(8√m). The new independent script in verify/audit_a_check.py passed 25,344 exact conditioning checks and 1,574 exact child-message ratio checks, including 512 nonzero changes at exactly k good internal vertices. The floating-point propagation checks and both companion scripts also passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed theorem, including the uniform variance bounds, optimal Kolmogorov rate, and explicit sharpness example. The key contribution is the two-cutoff argument establishing the uniform L² bound (10) on sums of absolute mixed differences. Its parameter choices are consistent, and the argument accommodates unbounded activities without moment assumptions or independence between overlapping deletion trees. The variance comparison and product-space normal approximation are valid, including for atomic disorder. Live literature searches found no existing proof or routine corollary covering the full statement. The result resolves the relevant open questions of Lam and Sen for edge disorder alone.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2109.12716#page=5" target="_blank" rel="noopener">Dey and Krishnan, Disordered Monomer-Dimer Model on Cylinder Graphs, Theorem 1.6</a> establish the corresponding qualitative CLT on cylinder graphs. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2208.02151#page=27" target="_blank" rel="noopener">Lam and Sen, Section 4</a> explicitly pose the exponential-growth CLT and non-Gaussian variance lower bound as open questions. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Lachièze-Rey and Peccati, Theorem 4.2, supplies the product-space Kolmogorov framework. Applying it here requires the graph-uniform mixed-difference estimate proved in Section 2. <a href="https://arxiv.org/pdf/1505.04640#page=10" target="_blank" rel="noopener">https://arxiv.org/pdf/1505.04640#page=10</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2208.02151#page=5" target="_blank" rel="noopener">Lam and Sen, Central Limit Theorem in Disordered Monomer-Dimer Model, Theorem 1.4, Proposition 1.5 and Corollary 1.6</a> establish weaker results with additional distributional and growth hypotheses. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1505.04640" target="_blank" rel="noopener">Lachièze-Rey and Peccati, New Berry-Esseen bounds for functionals of binomial point processes, Theorem 4.2</a> provide the general normal-approximation framework adapted in Section 4. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disordered-dimer-optimal-normal-rate/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disordered-dimer-optimal-normal-rate/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disordered-dimer-optimal-normal-rate/verify/check_sharpness.py" target="_blank" rel="noopener">verify/check_sharpness.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">4095 edge assignments, 25344 matching conditionings, 4698 negative responses (exact).
+1574 exact child ratio checks, 1076 changed, 512 changed at exactly k good internal vertices. Local propagation passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">m=1, exact identities passed, negative B cases=0
+m=2, exact identities passed, negative B cases=0
+m=3, exact identities passed, negative B cases=6
+m=3, exact identities passed, negative B cases=0
+m=5, exact identities passed, negative B cases=46
+perturbation tests passed=142, changes above tolerance=42</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_sharpness.py (exit_code=0) — 420 exact checks passed, including 11 cases with an atom on the boundary.</li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemmas 3.1 and 3.2. Check the order of parameter choices. The first threshold fixes the decay factor ρ, after which the second threshold can give the required r-th moment of the exceptional-edge count without changing ρ.</li><li>Lemma 3.3 and Proposition 1.2. Follow a nonzero child perturbation to the first node where the replaced edge is outgoing. The last good internal vertex bounds the log change by L_K, and the preceding k−1 good vertices reduce it to ε. This justifies using the original coefficients in the root estimate.</li><li>Lemmas 4.1 and 4.2. Trace how the thermal variance bound yields a lower bound on the sum of expected absolute edge responses. The separated-weight event then gives I₁ ≥ c₁m, and the Hoeffding decomposition converts this into a variance lower bound using I₂ = O(m).</li><li>Lemma 5.1. In the conditional variance estimate, fix B before taking the L² norm so that all mixed differences in the sum share one hybrid base vector. In the indicator estimate, check that swapping the two copies of coordinate j gives the factor 2 multiplying E[J(Y)H_*], including when Y has an atom at the test point.</li><li>Theorem 1.1. For disjoint edges, the quenched mean is an affine function of a binomial variable. Chebyshev’s inequality gives an atom of mass at least 1/(4√m), and continuity of Φ gives the claimed distance of at least 1/(8√m).</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:49:33Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:52:16Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:53:53Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:56:01Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:07:06Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (3)" data-zh="模拟审稿意见、范围核查与注意事项（3 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (3)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes the linear variance bounds and the uniform Kolmogorov rate under the stated assumptions. The two activity thresholds control the total path-tree perturbation even on graphs with exponential growth, and the variance argument accommodates edge responses of either sign. The disjoint-edge example proves the stated sharpness constant. The citations are consistent with their uses, the comparison with prior work is appropriately limited to edge disorder, and the abstract and introduction use scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh literature searches found no prior theorem establishing the complete result. <a href="https://arxiv.org/abs/2109.12716" target="_blank" rel="noopener">Dey–Krishnan</a> established the averaged-count CLT on cylinders. <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/rsa.21256" target="_blank" rel="noopener">Lam–Sen (2024)</a> obtained the relevant variance lower bound for Gaussian edge disorder and a CLT under growth restrictions. Their third Section 4 question explicitly identifies both extensions addressed here. The principal novelty is the uniform mixed-difference estimate (10), which simultaneously eliminates graph-growth and disorder-moment restrictions. The normal approximation machinery substantially follows <a href="https://arxiv.org/abs/1505.04640" target="_blank" rel="noopener">Lachièze-Rey–Peccati</a>. With the supplied benchmark lists empty, six independently retrieved journal papers inform calibration. In JCTB, <a href="https://www.sciencedirect.com/science/article/pii/S0095895621000617" target="_blank" rel="noopener">Davies–Jenssen–Perkins (2021)</a> resolve major extremal matching conjectures with broader combinatorial consequences. <a href="https://arxiv.org/abs/2202.02274" target="_blank" rel="noopener">Lichev–Mitsche–Perarnau (2024)</a> establish multiple new percolation threshold phenomena. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0095895625000577" target="_blank" rel="noopener">Molloy–Surya–Warnke (2026)</a> develop a transferable switching technique for random graph processes. The present paper has comparable technical ingenuity but narrower demonstrated impact. In IEEE Transactions on Information Theory, <a href="https://arxiv.org/abs/2211.15242" target="_blank" rel="noopener">Yu–Polyanskiy (2024)</a> resolve several cavity-equation conjectures, <a href="https://arxiv.org/abs/2205.07596" target="_blank" rel="noopener">Lei Yu (2024)</a> establishes general sharp concentration exponents, and <a href="https://arxiv.org/abs/2110.02949" target="_blank" rel="noopener">Bhattacharya–Mukherjee–Ray (2025)</a> derive sharp Ising detection thresholds. These have broader information-theoretic applications. The manuscript merits specialist L3 consideration. JCTB is an ambitious submission, and IEEE has substantial topical-fit risk. Every explicitly listed specialist probability journal is saturated, leaving no comfortable unsaturated fallback on the supplied ladder.</li><li><strong>Scope Integrity Check:</strong> The final theorem preserves every original quantifier, including arbitrary bounded-degree graphs, unrestricted nondegenerate edge disorder, linear variance and the optimal Kolmogorov rate. The explicit lower bound strengthens the requested sharpness statement. The claim concerning Lam–Sen&#x27;s open questions is appropriately restricted to edge disorder alone. No substantive proof gap was identified in the supplied argument.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disordered-dimer-optimal-normal-rate/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_disordered_dimer_optimal_nor,
+  author = {Fang, Yiheng},
+  title = {{Optimal normal approximation for the quenched mean dimer count}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/disordered-dimer-optimal-normal-rate.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (6)" data-zh="引用文献 DOI（6 篇）">Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1002/jgt.3190050310" target="_blank" rel="noopener">10.1002/jgt.3190050310</a></li><li><a href="https://doi.org/10.1002/rsa.21256" target="_blank" rel="noopener">10.1002/rsa.21256</a></li><li><a href="https://doi.org/10.1007/s10955-023-03159-7" target="_blank" rel="noopener">10.1007/s10955-023-03159-7</a></li><li><a href="https://doi.org/10.1145/1250790.1250809" target="_blank" rel="noopener">10.1145/1250790.1250809</a></li><li><a href="https://doi.org/10.1214/07-AOP370" target="_blank" rel="noopener">10.1214/07-AOP370</a></li><li><a href="https://doi.org/10.1214/16-AAP1218" target="_blank" rel="noopener">10.1214/16-AAP1218</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

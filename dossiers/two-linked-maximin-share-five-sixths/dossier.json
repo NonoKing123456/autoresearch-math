@@ -1,0 +1,297 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:46:46Z",
+  "project_id": "two-linked-maximin-share-five-sixths",
+  "title": "A Sharp Five-Sixths Bound for the Connected Maximin Share on 2-Linked Graphs",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let G=(V,E) be a finite 2-linked graph, meaning that every two prescribed disjoint pairs of vertices can be joined by vertex-disjoint paths. For nonnegative additive vertex weights w, define M(w)=max_{S⊆V} min{w(S),w(V∖S)}, and define C_G(w) by restricting this maximum to bipartitions with both induced subgraphs connected. Prove or disprove that C_G(w)≥(5/6)M(w) for every such G and w. The constant is sharp on K₅ minus an edge, with weights 3,3 on the nonadjacent vertices and 4,1,1 on the remaining vertices.",
+    "final_statement": "Every finite 2-linked graph G of order at least four and every nonnegative additive vertex weight function w satisfy C_G(w) ≥ (5/6)M(w). The constant is sharp on K₅ minus an edge.",
+    "open_gap": "None under the standard definition of 2-linkedness. If graphs with fewer than four vertices are admitted vacuously, the three-vertex path with weights 1,2,1 is a counterexample.",
+    "scope_diff_summary": "The main theorem resolves the entire problem under the standard definition of 2-linkedness, which requires at least four vertices. The manuscript explicitly handles the alternative vacuous convention with a valid three-vertex counterexample. It retains arbitrary nonnegative real weights and the sharp constant. The algorithmic claims are appropriately restricted. No substantive scope loss or overclaim was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "SIAM Journal on Discrete Mathematics",
+    "backup_level": "L1",
+    "backup_venue": "Graphs and Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no prior proof of the general 5/6 bound. [Bei et al. (2022)](https://arxiv.org/pdf/1908.05433) establish the biconnected 3/4 guarantee and special cases. The [October 2026 AFTD report](https://rainwangphy.github.io/aftd-platform/blog/2026-10-06-op-68/) explicitly leaves k=3 open after refuting k=4. The present theorem settles that surviving case. [Chen–Gould–Yu](https://yu.math.gatech.edu/Papers/tightpath.pdf) already supply the global structural ingredient, while [Wu](https://arxiv.org/pdf/1105.5915) anticipates the ordering approach. The weighted obstruction argument therefore carries the main novelty. Five independently retrieved journal benchmarks support L2 calibration. SIDMA's [Dividing a Graphical Cake (2025)](https://doi.org/10.1137/22M1500502) has broader connected-allocation results. Its [Proportional Allocation of Indivisible Goods up to the Least Valued Good on Average (2025)](https://doi.org/10.1137/24M1631407) provides a stronger algorithmic contribution. Its [Asymptotic Fair Division (2026)](https://doi.org/10.1137/25M180161X) establishes several probabilistic thresholds. The submitted result is narrower but competitive through sharpness and resolution of an explicit conjecture case. Graphs and Combinatorics' [Note on extremal problems about connected subgraph sums (2026)](https://doi.org/10.1007/s00373-026-03026-8) and [Note on the Thickness of the Cartesian Product of a Complete Graph and a Path (2026)](https://doi.org/10.1007/s00373-026-03073-1) demonstrate comparable focused conjecture resolution. The manuscript has sufficient substance for that backup. Both recommended venues are saturation exceptions because every supplied L1–L2 journal is saturated and the remaining unsaturated choices lack realistic editorial fit. Their publishers are SIAM and Springer respectively. Shortening the redundant special-case proofs would improve submission readiness."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T13:11:34Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:14:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:15:17Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:31:59Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:35:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:21:35Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T06:24:56Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:12:51Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T07:17:41Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T07:25:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the sharp 5/6 bound for every finite 2-linked graph of order at least four. In the three-heavy case, the partition from Theorem 4 forces three disjoint light sets with total weight strictly greater than 2q_bc + q_ac, while 2q_bc + q_ac ≥ L. The contradiction holds even at equality. The four-heavy argument, the auxiliary results, and the alternative proof also check out. All eight verification scripts passed. The new independent audit in verify/audit_a_check.py computed the exact worst C/M over all nonnegative real weights with M > 0 on every labeled 3-connected graph of orders four and five. It recovered 5/6 on all ten labelings of K₅ minus an edge and 3/4 on the five-vertex wheel. The order hypothesis matters: under a vacuous definition of 2-linkedness below order four, the path weighted (1,2,1) violates the bound."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The main theorem is rigorously proved. The normalization, forced-set sweep, four-heavy-vertex exclusion, three-heavy-vertex inequalities, and local linkage criterion all withstand independent scrutiny. The extremal-path and contraction arguments are valid, as is the alternative proof using Chen–Gould–Yu. The sharp example is correct. Live literature searches found no earlier proof or routine corollary establishing the general five-sixths bound. The weighted reduction constitutes a substantive contribution resolving the k=3 case of Bei et al.'s conjecture. The computational checks were not independently rerun and are unnecessary for the proof."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Bei, Igarashi, Lu and Suksompong, The Price of Connectivity in Fair Division. Proposition 3.9 gives the matching lower bound on M/C for graphs failing (2,3)-linkedness. Theorem 3.11 covers the sharp example. Conjecture 3.10 identifies the k = 3 case. https://arxiv.org/abs/1908.05433",
+    "Chen, Gould and Yu, Graph Connectivity After Path Removal. Theorems 5–6 and Lemma 1.2 supply the nonseparating paths in the alternative proof. Their fixed-pair characterization requires linkage against every opposing pair. https://yu.math.gatech.edu/Papers/tightpath.pdf",
+    "Wu, Algorithms for the minimum non-separating path and the balanced connected bipartition problems on grid graphs. Lemma 12 covers the two-heavy case. The erratum also compares two paths between the lighter terminals with a third path in the grid setting. https://arxiv.org/abs/1105.5915",
+    "The October 2026 AFTD report refutes the k = 4 conjecture and explicitly lists k = 3 as open. https://rainwangphy.github.io/aftd-platform/blog/2026-10-06-op-68/",
+    "[Bei, Igarashi, Lu and Suksompong, The Price of Connectivity in Fair Division (2022)](https://arxiv.org/pdf/1908.05433). Proposition 3.9, Conjecture 3.10 and Theorem 3.11 establish the relevant lower bound, conjecture and sharp special case.",
+    "[AFTD, Refutation of the Linkedness Conjecture for the Two-Agent Price of Connectivity (October 2026)](https://rainwangphy.github.io/aftd-platform/blog/2026-10-06-op-68/). Refutes k=4 and explicitly identifies k=3 as open.",
+    "[AFTD: An Open Programme for Auto-Formalizing Theoretical Domains (December 2026)](https://arxiv.org/pdf/2612.25922). Reports the counterexample and finite verification through seven vertices.",
+    "[Chen, Gould and Yu, Graph Connectivity After Path Removal (2003)](https://yu.math.gatech.edu/Papers/tightpath.pdf). Lemma 1.2 and Theorems 5–6 support the alternative structural argument. The weighted bound requires additional reasoning.",
+    "[Wu, Algorithms for the minimum non-separating path and the balanced connected bipartition problems on grid graphs (with errata)](https://arxiv.org/pdf/1105.5915). Lemma 12 covers the light-vertex sweep special case. Claim 14 uses a stronger heavy-weight threshold."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_cycle.py",
+      "check_linkage.py",
+      "check_main.py",
+      "check_nesting.py",
+      "check_separator.py",
+      "search.py",
+      "test_paths.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact worst C/M over all real weights by order and ratio {(4, '1'): 1, (5, '3/4'): 15, (5, '5/6'): 10, (5, '1'): 1}\nIndependent spanning-forest audit {'linked graphs': 35, 'valuations': 2991, 'true local tests': 4488, 'false local tests': 1368, 'unlinked graphs': 40, 'negative controls': 68, 'positive equalities': 30}\n3-connected graphs by order {4: 1, 5: 3, 6: 17}\n{'weight vectors': 118636, 'positive equalities': 748, 'failures outside Theorem 1': 104, 'failure normalizations checked': 264}\nIndependent sweep audit {'labeled biconnected graphs': 249, 'ordered terminal pairs': 31536, 'pairs with forced extra vertices': 3844}\nAFTD counterexample {'M': 15, 'C': 13, '(2,3)-linked': True, '(2,4)-linked': False}\nPetersen graph is 2-linked and outside all three classes\nExact interval audit: 72 segments on a 5-connected diameter-two graph of order 14, one sharp family, one negative control",
+        "stderr": ""
+      },
+      {
+        "script": "check_cycle.py",
+        "exit_code": 0,
+        "stdout": "{'3-connected': 157, 'ordered triples': 9318, 'neither condition': 804, 'two common, linked, no universal': 42}",
+        "stderr": ""
+      },
+      {
+        "script": "check_linkage.py",
+        "exit_code": 0,
+        "stdout": "{'graphs': 157, 'missing linkage': 804, 'local linkage': 8514, 'quotients': 19718, 'nontrivial contractions': 7916}\n{'nonedges': 945, 'nonedges with triple': 768, 'triples of interiors': 5535, 'local only': 460, 'constructions': 27565, 'start outside': 4198, 'extensions with new vertices': 5229}\nWheel separates the local and fixed-pair hypotheses\nChains with 1 through 6 detours passed\nBoth path counterexamples to weakened hypotheses passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Sharp graph, positive equalities among 3125 weight vectors 4\nNormalized triple inequalities passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_nesting.py",
+        "exit_code": 0,
+        "stdout": "Induced path families checked by connectivity {3: 1080, 4: 1}",
+        "stderr": ""
+      },
+      {
+        "script": "check_separator.py",
+        "exit_code": 0,
+        "stdout": "{'connected': 2792, 'at least three': 30, 'partition': 84, 'flow': 26, 'flow path triples': 55}",
+        "stderr": ""
+      },
+      {
+        "script": "search.py",
+        "exit_code": 0,
+        "stdout": "2-linked samples passing by order (duplicates possible) {8: 5877, 9: 9812, 10: 6135}",
+        "stderr": ""
+      },
+      {
+        "script": "test_paths.py",
+        "exit_code": 0,
+        "stdout": "All 2-linked graphs passed by order {4: 1, 5: 2, 6: 12, 7: 95}",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 274969,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemmas 5 and 6, check why a sweep prefix attaches to X and the remaining suffix to Y without using the added terminal edge, and why first contact in G−v gives the forced-set intersection exactly {v}.",
+    "In Proposition 7, trace the four-heavy-vertex fan argument using U_jk and D_ik as the disjoint complementary pair. For three heavy vertices, check that the disjoint forced light sets have total weight strictly greater than 2q_bc+q_ac, even when 2q_bc+q_ac=L.",
+    "In Lemma 9, check why every off-path component attached to the interior of a segment between consecutive marks has all its attachments in that closed segment. Deleting the two marks then contradicts 3-connectivity.",
+    "In Theorem 3, check that for each internal vertex v of the chosen path, the path selected for y=v survives in K−v. Then trace the unused-fan-endpoint case in Lemma 8 that gives R its required contact with c.",
+    "For the alternative proof in Proposition 10, compare Theorems 5 and 6 and Lemma 1.2 of Chen–Gould–Yu with the two applications, paying particular attention to edge-maximality and the nonedge bc."
+  ],
+  "minor_referee_comments": [
+    "Correct the parenthetical in Wu’s bibliography entry to “(With erratum)”, the title indexed for arXiv:1105.5915v2.",
+    "The bibliographic records and the OP-68 report are identifiable. The exact numbering of the Chen–Gould–Yu results used in Proposition 10 remains to be checked against the cited author manuscript."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the sharp 5/6 bound for every finite 2-linked graph of order at least four. In the three-heavy case, the partition from Theorem 4 forces three disjoint light sets with total weight strictly greater than 2q_bc + q_ac, while 2q_bc + q_ac ≥ L. The contradiction holds even at equality. The four-heavy argument, the auxiliary results, and the alternative proof also check out. All eight verification scripts passed. The new independent audit in verify/audit_a_check.py computed the exact worst C/M over all nonnegative real weights with M > 0 on every labeled 3-connected graph of orders four and five. It recovered 5/6 on all ten labelings of K₅ minus an edge and 3/4 on the five-vertex wheel. The order hypothesis matters: under a vacuous definition of 2-linkedness below order four, the path weighted (1,2,1) violates the bound."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The main theorem is rigorously proved. The normalization, forced-set sweep, four-heavy-vertex exclusion, three-heavy-vertex inequalities, and local linkage criterion all withstand independent scrutiny. The extremal-path and contraction arguments are valid, as is the alternative proof using Chen–Gould–Yu. The sharp example is correct. Live literature searches found no earlier proof or routine corollary establishing the general five-sixths bound. The weighted reduction constitutes a substantive contribution resolving the k=3 case of Bei et al.'s conjecture. The computational checks were not independently rerun and are unnecessary for the proof."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Bei, Igarashi, Lu and Suksompong, The Price of Connectivity in Fair Division. Proposition 3.9 gives the matching lower bound on M/C for graphs failing (2,3)-linkedness. Theorem 3.11 covers the sharp example. Conjecture 3.10 identifies the k = 3 case. https://arxiv.org/abs/1908.05433",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen, Gould and Yu, Graph Connectivity After Path Removal (2003)](https://yu.math.gatech.edu/Papers/tightpath.pdf). Lemma 1.2 and Theorems 5–6 support the alternative structural argument. The weighted bound requires additional reasoning.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Wu, Algorithms for the minimum non-separating path and the balanced connected bipartition problems on grid graphs. Lemma 12 covers the two-heavy case. The erratum also compares two paths between the lighter terminals with a third path in the grid setting. https://arxiv.org/abs/1105.5915",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[AFTD, Refutation of the Linkedness Conjecture for the Two-Agent Price of Connectivity (October 2026)](https://rainwangphy.github.io/aftd-platform/blog/2026-10-06-op-68/). Refutes k=4 and explicitly identifies k=3 as open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bei, Igarashi, Lu and Suksompong, The Price of Connectivity in Fair Division (2022)](https://arxiv.org/pdf/1908.05433). Proposition 3.9, Conjecture 3.10 and Theorem 3.11 establish the relevant lower bound, conjecture and sharp special case.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[AFTD: An Open Programme for Auto-Formalizing Theoretical Domains (December 2026)](https://arxiv.org/pdf/2612.25922). Reports the counterexample and finite verification through seven vertices.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Wu, Algorithms for the minimum non-separating path and the balanced connected bipartition problems on grid graphs (with errata)](https://arxiv.org/pdf/1105.5915). Lemma 12 covers the light-vertex sweep special case. Claim 14 uses a stronger heavy-weight threshold.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact worst C/M over all real weights by order and ratio {(4, '1'): 1, (5, '3/4'): 15, (5, '5/6'): 10, (5, '1'): 1}\nIndependent spanning-forest audit {'linked graphs': 35, 'valuations': 2991, 'true local tests': 4488, 'false local tests': 1368, 'unlinked graphs': 40, 'negative controls': 68, 'positive equalities': 30}\n3-connected graphs by order {4: 1, 5: 3, 6: 17}\n{'weight vectors': 118636, 'positive equalities': 748, 'failures outside Theorem 1': 104, 'failure normalizations checked': 264}\nIndependent sweep audit {'labeled biconnected graphs': 249, 'ordered terminal pairs': 31536, 'pairs with forced extra vertices': 3844}\nAFTD counterexample {'M': 15, 'C': 13, '(2,3)-linked': True, '(2,4)-linked': False}\nPetersen graph is 2-linked and outside all three classes\nExact interval audit: 72 segments on a 5-connected diameter-two graph of order 14, one sharp family, one negative control"
+    },
+    {
+      "claim": "python3 verify/check_cycle.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "{'3-connected': 157, 'ordered triples': 9318, 'neither condition': 804, 'two common, linked, no universal': 42}"
+    },
+    {
+      "claim": "python3 verify/check_linkage.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "{'graphs': 157, 'missing linkage': 804, 'local linkage': 8514, 'quotients': 19718, 'nontrivial contractions': 7916}\n{'nonedges': 945, 'nonedges with triple': 768, 'triples of interiors': 5535, 'local only': 460, 'constructions': 27565, 'start outside': 4198, 'extensions with new vertices': 5229}\nWheel separates the local and fixed-pair hypotheses\nChains with 1 through 6 detours passed\nBoth path counterexamples to weakened hypotheses passed"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Sharp graph, positive equalities among 3125 weight vectors 4\nNormalized triple inequalities passed"
+    },
+    {
+      "claim": "python3 verify/check_nesting.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Induced path families checked by connectivity {3: 1080, 4: 1}"
+    },
+    {
+      "claim": "python3 verify/check_separator.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "{'connected': 2792, 'at least three': 30, 'partition': 84, 'flow': 26, 'flow path triples': 55}"
+    },
+    {
+      "claim": "python3 verify/search.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "2-linked samples passing by order (duplicates possible) {8: 5877, 9: 9812, 10: 6135}"
+    },
+    {
+      "claim": "python3 verify/test_paths.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "All 2-linked graphs passed by order {4: 1, 5: 2, 6: 12, 7: 95}"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:11:34Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:14:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:15:17Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:31:59Z` — `prove` R1 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:35:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:21:35Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-31T06:24:56Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:12:51Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-31T07:17:41Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T07:25:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 is sound. The normalization transfers a balanced cut back to the original weights, Proposition 7 isolates the three-heavy-vertex obstruction, and Theorem 3 excludes it under precisely the linkages that 2-linkedness supplies. The example on K₅ minus an edge attains C_G(w)=5 and M(w)=6. Corollary 2 therefore settles the stated k=3 case. I found no mathematical gap in the further consequences or constructions. The abstract and introduction accurately describe the result and use an appropriate scholarly tone.",
+  "calibration_summary": "Fresh searches found no prior proof of the general 5/6 bound. [Bei et al. (2022)](https://arxiv.org/pdf/1908.05433) establish the biconnected 3/4 guarantee and special cases. The [October 2026 AFTD report](https://rainwangphy.github.io/aftd-platform/blog/2026-10-06-op-68/) explicitly leaves k=3 open after refuting k=4. The present theorem settles that surviving case. [Chen–Gould–Yu](https://yu.math.gatech.edu/Papers/tightpath.pdf) already supply the global structural ingredient, while [Wu](https://arxiv.org/pdf/1105.5915) anticipates the ordering approach. The weighted obstruction argument therefore carries the main novelty. Five independently retrieved journal benchmarks support L2 calibration. SIDMA's [Dividing a Graphical Cake (2025)](https://doi.org/10.1137/22M1500502) has broader connected-allocation results. Its [Proportional Allocation of Indivisible Goods up to the Least Valued Good on Average (2025)](https://doi.org/10.1137/24M1631407) provides a stronger algorithmic contribution. Its [Asymptotic Fair Division (2026)](https://doi.org/10.1137/25M180161X) establishes several probabilistic thresholds. The submitted result is narrower but competitive through sharpness and resolution of an explicit conjecture case. Graphs and Combinatorics' [Note on extremal problems about connected subgraph sums (2026)](https://doi.org/10.1007/s00373-026-03026-8) and [Note on the Thickness of the Cartesian Product of a Complete Graph and a Path (2026)](https://doi.org/10.1007/s00373-026-03073-1) demonstrate comparable focused conjecture resolution. The manuscript has sufficient substance for that backup. Both recommended venues are saturation exceptions because every supplied L1–L2 journal is saturated and the remaining unsaturated choices lack realistic editorial fit. Their publishers are SIAM and Springer respectively. Shortening the redundant special-case proofs would improve submission readiness.",
+  "scope_audit": "The main theorem resolves the entire problem under the standard definition of 2-linkedness, which requires at least four vertices. The manuscript explicitly handles the alternative vacuous convention with a valid three-vertex counterexample. It retains arbitrary nonnegative real weights and the sharp constant. The algorithmic claims are appropriately restricted. No substantive scope loss or overclaim was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Correct the parenthetical in Wu’s bibliography entry to “(With erratum)”, the title indexed for arXiv:1105.5915v2."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliographic records and the OP-68 report are identifiable. The exact numbering of the Chen–Gould–Yu results used in Proposition 10 remains to be checked against the cited author manuscript."
+    }
+  ],
+  "id": "two-linked-maximin-share-five-sixths",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_cycle.py",
+    "check_linkage.py",
+    "check_main.py",
+    "check_nesting.py",
+    "check_separator.py",
+    "search.py",
+    "test_paths.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/two-linked-maximin-share-five-sixths/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Global quartic stability for the third moment of halving chords — AutoResearch</title>
+  <meta name="description" content="For a closed unit-speed Lipschitz plane curve $\gamma$ of length $2\pi$, let $M_3$ be the mean of $\bigl|\tfrac12(\gamma(s+\pi)-\gamma(s))\bigr|^3$. We prove that $1-M_3\ge d^4/25\,000\,000$, where $d$ is the distance in normalized $L^2$ from the tangent to the tangents of once-t">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/cubic-halving-chord-stability.html">
+  <meta name="citation_title" content="Global quartic stability for the third moment of halving chords">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/cubic-halving-chord-stability.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Global quartic stability for the third moment of halving chords">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Global quartic stability for the third moment of halving chords",
+  "name": "Global quartic stability for the third moment of halving chords",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/cubic-halving-chord-stability.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/cubic-halving-chord-stability.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "For a closed unit-speed Lipschitz plane curve $\\gamma$ of length $2\\pi$, let $M_3$ be the mean of $\\bigl|\\tfrac12(\\gamma(s+\\pi)-\\gamma(s))\\bigr|^3$. We prove that $1-M_3\\ge d^4/25\\,000\\,000$, where $d$ is the distance in normalized $L^2$ from the tangent to the tangents of once-traversed unit circles. The power four is optimal even for smooth curves arbitrarily close to a circle. We first show that for every anti-periodic $1$-Lipschitz map $x$ on the same parameter circle, the deficit in the third moment of $|x|$ controls the fourth power of its oscillation. We integrate a quantitative inverse-branch comparison to obtain this bound and then recover the tangent by a Fourier estimate.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s11005-006-0053-y",
+    "https://doi.org/10.1016/j.physleta.2007.03.067"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Global quartic stability for the third moment of halving chords</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cubic-halving-chord-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">For a closed unit-speed Lipschitz plane curve $\gamma$ of length $2\pi$, let $M_3$ be the mean of $\bigl|\tfrac12(\gamma(s+\pi)-\gamma(s))\bigr|^3$. We prove that $1-M_3\ge d^4/25\,000\,000$, where $d$ is the distance in normalized $L^2$ from the tangent to the tangents of once-traversed unit circles. The power four is optimal even for smooth curves arbitrarily close to a circle. We first show that for every anti-periodic $1$-Lipschitz map $x$ on the same parameter circle, the deficit in the third moment of $|x|$ controls the fourth power of its oscillation. We integrate a quantitative inverse-branch comparison to obtain this bound and then recover the tangent by a Fourier estimate.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Proceedings of the American Mathematical Society</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 6 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 6 篇文献">2 cold audits · 2 scripts · 6 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 8" data-zh="先例与归约核查：8 项">Prior Work Checked: 8</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes 1−M₃ ≥ d⁴/25,000,000 for every closed unit-speed Lipschitz planar curve. The radial estimate covers zero and constant radii, and the nonnegative integral in (7) justifies the exchange at coalescing roots. The Fourier estimate recovers the original tangent in either orientation. Along the smooth test family, d² ∼ ε²/2 and 1−M₃ ∼ (34/225)ε⁴, so (1−M₃)/d⁴ → 136/225 and every smaller power fails. Equality and the critical exponent follow as stated. The new verify/audit_a_check.py and the existing verify/check_main.py both exited successfully.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is mathematically sound. The radial comparison, integration at fixed angular momentum, endpoint cases, Fourier recovery, and sharpness expansion all check out. The stated constant is valid, and the limiting deficit ratio is 136/225. The qualitative critical exponent and equality classification were already established by Schubr, while local quartic stability was established by blakestone-x. The genuinely new contribution is the explicit global quartic stability estimate for the entire unit-speed Lipschitz class. I found no prior proof of that estimate or direct routine deduction from the cited results.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (8)" data-zh="已核查先例与经典归约（8 项）">Prior Work &amp; Classical Reductions Checked (8)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://research.luminaryoddities.org/LO-2026-0870/v/2/read" target="_blank" rel="noopener">Schubr, The sharp third moment of a closed curve about its centroid, edition 2 (2026)</a>. Corollary 1.2 establishes the qualitative global theorem. Lemmas 4.2–4.3 supply the underlying inverse-branch comparison. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Dietze, Kachmar and Lotoreichik, Theorem 1.3, Proposition 5.6 and Remark 5.7. Their centrally symmetric radial examples yield supercritical halving-chord counterexamples. <a href="https://doi.org/10.4171/JST/534" target="_blank" rel="noopener">https://doi.org/10.4171/JST/534</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math-ph/0508060" target="_blank" rel="noopener">Exner, Harrell and Loss, Inequalities for means of chords, with application to isoperimetric problems (2006)</a>. Establishes the earlier global range through exponent two. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math-ph/0703020v1" target="_blank" rel="noopener">Exner, Fraas and Harrell, On the critical exponent in an isoperimetric inequality for chords (2007)</a>. The factor-of-two error identified in Section 6 is confirmed by the ordered integral on page 7. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md" target="_blank" rel="noopener">blakestone-x, Critical mean-chord exponent (2026)</a>. Establishes local quartic coercivity under uniform tangent closeness and the fourth-order perturbation coefficient. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/antipodal.md" target="_blank" rel="noopener">blakestone-x, The local antipodal mean-chord critical exponent is 3, not 5/2 (2026)</a>. Gives the corrected Hessian and perturbation family. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://ems.press/content/serial-article-files/48818" target="_blank" rel="noopener">Dietze, Kachmar and Lotoreichik, Isoperimetric inequalities for inner parallel curves (2024)</a>. Proposition 5.6 and Remark 5.7 establish the symmetric perturbation threshold and identify cubic degeneracy. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> blakestone-x, antipodal.md §2 and critical-line.md §§1–3, commit 8992405ff05d85c60a58e468f447f774142457a8. These notes give the tangent perturbation, its cubic quartic coefficient and stability under uniform tangent closeness. The present proof supplies the explicit global L² tangent estimate. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cubic-halving-chord-stability/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cubic-halving-chord-stability/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exact positivity certificate for (4) and the final constant passed.
+Direct action passed at zero radius and at root separation 1e-14.
+Physical-space chord integration reproduced the limiting ratio 136/225.
+Discontinuous tangents and both circular endpoints passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Polynomial identity and constant checks passed.
+Smallest sampled (R-1)/(u(3-u)) = 0.004631441
+Exact Taylor coefficient checks passed.
+eps=0.12  d^2/eps^2=0.49955018  (1-M3)/d^4=0.60312701
+eps=0.06  d^2/eps^2=0.49988751  (1-M3)/d^4=0.60411486
+eps=0.03  d^2/eps^2=0.49997188  (1-M3)/d^4=0.60436204
+eps=0.015  d^2/eps^2=0.49999297  (1-M3)/d^4=0.60442362
+500 polygon tests passed, including retraced segments.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 4. When the minimum radius is zero, j vanishes. Splitting the half-period at a maximum still gives two copies of the radial integral without requiring an angular lift.</li><li>Lemma 5. The displayed polynomial factorization checks exactly. The quotient bound of 1/216 implies the claimed excess after taking the square root because u(3−u) ≤ 9/4.</li><li>Lemma 6 and Proposition 3. In the fixed-j integration, dy/dD = ℓ. The resulting remainder gives the coefficient 9η/32 = 27/256000 &gt; 1/10000 in front of the fourth power of the radial oscillation.</li><li>Lemma 7 and Theorem 1. The frequency-two coefficient of |T|² controls the smaller circular mode. Combining d² ≤ 34E with the variance estimate gives a coefficient below 4545 in front of √(1−M₃), within the stated bound of 5000.</li><li>Proposition 8 and Corollary 2. The quartic deficit coefficient 34/225 and d² = ε²/2 + O(ε⁴) give the limiting ratio 136/225. The quadratic coefficient p(p−3)/9 is positive for every fixed p &gt; 3.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (9 events)" data-zh="对抗审查与修订轨迹（9 条记录）">Adversarial Audit &amp; Revision Trail (9 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:50:16Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:53:08Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:55:54Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:58:21Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:59:17Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:08:10Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:20:33Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:20:35Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:26:52Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> Theorem 1 proves the stated global quartic bound for every closed unit-speed Lipschitz planar curve. The radial estimate covers curves with a vanishing halving chord, and the Fourier argument recovers the tangent distance in both orientations. Proposition 8 verifies optimality along a smooth, exactly closed family. The introduction credits the prior qualitative endpoint result and identifies the global stability estimate as the contribution. The abstract and introduction are appropriate for the venue.</li><li><strong>Venue Calibration Benchmark:</strong> Five verified benchmarks support an L2 assessment. <a href="https://doi.org/10.1090/proc/16555" target="_blank" rel="noopener">Wang and Wang (2024)</a> establish two restricted cases of a planar isoperimetric conjecture. The present theorem has stronger global coverage. <a href="https://doi.org/10.1090/proc/17936" target="_blank" rel="noopener">Bevan (2026)</a> determines a sharp median Poincaré constant and extremals, comparable in focus and technical scale. <a href="https://doi.org/10.1090/proc/16439" target="_blank" rel="noopener">Barber et al. (2023)</a> establish lattice isoperimetric stability across a broader family of geometries. <a href="https://doi.org/10.1007/s00454-025-00758-x" target="_blank" rel="noopener">Myroshnychenko et al. (2026)</a> prove dimension-free simplex slicing stability, a particularly close methodological benchmark with substantially broader reach. <a href="https://doi.org/10.1007/s00454-025-00779-6" target="_blank" rel="noopener">Hynd (2026)</a> proves extremality for two families of constant-width bodies with greater geometric breadth. The manuscript merits publication as a focused quantitative refinement. Its reliance on Schubr&#x27;s existing factorization limits the case for L3. The supplied ladder is truncated, and both named journals are saturated. These are conditional subject-fit recommendations from different publishers, with the backup a higher-risk stretch. No realistic unsaturated pair is identifiable from the visible ladder.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the entire original problem, with an explicit universal constant, optimal power, and equality classification. No symmetry, convexity, smoothness, or perturbative assumption has been added. The manuscript correctly acknowledges that <a href="https://research.luminaryoddities.org/LO-2026-0870/v/2/read" target="_blank" rel="noopener">Schubr, Corollary 1.2 and Proposition 5.2</a> already establishes the qualitative critical exponent and that <a href="https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md" target="_blank" rel="noopener">blakestone-x</a> obtains local quartic stability under uniform tangent closeness. The genuinely new contribution appears to be global quartic stability in the original L² tangent distance. Fresh searches found no earlier proof of that estimate.</li><li><strong>Caveat [MINOR]:</strong> I verified both blakestone-x notes at the cited GitHub revision. I could not independently inspect edition 2 of Schubr’s preprint. At sign-off, check the references to its Corollary 1.2, Lemmas 4.2–4.3, and Proposition 5.2 against that edition. The manuscript supplies the calculations needed for its own results.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cubic-halving-chord-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_cubic_halving_chord_stabilit,
+  author = {Fang, Yiheng},
+  title = {{Global quartic stability for the third moment of halving chords}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/cubic-halving-chord-stability.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (2)" data-zh="引用文献 DOI（2 篇）">Cited Literature DOIs (2)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s11005-006-0053-y" target="_blank" rel="noopener">10.1007/s11005-006-0053-y</a></li><li><a href="https://doi.org/10.1016/j.physleta.2007.03.067" target="_blank" rel="noopener">10.1016/j.physleta.2007.03.067</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

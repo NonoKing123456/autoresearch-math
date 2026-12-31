@@ -1,0 +1,219 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:23:00Z",
+  "project_id": "cubic-halving-chord-stability",
+  "title": "Global quartic stability for the third moment of halving chords",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let γ:R/(2πZ)→R² be a closed Lipschitz curve with |γ′|=1 almost everywhere. Put M_p(γ)=(2π)⁻¹∫₀²π |(γ(s+π)−γ(s))/2|^p ds and d(γ)=inf_{Q∈O(2)}((2π)⁻¹∫₀²π |γ′(s)−Q(cos s,sin s)|² ds)^{1/2}. Prove or disprove that an absolute c>0 satisfies 1−M₃(γ)≥c d(γ)⁴ for every such curve. Establish that the exponent four cannot be decreased. A positive result would also identify three as the exact global critical exponent for halving chords.",
+    "final_statement": "Every closed unit-speed Lipschitz planar curve of length 2π satisfies 1−M₃(γ) ≥ d(γ)⁴/25,000,000. The power four is optimal. The exact global critical exponent is three, with equality through that exponent precisely for once-traversed circles.",
+    "open_gap": "None. The explicit constant is not optimized.",
+    "scope_diff_summary": "The theorem resolves the entire original problem, with an explicit universal constant, optimal power, and equality classification. No symmetry, convexity, smoothness, or perturbative assumption has been added. The manuscript correctly acknowledges that [Schubr, Corollary 1.2 and Proposition 5.2](https://research.luminaryoddities.org/LO-2026-0870/v/2/read) already establishes the qualitative critical exponent and that [blakestone-x](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md) obtains local quartic stability under uniform tangent closeness. The genuinely new contribution appears to be global quartic stability in the original L² tangent distance. Fresh searches found no earlier proof of that estimate."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Proceedings of the American Mathematical Society",
+    "backup_level": "L3",
+    "backup_venue": "Discrete & Computational Geometry",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Five verified benchmarks support an L2 assessment. [Wang and Wang (2024)](https://doi.org/10.1090/proc/16555) establish two restricted cases of a planar isoperimetric conjecture. The present theorem has stronger global coverage. [Bevan (2026)](https://doi.org/10.1090/proc/17936) determines a sharp median Poincaré constant and extremals, comparable in focus and technical scale. [Barber et al. (2023)](https://doi.org/10.1090/proc/16439) establish lattice isoperimetric stability across a broader family of geometries. [Myroshnychenko et al. (2026)](https://doi.org/10.1007/s00454-025-00758-x) prove dimension-free simplex slicing stability, a particularly close methodological benchmark with substantially broader reach. [Hynd (2026)](https://doi.org/10.1007/s00454-025-00779-6) proves extremality for two families of constant-width bodies with greater geometric breadth. The manuscript merits publication as a focused quantitative refinement. Its reliance on Schubr's existing factorization limits the case for L3. The supplied ladder is truncated, and both named journals are saturated. These are conditional subject-fit recommendations from different publishers, with the backup a higher-risk stretch. No realistic unsaturated pair is identifiable from the visible ladder."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:50:16Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:53:08Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:55:54Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:58:21Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:59:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:08:10Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-31T06:20:33Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:20:35Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T06:26:52Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes 1−M₃ ≥ d⁴/25,000,000 for every closed unit-speed Lipschitz planar curve. The radial estimate covers zero and constant radii, and the nonnegative integral in (7) justifies the exchange at coalescing roots. The Fourier estimate recovers the original tangent in either orientation. Along the smooth test family, d² ∼ ε²/2 and 1−M₃ ∼ (34/225)ε⁴, so (1−M₃)/d⁴ → 136/225 and every smaller power fails. Equality and the critical exponent follow as stated. The new verify/audit_a_check.py and the existing verify/check_main.py both exited successfully."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound. The radial comparison, integration at fixed angular momentum, endpoint cases, Fourier recovery, and sharpness expansion all check out. The stated constant is valid, and the limiting deficit ratio is 136/225. The qualitative critical exponent and equality classification were already established by Schubr, while local quartic stability was established by blakestone-x. The genuinely new contribution is the explicit global quartic stability estimate for the entire unit-speed Lipschitz class. I found no prior proof of that estimate or direct routine deduction from the cited results."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Schubr, The sharp third moment of a closed curve about its centroid, edition 2, Corollary 1.2, Lemmas 4.2–4.3 and Proposition 5.2. The global qualitative inequality, equality cases, sharp threshold and strict inverse-branch comparison already appear here. https://research.luminaryoddities.org/LO-2026-0870/v/2/read",
+    "blakestone-x, antipodal.md §2 and critical-line.md §§1–3, commit 8992405ff05d85c60a58e468f447f774142457a8. These notes give the tangent perturbation, its cubic quartic coefficient and stability under uniform tangent closeness. The present proof supplies the explicit global L² tangent estimate.",
+    "Dietze, Kachmar and Lotoreichik, Theorem 1.3, Proposition 5.6 and Remark 5.7. Their centrally symmetric radial examples yield supercritical halving-chord counterexamples. https://doi.org/10.4171/JST/534",
+    "Exner, Harrell and Loss, Proposition 2.1 and Theorem 2.2, give the global chord inequality through p=2. https://arxiv.org/pdf/math-ph/0508060",
+    "Exner, Fraas and Harrell, Theorem 2, equation (7), report 5/2 at half separation. Page 7 prints a factor of 2 for the ordered integral. Ordering both pairs of variables gives 4, as equation (14) states. https://arxiv.org/pdf/math-ph/0703020v1",
+    "[Schubr, The sharp third moment of a closed curve about its centroid, edition 2 (2026)](https://research.luminaryoddities.org/LO-2026-0870/v/2/read). Corollary 1.2 establishes the qualitative global theorem. Lemmas 4.2–4.3 supply the underlying inverse-branch comparison.",
+    "[blakestone-x, Critical mean-chord exponent (2026)](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md). Establishes local quartic coercivity under uniform tangent closeness and the fourth-order perturbation coefficient.",
+    "[blakestone-x, The local antipodal mean-chord critical exponent is 3, not 5/2 (2026)](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/antipodal.md). Gives the corrected Hessian and perturbation family.",
+    "[Dietze, Kachmar and Lotoreichik, Isoperimetric inequalities for inner parallel curves (2024)](https://ems.press/content/serial-article-files/48818). Proposition 5.6 and Remark 5.7 establish the symmetric perturbation threshold and identify cubic degeneracy.",
+    "[Exner, Fraas and Harrell, On the critical exponent in an isoperimetric inequality for chords (2007)](https://arxiv.org/pdf/math-ph/0703020v1). The factor-of-two error identified in Section 6 is confirmed by the ordered integral on page 7.",
+    "[Exner, Harrell and Loss, Inequalities for means of chords, with application to isoperimetric problems (2006)](https://arxiv.org/pdf/math-ph/0508060). Establishes the earlier global range through exponent two."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact positivity certificate for (4) and the final constant passed.\nDirect action passed at zero radius and at root separation 1e-14.\nPhysical-space chord integration reproduced the limiting ratio 136/225.\nDiscontinuous tangents and both circular endpoints passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Polynomial identity and constant checks passed.\nSmallest sampled (R-1)/(u(3-u)) = 0.004631441\nExact Taylor coefficient checks passed.\neps=0.12  d^2/eps^2=0.49955018  (1-M3)/d^4=0.60312701\neps=0.06  d^2/eps^2=0.49988751  (1-M3)/d^4=0.60411486\neps=0.03  d^2/eps^2=0.49997188  (1-M3)/d^4=0.60436204\neps=0.015  d^2/eps^2=0.49999297  (1-M3)/d^4=0.60442362\n500 polygon tests passed, including retraced segments.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 281264,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 4. When the minimum radius is zero, j vanishes. Splitting the half-period at a maximum still gives two copies of the radial integral without requiring an angular lift.",
+    "Lemma 5. The displayed polynomial factorization checks exactly. The quotient bound of 1/216 implies the claimed excess after taking the square root because u(3−u) ≤ 9/4.",
+    "Lemma 6 and Proposition 3. In the fixed-j integration, dy/dD = ℓ. The resulting remainder gives the coefficient 9η/32 = 27/256000 > 1/10000 in front of the fourth power of the radial oscillation.",
+    "Lemma 7 and Theorem 1. The frequency-two coefficient of |T|² controls the smaller circular mode. Combining d² ≤ 34E with the variance estimate gives a coefficient below 4545 in front of √(1−M₃), within the stated bound of 5000.",
+    "Proposition 8 and Corollary 2. The quartic deficit coefficient 34/225 and d² = ε²/2 + O(ε⁴) give the limiting ratio 136/225. The quadratic coefficient p(p−3)/9 is positive for every fixed p > 3."
+  ],
+  "minor_referee_comments": [
+    "I verified both blakestone-x notes at the cited GitHub revision. I could not independently inspect edition 2 of Schubr’s preprint. At sign-off, check the references to its Corollary 1.2, Lemmas 4.2–4.3, and Proposition 5.2 against that edition. The manuscript supplies the calculations needed for its own results."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes 1−M₃ ≥ d⁴/25,000,000 for every closed unit-speed Lipschitz planar curve. The radial estimate covers zero and constant radii, and the nonnegative integral in (7) justifies the exchange at coalescing roots. The Fourier estimate recovers the original tangent in either orientation. Along the smooth test family, d² ∼ ε²/2 and 1−M₃ ∼ (34/225)ε⁴, so (1−M₃)/d⁴ → 136/225 and every smaller power fails. Equality and the critical exponent follow as stated. The new verify/audit_a_check.py and the existing verify/check_main.py both exited successfully."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound. The radial comparison, integration at fixed angular momentum, endpoint cases, Fourier recovery, and sharpness expansion all check out. The stated constant is valid, and the limiting deficit ratio is 136/225. The qualitative critical exponent and equality classification were already established by Schubr, while local quartic stability was established by blakestone-x. The genuinely new contribution is the explicit global quartic stability estimate for the entire unit-speed Lipschitz class. I found no prior proof of that estimate or direct routine deduction from the cited results."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, The sharp third moment of a closed curve about its centroid, edition 2 (2026)](https://research.luminaryoddities.org/LO-2026-0870/v/2/read). Corollary 1.2 establishes the qualitative global theorem. Lemmas 4.2–4.3 supply the underlying inverse-branch comparison.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Dietze, Kachmar and Lotoreichik, Theorem 1.3, Proposition 5.6 and Remark 5.7. Their centrally symmetric radial examples yield supercritical halving-chord counterexamples. https://doi.org/10.4171/JST/534",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Exner, Harrell and Loss, Inequalities for means of chords, with application to isoperimetric problems (2006)](https://arxiv.org/pdf/math-ph/0508060). Establishes the earlier global range through exponent two.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Exner, Fraas and Harrell, On the critical exponent in an isoperimetric inequality for chords (2007)](https://arxiv.org/pdf/math-ph/0703020v1). The factor-of-two error identified in Section 6 is confirmed by the ordered integral on page 7.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[blakestone-x, Critical mean-chord exponent (2026)](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md). Establishes local quartic coercivity under uniform tangent closeness and the fourth-order perturbation coefficient.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[blakestone-x, The local antipodal mean-chord critical exponent is 3, not 5/2 (2026)](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/antipodal.md). Gives the corrected Hessian and perturbation family.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dietze, Kachmar and Lotoreichik, Isoperimetric inequalities for inner parallel curves (2024)](https://ems.press/content/serial-article-files/48818). Proposition 5.6 and Remark 5.7 establish the symmetric perturbation threshold and identify cubic degeneracy.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "blakestone-x, antipodal.md §2 and critical-line.md §§1–3, commit 8992405ff05d85c60a58e468f447f774142457a8. These notes give the tangent perturbation, its cubic quartic coefficient and stability under uniform tangent closeness. The present proof supplies the explicit global L² tangent estimate.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact positivity certificate for (4) and the final constant passed.\nDirect action passed at zero radius and at root separation 1e-14.\nPhysical-space chord integration reproduced the limiting ratio 136/225.\nDiscontinuous tangents and both circular endpoints passed."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Polynomial identity and constant checks passed.\nSmallest sampled (R-1)/(u(3-u)) = 0.004631441\nExact Taylor coefficient checks passed.\neps=0.12  d^2/eps^2=0.49955018  (1-M3)/d^4=0.60312701\neps=0.06  d^2/eps^2=0.49988751  (1-M3)/d^4=0.60411486\neps=0.03  d^2/eps^2=0.49997188  (1-M3)/d^4=0.60436204\neps=0.015  d^2/eps^2=0.49999297  (1-M3)/d^4=0.60442362\n500 polygon tests passed, including retraced segments."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:50:16Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:53:08Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:55:54Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:58:21Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:59:17Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:08:10Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-31T06:20:33Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:20:35Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-31T06:26:52Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1 proves the stated global quartic bound for every closed unit-speed Lipschitz planar curve. The radial estimate covers curves with a vanishing halving chord, and the Fourier argument recovers the tangent distance in both orientations. Proposition 8 verifies optimality along a smooth, exactly closed family. The introduction credits the prior qualitative endpoint result and identifies the global stability estimate as the contribution. The abstract and introduction are appropriate for the venue.",
+  "calibration_summary": "Five verified benchmarks support an L2 assessment. [Wang and Wang (2024)](https://doi.org/10.1090/proc/16555) establish two restricted cases of a planar isoperimetric conjecture. The present theorem has stronger global coverage. [Bevan (2026)](https://doi.org/10.1090/proc/17936) determines a sharp median Poincaré constant and extremals, comparable in focus and technical scale. [Barber et al. (2023)](https://doi.org/10.1090/proc/16439) establish lattice isoperimetric stability across a broader family of geometries. [Myroshnychenko et al. (2026)](https://doi.org/10.1007/s00454-025-00758-x) prove dimension-free simplex slicing stability, a particularly close methodological benchmark with substantially broader reach. [Hynd (2026)](https://doi.org/10.1007/s00454-025-00779-6) proves extremality for two families of constant-width bodies with greater geometric breadth. The manuscript merits publication as a focused quantitative refinement. Its reliance on Schubr's existing factorization limits the case for L3. The supplied ladder is truncated, and both named journals are saturated. These are conditional subject-fit recommendations from different publishers, with the backup a higher-risk stretch. No realistic unsaturated pair is identifiable from the visible ladder.",
+  "scope_audit": "The theorem resolves the entire original problem, with an explicit universal constant, optimal power, and equality classification. No symmetry, convexity, smoothness, or perturbative assumption has been added. The manuscript correctly acknowledges that [Schubr, Corollary 1.2 and Proposition 5.2](https://research.luminaryoddities.org/LO-2026-0870/v/2/read) already establishes the qualitative critical exponent and that [blakestone-x](https://github.com/blakestone-x/math/blob/8992405ff05d85c60a58e468f447f774142457a8/Geometry/Exner-Fraas-Harrell-MeanChord-Local-Critical-Exponent-Correction-20261227/critical-line.md) obtains local quartic stability under uniform tangent closeness. The genuinely new contribution appears to be global quartic stability in the original L² tangent distance. Fresh searches found no earlier proof of that estimate.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I verified both blakestone-x notes at the cited GitHub revision. I could not independently inspect edition 2 of Schubr’s preprint. At sign-off, check the references to its Corollary 1.2, Lemmas 4.2–4.3, and Proposition 5.2 against that edition. The manuscript supplies the calculations needed for its own results."
+    }
+  ],
+  "id": "cubic-halving-chord-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/cubic-halving-chord-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

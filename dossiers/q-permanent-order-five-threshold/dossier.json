@@ -1,0 +1,196 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:40:07Z",
+  "project_id": "q-permanent-order-five-threshold",
+  "title": "The exact order-five monotonicity threshold for the real $q$-permanent",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For a real symmetric positive definite 5×5 matrix A, define P_q(A)=∑_{σ∈S₅}q^{inv(σ)}∏_{i=1}⁵a_{i,σ(i)} and r₅=inf{q>1 : P′_q(A)<0 for some such A}. Prove or disprove that r₅ is the unique positive root ρ≈1.700445059668498 of 6ρ³−2√21ρ²−3=0. Equivalently, establish P′_q(A)≥0 for every such A and every 1≤q≤ρ, or exhibit a counterexample below ρ. Sharpness above ρ is already known.",
+    "final_statement": "The exact threshold is r₅ = ρ ≈ 1.700445059668498, where ρ is the unique positive root of 6ρ³ − 2√21ρ² − 3 = 0. For every real symmetric positive semidefinite 5×5 matrix A and 1 ≤ q ≤ ρ, P′_q(A) ≥ 0, with strict inequality for nondiagonal positive definite matrices. Every q > ρ admits a positive definite counterexample.",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the original problem completely. It strengthens the lower bound to all real positive semidefinite matrices, proves strictness for nondiagonal positive definite matrices, and classifies endpoint equality among correlation matrices. The manuscript correctly attributes the previously known sharpness construction. I independently regenerated all ten certificates from the proof note and verified the exact polynomial identities, positive definiteness and reported correction bounds. Local file access was blocked, so the supplied Python scripts and seed files were not directly audited."
+  },
+  "venue_calibration": {
+    "primary_level": "L1",
+    "primary_venue": "Numerical Algorithms",
+    "backup_level": "L2",
+    "backup_venue": "Numerical Linear Algebra with Applications",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior proof of the unrestricted order-five threshold. [Da Fonseca and Goyal (2026)](https://arxiv.org/pdf/2611.14694) establish the upper bound 1.71. [Schubr (2026), Theorem 1.2 and Corollary 1.3](https://research.luminaryoddities.org/LO-2026-0654/v/2/read) establish the exact three-coordinate threshold and the resulting order-five upper bound. The unrestricted lower bound and endpoint classification appear genuinely new. Five published benchmarks inform calibration. In Numerical Algorithms, [Melman (2024)](https://link.springer.com/article/10.1007/s11075-023-01636-4) develops polynomial-root bounds, [Khiar et al. (2025)](https://link.springer.com/article/10.1007/s11075-024-01843-7) develop accurate interpolation algorithms, and [Khiar et al. (2026)](https://link.springer.com/article/10.1007/s11075-025-02188-5) derive structured determinant algorithms. In Numerical Linear Algebra with Applications, [Ballarín et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/nla.70060) and [Mainar et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/nla.70105) develop accurate bidiagonal factorizations for structured matrix families. The present paper offers a substantial exact extremal result and independently reproducible certification, but its computational method has less demonstrated generality than these benchmarks. L1 is defensible. Both unsaturated choices have significant scope risk, and the L2 backup is more ambitious. The strongest natural specialist outlets are excluded by the saturation constraint."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T13:51:09Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:54:24Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T13:54:57Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T13:58:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:01:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:11:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes r₅ = ρ, including strict positivity for nondiagonal positive definite matrices and the stated endpoint equality classification. The independent audit in verify/audit_a_check.py recovered all ten Bernstein targets by exact interpolation, checked all 202 coefficient identities at each level, and confirmed every certificate margin exceeds 49/1000. It also verified opposite derivative signs on dense rational positive definite matrices within 2 × 10⁻⁷² of ρ on either side. The main verifier, example checker, and seed generator all passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed threshold, strictness, and endpoint equality classification. I independently regenerated all ten certificates from Section 6 and verified their polynomial identities using exact quotient-ring arithmetic, all 3,361 positive-definiteness pivots, and every reported correction bound. The maximum bound was 73×10⁻⁹, matching the table. Workspace restrictions prevented direct inspection of the supplied seed files, but independent regeneration establishes the finite calculation without relying on them. The literature search confirms that the sharp upper bound was known, while the unrestricted order-five lower bound and equality classification appear genuinely new."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Da Fonseca and Goyal, §6, Lemma 6.1 and Table 3, give the gapped-matrix formula and r₅ ≤ 1.71. https://arxiv.org/pdf/2611.14694",
+    "Schubr, edition 2, Theorems 1.1–1.2 and Corollary 1.3, establishes the unrestricted order-four threshold and the sharp threshold ρ on support {1,3,5}. The unrestricted order-five lower bound goes beyond those results. https://research.luminaryoddities.org/LO-2026-0654/v/2/files/exact_order_four_threshold_q_permanent_monotonicity_ed2.pdf",
+    "[da Fonseca and Goyal, Real positive definite counterexamples to a monotonicity conjecture for the q-permanent (2026), Section 6](https://arxiv.org/pdf/2611.14694) introduces the thresholds and gives the order-five upper bound 1.71.",
+    "[Schubr, The exact order-four threshold for monotonicity of the q-permanent, edition 2 (2026), Theorems 1.1–1.2 and Corollary 1.3](https://research.luminaryoddities.org/LO-2026-0654/v/2/files/exact_order_four_threshold_q_permanent_monotonicity_ed2.pdf) establishes the exact unrestricted order-four threshold and the three-coordinate threshold in every order. Its specialization to gaps (3,3) gives the claimed order-five upper bound, leaving the unrestricted lower bound unresolved."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_examples.py",
+      "check_main.py",
+      "generate.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "level 0: 202 coefficients exact, certified margin > 49/1000\nlevel 1: 202 coefficients exact, certified margin > 49/1000\nlevel 2: 202 coefficients exact, certified margin > 49/1000\nlevel 3: 202 coefficients exact, certified margin > 49/1000\nlevel 4: 202 coefficients exact, certified margin > 49/1000\nlevel 5: 202 coefficients exact, certified margin > 49/1000\nlevel 6: 202 coefficients exact, certified margin > 49/1000\nlevel 7: 202 coefficients exact, certified margin > 49/1000\nlevel 8: 202 coefficients exact, certified margin > 49/1000\nlevel 9: 202 coefficients exact, certified margin > 49/1000\nAll 32 endpoint sign choices and three rational positive definite witnesses passed.\nAll 120 relabelings checked at the algebraic endpoint: four zeros, 116 positive.\nVerified the seven inactive-edge constraints and three endpoint pivot relations.\n50 dense or low-rank Gram tests across ranks 1-5, diagonal scaling and zero rows passed.\nOpposite exact signs on dense rational SPD matrices within 2e-72 of rho.",
+        "stderr": ""
+      },
+      {
+        "script": "check_examples.py",
+        "exit_code": 0,
+        "stdout": "q=1   SPD verified   derivative approximately 1.44230769231\nq=1.70044505966   SPD verified   derivative approximately 7.72214503124e-11\nq=1.70044505967   SPD verified   derivative approximately -1.36491832601e-11\nq=2   SPD verified   derivative approximately -4.25625",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "l=0   blocks=29   entries=3598   corrected slots=202   max |delta| <= 50/10^9\nl=0 exact maximum correction: 1/20000000\nl=1   blocks=29   entries=3598   corrected slots=202   max |delta| <= 43/10^9\nl=2   blocks=29   entries=3598   corrected slots=202   max |delta| <= 33/10^9\nl=3   blocks=29   entries=3598   corrected slots=202   max |delta| <= 52/10^9\nl=4   blocks=29   entries=3598   corrected slots=202   max |delta| <= 61/10^9\nl=5   blocks=29   entries=3598   corrected slots=202   max |delta| <= 38/10^9\nl=6   blocks=29   entries=3598   corrected slots=202   max |delta| <= 37/10^9\nl=7   blocks=29   entries=3598   corrected slots=202   max |delta| <= 47/10^9\nl=8   blocks=29   entries=3598   corrected slots=202   max |delta| <= 73/10^9\nl=9   blocks=26   entries=3247   corrected slots=199   max |delta| <= 51/10^9\nAll identities, positive definiteness checks and correction bounds passed.",
+        "stderr": ""
+      },
+      {
+        "script": "generate.py",
+        "exit_code": 0,
+        "stdout": "l=0   blocks=29   entries=3598   corrected slots=202   max |delta| <= 50/10^9\nl=1   blocks=29   entries=3598   corrected slots=202   max |delta| <= 43/10^9\nl=2   blocks=29   entries=3598   corrected slots=202   max |delta| <= 33/10^9\nl=3   blocks=29   entries=3598   corrected slots=202   max |delta| <= 52/10^9\nl=4   blocks=29   entries=3598   corrected slots=202   max |delta| <= 61/10^9\nl=5   blocks=29   entries=3598   corrected slots=202   max |delta| <= 38/10^9\nl=6   blocks=29   entries=3598   corrected slots=202   max |delta| <= 37/10^9\nl=7   blocks=29   entries=3598   corrected slots=202   max |delta| <= 47/10^9\nl=8   blocks=29   entries=3598   corrected slots=202   max |delta| <= 73/10^9\nl=9   blocks=26   entries=3247   corrected slots=199   max |delta| <= 51/10^9",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 336383,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Proposition 2.1. Check the full order-five inversion counts 3, 3, 7, 6, 6. These give the quadratic whose minimum is negative for every q > ρ and attained at s = z when q = ρ.",
+    "Lemma 3.1. Check that conditioning on exactly ℓ copies of ρ gives β_{ℓk}/k. This connects the ten certified polynomials to the derivative throughout the closed interval.",
+    "Lemma 5.1. Run the exact checker on the archived seeds. At the endpoint, confirm ten pivots in the thirteen coupled equations, three zero augmented rows, and a zero residual after the single-row corrections.",
+    "Corollary 5.2 and Theorem 1.1. Trace the three terms of Ψ to the retained vectors in direction v₂. At q = ρ, their vanishing forces either the identity or x² = y² = h, w² = z², and xyw < 0, which identifies the singular sign orbit."
+  ],
+  "minor_referee_comments": [
+    "Workspace access prevented a direct run of the bundled Python scripts. The independent computation verified the certificate construction from the manuscript. At sign-off, confirm that the submission archive includes all ten seed files and the three named programs.",
+    "The attributions are internally consistent, and Proposition 2.1 independently proves the sharp upper bound. The two 2026 preprints were unavailable for direct inspection. Confirm their identifiers and cited theorem, equation, and table numbers against the linked versions."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes r₅ = ρ, including strict positivity for nondiagonal positive definite matrices and the stated endpoint equality classification. The independent audit in verify/audit_a_check.py recovered all ten Bernstein targets by exact interpolation, checked all 202 coefficient identities at each level, and confirmed every certificate margin exceeds 49/1000. It also verified opposite derivative signs on dense rational positive definite matrices within 2 × 10⁻⁷² of ρ on either side. The main verifier, example checker, and seed generator all passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed threshold, strictness, and endpoint equality classification. I independently regenerated all ten certificates from Section 6 and verified their polynomial identities using exact quotient-ring arithmetic, all 3,361 positive-definiteness pivots, and every reported correction bound. The maximum bound was 73×10⁻⁹, matching the table. Workspace restrictions prevented direct inspection of the supplied seed files, but independent regeneration establishes the finite calculation without relying on them. The literature search confirms that the sharp upper bound was known, while the unrestricted order-five lower bound and equality classification appear genuinely new."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[da Fonseca and Goyal, Real positive definite counterexamples to a monotonicity conjecture for the q-permanent (2026), Section 6](https://arxiv.org/pdf/2611.14694) introduces the thresholds and gives the order-five upper bound 1.71.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Schubr, The exact order-four threshold for monotonicity of the q-permanent, edition 2 (2026), Theorems 1.1–1.2 and Corollary 1.3](https://research.luminaryoddities.org/LO-2026-0654/v/2/files/exact_order_four_threshold_q_permanent_monotonicity_ed2.pdf) establishes the exact unrestricted order-four threshold and the three-coordinate threshold in every order. Its specialization to gaps (3,3) gives the claimed order-five upper bound, leaving the unrestricted lower bound unresolved.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 2,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "level 0: 202 coefficients exact, certified margin > 49/1000\nlevel 1: 202 coefficients exact, certified margin > 49/1000\nlevel 2: 202 coefficients exact, certified margin > 49/1000\nlevel 3: 202 coefficients exact, certified margin > 49/1000\nlevel 4: 202 coefficients exact, certified margin > 49/1000\nlevel 5: 202 coefficients exact, certified margin > 49/1000\nlevel 6: 202 coefficients exact, certified margin > 49/1000\nlevel 7: 202 coefficients exact, certified margin > 49/1000\nlevel 8: 202 coefficients exact, certified margin > 49/1000\nlevel 9: 202 coefficients exact, certified margin > 49/1000\nAll 32 endpoint sign choices and three rational positive definite witnesses passed.\nAll 120 relabelings checked at the algebraic endpoint: four zeros, 116 positive.\nVerified the seven inactive-edge constraints and three endpoint pivot relations.\n50 dense or low-rank Gram tests across ranks 1-5, diagonal scaling and zero rows passed.\nOpposite exact signs on dense rational SPD matrices within 2e-72 of rho."
+    },
+    {
+      "claim": "python3 verify/check_examples.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "q=1   SPD verified   derivative approximately 1.44230769231\nq=1.70044505966   SPD verified   derivative approximately 7.72214503124e-11\nq=1.70044505967   SPD verified   derivative approximately -1.36491832601e-11\nq=2   SPD verified   derivative approximately -4.25625"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "l=0   blocks=29   entries=3598   corrected slots=202   max |delta| <= 50/10^9\nl=0 exact maximum correction: 1/20000000\nl=1   blocks=29   entries=3598   corrected slots=202   max |delta| <= 43/10^9\nl=2   blocks=29   entries=3598   corrected slots=202   max |delta| <= 33/10^9\nl=3   blocks=29   entries=3598   corrected slots=202   max |delta| <= 52/10^9\nl=4   blocks=29   entries=3598   corrected slots=202   max |delta| <= 61/10^9\nl=5   blocks=29   entries=3598   corrected slots=202   max |delta| <= 38/10^9\nl=6   blocks=29   entries=3598   corrected slots=202   max |delta| <= 37/10^9\nl=7   blocks=29   entries=3598   corrected slots=202   max |delta| <= 47/10^9\nl=8   blocks=29   entries=3598   corrected slots=202   max |delta| <= 73/10^9\nl=9   blocks=26   entries=3247   corrected slots=199   max |delta| <= 51/10^9\nAll identities, positive definiteness checks and correction bounds passed."
+    },
+    {
+      "claim": "python3 verify/generate.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "l=0   blocks=29   entries=3598   corrected slots=202   max |delta| <= 50/10^9\nl=1   blocks=29   entries=3598   corrected slots=202   max |delta| <= 43/10^9\nl=2   blocks=29   entries=3598   corrected slots=202   max |delta| <= 33/10^9\nl=3   blocks=29   entries=3598   corrected slots=202   max |delta| <= 52/10^9\nl=4   blocks=29   entries=3598   corrected slots=202   max |delta| <= 61/10^9\nl=5   blocks=29   entries=3598   corrected slots=202   max |delta| <= 38/10^9\nl=6   blocks=29   entries=3598   corrected slots=202   max |delta| <= 37/10^9\nl=7   blocks=29   entries=3598   corrected slots=202   max |delta| <= 47/10^9\nl=8   blocks=29   entries=3598   corrected slots=202   max |delta| <= 73/10^9\nl=9   blocks=26   entries=3247   corrected slots=199   max |delta| <= 51/10^9"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T13:51:09Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:54:24Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T13:54:57Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T13:58:39Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:01:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:11:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The manuscript proves the stated threshold, strictness, and endpoint equality classification. I independently regenerated certificate candidates from the published algorithm and checked all ten polynomial identities in exact arithmetic. Every shifted seed block had positive pivots, all 202 coefficient residuals vanished at each level, and all ten correction bounds matched Table 1. The largest correction bound was 73 × 10⁻⁹, well within the margin required by Lemma 5.1. The abstract and introduction accurately describe the result and use appropriate scholarly language.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the unrestricted order-five threshold. [Da Fonseca and Goyal (2026)](https://arxiv.org/pdf/2611.14694) establish the upper bound 1.71. [Schubr (2026), Theorem 1.2 and Corollary 1.3](https://research.luminaryoddities.org/LO-2026-0654/v/2/read) establish the exact three-coordinate threshold and the resulting order-five upper bound. The unrestricted lower bound and endpoint classification appear genuinely new. Five published benchmarks inform calibration. In Numerical Algorithms, [Melman (2024)](https://link.springer.com/article/10.1007/s11075-023-01636-4) develops polynomial-root bounds, [Khiar et al. (2025)](https://link.springer.com/article/10.1007/s11075-024-01843-7) develop accurate interpolation algorithms, and [Khiar et al. (2026)](https://link.springer.com/article/10.1007/s11075-025-02188-5) derive structured determinant algorithms. In Numerical Linear Algebra with Applications, [Ballarín et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/nla.70060) and [Mainar et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/nla.70105) develop accurate bidiagonal factorizations for structured matrix families. The present paper offers a substantial exact extremal result and independently reproducible certification, but its computational method has less demonstrated generality than these benchmarks. L1 is defensible. Both unsaturated choices have significant scope risk, and the L2 backup is more ambitious. The strongest natural specialist outlets are excluded by the saturation constraint.",
+  "scope_audit": "The theorem resolves the original problem completely. It strengthens the lower bound to all real positive semidefinite matrices, proves strictness for nondiagonal positive definite matrices, and classifies endpoint equality among correlation matrices. The manuscript correctly attributes the previously known sharpness construction. I independently regenerated all ten certificates from the proof note and verified the exact polynomial identities, positive definiteness and reported correction bounds. Local file access was blocked, so the supplied Python scripts and seed files were not directly audited.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Workspace access prevented a direct run of the bundled Python scripts. The independent computation verified the certificate construction from the manuscript. At sign-off, confirm that the submission archive includes all ten seed files and the three named programs."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The attributions are internally consistent, and Proposition 2.1 independently proves the sharp upper bound. The two 2026 preprints were unavailable for direct inspection. Confirm their identifiers and cited theorem, equation, and table numbers against the linked versions."
+    }
+  ],
+  "id": "q-permanent-order-five-threshold",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_examples.py",
+    "check_main.py",
+    "generate.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/q-permanent-order-five-threshold/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The sharp permanent–determinant envelope in order four — AutoResearch</title>
+  <meta name="description" content="We determine the maximum of $\abs{\per X}^2$ over complex matrices of order four with unit Euclidean row norms and $\abs{\det X}^2=d$ for each $0&lt;d&lt;1$. The maximum is $(1+8ab^3)^2$, where $a&gt;b&gt;0$ satisfy $a^2+3b^2=1$ and $(a-b)^6(a+3b)^2=d$. Up to row and column permutations and ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/order-four-permanent-determinant-envelope.html">
+  <meta name="citation_title" content="The sharp permanent–determinant envelope in order four">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/order-four-permanent-determinant-envelope.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The sharp permanent–determinant envelope in order four">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The sharp permanent–determinant envelope in order four",
+  "name": "The sharp permanent–determinant envelope in order four",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/order-four-permanent-determinant-envelope.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/order-four-permanent-determinant-envelope.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "We determine the maximum of $\\abs{\\per X}^2$ over complex matrices of order four with unit Euclidean row norms and $\\abs{\\det X}^2=d$ for each $0<d<1$. The maximum is $(1+8ab^3)^2$, where $a>b>0$ satisfy $a^2+3b^2=1$ and $(a-b)^6(a+3b)^2=d$. Up to row and column permutations and unimodular scalings, the unique maximizer has diagonal entries $a$ and off-diagonal entries $b$. The same conclusions hold if one prescribes only $\\lVert X \\rVert_F^2=4$ and $\\abs{\\det X}^2=d$. The main ingredient is a symmetrization inequality for nonnegative symmetric matrices of order four. Replacing the diagonal and off-diagonal entries by their respective root mean squares cannot decrease the permanent.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.2307/1970418"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The sharp permanent–determinant envelope in order four</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/order-four-permanent-determinant-envelope/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">We determine the maximum of $\abs{\per X}^2$ over complex matrices of order four with unit Euclidean row norms and $\abs{\det X}^2=d$ for each $0&lt;d&lt;1$. The maximum is $(1+8ab^3)^2$, where $a&gt;b&gt;0$ satisfy $a^2+3b^2=1$ and $(a-b)^6(a+3b)^2=d$. Up to row and column permutations and unimodular scalings, the unique maximizer has diagonal entries $a$ and off-diagonal entries $b$. The same conclusions hold if one prescribes only $\lVert X \rVert_F^2=4$ and $\abs{\det X}^2=d$. The main ingredient is a symmetrization inequality for nonnegative symmetric matrices of order four. Replacing the diagonal and off-diagonal entries by their respective root mean squares cannot decrease the permanent.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Linear Algebra and its Applications</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 4 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 4 篇文献">2 cold audits · 3 scripts · 4 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes M₄(d) = (1 + 8ab³)² for every 0 &lt; d &lt; 1 under both normalizations. In Proposition 4, the opposite-edge estimates cover every sign pattern, including R = 0, and the constants in Lemmas 2 and 3 cover the cubic excess when U &gt; 4. Continuity handles either RMS value vanishing. The equality argument is complete: the trace bound forces the stated spectrum, equality in the diagonal RMS bound forces a constant diagonal, and tensor Cauchy–Schwarz forces the polar unitary to be monomial. The new verify/audit_a_check.py passed 59,049 exact symmetric cases, including 312 with U &gt; 4, plus 512 exact complex bounds, 72 extremizer checks, and 108 strict fixed-determinant perturbations. Both existing companion scripts also passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed maximum, uniqueness of the parameters, complete equality classification, and stronger Frobenius-normalized result. Independent checking confirms the algebra and constants in Lemmas 1–3, the cycle expansion and case analysis in Proposition 4, the spectral interpolation argument, and the tensor equality argument. All potentially vanishing denominators and degenerate cases are handled correctly. Proposition 4 is a substantive contribution extending Xu’s constant-diagonal symmetrization inequality to unequal diagonals in order four. Live literature searches confirmed that Xu explicitly leaves the nonlinear envelope open and found no prior proof or routine derivation of the claimed theorem.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://hexagonmath.org/pdf/2612.04676v2" target="_blank" rel="noopener">Xu, A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices, Lemma 3.3 and p. 17 (2026)</a> establishes the affine bound and explicitly poses the nonlinear envelope problem. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/math/0508096" target="_blank" rel="noopener">Carlen, Lieb and Loss, An Inequality of Hadamard Type for Permanents (2006)</a> establishes the unconstrained permanent bound. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1409.0162#page=3" target="_blank" rel="noopener">Rodin, Variance and the Inequality of Arithmetic and Geometric Means, Theorem 1(b) (2014)</a> establishes the spectral product inequality used in Lemma 5. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.2307/1970418" target="_blank" rel="noopener">Marcus and Newman, Inequalities for the Permanent Function (1962)</a> provides the classical permanental Cauchy–Schwarz inequality. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://yair-lavi.com/mincs-list/problem-1/index.html" target="_blank" rel="noopener">Lavi, Maximum permanent on a unitary orbit</a> surveys related fixed-spectrum results and identifies the general order-four problem as open. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/order-four-permanent-determinant-envelope/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/order-four-permanent-determinant-envelope/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/order-four-permanent-determinant-envelope/verify/check_spectrum.py" target="_blank" rel="noopener">verify/check_spectrum.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0) — PASS: 59049 exact symmetric bounds (809 zero diagonal/off-diagonal blocks, 312 with U &gt; 4), 512 exact complex bounds, 72 exact extremizer checks, 108 strict fixed-determinant rotations.</li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Constants and 17040 symmetric cases passed, including 2656 with U &gt; 4.
+9 phased, permuted extremizers and 3000 complex cases passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_spectrum.py (exit_code=0) — PASS: 52570 exact spectral checks, including 573 equalities.</li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Lemma 2.1, check the sign of the Hermite interpolation remainder for log on (0,h]. Strict monotonicity of Φ then gives the trace bound in the required direction, and equality forces exactly one eigenvalue h.</li><li>In Lemma 3.1, check the case where all three positive parts are nonzero. The identity h−v=(h²+q)/2 gives h≥v, which makes the final lower bound for α²(1−q−P) nonnegative.</li><li>In Lemma 3.2, check the substitution y=t√(L/p). The bound (15/8)(1−N/L) combines with L−N≥2√(R/L) to produce the required coefficient 15/4.</li><li>In Lemma 3.3, check both cases in the projection bound U/4≤f+sg, then the split at p=4/5. Both ranges give ε²/R≤(15/32)²p, exactly what Proposition 1.2 needs to absorb the cubic term.</li><li>In Corollary 2.2 and Theorem 1.1, follow equality from A=tr(H)/4=a to the constant-modulus eigenvector, then use invertibility of S to obtain the polynomial identity for U*. Setting each coordinate to zero forces a distinct coordinate column and completes the classification.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:03:25Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:06:32Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:09:34Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T15:12:47Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T07:09:24Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes the claimed maximum and classifies every maximizer under both normalizations. The two estimates controlling the cubic term have matching constants, and the polar-decomposition argument preserves enough equality information to recover the full classification. The abstract and introduction accurately describe the result and use an appropriate scholarly tone.</li><li><strong>Venue Calibration Benchmark:</strong> Six published benchmarks support specialist-journal placement. In Linear Algebra and its Applications, <a href="https://doi.org/10.1016/j.laa.2024.05.024" target="_blank" rel="noopener">Rodtes and Anwar (2024)</a> derive a block permanent formula and generalized Lieb inequality, offering greater dimensional breadth. <a href="https://doi.org/10.1016/j.laa.2024.10.012" target="_blank" rel="noopener">Namnak and Rodtes (2025)</a> refine generalized matrix-function inequalities, while this manuscript supplies a sharper extremal characterization in a narrower setting. <a href="https://doi.org/10.1016/j.laa.2025.07.011" target="_blank" rel="noopener">Pioge et al. (2025)</a> establish a structural implication between two Bapat–Sunder conjectures, with broader conceptual reach. In Linear and Multilinear Algebra, <a href="https://doi.org/10.1080/03081087.2023.2279150" target="_blank" rel="noopener">Rodtes (2024)</a> addresses Chollet&#x27;s conjecture in order four, the closest dimensional benchmark and a substantially older problem. <a href="https://doi.org/10.1080/03081087.2025.2588584" target="_blank" rel="noopener">Sa-nguansin and Rodtes (2025)</a> establish special cases of Chollet&#x27;s conjecture, comparable in technical specialization. <a href="https://doi.org/10.1080/03081087.2024.2436061" target="_blank" rel="noopener">Roos (2025)</a> develops substantially broader permanent and hafnian inequalities. The exact envelope and rigidity justify an L2 attempt, with L1 a credible fallback. The recent origin of Xu&#x27;s question and the dimension-specific estimates limit broader editorial appeal. Both recommended journals are saturated. This is an explicit exception to the avoidance preference because every suitable specialist venue in the supplied ladder is saturated, and the remaining unsaturated numerical-analysis and computing journals are poor topical matches. The publishers are distinct, Elsevier and Taylor &amp; Francis.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the entire original problem, including the exact maximum for every 0&lt;d&lt;1, uniqueness of the parameters, attainment and classification of all complex maximizers. The Frobenius normalization strengthens the statement, although this extension also follows from row rescaling, AM–GM and monotonicity of the envelope. Fresh searches found no prior proof of the final theorem. <a href="https://hexagonmath.org/pdf/2612.04676v2" target="_blank" rel="noopener">Xu, v2, pp. 10 and 17</a> explicitly leaves the nonlinear envelope open and assumes unit diagonal in Lemma 3.3. Proposition 4 supplies the substantive new ingredient by allowing unequal diagonals. No fatal proof gap was identified in this editorial review. The supplied literature lists were empty, so comparisons were independently researched.</li><li><strong>Caveat [MINOR]:</strong> I could not independently inspect the cited sources. Before sign-off, verify Xu’s Theorem 1.1, Lemmas 3.2–3.3, and the second open problem on page 17 against the cited version. The manuscript proves its own theorem independently of those attributions.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/order-four-permanent-determinant-envelope/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_order_four_permanent_determi,
+  author = {Fang, Yiheng},
+  title = {{The sharp permanent–determinant envelope in order four}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/order-four-permanent-determinant-envelope.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (1)" data-zh="引用文献 DOI（1 篇）">Cited Literature DOIs (1)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.2307/1970418" target="_blank" rel="noopener">10.2307/1970418</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

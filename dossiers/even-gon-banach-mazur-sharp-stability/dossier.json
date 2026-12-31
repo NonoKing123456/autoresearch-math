@@ -1,0 +1,171 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:20:31Z",
+  "project_id": "even-gon-banach-mazur-sharp-stability",
+  "title": "Sharp stability for inscribed parallelograms in regular even-gons",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let n≥10 with n≡2 mod 4, and let P_n be the regular n-gon with vertices (cos(2πk/n),sin(2πk/n)). Put t=π/n, c=cos t, α=2t·round(n/8), and L_n=cos α+1/(2cos α). For each origin-centered nondegenerate parallelogram Q inscribed in P_n, define λ(Q)=min{λ>0:P_n⊆λQ}. Let A=conv{±(1,0),±(0,c)}, B=(c/L_n)R_{π/2}(A°), where A° denotes the polar body, and let E_n consist of all dihedral images of A and B. Write ρ_n(Q)=min_{E∈E_n}d_H(vert Q,vert E), using Euclidean Hausdorff distance between vertex sets. Prove that λ(Q)≥L_n with equality precisely on E_n, and determine the sharp asymptotic stability constant by establishing lim_{n→∞, n≡2 mod 4} t^{-1} inf_{Q∉E_n}(λ(Q)−L_n)/ρ_n(Q)=1/(2√2).",
+    "final_statement": "For every admissible n, λ(Q) ≥ L_n with equality precisely on E_n. The exact finite-n minimum of (λ(Q)−L_n)/ρ_n(Q) is γ_n = s min{cC,S}/(2ch), with all parameters defined in PROOF_NOTE.md. Its minimizers are exactly the dihedral images of Q_*. Consequently, γ_n/t converges to 1/(2√2).",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem covers every original admissible n, preserves the prescribed vertex-set Hausdorff metric and both equality orbits, and proves the requested limit. It strengthens the problem by determining the exact finite-n minimum and every minimizing configuration. Section 6 correctly distinguishes affine-invariant Banach–Mazur distance from the Euclidean stability statement. I found no substantive proof gap."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Discrete & Computational Geometry",
+    "backup_level": "L2",
+    "backup_venue": "Proceedings of the American Mathematical Society",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty appears genuine. [Lassak (2021)](https://doi.org/10.1007/s00025-021-01368-8) explicitly conjectured both missing equalities, and [Lassak–Szarek (2026), Problem 19](https://arxiv.org/pdf/2611.21947#page=39) still lists them as open. Fresh searches found no subsequent solution or equivalent sharp stability theorem. Five recent benchmarks support calibration. (1) [On the Banach–Mazur Distance in Small Dimensions, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolves comparable exact-distance conjectures in dimensions three and four with greater technical breadth. (2) [Kobos–Swanepoel, PAMS 2025](https://doi.org/10.1090/proc/17323) establishes essentially optimal equilateral-set growth in the planar Banach–Mazur compactum, with broader implications. (3) [Wang–Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) resolves two cases of a planar isoperimetric conjecture, comparable in geometric specialization. (4) [Artstein-Avidan–Putterman, PAMS 2025](https://doi.org/10.1090/proc/17428) proves several consequences of Godbersen’s conjecture in arbitrary dimensions, a substantially broader contribution. (5) [van Hintum–Keevash–Tiba, PAMS 2025](https://doi.org/10.1090/proc/17015) resolves Ruzsa’s discrete Brunn–Minkowski conjecture with sharp quantitative dependence, carrying greater general significance. This manuscript is a strong L2 contribution with a defensible L3 attempt because it settles a published conjecture and supplies exact global stability. Both named venues are saturated and are supplied only as fit benchmarks. The visible frozen ladder ends mid-entry and contains no realistic unsaturated pair from different publishers. A compliant submission pair therefore remains unresolved."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:54:17Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:56:42Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:57:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T15:00:09Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:03:43Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:54:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the exact finite-n minimum γ_n and both equality classifications for every admissible n. The angular reduction covers δ=t and both incident-edge choices at polygon vertices. Lemma 4 forces strict inequality away from the endpoints and midpoint. Lemma 5 computes the midpoint’s Hausdorff distance against the full dihedral family, proving attainment. The limit 1/(2√2) follows directly from the finite-n formula. The Banach–Mazur corollary also holds. The new verify/audit_a_check.py passed 3,708 geometric tests at 90-digit precision, 198 segment-contact checks, and four large-n checks. The existing check_main.py passed independently."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the stronger finite-n theorem, including both equality classifications and the sharp asymptotic constant. The determinant estimate, dihedral reduction, uniform stability inequality, and exact Hausdorff-distance calculation all check out. Positivity, boundary cases, attainment, and both residue classes are handled correctly. The Banach–Mazur corollary is valid. Independent numerical checks for six admissible values of n corroborate the midpoint formulas. Live literature searches confirmed that the distance equalities were explicitly conjectured in 2021 and remained Problem 19 in the 2026 Lassak–Szarek survey. I found no prior proof of these equalities or the stronger stability theorem."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "M. Lassak, Results in Mathematics 76, 62 (2021), Theorem 2 (II) and (IV). Both upper bounds agree with L_n, and the paper explicitly conjectures equality. https://doi.org/10.1007/s00025-021-01368-8",
+    "M. Lassak and S. J. Szarek, Banach–Mazur distance and related methods of comparing convex bodies (2026), §7.1, pp. 38–39. Problem 19 asks for equality in precisely the two bounds of Theorem 22 resolved by the corollary. https://arxiv.org/pdf/2611.21947#page=39",
+    "[M. Lassak, Results in Mathematics 76, 62 (2021), Theorem 2 and subsequent conjecture](https://d-nb.info/1232716073/34#page=8). Establishes the two upper bounds and conjectures their sharpness.",
+    "[M. Lassak and S. J. Szarek, Banach-Mazur distance and related methods of comparing convex bodies (2026), Theorem 22 and Problem 19](https://arxiv.org/pdf/2611.21947#page=39). Explicitly poses the two distance equalities as an open problem."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "PASS: 3708 direct geometric tests, 90-digit arithmetic, 198 segment contacts, 4 large-n limit checks.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "n  cases      sharp/t  sample min/t   midpoint/t\n   10   1101   0.30853027   0.30853027   0.30853027\n   14   1101   0.31253629   0.31253629   0.31253629\n   18   1101   0.32634998   0.32634998   0.32634998\n   22   1101   0.32769266   0.32769266   0.32769266\n   26   1101   0.33402638   0.33402638   0.33402638\n   30   1101   0.33469093   0.33469093   0.33469093\n   50   1101   0.34296801   0.34296801   0.34296801\n   54   1101   0.34315357   0.34315357   0.34315357\n  130   1101   0.34936133   0.34936133   0.34936133\n  134   1101   0.34938928   0.34938928   0.34938928\n  514   1101   0.35247812   0.35247812   0.35247812\n  518   1101   0.35247992   0.35247992   0.35247992\nTarget limit 0.35355339",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 245400,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "In Lemmas 3 and 4, check the reflection for n ≡ 6 mod 8 and the convexity argument for the gauge numerator N. Its endpoint interpolation gives exactly Ks z(1−z), matching the two vertex tests along the entire segment.",
+    "In Lemma 5, check the five edge coordinates of the optimal vertices. Reflection across an endpoint ray rules out a closer site on another edge, which makes the matching bound an exact Hausdorff distance.",
+    "In Lemma 6, check that the incircle estimate is strict enough at δ = t. For δ < t, the strict 3t bound on the normal-angle discrepancy leaves exactly the two differences π/2 ± t, including when a half-diagonal ends at a polygon vertex.",
+    "In Lemma 7, check the positive coefficients of rw and Δ in the final estimate. They force a = b in {0, 1/2, 1}, and Lemma 5 gives positive distance at the midpoint. This is the uniqueness step for the sharp ratio in Theorem 1.",
+    "In Corollary 2, check that each optimal orbit has a contact vertex of P with both half-diagonal coefficients nonzero. This forces both radial expansion factors to equal one and completes the classification for centered parallelograms whose vertices were initially allowed in the interior."
+  ],
+  "minor_referee_comments": [
+    "The two bounds attributed to Lassak simplify to the stated L_n in their respective residue classes. I could not independently verify the external bibliographic records. At sign-off, confirm in particular that arXiv:2611.21947 states the conjecture as Problem 19 following Theorem 22 in Section 7.1."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the exact finite-n minimum γ_n and both equality classifications for every admissible n. The angular reduction covers δ=t and both incident-edge choices at polygon vertices. Lemma 4 forces strict inequality away from the endpoints and midpoint. Lemma 5 computes the midpoint’s Hausdorff distance against the full dihedral family, proving attainment. The limit 1/(2√2) follows directly from the finite-n formula. The Banach–Mazur corollary also holds. The new verify/audit_a_check.py passed 3,708 geometric tests at 90-digit precision, 198 segment-contact checks, and four large-n checks. The existing check_main.py passed independently."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the stronger finite-n theorem, including both equality classifications and the sharp asymptotic constant. The determinant estimate, dihedral reduction, uniform stability inequality, and exact Hausdorff-distance calculation all check out. Positivity, boundary cases, attainment, and both residue classes are handled correctly. The Banach–Mazur corollary is valid. Independent numerical checks for six admissible values of n corroborate the midpoint formulas. Live literature searches confirmed that the distance equalities were explicitly conjectured in 2021 and remained Problem 19 in the 2026 Lassak–Szarek survey. I found no prior proof of these equalities or the stronger stability theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "M. Lassak, Results in Mathematics 76, 62 (2021), Theorem 2 (II) and (IV). Both upper bounds agree with L_n, and the paper explicitly conjectures equality. https://doi.org/10.1007/s00025-021-01368-8",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[M. Lassak and S. J. Szarek, Banach-Mazur distance and related methods of comparing convex bodies (2026), Theorem 22 and Problem 19](https://arxiv.org/pdf/2611.21947#page=39). Explicitly poses the two distance equalities as an open problem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[M. Lassak, Results in Mathematics 76, 62 (2021), Theorem 2 and subsequent conjecture](https://d-nb.info/1232716073/34#page=8). Establishes the two upper bounds and conjectures their sharpness.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "PASS: 3708 direct geometric tests, 90-digit arithmetic, 198 segment contacts, 4 large-n limit checks."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "n  cases      sharp/t  sample min/t   midpoint/t\n   10   1101   0.30853027   0.30853027   0.30853027\n   14   1101   0.31253629   0.31253629   0.31253629\n   18   1101   0.32634998   0.32634998   0.32634998\n   22   1101   0.32769266   0.32769266   0.32769266\n   26   1101   0.33402638   0.33402638   0.33402638\n   30   1101   0.33469093   0.33469093   0.33469093\n   50   1101   0.34296801   0.34296801   0.34296801\n   54   1101   0.34315357   0.34315357   0.34315357\n  130   1101   0.34936133   0.34936133   0.34936133\n  134   1101   0.34938928   0.34938928   0.34938928\n  514   1101   0.35247812   0.35247812   0.35247812\n  518   1101   0.35247992   0.35247992   0.35247992\nTarget limit 0.35355339"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:54:17Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:56:42Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:57:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T15:00:09Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:03:43Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:54:36Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1 proves the covering bound, classifies both optimal orbits, and establishes the stronger finite-n stability result. The midpoint attains the stated constant, and the strict inequalities in the global comparison exclude every other nonoptimal position up to symmetry. Corollary 2 justifies the Banach–Mazur distance claim for arbitrary affine images. The abstract and introduction accurately distinguish that affine-invariant result from stability in the fixed vertex metric. The tone is appropriate for the venue.",
+  "calibration_summary": "Novelty appears genuine. [Lassak (2021)](https://doi.org/10.1007/s00025-021-01368-8) explicitly conjectured both missing equalities, and [Lassak–Szarek (2026), Problem 19](https://arxiv.org/pdf/2611.21947#page=39) still lists them as open. Fresh searches found no subsequent solution or equivalent sharp stability theorem. Five recent benchmarks support calibration. (1) [On the Banach–Mazur Distance in Small Dimensions, DCG 2025](https://doi.org/10.1007/s00454-024-00641-1) resolves comparable exact-distance conjectures in dimensions three and four with greater technical breadth. (2) [Kobos–Swanepoel, PAMS 2025](https://doi.org/10.1090/proc/17323) establishes essentially optimal equilateral-set growth in the planar Banach–Mazur compactum, with broader implications. (3) [Wang–Wang, PAMS 2024](https://doi.org/10.1090/proc/16555) resolves two cases of a planar isoperimetric conjecture, comparable in geometric specialization. (4) [Artstein-Avidan–Putterman, PAMS 2025](https://doi.org/10.1090/proc/17428) proves several consequences of Godbersen’s conjecture in arbitrary dimensions, a substantially broader contribution. (5) [van Hintum–Keevash–Tiba, PAMS 2025](https://doi.org/10.1090/proc/17015) resolves Ruzsa’s discrete Brunn–Minkowski conjecture with sharp quantitative dependence, carrying greater general significance. This manuscript is a strong L2 contribution with a defensible L3 attempt because it settles a published conjecture and supplies exact global stability. Both named venues are saturated and are supplied only as fit benchmarks. The visible frozen ladder ends mid-entry and contains no realistic unsaturated pair from different publishers. A compliant submission pair therefore remains unresolved.",
+  "scope_audit": "The theorem covers every original admissible n, preserves the prescribed vertex-set Hausdorff metric and both equality orbits, and proves the requested limit. It strengthens the problem by determining the exact finite-n minimum and every minimizing configuration. Section 6 correctly distinguishes affine-invariant Banach–Mazur distance from the Euclidean stability statement. I found no substantive proof gap.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The two bounds attributed to Lassak simplify to the stated L_n in their respective residue classes. I could not independently verify the external bibliographic records. At sign-off, confirm in particular that arXiv:2611.21947 states the conjecture as Problem 19 following Theorem 22 in Section 7.1."
+    }
+  ],
+  "id": "even-gon-banach-mazur-sharp-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/even-gon-banach-mazur-sharp-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

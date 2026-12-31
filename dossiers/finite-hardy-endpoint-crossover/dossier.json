@@ -1,0 +1,199 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:22:51Z",
+  "project_id": "finite-hardy-endpoint-crossover",
+  "title": "A two-term endpoint crossover for finite Hardy matrices",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let d_N(p) be the optimal constant in ∑_{k=1}^N |k⁻¹∑_{j=1}^k a_j|^p ≤ d_N(p)∑_{j=1}^N |a_j|^p. Put Q=p/(p−1), τ=(log N)/(Q−1)−log Q and D=(Q−1)(Q^p/d_N(p)−1). For s>0 define G_s(u)=e^u−1−u+s, Φ(s)=lim_{R→∞}[∫_{−R}^∞ du/G_s(u)−log R] and J(s)=½∫_ℝ u²e^u/G_s(u)² du. Define b₁=1, (k+1)b_{k+1}=ke^{1/k}b_k+1 and B=lim_{k→∞}(b_k−log k). Prove the conjectural two-term crossover law τ=Φ(D)+(D−1+J(D)−B)/Q+o(Q⁻¹) as Q→∞, uniformly for τ in compact subsets of ℝ. In particular, the unscaled Hardy deficit Q^p−d_N(p) should converge to Φ⁻¹(τ).",
+    "final_statement": "The full conjecture holds uniformly for τ in compact subsets of ℝ. As Q→∞, τ=Φ(D)+(D−1+J(D)−B)/Q+o(Q⁻¹), and Q^p−d_N(p)=Φ⁻¹(τ)+o(1). The defining limits exist, and Φ is a continuous strictly decreasing bijection from (0,∞) onto ℝ.",
+    "open_gap": "None.",
+    "scope_diff_summary": "The proof establishes the complete conjecture, including the explicit Q⁻¹ correction, uniformity on arbitrary compact τ-sets, and convergence of the unscaled deficit. It additionally proves existence of the defining constants, bijectivity of Φ, and both inverse-profile asymptotics. No substantive proof gap or scope overclaim was identified."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Numerical Linear Algebra with Applications",
+    "backup_level": "L3",
+    "backup_venue": "SIAM Journal on Numerical Analysis",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior theorem establishing this crossover. [Huang (2026), §8](https://arxiv.org/pdf/2609.10598v2) explicitly leaves endpoint double scaling unresolved. [Gadjev (2026)](https://arxiv.org/abs/2612.13332v3) establishes p-dependent two-sided bounds. [Dimitrov, Gadjev and Ismail (2024)](https://ems.press/content/serial-article-files/48332) establish sharp Hilbert-space asymptotics. The new contribution is the uniform endpoint analysis and explicit discrete correction. Shooting and phase defects are established techniques. Five independently retrieved journal benchmarks support a specialist-level assessment. In NLAA, [Bogoya et al. (2024)](https://doi.org/10.1002/nla.2545) combine structured-matrix asymptotics with spectral algorithms, [Bogoya et al. (2026)](https://doi.org/10.1002/nla.70074) derive computable Toeplitz eigenvector approximations, and [Mainar, Peña and Rubio (2024)](https://doi.org/10.1002/nla.2550) obtain accurate Hankel-matrix computations through explicit factorizations. This manuscript has comparable asymptotic specificity but substantially less computational development. In SINUM, [Feng et al. (2024)](https://doi.org/10.1137/24M1631614) develop discrete comparison inequalities applicable to broad discretization classes, while [Bruni Bruno and Erb (2024)](https://doi.org/10.1137/23M1598271) connect explicit operator bounds to interpolation conditioning. Both offer clearer numerical-analysis applications. The mathematical contribution merits L2. The supplied ladder is truncated and its natural analysis venues are saturated. Wiley's NLAA is the closest remaining structured-matrix option. SIAM's SINUM is a conditional, more ambitious alternative requiring substantial numerical development. Neither is a comfortable scope fit in the current form."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:38:38Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:41:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:41:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:45:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:49:53Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:42:23Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the two-term law uniformly on every compact τ-set. The summable bound (5) justifies passing to the limit over the growing number of steps and gives the discrete correction 1−B. The lower integral cutoff contributes D−1, the upper cutoff contributes −1, and the integrand contributes J(D). Together these give the claimed coefficient D−1+J(D)−B. Monotonicity brackets D in a fixed positive compact interval before the proof substitutes s=D, so the uniform inversion is justified. The new verify/audit_a_check.py passed 28 independent variational brackets, 12 checks of (17) including r=n, both profile endpoint checks, and six scaled stopping-phase checks. The analytic error radii in those numerical checks cover truncation only. The existing check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous, including the uniform stopping-index estimates, discrete correction, integral expansion, compactness argument, and appendix. The summable uniform step estimate justifies the limiting discrete defect B−1. The integral contributes s−2+J(s), yielding the claimed coefficient after inversion. The literature search confirms substantial methodological overlap with Huang, which the manuscript accurately acknowledges. The endpoint regime and explicit two-term crossover constitute a genuinely nontrivial contribution. No matching prior theorem or routine deduction was identified."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Huang, Theorems 1.1–1.2, equations (51)–(54), and §8. The shooting recurrence and phase-defect method are correctly attributed. Theorem 1.2 gives uniformity on compact q-sets, and §8 explicitly identifies endpoint double scaling as a separate problem. https://arxiv.org/pdf/2609.10598v2",
+    "Ackermans (1964), §§2–7. The thesis derives fixed-power finite Hardy asymptotics by a breakdown-index argument. https://pure.tue.nl/ws/portalfiles/portal/2454007/9599.pdf",
+    "Gao (2007), Theorem 1.1 and §3. The weighted finite-section theorem fixes p≥2. https://arxiv.org/pdf/0712.1777",
+    "Dimitrov, Gadjev and Ismail (2024). The cited result concerns the Hilbert-space case p=2. https://ems.press/content/serial-article-files/48332",
+    "Gadjev (2026), Theorem 1.2. The two-sided bounds hold for N≥2 with constants depending on p. https://arxiv.org/pdf/2612.13332v3",
+    "[Huang (2026), Finite Hardy Phase Theory for Power Means](https://arxiv.org/pdf/2609.10598v2), Theorems 1.1–1.2, equations (51)–(54), and §8. Establishes the shooting recurrence and phase method, explicitly excluding endpoint uniformity and identifying double scaling as a separate problem.",
+    "[Ackermans (1964), An asymptotic method in the theory of series](https://pure.tue.nl/ws/portalfiles/portal/2454007/9599.pdf), §§2–7. Classical fixed-power asymptotics.",
+    "[Gao (2007), Finite Sections of Weighted Hardy’s Inequality](https://arxiv.org/pdf/0712.1777), Theorem 1.1. Fixed p≥2 weighted finite-section asymptotics.",
+    "[Dimitrov, Gadjev and Ismail (2024), Sharp Hardy’s inequalities in Hilbert spaces](https://ems.press/content/serial-article-files/48332). The Hilbert-space case p=2.",
+    "[Gadjev (2026), Two-Sided Estimates for the Best Constant in the Finite Hardy Inequality in ℓp](https://arxiv.org/pdf/2612.13332v3), Theorem 1.2. Bounds with p-dependent constants for every p>1.",
+    "[Gadjev (2026), Hardy’s inequality on finite intervals](https://arxiv.org/pdf/2612.10593v3), Corollary 1.3. Related continuous fixed-power estimates."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "28 independent variational brackets passed\n12 direct checks of (17), including r=n, passed\nBoth endpoint normalizations and profile ordering passed\nQ= 384.500 s=0.375 scaled residual -0.007068, analytic truncation radius 0.001697\nQ=3072.125 s=0.375 scaled residual -0.001246, analytic truncation radius 0.011958\nQ= 384.500 s=1.000 scaled residual -0.008295, analytic truncation radius 0.000764\nQ=3072.125 s=1.000 scaled residual -0.001400, analytic truncation radius 0.004611\nQ= 384.500 s=7.500 scaled residual -0.056822, analytic truncation radius 0.000278\nQ=3072.125 s=7.500 scaled residual -0.007536, analytic truncation radius 0.000791\nAll checks passed",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "16 finite shooting and quotient checks passed\nb_(k+1) - log(k+1) at k=50000 and 500000: 1.728189321, 1.728299948\nQ= 4.00 s=2 stop=  388 full discrepancy=0.74026981\nQ= 5.25 s=3 stop= 1095 full discrepancy=0.73683335\nQ= 7.50 s=4 stop=31431 full discrepancy=0.73343084\nQ= 8.00 s=6 stop= 4254 full discrepancy=0.73135929\nQ=10.00 s=9 stop= 7083 full discrepancy=0.72773936\n      s           Q    scaled integral error    prefix error vs b\n  0.125      100.25            0.00319944065       0.000482714719\n  0.125     1000.25          -0.000788609067       5.94645097e-05\n  0.125   100000.25          -3.08174491e-05        7.5086389e-07\n  1.000      100.25            -0.0175218528       0.000471808009\n  1.000     1000.25           -0.00285790141       5.69473803e-05\n  1.000   100000.25          -5.15109436e-05       7.23221508e-07\n  6.000      100.25             -0.123022206       0.000352925425\n  6.000     1000.25            -0.0137643082       4.19928496e-05\n  6.000   100000.25           -0.00016100222       5.65208317e-07\nAll checks passed. Prefix tests do not estimate the full stopping time.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 290733,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 4.1. For k ≤ Q³, trace how z_k^(−m) ≤ C(1 + log k) gives a lower bound for mf on the entire step segment. For k > Q³, the global minimum of f suffices. Together these bounds give the summable error Ck^(−4/3).",
+    "Lemma 4.2. The limiting errors through step j sum to b_(j+1) − 1 − log(j+1). This fixes the sign in the passage integral, which equals log n + B − 1 + o(1).",
+    "Lemma 5.1. Track the three contributions to the coefficient of 1/Q. The negative cutoff gives s − 1, the positive cutoff gives −1, and the change of denominator gives +J(s).",
+    "Lemma 3.1 and Theorem 1.1. The strict comparison n(λ_Q(a)) > N > n(λ_Q(b)) places D in (a,b) using only monotonicity of the integer stopping index. This justifies substituting D into the uniform expansion.",
+    "Proposition 7.1. In the final telescoping sum, the terminal contribution is P_n, including when r = n. Its bound 2/n completes the stated truncation radius. The manuscript correctly limits that radius to discrete truncation."
+  ],
+  "minor_referee_comments": [
+    "The archived abstracts for Huang v2 and Gadjev v3 support the introduction’s descriptions of their parameter ranges. The version number matters for Gadjev because v2 stated a narrower range. Exact equation and section references in the preprints were not independently verified."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the two-term law uniformly on every compact τ-set. The summable bound (5) justifies passing to the limit over the growing number of steps and gives the discrete correction 1−B. The lower integral cutoff contributes D−1, the upper cutoff contributes −1, and the integrand contributes J(D). Together these give the claimed coefficient D−1+J(D)−B. Monotonicity brackets D in a fixed positive compact interval before the proof substitutes s=D, so the uniform inversion is justified. The new verify/audit_a_check.py passed 28 independent variational brackets, 12 checks of (17) including r=n, both profile endpoint checks, and six scaled stopping-phase checks. The analytic error radii in those numerical checks cover truncation only. The existing check_main.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous, including the uniform stopping-index estimates, discrete correction, integral expansion, compactness argument, and appendix. The summable uniform step estimate justifies the limiting discrete defect B−1. The integral contributes s−2+J(s), yielding the claimed coefficient after inversion. The literature search confirms substantial methodological overlap with Huang, which the manuscript accurately acknowledges. The endpoint regime and explicit two-term crossover constitute a genuinely nontrivial contribution. No matching prior theorem or routine deduction was identified."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Huang (2026), Finite Hardy Phase Theory for Power Means](https://arxiv.org/pdf/2609.10598v2), Theorems 1.1–1.2, equations (51)–(54), and §8. Establishes the shooting recurrence and phase method, explicitly excluding endpoint uniformity and identifying double scaling as a separate problem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Ackermans (1964), An asymptotic method in the theory of series](https://pure.tue.nl/ws/portalfiles/portal/2454007/9599.pdf), §§2–7. Classical fixed-power asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gao (2007), Finite Sections of Weighted Hardy’s Inequality](https://arxiv.org/pdf/0712.1777), Theorem 1.1. Fixed p≥2 weighted finite-section asymptotics.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Dimitrov, Gadjev and Ismail (2024), Sharp Hardy’s inequalities in Hilbert spaces](https://ems.press/content/serial-article-files/48332). The Hilbert-space case p=2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gadjev (2026), Two-Sided Estimates for the Best Constant in the Finite Hardy Inequality in ℓp](https://arxiv.org/pdf/2612.13332v3), Theorem 1.2. Bounds with p-dependent constants for every p>1.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gadjev (2026), Hardy’s inequality on finite intervals](https://arxiv.org/pdf/2612.10593v3), Corollary 1.3. Related continuous fixed-power estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "28 independent variational brackets passed\n12 direct checks of (17), including r=n, passed\nBoth endpoint normalizations and profile ordering passed\nQ= 384.500 s=0.375 scaled residual -0.007068, analytic truncation radius 0.001697\nQ=3072.125 s=0.375 scaled residual -0.001246, analytic truncation radius 0.011958\nQ= 384.500 s=1.000 scaled residual -0.008295, analytic truncation radius 0.000764\nQ=3072.125 s=1.000 scaled residual -0.001400, analytic truncation radius 0.004611\nQ= 384.500 s=7.500 scaled residual -0.056822, analytic truncation radius 0.000278\nQ=3072.125 s=7.500 scaled residual -0.007536, analytic truncation radius 0.000791\nAll checks passed"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "16 finite shooting and quotient checks passed\nb_(k+1) - log(k+1) at k=50000 and 500000: 1.728189321, 1.728299948\nQ= 4.00 s=2 stop=  388 full discrepancy=0.74026981\nQ= 5.25 s=3 stop= 1095 full discrepancy=0.73683335\nQ= 7.50 s=4 stop=31431 full discrepancy=0.73343084\nQ= 8.00 s=6 stop= 4254 full discrepancy=0.73135929\nQ=10.00 s=9 stop= 7083 full discrepancy=0.72773936\n      s           Q    scaled integral error    prefix error vs b\n  0.125      100.25            0.00319944065       0.000482714719\n  0.125     1000.25          -0.000788609067       5.94645097e-05\n  0.125   100000.25          -3.08174491e-05        7.5086389e-07\n  1.000      100.25            -0.0175218528       0.000471808009\n  1.000     1000.25           -0.00285790141       5.69473803e-05\n  1.000   100000.25          -5.15109436e-05       7.23221508e-07\n  6.000      100.25             -0.123022206       0.000352925425\n  6.000     1000.25            -0.0137643082       4.19928496e-05\n  6.000   100000.25           -0.00016100222       5.65208317e-07\nAll checks passed. Prefix tests do not estimate the full stopping time."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:38:38Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:41:14Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:41:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:45:33Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:49:53Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:42:23Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "Theorem 1.1 proves the stated two-term law and the convergence of the unscaled deficit uniformly on compact sets of τ. The proof localizes D before applying the uniform expansion at s = D. The discrete correction and both endpoint contributions have the stated signs. The abstract and introduction describe the scope accurately. I independently reproduced all six rows of Table 1 and both stopping-index comparisons for N = 10^1345 to the displayed precision.",
+  "calibration_summary": "Fresh searches found no prior theorem establishing this crossover. [Huang (2026), §8](https://arxiv.org/pdf/2609.10598v2) explicitly leaves endpoint double scaling unresolved. [Gadjev (2026)](https://arxiv.org/abs/2612.13332v3) establishes p-dependent two-sided bounds. [Dimitrov, Gadjev and Ismail (2024)](https://ems.press/content/serial-article-files/48332) establish sharp Hilbert-space asymptotics. The new contribution is the uniform endpoint analysis and explicit discrete correction. Shooting and phase defects are established techniques. Five independently retrieved journal benchmarks support a specialist-level assessment. In NLAA, [Bogoya et al. (2024)](https://doi.org/10.1002/nla.2545) combine structured-matrix asymptotics with spectral algorithms, [Bogoya et al. (2026)](https://doi.org/10.1002/nla.70074) derive computable Toeplitz eigenvector approximations, and [Mainar, Peña and Rubio (2024)](https://doi.org/10.1002/nla.2550) obtain accurate Hankel-matrix computations through explicit factorizations. This manuscript has comparable asymptotic specificity but substantially less computational development. In SINUM, [Feng et al. (2024)](https://doi.org/10.1137/24M1631614) develop discrete comparison inequalities applicable to broad discretization classes, while [Bruni Bruno and Erb (2024)](https://doi.org/10.1137/23M1598271) connect explicit operator bounds to interpolation conditioning. Both offer clearer numerical-analysis applications. The mathematical contribution merits L2. The supplied ladder is truncated and its natural analysis venues are saturated. Wiley's NLAA is the closest remaining structured-matrix option. SIAM's SINUM is a conditional, more ambitious alternative requiring substantial numerical development. Neither is a comfortable scope fit in the current form.",
+  "scope_audit": "The proof establishes the complete conjecture, including the explicit Q⁻¹ correction, uniformity on arbitrary compact τ-sets, and convergence of the unscaled deficit. It additionally proves existence of the defining constants, bijectivity of Φ, and both inverse-profile asymptotics. No substantive proof gap or scope overclaim was identified.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The archived abstracts for Huang v2 and Gadjev v3 support the introduction’s descriptions of their parameter ranges. The version number matters for Gadjev because v2 stated a narrower range. Exact equation and section references in the preprints were not independently verified."
+    }
+  ],
+  "id": "finite-hardy-endpoint-crossover",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/finite-hardy-endpoint-crossover/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

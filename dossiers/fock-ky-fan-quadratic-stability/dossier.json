@@ -1,0 +1,221 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:25:23Z",
+  "project_id": "fock-ky-fan-quadratic-stability",
+  "title": "Quadratic stability of the Ky Fan inequality in the planar Fock space",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "Let F²(C) be the space of entire functions square-integrable against exp(−π|z|²)dA, and let T_Ω be the compression of multiplication by 1_Ω to F²(C). Write λ₁(Ω) ≥ λ₂(Ω) ≥ ⋯ for its eigenvalues. For every fixed integer N ≥ 2 and s > 0, prove that a constant c(N,s) > 0 exists such that every measurable Ω of area s satisfies Σ_{j=1}^N [λ_j(D_s) − λ_j(Ω)] ≥ c(N,s) inf_{a∈C} (|Ω △ (a+D_s)|/s)², where D_s is the centered disk of area s. Establish optimality of the quadratic exponent. This would also settle uniqueness of maximizing sets up to translation and null sets.",
+    "final_statement": "For every integer N ≥ 2 and s > 0, there exists c(N,s) > 0 such that every measurable set Ω of area s satisfies K_N(D_s) − K_N(Ω) ≥ c(N,s) α_s(Ω)². Equality in disk maximality holds precisely for translated disks modulo null sets. The quadratic exponent is optimal.",
+    "open_gap": "None.",
+    "scope_diff_summary": "The final theorem matches every original quantifier, including arbitrary measurable sets, every fixed N≥2 and s>0, quadratic Fraenkel asymmetry, uniqueness modulo translations and null sets, and optimality of the exponent. No additional regularity or symmetry assumption enters the conclusion. The proof appears mathematically sound. The introduction should acknowledge that [Nicola–Riccardi–Tilli](https://arxiv.org/pdf/2607.20965) already established compactness of maximizing systems modulo translations. The novel contribution is identifying the limiting projection and establishing quadratic coercivity."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Duke Mathematical Journal",
+    "backup_level": "L2",
+    "backup_venue": "Journal of Spectral Theory",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh literature searches found no prior proof of the stated theorem. [Abreu, Theorem 1 and Remark 1](https://arxiv.org/pdf/2607.28376) proves disk maximality and explicitly leaves uniqueness open. [Zhang, Theorem 1.3](https://arxiv.org/pdf/2611.33401) handles only a perturbatively weighted two-eigenvalue problem. [Ramos, Section 8.3](https://arxiv.org/pdf/2607.21590) likewise identifies characterization of maximizers as open. The closest published predecessor, [Gómez–Guerra–Ramos–Tilli, Inventiones 2024](https://doi.org/10.1007/s00222-024-01248-2), establishes rank-one stability with explicit constants and higher-dimensional extensions. The present higher-rank rigidity mechanism is substantial, although its constants are nonconstructive. Five additional published benchmarks support calibration. [Deng–Sun–Wei, Duke 2025](https://doi.org/10.1215/00127094-2024-0026) obtains sharp stability for multibubble decomposition with considerably greater analytical complexity. [Karpukhin–Stern, Duke 2024](https://doi.org/10.1215/00127094-2023-0041) connects sharp spectral optimization to minimal-surface convergence, with broader geometric consequences. [Eskenazis–Nayar–Tkocz, Duke 2024](https://doi.org/10.1215/00127094-2024-0004) is a closer precedent for extending a classical extremal theorem through rigidity and stability. [Chen–Mao, JST 2025](https://ems.press/journals/jst/articles/14298914) establishes spectral isoperimetric inequalities for the Witten Laplacian. [Le, JST 2026](https://ems.press/journals/jst/articles/14300149) resolves an open equality characterization for the Monge–Ampère eigenvalue. This manuscript adds an optimal quantitative remainder to comparable rigidity work. Duke is an ambitious but defensible submission, with substantial desk-rejection risk. The natural calibration is L3, but every suitable L3 general-analysis journal on the supplied ladder is saturated. The L2 backup is an explicitly disclosed saturation exception because the supplied ladder contains no second unsaturated journal with credible subject fit."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T14:50:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:53:16Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:53:48Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:58:26Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:02:10Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:49:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the inequality for every fixed N ≥ 2 and s > 0. The compactness argument takes the sequence limit at fixed gain and uses (10) uniformly before sending the gain to infinity. The peak-area estimate then forces one translated limit to contain all N monomial modes. Locally, centering removes the translation mode exactly, (23) gives a uniform gap over every remaining frequency, and (21) controls arbitrary measurable sets. For sharpness, every translated disk misses at least half the outer annulus, so the example remains sharp after minimizing over translations. The new verify/audit_a_check.py passed 84 finite-gain deficit checks, 112 spectral-to-density checks, and 12 annular spectrum and translation checks. The existing verification scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is mathematically sound and establishes the claimed theorem, including uniqueness and optimality of the quadratic exponent. The fixed-gain spectral comparison, uniform passage to Husimi densities, compactness through peak multiplicities, and strict angular-frequency coercivity all check out. The local estimates are uniform over nearby projections and accommodate arbitrary measurable sets. The literature search found no previous proof or routine implication of the higher-rank quantitative result. A December 2026 revision of Ramos's paper explicitly identifies even the characterization of maximizing sets as open."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Abreu proves unrestricted disk maximality for the Ky Fan sum. https://arxiv.org/abs/2607.28376",
+    "Gómez, Guerra, Ramos and Tilli prove sharp rank-one stability. https://arxiv.org/abs/2307.09304",
+    "De Palma, Trevisan and Giovannetti prove passive-state output majorization for one-mode Gaussian channels. https://arxiv.org/abs/1511.00293",
+    "De Palma proves Husimi majorization via the infinite-gain amplifier limit. https://arxiv.org/abs/1703.02552",
+    "Zhang proves disk uniqueness for a weighted two-eigenvalue problem when the second weight is sufficiently small. https://arxiv.org/abs/2611.33401",
+    "[Abreu, The isoperimetric inequality for the Ky Fan norm (2026)](https://arxiv.org/abs/2607.28376) proves unrestricted disk maximality without the claimed quantitative stability.",
+    "[Ramos, Eigenfunctions, free boundaries, and time-frequency localization, §8.3, December 2026 revision](https://arxiv.org/pdf/2607.21590#page=66) explicitly identifies the characterization of Ky Fan maximizers as open.",
+    "[Nicola, Riccardi and Tilli, The Faber-Krahn inequality for partial sums of eigenvalues of Toeplitz operators](https://arxiv.org/abs/2503.07069) establishes uniqueness under circular symmetry.",
+    "[Nicola, Riccardi and Tilli, On the existence of extremizers for the sum of eigenvalues of Toeplitz operators (2026)](https://arxiv.org/abs/2607.20965) establishes existence of maximizers.",
+    "[Gómez, Guerra, Ramos and Tilli, Stability of the Faber-Krahn inequality for the Short-time Fourier Transform](https://arxiv.org/abs/2307.09304) establishes rank-one quantitative stability.",
+    "[De Palma, Trevisan and Giovannetti, Passive states optimize the output of bosonic Gaussian quantum channels](https://arxiv.org/abs/1511.00293) provides the amplifier majorization foundation.",
+    "[De Palma, The Wehrl entropy has Gaussian optimizers](https://arxiv.org/abs/1703.02552) provides the Husimi majorization foundation."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Finite-gain deficit chains: 84. Spectral versus density hinge tests: 112.\nAnnular spectra and translation minima: 12. Largest relative coefficient error at h=s/128: 0.000407.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact rational frequency checks: 258\nAmplifier spectrum, kernel and second moment checks: 24\nN=2, s=1.3, j=1, k=1: predicted 0.000000000, quadrature 0.000000000\nN=2, s=1.3, j=0, k=2: predicted 0.407435031, quadrature 0.407435031\nN=3, s=2.0, j=2, k=4: predicted 0.306759975, quadrature 0.306759975\nN=5, s=5.2, j=3, k=2: predicted 0.208397504, quadrature 0.208397504\nN=8, s=8.0, j=1, k=9: predicted 0.810958219, quadrature 0.810958219",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 292928,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "Lemma 3.1 and Proposition 3.3. In the finite compression, UU* − D = −I gives the coefficient −m in the partial-sum differential inequality. At fixed gain, every Poisson weight is positive, so vanishing deficit forces convergence of each partial sum. Conservation of trace then gives ℓ¹ convergence.",
+    "Lemma 4.1 and Proposition 4.2. The variance bound is uniform in the projection, allowing the sequence limit at fixed gain before sending the gain to infinity. In the finite cover, contact orders at most N−1 give area O(ε^{1/(N−1)}), too small for the disk’s lower bound of order ε^{1/N}. A contact of order 2N exhausts the trace and identifies the translated projection.",
+    "Lemmas 5.1 and 6.1. Centering sets the complex entry x_{N,N−1} to zero, removing both real translation directions. The mean-zero boundary displacement then gives the gain (2d)⁻¹ times the angular mean of f², with a uniform cubic remainder.",
+    "Lemma 7.1 and Theorem 1.2. Strict log-concavity gives H_k < d for each k ≥ 2, and H_k → 0 makes the gap uniform. Every crossing sum D_{j,k} contains q_N(s), so the gap controls the full squared Hilbert–Schmidt perturbation.",
+    "Theorem 1.1. For the sharpness example, the half of the outer annulus opposite any proposed center lies outside its disk. Equal areas therefore give symmetric difference at least h uniformly over translations, while testing with P₀ gives deficit O(h²)."
+  ],
+  "minor_referee_comments": [
+    "Inspect the single severe overfull box reported by the host build and reflow the affected line if it enters the margin.",
+    "I could not independently verify the 2026 bibliography records against publisher or arXiv copies. At sign-off, check those records and the precise priority claims, particularly Abreu’s Remark 1, Ramos’s Section 8.3, and Zhang’s Theorem 1.3. The proof of the main estimate is self-contained."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the inequality for every fixed N ≥ 2 and s > 0. The compactness argument takes the sequence limit at fixed gain and uses (10) uniformly before sending the gain to infinity. The peak-area estimate then forces one translated limit to contain all N monomial modes. Locally, centering removes the translation mode exactly, (23) gives a uniform gap over every remaining frequency, and (21) controls arbitrary measurable sets. For sharpness, every translated disk misses at least half the outer annulus, so the example remains sharp after minimizing over translations. The new verify/audit_a_check.py passed 84 finite-gain deficit checks, 112 spectral-to-density checks, and 12 annular spectrum and translation checks. The existing verification scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is mathematically sound and establishes the claimed theorem, including uniqueness and optimality of the quadratic exponent. The fixed-gain spectral comparison, uniform passage to Husimi densities, compactness through peak multiplicities, and strict angular-frequency coercivity all check out. The local estimates are uniform over nearby projections and accommodate arbitrary measurable sets. The literature search found no previous proof or routine implication of the higher-rank quantitative result. A December 2026 revision of Ramos's paper explicitly identifies even the characterization of maximizing sets as open."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Abreu, The isoperimetric inequality for the Ky Fan norm (2026)](https://arxiv.org/abs/2607.28376) proves unrestricted disk maximality without the claimed quantitative stability.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Gómez, Guerra, Ramos and Tilli, Stability of the Faber-Krahn inequality for the Short-time Fourier Transform](https://arxiv.org/abs/2307.09304) establishes rank-one quantitative stability.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[De Palma, Trevisan and Giovannetti, Passive states optimize the output of bosonic Gaussian quantum channels](https://arxiv.org/abs/1511.00293) provides the amplifier majorization foundation.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[De Palma, The Wehrl entropy has Gaussian optimizers](https://arxiv.org/abs/1703.02552) provides the Husimi majorization foundation.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Zhang proves disk uniqueness for a weighted two-eigenvalue problem when the second weight is sufficiently small. https://arxiv.org/abs/2611.33401",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Ramos, Eigenfunctions, free boundaries, and time-frequency localization, §8.3, December 2026 revision](https://arxiv.org/pdf/2607.21590#page=66) explicitly identifies the characterization of Ky Fan maximizers as open.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Nicola, Riccardi and Tilli, The Faber-Krahn inequality for partial sums of eigenvalues of Toeplitz operators](https://arxiv.org/abs/2503.07069) establishes uniqueness under circular symmetry.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Nicola, Riccardi and Tilli, On the existence of extremizers for the sum of eigenvalues of Toeplitz operators (2026)](https://arxiv.org/abs/2607.20965) establishes existence of maximizers.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Finite-gain deficit chains: 84. Spectral versus density hinge tests: 112.\nAnnular spectra and translation minima: 12. Largest relative coefficient error at h=s/128: 0.000407."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact rational frequency checks: 258\nAmplifier spectrum, kernel and second moment checks: 24\nN=2, s=1.3, j=1, k=1: predicted 0.000000000, quadrature 0.000000000\nN=2, s=1.3, j=0, k=2: predicted 0.407435031, quadrature 0.407435031\nN=3, s=2.0, j=2, k=4: predicted 0.306759975, quadrature 0.306759975\nN=5, s=5.2, j=3, k=2: predicted 0.208397504, quadrature 0.208397504\nN=8, s=8.0, j=1, k=9: predicted 0.810958219, quadrature 0.810958219"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:50:27Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:53:16Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:53:48Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:58:26Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:02:10Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:49:35Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proof establishes the quadratic deficit for every fixed N ≥ 2 and s > 0, including the stronger common-center estimate for the set and projection. The compactness argument handles loss of mass under translation, and the local second variation is uniformly positive after centering. The annular example proves sharpness even after optimizing over all disk centers. The abstract and introduction accurately describe the results and use an appropriate scholarly tone. The manuscript is mathematically ready for human sign-off.",
+  "calibration_summary": "Fresh literature searches found no prior proof of the stated theorem. [Abreu, Theorem 1 and Remark 1](https://arxiv.org/pdf/2607.28376) proves disk maximality and explicitly leaves uniqueness open. [Zhang, Theorem 1.3](https://arxiv.org/pdf/2611.33401) handles only a perturbatively weighted two-eigenvalue problem. [Ramos, Section 8.3](https://arxiv.org/pdf/2607.21590) likewise identifies characterization of maximizers as open. The closest published predecessor, [Gómez–Guerra–Ramos–Tilli, Inventiones 2024](https://doi.org/10.1007/s00222-024-01248-2), establishes rank-one stability with explicit constants and higher-dimensional extensions. The present higher-rank rigidity mechanism is substantial, although its constants are nonconstructive. Five additional published benchmarks support calibration. [Deng–Sun–Wei, Duke 2025](https://doi.org/10.1215/00127094-2024-0026) obtains sharp stability for multibubble decomposition with considerably greater analytical complexity. [Karpukhin–Stern, Duke 2024](https://doi.org/10.1215/00127094-2023-0041) connects sharp spectral optimization to minimal-surface convergence, with broader geometric consequences. [Eskenazis–Nayar–Tkocz, Duke 2024](https://doi.org/10.1215/00127094-2024-0004) is a closer precedent for extending a classical extremal theorem through rigidity and stability. [Chen–Mao, JST 2025](https://ems.press/journals/jst/articles/14298914) establishes spectral isoperimetric inequalities for the Witten Laplacian. [Le, JST 2026](https://ems.press/journals/jst/articles/14300149) resolves an open equality characterization for the Monge–Ampère eigenvalue. This manuscript adds an optimal quantitative remainder to comparable rigidity work. Duke is an ambitious but defensible submission, with substantial desk-rejection risk. The natural calibration is L3, but every suitable L3 general-analysis journal on the supplied ladder is saturated. The L2 backup is an explicitly disclosed saturation exception because the supplied ladder contains no second unsaturated journal with credible subject fit.",
+  "scope_audit": "The final theorem matches every original quantifier, including arbitrary measurable sets, every fixed N≥2 and s>0, quadratic Fraenkel asymmetry, uniqueness modulo translations and null sets, and optimality of the exponent. No additional regularity or symmetry assumption enters the conclusion. The proof appears mathematically sound. The introduction should acknowledge that [Nicola–Riccardi–Tilli](https://arxiv.org/pdf/2607.20965) already established compactness of maximizing systems modulo translations. The novel contribution is identifying the limiting projection and establishing quadratic coercivity.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Inspect the single severe overfull box reported by the host build and reflow the affected line if it enters the margin."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently verify the 2026 bibliography records against publisher or arXiv copies. At sign-off, check those records and the precise priority claims, particularly Abreu’s Remark 1, Ramos’s Section 8.3, and Zhang’s Theorem 1.3. The proof of the main estimate is self-contained."
+    }
+  ],
+  "id": "fock-ky-fan-quadratic-stability",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/fock-ky-fan-quadratic-stability/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

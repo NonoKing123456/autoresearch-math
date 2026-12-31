@@ -1,0 +1,233 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:30:41Z",
+  "project_id": "paper-sodin-monochromatic-nodal-boundednes-bc9e8285e156",
+  "title": "Polynomial decay of axial crossings for the random plane wave",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "# Independent theorem\n\nLet F be the smooth real centered stationary Gaussian field on R² with covariance E[F(x)F(y)] = J₀(|x−y|), where J₀(s) is the integral of exp(isω₁) against probability arclength measure on the unit circle. Put Z = {x : F(x) = 0}. For every fixed finite κ>0, axial crossing probabilities in truncated cones of radial ratio q are bounded by Cκ q^(−cκ), for either weak sign and for the zero set. Precisely, there exist constants cκ>0 and 0<Cκ<∞ depending only on κ such that for every real w≥1 and q≥2, and every deterministic Euclidean rigid motion U, each of the following three events has probability at most Cκ q^(−cκ). The event is the existence of a continuous path in U({(x,y) : w≤x≤qw, |y|≤κx}) joining the images of the two sides x=w and x=qw, lying entirely in the specified set {F≤0}, {F≥0}, or Z, respectively. The ratio q refers to the two axial truncation distances from the apex. All boundary points of the trapezoid are allowed.\n\nRequired claims\n- For every fixed finite κ>0, axial crossing probabilities in truncated cones of radial ratio q are bounded by Cκ q^(−cκ), for either weak sign and for the zero set.\n\nDo not claim any unregistered case of the parent problem.",
+    "final_statement": "For every finite κ>0, there exist constants cκ,Cκ>0 such that, uniformly over w≥1, q≥2 and deterministic Euclidean rigid motions, each axial crossing probability in the specified closed truncated cone for {F≥0}, {F≤0} or Z is at most Cκ q^(−cκ).",
+    "open_gap": "No mathematical gap remains in the registered theorem. The frozen parent proof’s external publication status remains unverified. No independent novelty or priority is claimed.",
+    "scope_diff_summary": "Exact match. The proof retains every finite κ>0, real w≥1 and q≥2, uniformity over deterministic rigid motions, both weak signs, zero paths, closed boundaries and the axial ratio. No unrestricted planar boundedness claim is made. The internal parent attribution is explicit, although its publication status remains unresolved."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Communications on Pure and Applied Mathematics",
+    "backup_level": "L4",
+    "backup_venue": "Geometric and Functional Analysis",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no public proof of this precise estimate. [Muirhead–Rivera–Vanneuville (2023), Corollary 4.11](https://arxiv.org/pdf/2010.11770) establishes qualitative half-plane nonpercolation for boundary-touching components without the required uniform polynomial rate. [Beffara–Gayet](https://arxiv.org/pdf/1605.08605) obtain polynomial arm decay for Bargmann–Fock, whose hypotheses exclude the oscillatory monochromatic covariance. Five independently retrieved journal benchmarks inform calibration. CPAM's [Ding–Fan–Huang (2025)](https://doi.org/10.1002/cpa.22243) proves a comparable polynomial bound for critical long-range resistance. [Černý (2023)](https://doi.org/10.1002/cpa.22112) establishes a broader supercritical Gaussian connectivity theorem. [Camia (2024)](https://doi.org/10.1002/cpa.22171) obtains substantially stronger conformal scaling conclusions in another model. GAFA's [Dembin–Elboim–Peled (2024)](https://doi.org/10.1007/s00039-024-00672-z) resolves a quantitative midpoint problem through polynomial decay, providing the closest methodological benchmark. [Easo (2025)](https://doi.org/10.1007/s00039-025-00726-w) establishes significantly broader sharpness and locality results. The uniform Gaussian-chaos contraction gives this manuscript genuine methodological interest. Both eligible L4 venues are ambitious. The saturation exclusions remove the natural specialist probability journals. Independent publication remains contingent on resolving overlap with the frozen parent."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T11:49:09Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:24:57Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:31:16Z` — `prove` R3 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:35:55Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:11:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the stated bound for every fixed finite κ>0, uniformly over real w≥1, q≥2 and deterministic rigid motions. The face deformation justifies the score tests on the closed trapezoid. A strict negative barrier bounds every axial path minimum by the same negative number, including for paths that hit corners. Recentering uses stationarity inside the field expectation. The square-average estimate is uniform in Gaussian degree because each kernel has angular degree at most N in its first variable. Its approximation errors are summable, and the scale cutoff includes equality. Negation and path inclusion give the other two events. All four scripts passed. The new verify/audit_a_check.py checked 192 exact recentering identities, 648 axial path intersections and 63 rational multiplier trace enclosures, the largest below 0.026."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the registered theorem uniformly in w, q and deterministic rigid motions. The score deformation, boundary measurability, finite-placement barrier, recentering identity, spectral approximation and second-moment iteration all check out. In particular, Appendix C correctly obtains contraction uniformly over Gaussian chaos degrees by bounding the Fourier degree in one angular variable. The live literature search found no published proof or routine corollary giving this cone estimate. The contribution appears genuinely nontrivial, subject to the disclosed uncertainty concerning the internal parent manuscript."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "The proof note attributes this estimate to Theorem 2, first assertion, of the internal parent proof dated 2026-12-27. Its external publication status remains unverified.",
+    "Muirhead, Rivera and Vanneuville, The phase transition for planar Gaussian percolation models without FKG, Proposition 4.8 and Corollary 4.11. These give qualitative half-plane results for components meeting the boundary. https://arxiv.org/pdf/2010.11770#page=28",
+    "Rivera and Vanneuville, Quasi-independence for nodal lines, Proposition 4.5. Its polynomial arm bound requires covariance decay with exponent greater than four, a hypothesis that J₀ fails. https://arxiv.org/pdf/1711.05009v3#page=24",
+    "Muirhead, Rivera and Vanneuville, [The phase transition for planar Gaussian percolation models without FKG](https://arxiv.org/abs/2010.11770), Corollary 4.11. Establishes qualitative half-plane nonpercolation for components meeting the boundary, without the required uniform polynomial rate.",
+    "Muirhead and Vanneuville, [The sharp phase transition for level set percolation of smooth planar Gaussian fields](https://arxiv.org/abs/1806.11545), Theorem 1.11. Establishes polynomial one-arm decay under positivity and spectral assumptions violated by the random plane wave.",
+    "Qian, [Physics Commons submission #4069](https://github.com/OpenRSI-Foundation/physics-commons/issues/4069), December 2026. Its critical hard-rectangle estimate becomes ineffective for widths proportional to length, and its stretched-exponential one-arm estimate concerns subcritical levels.",
+    "Beliaev, [Gaussian fields and percolation](https://arxiv.org/abs/2207.13448), Sections 5–6. Surveys the limitations of existing methods for random-plane-wave critical percolation."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_bounds.py",
+      "check_planar.py",
+      "check_square_average.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Finite stationary recentering identities: 192\nClosed axial paths intersecting selected barriers: 648\nRational multiplier trace enclosures: 63, largest upper bound 0.025739",
+        "stderr": ""
+      },
+      {
+        "script": "check_bounds.py",
+        "exit_code": 0,
+        "stdout": "SUPPORT GEOMETRY 16 box vertices checked exactly\nSCALE AND LOCALIZATION inequalities checked exactly\nFACE NET exponential coefficients [-6, -5, -4]\nANGULAR TAIL normalized L2 coefficient 2/3\nMULTIPLIER squared norm bounds 91/384 1/4\nTRANSFER variance and error coefficients 1/2 9/2\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "check_planar.py",
+        "exit_code": 0,
+        "stdout": "2 x 2 vertices, 32 sign cases, 2 intersection cases\n3 x 3 vertices, 8192 sign cases, 384 intersection cases",
+        "stderr": ""
+      },
+      {
+        "script": "check_square_average.py",
+        "exit_code": 0,
+        "stdout": "Multiplier bound 31/140, 60 radius and scale checks\nGaussian degree identity verified in 845 cases",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 318718,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 1
+  },
+  "human_reading_map": [
+    "Lemma 3.1 and Lemma 2.1. Check that the flow preserves each designated edge. This both forces the crossing score to be a face-critical value and allows the retraction near level zero to preserve the endpoints of a nodal crossing.",
+    "Lemmas 4.1–4.2 and Proposition 2.2. Trace the strictly negative square crossing through the rounded placement. The whole path stays strictly between the axial ends, and its two support points lie beyond opposite sloping sides. Its negative maximum therefore bounds the score of every axial path, including paths through corners.",
+    "Lemma 5.1. Check that one angular truncation approximates each fixed product of crossing tests with squared error at most Ck exp(−r). Integration over the placements requires only this fixed-product bound.",
+    "Lemma 5.2 and Proposition 2.3. After fixing all but one frequency, the chaos kernel has angular degree at most N in the remaining variable for every chaos order. Orthogonality at different shifts is what permits the resulting squared bounds to be summed.",
+    "Theorem 1. Check the two uses of the shifts. Subtracting the common shift inside the field expectation makes each displaced test fit over its own axial interval. The expansion before recentering places the entire product in the disk required by Proposition 2.3. These bounds give a second-moment decay rate independent of w."
+  ],
+  "minor_referee_comments": [
+    "The build reports one severe overfull box. Locate it in the TeX log and check the corresponding PDF line for clipped or protruding text.",
+    "The provenance paragraph attributes the theorem and parts of its proof to earlier manuscripts identified only by date or description. Add author and title where available so readers can identify those sources, while retaining the qualification about publication status."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the stated bound for every fixed finite κ>0, uniformly over real w≥1, q≥2 and deterministic rigid motions. The face deformation justifies the score tests on the closed trapezoid. A strict negative barrier bounds every axial path minimum by the same negative number, including for paths that hit corners. Recentering uses stationarity inside the field expectation. The square-average estimate is uniform in Gaussian degree because each kernel has angular degree at most N in its first variable. Its approximation errors are summable, and the scale cutoff includes equality. Negation and path inclusion give the other two events. All four scripts passed. The new verify/audit_a_check.py checked 192 exact recentering identities, 648 axial path intersections and 63 rational multiplier trace enclosures, the largest below 0.026."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the registered theorem uniformly in w, q and deterministic rigid motions. The score deformation, boundary measurability, finite-placement barrier, recentering identity, spectral approximation and second-moment iteration all check out. In particular, Appendix C correctly obtains contraction uniformly over Gaussian chaos degrees by bounding the Fourier degree in one angular variable. The live literature search found no published proof or routine corollary giving this cone estimate. The contribution appears genuinely nontrivial, subject to the disclosed uncertainty concerning the internal parent manuscript."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Muirhead, Rivera and Vanneuville, The phase transition for planar Gaussian percolation models without FKG, Proposition 4.8 and Corollary 4.11. These give qualitative half-plane results for components meeting the boundary. https://arxiv.org/pdf/2010.11770#page=28",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Rivera and Vanneuville, Quasi-independence for nodal lines, Proposition 4.5. Its polynomial arm bound requires covariance decay with exponent greater than four, a hypothesis that J₀ fails. https://arxiv.org/pdf/1711.05009v3#page=24",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Muirhead, Rivera and Vanneuville, [The phase transition for planar Gaussian percolation models without FKG](https://arxiv.org/abs/2010.11770), Corollary 4.11. Establishes qualitative half-plane nonpercolation for components meeting the boundary, without the required uniform polynomial rate.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Muirhead and Vanneuville, [The sharp phase transition for level set percolation of smooth planar Gaussian fields](https://arxiv.org/abs/1806.11545), Theorem 1.11. Establishes polynomial one-arm decay under positivity and spectral assumptions violated by the random plane wave.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Qian, [Physics Commons submission #4069](https://github.com/OpenRSI-Foundation/physics-commons/issues/4069), December 2026. Its critical hard-rectangle estimate becomes ineffective for widths proportional to length, and its stretched-exponential one-arm estimate concerns subcritical levels.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Beliaev, [Gaussian fields and percolation](https://arxiv.org/abs/2207.13448), Sections 5–6. Surveys the limitations of existing methods for random-plane-wave critical percolation.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "The proof note attributes this estimate to Theorem 2, first assertion, of the internal parent proof dated 2026-12-27. Its external publication status remains unverified.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 7,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Finite stationary recentering identities: 192\nClosed axial paths intersecting selected barriers: 648\nRational multiplier trace enclosures: 63, largest upper bound 0.025739"
+    },
+    {
+      "claim": "python3 verify/check_bounds.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "SUPPORT GEOMETRY 16 box vertices checked exactly\nSCALE AND LOCALIZATION inequalities checked exactly\nFACE NET exponential coefficients [-6, -5, -4]\nANGULAR TAIL normalized L2 coefficient 2/3\nMULTIPLIER squared norm bounds 91/384 1/4\nTRANSFER variance and error coefficients 1/2 9/2\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/check_planar.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "2 x 2 vertices, 32 sign cases, 2 intersection cases\n3 x 3 vertices, 8192 sign cases, 384 intersection cases"
+    },
+    {
+      "claim": "python3 verify/check_square_average.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Multiplier bound 31/140, 60 radius and scale checks\nGaussian degree identity verified in 845 cases"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T11:49:09Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:24:57Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:31:16Z` — `prove` R3 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:35:55Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:11:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "Theorem 1 proves the registered bound for both weak signs and the zero set, uniformly in w, q, and the deterministic rigid motion. The transverse barrier accounts for corner contacts, and the spatial averaging estimate gives a contraction uniform in the Gaussian chaos order. I found no mathematical gap or scope overclaim. The cited works are consistent with the discussion, and the abstract and introduction use appropriate scholarly language.",
+  "calibration_summary": "Fresh searches found no public proof of this precise estimate. [Muirhead–Rivera–Vanneuville (2023), Corollary 4.11](https://arxiv.org/pdf/2010.11770) establishes qualitative half-plane nonpercolation for boundary-touching components without the required uniform polynomial rate. [Beffara–Gayet](https://arxiv.org/pdf/1605.08605) obtain polynomial arm decay for Bargmann–Fock, whose hypotheses exclude the oscillatory monochromatic covariance. Five independently retrieved journal benchmarks inform calibration. CPAM's [Ding–Fan–Huang (2025)](https://doi.org/10.1002/cpa.22243) proves a comparable polynomial bound for critical long-range resistance. [Černý (2023)](https://doi.org/10.1002/cpa.22112) establishes a broader supercritical Gaussian connectivity theorem. [Camia (2024)](https://doi.org/10.1002/cpa.22171) obtains substantially stronger conformal scaling conclusions in another model. GAFA's [Dembin–Elboim–Peled (2024)](https://doi.org/10.1007/s00039-024-00672-z) resolves a quantitative midpoint problem through polynomial decay, providing the closest methodological benchmark. [Easo (2025)](https://doi.org/10.1007/s00039-025-00726-w) establishes significantly broader sharpness and locality results. The uniform Gaussian-chaos contraction gives this manuscript genuine methodological interest. Both eligible L4 venues are ambitious. The saturation exclusions remove the natural specialist probability journals. Independent publication remains contingent on resolving overlap with the frozen parent.",
+  "scope_audit": "Exact match. The proof retains every finite κ>0, real w≥1 and q≥2, uniformity over deterministic rigid motions, both weak signs, zero paths, closed boundaries and the axial ratio. No unrestricted planar boundedness claim is made. The internal parent attribution is explicit, although its publication status remains unresolved.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The build reports one severe overfull box. Locate it in the TeX log and check the corresponding PDF line for clipped or protruding text."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The provenance paragraph attributes the theorem and parts of its proof to earlier manuscripts identified only by date or description. Add author and title where available so readers can identify those sources, while retaining the qualification about publication status."
+    }
+  ],
+  "id": "paper-sodin-monochromatic-nodal-boundednes-bc9e8285e156",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_bounds.py",
+    "check_planar.py",
+    "check_square_average.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-sodin-monochromatic-nodal-boundednes-bc9e8285e156/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

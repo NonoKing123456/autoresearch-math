@@ -1,0 +1,163 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:09:40Z",
+  "project_id": "sylvester-flat-floor-sharp-maximum",
+  "title": "The sharp three-point Sylvester inequality for planar subprisms",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For every nonnegative continuous concave function f on [0,1] with integral 1, let K_f={(x,y): 0≤x≤1, 0≤y≤f(x)}. Let Q_n(f) be the probability that n independent uniform points in K_f, together with (0,0) and (1,0), are in convex position. Determine the sharp constant C_3=max_f Q_3(f) and characterize all maximizers. Conjecturally the maximizer is unique, symmetric, strictly concave and smooth, with C_3 approximately 0.1417923158. A rigorous boundary-value characterization of the extremizer and constant would suffice.",
+    "final_statement": "The sharp maximum satisfies 0.1417923157813867870 < C₃ < 0.1417923157813867872. The unique maximizer is f*(x)=u(|2x−1|)/∫₀¹u(s)ds, where u is determined by the unique shooting solution of equations (1)–(2) in PROOF_NOTE.md. It is positive, symmetric, smooth and strictly concave. Every admissible g satisfies Q₃(g) ≤ C₃ − ‖g−f*‖₂²/400.",
+    "open_gap": "None for the original problem.",
+    "scope_diff_summary": "The theorem resolves the entire original optimization problem, including uniqueness, symmetry, strict concavity and smoothness. It additionally establishes global quadratic stability and a rigorous numerical enclosure, which I independently reproduced using exact rational arithmetic. The distinction between subprisms and unrestricted flat-floor convex sets is explicit and correct. The counterexample disproves the broader conjectured upper bound without claiming to optimize over that broader class."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Journal of the European Mathematical Society",
+    "backup_level": "L4",
+    "backup_venue": "Duke Mathematical Journal",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no prior proof of the sharp maximum or optimizer. [Marckert–Morin, EJP 2026](https://doi.org/10.1214/26-EJP1563) establishes the two-point theory and explicitly conjectures the square upper bound for n≥3. This manuscript refutes it and solves the three-point subprism optimization. [Kabluchko–Panzo, DCG 2026](https://doi.org/10.1007/s00454-026-00820-2) treats combinatorial-type probabilities across several distributions and dimensions, offering greater breadth but a different extremal problem. Against L4 benchmarks, [Adamczak et al., JEMS 2024](https://ems.press/journals/jems/articles/14298440) develops a family of stochastic isoperimetric inequalities, [Milman, JEMS 2025](https://ems.press/journals/jems/articles/12753574) introduces a geometric framework for the log-Minkowski problem, and [Cossarini–Sabourau, JEMS 2024](https://ems.press/journals/jems/articles/10525921) proves a sharp geometric inequality through probabilistic discretization. [Nicola–Riccardi–Tilli, Duke 2026](https://doi.org/10.1215/00127094-2025-0070) is comparable in its equality and stability structure but resolves a more established conjecture with additional applications. [Deng–Sun–Wei, Duke 2025](https://doi.org/10.1215/00127094-2024-0026) delivers substantially deeper quantitative stability machinery. The present paper merits strong L2 to plausible L3 specialist placement. Its principal contribution is the global variational certificate for a previously unidentified extremizer. Both nominated journals are ambitious L4 choices forced by the supplied saturation exclusions and truncated ladder. Neither constitutes a realistic low-risk fallback. The closest realistic benchmarks are Discrete & Computational Geometry and Electronic Journal of Probability, both excluded by the saturation preference."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:14:04Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:16:39Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:16:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:19:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:22:24Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:21:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the claimed enclosure 0.1417923157813867870 < C₃ < 0.1417923157813867872 and the unique positive, symmetric, smooth, strictly concave maximizer. The shooting argument proves existence. Every root in the stated interval yields a stationary roof, and the global 1/400 stability bound forces those roofs to coincide. The normalized roof then determines the shooting parameter uniquely. I wrote and ran a new independent verifier in verify/audit_a_check.py. Exact arithmetic confirmed the cubic formula on asymmetric polygonal roofs, the kernel identity including both endpoint tents, the shooting barriers, and the numerical enclosure via cap integration. Both verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed sharp maximum, uniqueness, regularity, and quantitative stability. I independently verified the probability functional, centered-kernel estimate, shooting bounds, stationarity identities, and rational certificate. Exact arithmetic reproduces the stated enclosure and the explicit improvement of 1/500 over the square. The literature search found no equivalent theorem or routine derivation from prior results. The global remainder estimate and its application to the shooting solution constitute a substantive novel contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Jean-François Marckert and Ludovic Morin, The Sylvester question in ℝᵈ: convex sets with a flat floor (2026). Theorem 1.5 gives the two-point subprism bounds, Proposition 3.4 gives Q₃(square) = 5/36, and Conjecture 1.8 proposes the square upper bound contradicted by the explicit roof in this proof. https://arxiv.org/pdf/2411.08456v2",
+    "Marckert and Morin (2026), [The Sylvester question in ℝᵈ: convex sets with a flat floor](https://arxiv.org/pdf/2411.08456v2), Theorem 1.5, Conjecture 1.8, and Proposition 3.4. The paper establishes the two-point optimization and conjectures the square upper bound that the submitted proof disproves for three points.",
+    "[Conditioning random points by the number of vertices of their convex hull: the bi-pointed case](https://arxiv.org/abs/2510.26330) studies conditioned convex chains and asymptotic limit shapes in triangles. Its optimization problem does not establish the submitted finite-sample extremal theorem."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Both geometric and cubic volumes agree on all polygon tests.\nIndependent cap certificate: Q(q) = 0.1417923157813867870955745066 variance = 5.577017170541990273584159716E-21\nThe tent kernel identity holds, including both endpoint tents.\nExact barrier and residual bounds hold on the entire shooting interval.\nReduced shooting (256 steps): b=2.076301330854, Q=0.141792315781\nReduced shooting (512 steps): b=2.076301330856, Q=0.141792315781",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "m lower bound 0.362404970638406963406963406963\nQ(q) 0.141792315781386787095574506567\nvariance 5.57701717054199027358415971626E-21\nupper bound 0.141792315781386787174188075459\nAll exact checks passed.",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 281770,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Proposition 2.1 and Corollary 2.2. Check the factor of two from ordering the samples and the two chord inequalities used to integrate the positive parts. Substitution of t = 2/5 gives the explicit excess 1/500 over the square.",
+    "Lemma 3.2 and Proposition 3.1. Follow the reduction to triangular roofs, including the two endpoint tents. The centred kernel bound is strictly below 43/200. Applying it at the cubic remainder’s base point 2p+g explains both the stability coefficient and its strictness for g ≠ f*.",
+    "Lemma 4.1. Check the identity for (wv)′ and the resulting strict bounds on v(s)/s. They exclude first contact with either barrier, keep w positive through s = 1, and give opposite signs for the shooting residual at the two parameter endpoints.",
+    "Theorem 1.1. The shooting condition fixes the integration constant in 6m_F = w. After normalization, m_{f*} ≥ 13/40 makes the global comparison applicable. Uniqueness of the maximizing roof then determines b from its centre-normalized profile.",
+    "Theorem 1.1, numerical enclosure in Section 5. My exact arithmetic gives 5.577 × 10⁻²¹ ≤ V < 5.578 × 10⁻²¹. Using P(q) ≤ C₃ ≤ P(q)+15V puts both endpoints strictly inside the published interval."
+  ],
+  "minor_referee_comments": [
+    "Both citations are identifiable and relevant. I could not independently verify the numbered references against version 2 of the Marckert–Morin preprint. At sign-off, check Theorem 1.5, Conjecture 1.8, Theorem 3.1, and Proposition 3.4 against that version."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the claimed enclosure 0.1417923157813867870 < C₃ < 0.1417923157813867872 and the unique positive, symmetric, smooth, strictly concave maximizer. The shooting argument proves existence. Every root in the stated interval yields a stationary roof, and the global 1/400 stability bound forces those roofs to coincide. The normalized roof then determines the shooting parameter uniquely. I wrote and ran a new independent verifier in verify/audit_a_check.py. Exact arithmetic confirmed the cubic formula on asymmetric polygonal roofs, the kernel identity including both endpoint tents, the shooting barriers, and the numerical enclosure via cap integration. Both verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed sharp maximum, uniqueness, regularity, and quantitative stability. I independently verified the probability functional, centered-kernel estimate, shooting bounds, stationarity identities, and rational certificate. Exact arithmetic reproduces the stated enclosure and the explicit improvement of 1/500 over the square. The literature search found no equivalent theorem or routine derivation from prior results. The global remainder estimate and its application to the shooting solution constitute a substantive novel contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Marckert and Morin (2026), [The Sylvester question in ℝᵈ: convex sets with a flat floor](https://arxiv.org/pdf/2411.08456v2), Theorem 1.5, Conjecture 1.8, and Proposition 3.4. The paper establishes the two-point optimization and conjectures the square upper bound that the submitted proof disproves for three points.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Conditioning random points by the number of vertices of their convex hull: the bi-pointed case](https://arxiv.org/abs/2510.26330) studies conditioned convex chains and asymptotic limit shapes in triangles. Its optimization problem does not establish the submitted finite-sample extremal theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 2,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Both geometric and cubic volumes agree on all polygon tests.\nIndependent cap certificate: Q(q) = 0.1417923157813867870955745066 variance = 5.577017170541990273584159716E-21\nThe tent kernel identity holds, including both endpoint tents.\nExact barrier and residual bounds hold on the entire shooting interval.\nReduced shooting (256 steps): b=2.076301330854, Q=0.141792315781\nReduced shooting (512 steps): b=2.076301330856, Q=0.141792315781"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "m lower bound 0.362404970638406963406963406963\nQ(q) 0.141792315781386787095574506567\nvariance 5.57701717054199027358415971626E-21\nupper bound 0.141792315781386787174188075459\nAll exact checks passed."
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:14:04Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:16:39Z` — `audit_a_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:16:52Z` — `audit_b_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:19:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:22:24Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:21:55Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes the unique maximizer, the stated stability inequality with its equality case, and the strict enclosure of C₃. The global comparison applies to asymmetric competitors and roofs that vanish at an endpoint. I independently checked the rational certificate using the cubic formula directly for P(q) and obtained the claimed enclosure. The introduction correctly distinguishes the sharp result for subprisms from the counterexample to the conjecture for the larger class. The scholarly tone is appropriate.",
+  "calibration_summary": "Fresh searches found no prior proof of the sharp maximum or optimizer. [Marckert–Morin, EJP 2026](https://doi.org/10.1214/26-EJP1563) establishes the two-point theory and explicitly conjectures the square upper bound for n≥3. This manuscript refutes it and solves the three-point subprism optimization. [Kabluchko–Panzo, DCG 2026](https://doi.org/10.1007/s00454-026-00820-2) treats combinatorial-type probabilities across several distributions and dimensions, offering greater breadth but a different extremal problem. Against L4 benchmarks, [Adamczak et al., JEMS 2024](https://ems.press/journals/jems/articles/14298440) develops a family of stochastic isoperimetric inequalities, [Milman, JEMS 2025](https://ems.press/journals/jems/articles/12753574) introduces a geometric framework for the log-Minkowski problem, and [Cossarini–Sabourau, JEMS 2024](https://ems.press/journals/jems/articles/10525921) proves a sharp geometric inequality through probabilistic discretization. [Nicola–Riccardi–Tilli, Duke 2026](https://doi.org/10.1215/00127094-2025-0070) is comparable in its equality and stability structure but resolves a more established conjecture with additional applications. [Deng–Sun–Wei, Duke 2025](https://doi.org/10.1215/00127094-2024-0026) delivers substantially deeper quantitative stability machinery. The present paper merits strong L2 to plausible L3 specialist placement. Its principal contribution is the global variational certificate for a previously unidentified extremizer. Both nominated journals are ambitious L4 choices forced by the supplied saturation exclusions and truncated ladder. Neither constitutes a realistic low-risk fallback. The closest realistic benchmarks are Discrete & Computational Geometry and Electronic Journal of Probability, both excluded by the saturation preference.",
+  "scope_audit": "The theorem resolves the entire original optimization problem, including uniqueness, symmetry, strict concavity and smoothness. It additionally establishes global quadratic stability and a rigorous numerical enclosure, which I independently reproduced using exact rational arithmetic. The distinction between subprisms and unrestricted flat-floor convex sets is explicit and correct. The counterexample disproves the broader conjectured upper bound without claiming to optimize over that broader class.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Both citations are identifiable and relevant. I could not independently verify the numbered references against version 2 of the Marckert–Morin preprint. At sign-off, check Theorem 1.5, Conjecture 1.8, Theorem 3.1, and Proposition 3.4 against that version."
+    }
+  ],
+  "id": "sylvester-flat-floor-sharp-maximum",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/sylvester-flat-floor-sharp-maximum/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

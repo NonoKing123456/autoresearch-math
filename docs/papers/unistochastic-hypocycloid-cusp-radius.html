@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The escape radius for unistochastic eigenvalues at a hypocycloid cusp — AutoResearch</title>
+  <meta name="description" content="Let $\Sigma_n$ be the union of the spectra of $n\times n$ unistochastic matrices, and let $H_n$ be the closed $n$-cusped hypocycloid with cusps at the $n$th roots of unity. We prove that the distance from $\zeta_n=\exp(2\pi\ii/n)$ to $\Sigma_n\setminus H_n$ has order $n^{-3}$. Fo">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/unistochastic-hypocycloid-cusp-radius.html">
+  <meta name="citation_title" content="The escape radius for unistochastic eigenvalues at a hypocycloid cusp">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/unistochastic-hypocycloid-cusp-radius.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The escape radius for unistochastic eigenvalues at a hypocycloid cusp">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The escape radius for unistochastic eigenvalues at a hypocycloid cusp",
+  "name": "The escape radius for unistochastic eigenvalues at a hypocycloid cusp",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/unistochastic-hypocycloid-cusp-radius.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/unistochastic-hypocycloid-cusp-radius.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Numerical Analysis",
+  "abstract": "Let $\\Sigma_n$ be the union of the spectra of $n\\times n$ unistochastic matrices, and let $H_n$ be the closed $n$-cusped hypocycloid with cusps at the $n$th roots of unity. We prove that the distance from $\\zeta_n=\\exp(2\\pi\\ii/n)$ to $\\Sigma_n\\setminus H_n$ has order $n^{-3}$. For every $n\\ge64$, all unistochastic eigenvalues within $10^{-12}n^{-3}$ of $\\zeta_n$ lie in $H_n$. The proof compares a rotated eigenvalue with the normalized trace of a special unitary matrix. A stability estimate for the trace and a cancellation in the eigenvector equation give bounds that both vanish quadratically as $n-1$ eigenangles coalesce. For all sufficiently large $n$, averaging two adjacent rows of a cyclic permutation gives an orthostochastic example outside $H_n$ at distance $(4\\pi^2+o(1))n^{-3}$ from $\\zeta_n$.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1063/5.0046581",
+    "https://doi.org/10.1088/0305-4470/36/12/333",
+    "https://doi.org/10.1088/0305-4470/39/49/013",
+    "https://doi.org/10.1214/10505160600000097"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L2">L2</span> · <span data-field-en="Numerical Analysis">Numerical Analysis</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The escape radius for unistochastic eigenvalues at a hypocycloid cusp</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unistochastic-hypocycloid-cusp-radius/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $\Sigma_n$ be the union of the spectra of $n\times n$ unistochastic matrices, and let $H_n$ be the closed $n$-cusped hypocycloid with cusps at the $n$th roots of unity. We prove that the distance from $\zeta_n=\exp(2\pi\ii/n)$ to $\Sigma_n\setminus H_n$ has order $n^{-3}$. For every $n\ge64$, all unistochastic eigenvalues within $10^{-12}n^{-3}$ of $\zeta_n$ lie in $H_n$. The proof compares a rotated eigenvalue with the normalized trace of a special unitary matrix. A stability estimate for the trace and a cancellation in the eigenvector equation give bounds that both vanish quadratically as $n-1$ eigenangles coalesce. For all sufficiently large $n$, averaging two adjacent rows of a cyclic permutation gives an orthostochastic example outside $H_n$ at distance $(4\pi^2+o(1))n^{-3}$ from $\zeta_n$.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L2 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Electronic Transactions on Numerical Analysis</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 6 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 6 篇文献">2 cold audits · 2 scripts · 6 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes ρₙ ≥ 10⁻¹²n⁻³ for every n ≥ 64. The trace-error estimate retains the factor d², including at d = 0, and the final error coefficient is below 0.01 &lt; 1/72. For the upper bound, the analytic root exists for every sufficiently large n. At the same real part, its height divided by the cusp height tends to 3/√2 &gt; 1, proving escape at distance (4π² + o(1))n⁻³. Both verification scripts passed. The new verify/audit_a_check.py checked 84 signed trace estimates, 16 local eigenpairs with direct row residuals below 10⁻⁹⁵, and four escape examples through n = 10⁷.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is mathematically rigorous. The quantitative trace deficit, eigenvector modulus estimates, reference diagonalization, weighted cancellation, and final constants all check out, including the degenerate cases a=0 and d=0. The orthostochastic construction yields the stated uniform asymptotic expansion and escapes the hypocycloid because the vertical-coordinate ratio tends to 3/√2. The principal novel contribution is the dimension-uniform local containment theorem for arbitrary unistochastic matrices. Live literature searches found established antecedents for the circulant case, interpolation construction, and leading Rudvalis eigenvalue displacement, but no prior proof or routine corollary establishing the claimed escape-radius asymptotics.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2101.11288#page=11" target="_blank" rel="noopener">Rajchel-Mieldzioć et al., Algebraic and geometric structures inside the Birkhoff polytope, Theorem 20 and Eq. (73)</a> establishes hypocycloid containment for doubly circulant unistochastic matrices. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/nlin/0112036#page=20" target="_blank" rel="noopener">Życzkowski et al., Random unistochastic matrices, Appendix D</a> gives the orthostochastic interpolation underlying the escape construction. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/math/0607124#page=13" target="_blank" rel="noopener">Jonasson, Biased random-to-top shuffling, §4.1.1</a> derives the characteristic equation and leading displacement for k=2. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2611.01597#page=15" target="_blank" rel="noopener">Jiang, Cutoff and a Gaussian-shift profile for the Rudvalis shuffle, Lemma 5.1</a> gives the same spectral equation and leading displacement. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://emis.de/ft/41557#page=5" target="_blank" rel="noopener">Wilson, Mixing time of the Rudvalis shuffle, Lemma 3</a> establishes the corresponding lifted eigenvalue asymptotics. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unistochastic-hypocycloid-cusp-radius/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unistochastic-hypocycloid-cusp-radius/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">84 signed trace estimates passed
+local n=64, sign=-1, separation=1, factor=0, boundary slack=1.90637e-111
+local n=64, sign=-1, separation=1, factor=1e-18, boundary slack=1.78036e-62
+local n=64, sign=-1, separation=63, factor=-.07, boundary slack=8.71969e-29
+local n=64, sign=-1, separation=32, factor=.08, boundary slack=4.81279e-26
+local n=64, sign=1, separation=1, factor=0, boundary slack=-4.37723e-111
+local n=64, sign=1, separation=1, factor=1e-18, boundary slack=1.78036e-62
+local n=64, sign=1, separation=63, factor=-.07, boundary slack=8.72144e-29
+local n=64, sign=1, separation=32, factor=.08, boundary slack=4.77287e-26
+local n=65, sign=-1, separation=1, factor=0, boundary slack=-1.94077e-111
+local n=65, sign=-1, separation=1, factor=1e-18, boundary slack=1.64839e-62
+local n=65, sign=-1, separation=64, factor=-.07, boundary slack=8.07347e-29
+local n=65, sign=-1, separation=32, factor=.08, boundary slack=4.59359e-26
+local n=65, sign=1, separation=1, factor=0, boundary slack=-1.22232e-111
+local n=65, sign=1, separation=1, factor=1e-18, boundary slack=1.64839e-62
+local n=65, sign=1, separation=64, factor=-.07, boundary slack=8.07503e-29
+local n=65, sign=1, separation=32, factor=.08,</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">n=    64  n^3 distance=39.2730844098  y/F=2.1091124182
+n=   100  n^3 distance=39.3917195618  y/F=2.1125287443
+n=   200  n^3 distance=39.4561972979  y/F=2.1164763768
+n=  1000  n^3 distance=39.4775123853  y/F=2.1202782219
+n= 10000  n^3 distance=39.4784085167  y/F=2.1212144633
+n=100000  n^3 distance=39.4784175134  y/F=2.1213097388
+positive  rotation/scale=    0  d=4.228e-16  F-|y|=-5.6583e-91  n|z-tau|=1.1520e-82
+negative  rotation/scale=    0  d=3.907e-16  F-|y|=-5.4722e-91  n|z-tau|=1.1520e-82
+negative  rotation/scale= 1e-7  d=2.369e-7  F-|y|=2.8282e-38  n|z-tau|=1.4841e-51
+positive  rotation/scale= 1e-3  d=2.369e-3  F-|y|=2.8282e-30  n|z-tau|=2.2296e-44
+negative  rotation/scale=  0.2  d=4.256e-1  F-|y|=1.1955e-25  n|z-tau|=9.0491e-35
+random    rotation/scale=mixed  d=9.452e-1  F-|y|=2.7297e-25  n|z-tau|=1.0490e-34
+All checks passed.</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>In Lemma 3.1, check the sign of the imaginary trace for d ≤ 1/2. This is what allows the fifth-order remainders to be subtracted while retaining the d² factor.</li><li>In Lemma 5.1, follow the coupled inequalities for L and R through absorption of the R term. The resulting bound ‖δ‖₂ ≤ 5a²d supplies one factor of d in the trace error.</li><li>In Lemmas 6.1–6.3, check how cyclic symmetry gives constant row and column sums for C⁰, and how the common row norm of Q⁰, at most a/√n, cancels the √n in the perturbation estimate.</li><li>In Proposition 7.2 and Theorem 1.1, check the cancellation of C⁰ and the final inequality a² + a + 3000na &lt; 1/72. The proof retains d² throughout and never divides by it.</li><li>In Proposition 8.1, check the positive sign of the imaginary term 8π³/n⁴ and evaluate F at x(zₙ). Lemma 2.1 then turns the limiting height ratio into strict exclusion from Hₙ.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (7 events)" data-zh="对抗审查与修订轨迹（7 条记录）">Adversarial Audit &amp; Revision Trail (7 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:14:33Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:17:18Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:17:51Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:30:18Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:33:02Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:33:25Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:08:10Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes both bounds in Theorem 1.1. For containment, the trace margin and the comparison error both carry the factor d², so the argument remains valid when the eigenangles coalesce, including at d=0. For escape, Proposition 8.1 compares heights at the same real part and obtains a limiting ratio of 3/√2 &gt; 1. The constant 4π² describes the constructed eigenvalue, and the manuscript correctly leaves the optimal constant for ρₙ open. I independently reproduced all four numerical rows of Table 1 to the displayed precision. The abstract and introduction use appropriate scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh literature searches found no prior proof of the stated Θ(n⁻³) theorem. <a href="https://arxiv.org/abs/nlin/0112036" target="_blank" rel="noopener">Życzkowski et al.</a> supply the interpolation construction, <a href="https://arxiv.org/abs/2101.11288" target="_blank" rel="noopener">Rajchel-Mieldzioć et al., Theorem 20</a> establish containment for doubly circulant unistochastic matrices, and <a href="https://arxiv.org/abs/2611.01597" target="_blank" rel="noopener">Jiang, Lemma 5.1</a> gives the shuffle eigenvalue&#x27;s leading displacement. The genuinely substantial contribution is uniform containment for arbitrary unistochastic matrices through the quadratic stability and cancellation estimates. The upper bound is a comparatively modest refinement of known work. Five independently retrieved benchmarks support specialist L2 calibration. <a href="https://doi.org/10.1553/etna_vol60s276" target="_blank" rel="noopener">Liesen and Ramme, ETNA 2024</a> derive structural spectral restrictions for nonsymmetric matrices, comparable in depth. <a href="https://doi.org/10.1553/etna_vol60s364" target="_blank" rel="noopener">Miodragović et al., ETNA 2024</a> develop more broadly applicable eigenspace perturbation bounds. <a href="https://doi.org/10.1553/etna_vol60sA1" target="_blank" rel="noopener">Hadjidimos et al., ETNA 2024</a> determine a precise cyclic spectral convergence domain with greater direct computational relevance. <a href="https://doi.org/10.1007/s10543-025-01064-x" target="_blank" rel="noopener">Huhtanen and Nevanlinna, BIT 2025</a> offer a broader eigenvalue framework. <a href="https://doi.org/10.1007/s10543-024-01033-w" target="_blank" rel="noopener">Kressner and Plestenjak, BIT 2024</a> connect perturbation theory to three numerical algorithms. This manuscript has competitive technical depth but narrower applicability. Both selected journals are unsaturated and have different publishers. Their numerical emphasis creates substantial editorial risk because the manuscript currently establishes a purely theoretical spectral result. Neither is an ideal topical fit under the frozen exclusions.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the original problem in full. The lower bound covers every unistochastic matrix for n ≥ 64, and the escaping examples belong to the smaller orthostochastic class for every sufficiently large n. The constant 4π² describes the constructed examples. The manuscript correctly refrains from claiming that n³ρₙ converges to 4π².</li><li><strong>Caveat [MINOR]:</strong> External bibliographic records were unavailable for independent verification. At sign-off, confirm the arXiv identifier and Lemma 5.1 locator for Jiang’s 2026 preprint. The manuscript derives the root equation and its expansion in full.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/unistochastic-hypocycloid-cusp-radius/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_unistochastic_hypocycloid_cu,
+  author = {Fang, Yiheng},
+  title = {{The escape radius for unistochastic eigenvalues at a hypocycloid cusp}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/unistochastic-hypocycloid-cusp-radius.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (4)" data-zh="引用文献 DOI（4 篇）">Cited Literature DOIs (4)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1063/5.0046581" target="_blank" rel="noopener">10.1063/5.0046581</a></li><li><a href="https://doi.org/10.1088/0305-4470/36/12/333" target="_blank" rel="noopener">10.1088/0305-4470/36/12/333</a></li><li><a href="https://doi.org/10.1088/0305-4470/39/49/013" target="_blank" rel="noopener">10.1088/0305-4470/39/49/013</a></li><li><a href="https://doi.org/10.1214/10505160600000097" target="_blank" rel="noopener">10.1214/10505160600000097</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

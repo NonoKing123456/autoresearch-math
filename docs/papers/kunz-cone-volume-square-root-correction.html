@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The square-root correction to Kunz cone volumes — AutoResearch</title>
+  <meta name="description" content="Let $V_p$ be the fraction of the probability simplex on the nonzero residues modulo $p$ occupied by functions that become subadditive when extended by zero at the origin. We prove that $\log V_p=-(p-1)\log 4+\Theta(\sqrt p)$ as $p$ tends to infinity through primes. Equivalently, ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/kunz-cone-volume-square-root-correction.html">
+  <meta name="citation_title" content="The square-root correction to Kunz cone volumes">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/kunz-cone-volume-square-root-correction.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="The square-root correction to Kunz cone volumes">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The square-root correction to Kunz cone volumes",
+  "name": "The square-root correction to Kunz cone volumes",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/kunz-cone-volume-square-root-correction.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/kunz-cone-volume-square-root-correction.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Analysis & Special Functions",
+  "abstract": "Let $V_p$ be the fraction of the probability simplex on the nonzero residues modulo $p$ occupied by functions that become subadditive when extended by zero at the origin. We prove that $\\log V_p=-(p-1)\\log 4+\\Theta(\\sqrt p)$ as $p$ tends to infinity through primes. Equivalently, the leading coefficient $\\gamma(p)$ in the eventual quasipolynomial counting numerical semigroups of multiplicity $p$ by genus satisfies $(p-2)!\\,\\gamma(p)=4^{1-p}\\exp(\\Theta(\\sqrt p))$. A change of variables using independent exponentials expresses the volume as the probability of a system of multiplicative inequalities. The upper bound rests on an entropy stability estimate for independent marginals. We balance six inequalities associated with a zero-sum triple and its negative, then compare triples sharing a residue to recover a common interval for almost all coordinates.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00233-019-10028-x",
+    "https://doi.org/10.1214/22-AIHP1262",
+    "https://doi.org/10.5070/C61055385",
+    "https://doi.org/10.5070/C63362789"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">The square-root correction to Kunz cone volumes</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Let $V_p$ be the fraction of the probability simplex on the nonzero residues modulo $p$ occupied by functions that become subadditive when extended by zero at the origin. We prove that $\log V_p=-(p-1)\log 4+\Theta(\sqrt p)$ as $p$ tends to infinity through primes. Equivalently, the leading coefficient $\gamma(p)$ in the eventual quasipolynomial counting numerical semigroups of multiplicity $p$ by genus satisfies $(p-2)!\,\gamma(p)=4^{1-p}\exp(\Theta(\sqrt p))$. A change of variables using independent exponentials expresses the volume as the probability of a system of multiplicative inequalities. The upper bound rests on an entropy stability estimate for independent marginals. We balance six inequalities associated with a zero-sum triple and its negative, then compare triples sharing a residue to recover a common interval for almost all coordinates.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Geometric and Functional Analysis</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 4 scripts · 5 refs" data-zh="2 轮独立冷审 · 4 份脚本 · 5 篇文献">2 cold audits · 4 scripts · 5 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 5" data-zh="先例与归约核查：5 项">Prior Work Checked: 5</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 4" data-zh="可运行脚本：4 份">Runnable Scripts: 4</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes both square-root bounds and the identity V_p=(p−2)!γ(p). The lower bound accounts for repeated inputs separately and retains a positive coefficient of √n. In the upper bound, the tail-entropy estimate takes the sequence limit at fixed L before sending L to infinity. The exposure argument obtains the entropy and violation bounds on one conditioning where the distance lower bound holds for every b, including the b subsequently chosen by stability. I replaced verify/audit_a_check.py with an independent script. It computed V_7=1633/302400 by exact rational arithmetic in two triangulation orders, checked the exposure inequality over the full sampling range for unequal-volume box models at p=7 and p=11, and tested 97 scales for repeated and distinct inputs. All four verification scripts passed.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous. The lower bound, entropy stability lemma, random exposure estimate, simultaneous conditioning argument, and counting interpretation all withstand independent scrutiny. In particular, the tail estimates retain the required uniform little-o bounds, and the exposure argument achieves the square-root scale without logarithmic loss. Live literature searches found no prior proof or routine corollary establishing the claimed correction. The stability lemma and its application constitute a substantial original contribution.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (5)" data-zh="已核查先例与经典归约（5 项）">Prior Work &amp; Classical Reductions Checked (5)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Kaplan and O’Neill, Numerical semigroups, polyhedra, and posets I. Theorem 1.3, Definition 3.1, and equation (6.1) confirm the quasipolynomial and relative-volume claims. <a href="https://arxiv.org/abs/1912.03741" target="_blank" rel="noopener">https://arxiv.org/abs/1912.03741</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Kozma, Meyerovitch, Peled, and Samotij, The bounded diameter of a random metric space. Sections 4.2–4.3 give the related local-lemma and entropy arguments for metric polytopes. Their Theorem 3.1 requires convexity, and the submitted proof supplies its own stability lemma for the cyclic product constraints. <a href="https://arxiv.org/abs/2104.01689" target="_blank" rel="noopener">https://arxiv.org/abs/2104.01689</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1912.03741#page=17" target="_blank" rel="noopener">Kaplan and O’Neill, Numerical semigroups, polyhedra, and posets I: the group cone</a>. Equation (6.1) establishes the leading-coefficient volume identity, without the claimed asymptotic estimate. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2104.01689" target="_blank" rel="noopener">Kozma, Meyerovitch, Peled and Samotij, What does a typical metric space look like?</a>. Theorem 3.1 and Sections 4.2–4.3 provide closely related entropy and exposure techniques. Their convexity hypothesis prevents direct application to the multiplicative constraints here. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2208.14587" target="_blank" rel="noopener">Sean Li, Counting numerical semigroups by Frobenius number, multiplicity, and depth</a>. Theorem 1.3 concerns fixed-depth enumeration and does not establish the proposed square-root correction. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)" data-zh="独立计算与符号验算（4 份脚本 · 4 项实测）">Independent Computational &amp; Symbolic Verification (4 scripts · 4 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/verify/check_normalization.py" target="_blank" rel="noopener">verify/check_normalization.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/verify/check_selection.py" target="_blank" rel="noopener">verify/check_selection.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">97 exact enclosures for distinct and repeated inputs down to delta=2^-100
+p=3: 2 rays, exact V=1/3, cube hits=66674/200000
+p=5: 8 rays, exact V=2/45, cube hits=8889/200000
+p=7: 30 rays, exact V=1633/302400, cube hits=1102/200000
+p=7: 250 unequal-volume boxes, all 5 exposure coefficients nonnegative (min=1.6167334)
+p=11: 7417 unequal-volume boxes, all 7 exposure coefficients nonnegative (min=2.6576378)</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Symmetric residue subsets checked: 2926
+Feasible six-coordinate boxes checked: 5000
+Exposure checked for p=7, 250 feasible ternary states, 8 subsets
+Exposure checked for p=11, 7417 feasible ternary states, 32 subsets</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_normalization.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">V_5 = 2/45, relative volume = 1/135
+Third differences agree on all 30 classes at three starting points each.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_selection.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">525 feasible boxes, 5396 conditioning classes
+t=0.05  selected mass=0.967323  conditional mean H=-1.520053
+t=0.10  selected mass=0.902294  conditional mean H=-1.479765
+t=0.20  selected mass=0.867377  conditional mean H=-1.348091</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 3.1 (3 minutes). Trace the factor 1/t to conditioning on the presence of the first input block. For each of the three mutual information terms, the specified coordinate and block determine at most two ordered triples.</li><li>Lemma 4.2 (4 minutes). Check the discarded-tail entropy estimate. The mean tail mass is o(D), the mean comparison integral is O_L(D), and weighted Jensen gives o(D) for fixed L. Taking L to infinity afterward removes the remaining O(D/√L) term.</li><li>Lemma 4.3 (4 minutes). Check the centering by μ in the missing-completion estimate. It makes the error proportional to the mean deviation B, so the two inequalities for A and B imply both are o(D) even when the proportion of missing completions exceeds D.</li><li>Lemma 4.1 (4 minutes). In the final tail argument, fix a low output or a high input. Each has at least n/2 completions with two suitable partner coordinates, producing the t⁻² tail bound. Integration above D then turns o(D³) into o(D³ᐟ²).</li><li>Lemma 5.2 and Proposition 5.1 (5 minutes). Check that the distance lower bound holds simultaneously for every b after exposure. Then use the pointwise entropy bound H ≤ 17D to select an outcome that also retains the entropy hypothesis of Lemma 4.1. This permits the final interval b to depend on the selected marginals.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:12:06Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:16:01Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:19:59Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:22:41Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>AUDIT</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:11:25Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (3)" data-zh="模拟审稿意见、范围核查与注意事项（3 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (3)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The manuscript proves the stated two-sided bound. Proposition 2.1 accounts separately for repeated inputs, and the upper bound preserves the error scales needed to apply the stability lemma after conditioning. The appendix independently establishes the normalization V_p = (p−2)!γ(p). The leading constant is correctly left open. The abstract and introduction use appropriate scholarly language, and the cited works fit their stated roles.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of the square-root correction. <a href="https://arxiv.org/pdf/1912.03741#page=17" target="_blank" rel="noopener">Kaplan–O’Neill (2021)</a> establish the volume interpretation. <a href="https://arxiv.org/abs/2208.14587" target="_blank" rel="noopener">Li (2023)</a> treats fixed depth, which does not yield this coefficient asymptotic. <a href="https://doi.org/10.1214/22-AIHP1262" target="_blank" rel="noopener">Kozma et al. (2024)</a> provide the closest methodological precedent, obtaining a sharp-order logarithmic volume correction for metric polytopes. Their convex stability theorem does not directly cover the transformed Kunz constraints. The six-constraint stability argument and common-interval recovery constitute substantial new work. Both supplied benchmark lists were empty, so five candidate-journal papers were independently located. GAFA&#x27;s <a href="https://doi.org/10.1007/s00039-025-00728-8" target="_blank" rel="noopener">Sharp Bound for the Erdős–Straus Non-averaging Set Problem (2025)</a> resolves a more established extremal problem, while <a href="https://doi.org/10.1007/s00039-025-00718-w" target="_blank" rel="noopener">Affirmative Resolution of Bourgain’s Slicing Problem (2025)</a> has substantially broader geometric significance. IEEE TIT&#x27;s <a href="https://doi.org/10.1109/TIT.2025.3557796" target="_blank" rel="noopener">Information Inequalities via Ideas from Additive Combinatorics (2025)</a> develops general equivalences, <a href="https://doi.org/10.1109/TIT.2026.3653549" target="_blank" rel="noopener">Entropic Additive Energy and Entropy Inequalities for Sums and Products (2026)</a> develops reusable differential-entropy inequalities, and <a href="https://doi.org/10.1109/TIT.2024.3385728" target="_blank" rel="noopener">An Entropy Power Inequality for Dependent Variables (2024)</a> establishes a general conditional-entropy inequality. The present paper has comparable technical substance but a narrower application. Its intrinsic calibration is approximately L3 specialist combinatorics. GAFA is an ambitious reach under the saturation exclusions, and IEEE TIT is defensible if the entropy stability contribution is foregrounded. Neither is a safe placement.</li><li><strong>Scope Integrity Check:</strong> The proved theorem matches the original problem exactly, including both exponential bounds, absolute constants and every sufficiently large prime. The additional counting identity is correctly normalized. No leading constant in the square-root exponent is claimed. The supplied proof appears complete on editorial inspection, subject to the technical checks below.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/kunz-cone-volume-square-root-correction/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_kunz_cone_volume_square_root,
+  author = {Fang, Yiheng},
+  title = {{The square-root correction to Kunz cone volumes}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/kunz-cone-volume-square-root-correction.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (4)" data-zh="引用文献 DOI（4 篇）">Cited Literature DOIs (4)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00233-019-10028-x" target="_blank" rel="noopener">10.1007/s00233-019-10028-x</a></li><li><a href="https://doi.org/10.1214/22-AIHP1262" target="_blank" rel="noopener">10.1214/22-AIHP1262</a></li><li><a href="https://doi.org/10.5070/C61055385" target="_blank" rel="noopener">10.5070/C61055385</a></li><li><a href="https://doi.org/10.5070/C63362789" target="_blank" rel="noopener">10.5070/C63362789</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

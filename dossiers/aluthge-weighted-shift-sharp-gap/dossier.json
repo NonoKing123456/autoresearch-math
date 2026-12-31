@@ -1,0 +1,171 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:42:37Z",
+  "project_id": "aluthge-weighted-shift-sharp-gap",
+  "title": "The sharp gap in the Aluthge bound for weighted cyclic shifts",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For m≥2, put x₀=x_{m+1}=0 and define q_m=max_{0≠x∈[0,∞)^m} Σ_{i=1}^m x_i²(x_{i+1}−x_{i−1})² / Σ_{i=1}^{m+1}(x_i²−x_{i−1}²)². This is the squared optimal Frobenius self-commutator amplification factor under the usual Aluthge transform on weighted cyclic shifts of size m+1. Let q=lim q_m and r=2q−1−2√(q(q−1)). Prove that lim_{m→∞}(q−q_m)/r^m exists and belongs to (0,∞), with the same limit for both parities. More sharply, show that the limit equals (r⁻¹−r)A²/D, where x is the normalized increasing half-line extremizer with x₀=0 and x_i→1, A=lim_{i→∞}(x_i−x_{i−1})/r^{i−1}, and D=Σ_{i≥1}(x_i²−x_{i−1}²)².",
+    "final_statement": "The normalized strictly increasing half-line extremizer exists and is unique. Its increments satisfy x_i−x_{i−1}=Ar^{i−1}+O(r^{2i}) with A>0. For both parities, lim_{m→∞}(q−q_m)/r^m=(r⁻¹−r)A²/D∈(0,∞).",
+    "open_gap": "",
+    "scope_diff_summary": "The theorem resolves the entire original problem, including the exact positive coefficient and parity independence. It additionally establishes attainment, uniqueness up to initial zeros, and a quantitative geometric tail estimate. The restriction to weighted cyclic shifts is stated correctly. No claim is made about optimal amplification over arbitrary matrices. I found no fatal mathematical gap in the supplied proof."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Linear Algebra and its Applications",
+    "backup_level": "L1",
+    "backup_venue": "Electronic Journal of Linear Algebra",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Novelty appears genuine. [Zhang (2026)](https://arxiv.org/abs/2603.04655) establishes counterexamples and quantitative bounds. [Nicolas (2026), Problem 12.3](https://hexagonmath.org/pdf/2612.00219v1#page=22) explicitly leaves attainment and geometric decay open, predicting r through formal linearization. Fresh searches found no subsequent proof of the stated theorem. Five published comparisons support L2 calibration. (1) [Chien et al., LAA 2023](https://doi.org/10.1016/j.laa.2023.08.024) determine extremal cyclic arrangements in small dimensions. The present theorem has greater asymptotic depth. (2) [Gau, LAA 2024](https://doi.org/10.1016/j.laa.2023.11.017) resolves the corresponding maximizing-permutation conjecture in arbitrary dimension, a comparable specialized contribution. (3) [Marionnet, LAA 2026](https://doi.org/10.1016/j.laa.2026.02.007) studies the complementary minimization problem on weighted cyclic matrices, providing a particularly close subject benchmark. (4) [Nobori, LAA 2025](https://doi.org/10.1016/j.laa.2025.07.005) generalizes a Frobenius commutator inequality across a broader matrix class. The present work develops a more detailed extremal analysis within a narrower class. (5) [Liu, Zhai and Geng, ELA 2025](https://journals.uwyo.edu/index.php/ela/article/download/8885/6973/23901) establish sharp spectral extrema for both parities, a comparable example of specialized extremal matrix analysis. The Bellman construction and matching asymptotics justify L2, while limited demonstrated applicability beyond this quotient weakens the L3 case. Both recommended journals are marked saturated. The supplied ladder is truncated and contains no suitable unsaturated pair among its visible entries, so these are explicitly conditional recommendations retaining the frozen tiers and different publishers."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T16:00:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:03:09Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T16:04:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T16:06:26Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T16:08:42Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T07:22:53Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes attainment, uniqueness up to initial zeros, a positive tail amplitude, and the common gap coefficient (r⁻¹−r)A²/D. The lower bound covers unequal run lengths and any number of unused edges. Its product-tail estimate justifies taking the path length to infinity before the cutoff K. The new independent verify/audit_a_check.py passed exact finite-grid tests for m=2 through 20 and computed a half-line coefficient of 1.38042704. Unrestricted finite-path searches gave scaled gaps of 1.38042972 at m=16 and 1.38042745 at m=17. The supplied check_main.py also passed. Global optimality follows from the proof’s deficit bounds."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes the claimed theorem. The Bellman recursion, uniform curvature estimates, telescoping deficit decomposition, positive tail amplitude, and matching finite-length bounds all check out. The lower bound correctly handles asymmetric paths, discarded edges, and both parities without assuming symmetry. The exact coefficient (r⁻¹−r)A²/D follows with the stated normalization. Live literature searches confirmed that Nicolas explicitly leaves attainment and geometric decay open. I found no prior proof of the claimed asymptotic or evidence that it is a routine corollary."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Jérôme Nicolas, The sharp uniform Frobenius bound for self-commutators under Aluthge transforms, Hexagon 2612.00219v1 (2 December 2026). Theorem 7.5 gives the cycle reduction, Proposition 11.1 proves strict growth, and Theorem 11.2 with Corollary 11.3 identifies the half-line supremum. Problem 12.3 leaves attainment open. The discussion derives r by formal linearization and leaves extremal tail behavior open. https://hexagonmath.org/pdf/2612.00219v1#page=22",
+    "Jérôme Nicolas, [The sharp uniform Frobenius bound for self-commutators under Aluthge transforms](https://hexagonmath.org/2612.00219v1), Hexagon 2612.00219v1, 2 December 2026. Theorem 7.5, Proposition 11.1, Theorem 11.2 and Corollary 11.3 establish the preceding reductions and supremum characterization.",
+    "Nicolas, [Problem 12.3 and subsequent discussion, p. 22](https://hexagonmath.org/pdf/2612.00219v1#page=22). Attainment and geometric tail behavior remain explicitly open. The decay factor is predicted by formal linearization, without a sharp finite-length gap theorem.",
+    "Zhang, [On a conjecture of λ-Aluthge transforms and Hilbert–Schmidt self-commutators](https://arxiv.org/abs/2603.04655), arXiv:2603.04655, March 2026. Earlier counterexamples and amplification bounds."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Exact full-grid checks passed for m=2 through 20, including internal zeros and flats.\nHalf-line q=1.2868739072753, r=0.3585596876325, predicted coefficient=1.38042704\nm=12  scaled finite gap=1.38055707\nm=13  scaled finite gap=1.38047794\nm=16  scaled finite gap=1.38042972\nm=17  scaled finite gap=1.38042745",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact edge and terminal identities passed.\nReference m=150   q=1.286873907275324997   r=0.358559687632456704\nA=0.459508924130200   D=0.371747413424703   predicted=1.380427041793463\nm    scaled gap         absolute error\n 9   1.3824744066894   2.047E-3\n10   1.3812531614946   8.261E-4\n19   1.3804272046163   1.628E-7\n20   1.3804271034409   6.165E-8\n39   1.3804270417935   4.251E-16\n40   1.3804270417935   1.561E-16\n59   1.3804270417935   5.304E-19\n60   1.3804270417935   5.304E-19\n79   1.3804270417935   5.304E-19\n80   1.3804270417935   5.304E-19",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 279265,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1. Check that the curvature bounds give both the uniform residual estimate and T(s) = rs + O(s²) at the selected parameter. These estimates control the finite deficit and the infinite tail, respectively.",
+    "Lemma 3.1 and Proposition 3.2. The condition V(1) = b cancels the first-edge cost. Equality on the half-line then forces the recursion at every step, and summability of the logarithmic corrections gives A > 0.",
+    "Proposition 4.1. With m = 2L + g − 1, the optimized trial cost contributes h r^(1+g), which cancels the factor r^(−1−g) from f_L²/r^m for each parity.",
+    "Lemmas 5.1 and 5.2. The length bound permits at most two large runs, while reaching height one and returning to zero forces one in each direction. The discarded variation and the uniform tail estimate then give D_n → 2D.",
+    "Lemma 6.1 and Theorem 1.1. Check the completion of squares when the terminal edges meet and the bound when g ≥ 1 edges are discarded. The identity m = (L₁−1) + (L₂−1) + (1+g) yields the sharp lower constant even for unequal run lengths."
+  ],
+  "minor_referee_comments": [
+    "I could not independently verify the two 2026 preprints. At sign-off, check the Zhang citation and the statement of Nicolas’s Theorem 7.5, which supplies the identification of the path quotient with the optimum over all weighted cyclic shifts. The manuscript proves the path asymptotic and half-line characterization directly."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes attainment, uniqueness up to initial zeros, a positive tail amplitude, and the common gap coefficient (r⁻¹−r)A²/D. The lower bound covers unequal run lengths and any number of unused edges. Its product-tail estimate justifies taking the path length to infinity before the cutoff K. The new independent verify/audit_a_check.py passed exact finite-grid tests for m=2 through 20 and computed a half-line coefficient of 1.38042704. Unrestricted finite-path searches gave scaled gaps of 1.38042972 at m=16 and 1.38042745 at m=17. The supplied check_main.py also passed. Global optimality follows from the proof’s deficit bounds."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes the claimed theorem. The Bellman recursion, uniform curvature estimates, telescoping deficit decomposition, positive tail amplitude, and matching finite-length bounds all check out. The lower bound correctly handles asymmetric paths, discarded edges, and both parities without assuming symmetry. The exact coefficient (r⁻¹−r)A²/D follows with the stated normalization. Live literature searches confirmed that Nicolas explicitly leaves attainment and geometric decay open. I found no prior proof of the claimed asymptotic or evidence that it is a routine corollary."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Nicolas, [Problem 12.3 and subsequent discussion, p. 22](https://hexagonmath.org/pdf/2612.00219v1#page=22). Attainment and geometric tail behavior remain explicitly open. The decay factor is predicted by formal linearization, without a sharp finite-length gap theorem.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jérôme Nicolas, [The sharp uniform Frobenius bound for self-commutators under Aluthge transforms](https://hexagonmath.org/2612.00219v1), Hexagon 2612.00219v1, 2 December 2026. Theorem 7.5, Proposition 11.1, Theorem 11.2 and Corollary 11.3 establish the preceding reductions and supremum characterization.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Zhang, [On a conjecture of λ-Aluthge transforms and Hilbert–Schmidt self-commutators](https://arxiv.org/abs/2603.04655), arXiv:2603.04655, March 2026. Earlier counterexamples and amplification bounds.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 3,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact full-grid checks passed for m=2 through 20, including internal zeros and flats.\nHalf-line q=1.2868739072753, r=0.3585596876325, predicted coefficient=1.38042704\nm=12  scaled finite gap=1.38055707\nm=13  scaled finite gap=1.38047794\nm=16  scaled finite gap=1.38042972\nm=17  scaled finite gap=1.38042745"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact edge and terminal identities passed.\nReference m=150   q=1.286873907275324997   r=0.358559687632456704\nA=0.459508924130200   D=0.371747413424703   predicted=1.380427041793463\nm    scaled gap         absolute error\n 9   1.3824744066894   2.047E-3\n10   1.3812531614946   8.261E-4\n19   1.3804272046163   1.628E-7\n20   1.3804271034409   6.165E-8\n39   1.3804270417935   4.251E-16\n40   1.3804270417935   1.561E-16\n59   1.3804270417935   5.304E-19\n60   1.3804270417935   5.304E-19\n79   1.3804270417935   5.304E-19\n80   1.3804270417935   5.304E-19"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T16:00:48Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:03:09Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T16:04:00Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T16:06:26Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T16:08:42Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T07:22:53Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes uniqueness after removal of initial zeros, positivity of the tail amplitude A, and the stated gap constant for both parities. The lower bound applies to arbitrary finite maximizers and requires no symmetry assumption. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.",
+  "calibration_summary": "Novelty appears genuine. [Zhang (2026)](https://arxiv.org/abs/2603.04655) establishes counterexamples and quantitative bounds. [Nicolas (2026), Problem 12.3](https://hexagonmath.org/pdf/2612.00219v1#page=22) explicitly leaves attainment and geometric decay open, predicting r through formal linearization. Fresh searches found no subsequent proof of the stated theorem. Five published comparisons support L2 calibration. (1) [Chien et al., LAA 2023](https://doi.org/10.1016/j.laa.2023.08.024) determine extremal cyclic arrangements in small dimensions. The present theorem has greater asymptotic depth. (2) [Gau, LAA 2024](https://doi.org/10.1016/j.laa.2023.11.017) resolves the corresponding maximizing-permutation conjecture in arbitrary dimension, a comparable specialized contribution. (3) [Marionnet, LAA 2026](https://doi.org/10.1016/j.laa.2026.02.007) studies the complementary minimization problem on weighted cyclic matrices, providing a particularly close subject benchmark. (4) [Nobori, LAA 2025](https://doi.org/10.1016/j.laa.2025.07.005) generalizes a Frobenius commutator inequality across a broader matrix class. The present work develops a more detailed extremal analysis within a narrower class. (5) [Liu, Zhai and Geng, ELA 2025](https://journals.uwyo.edu/index.php/ela/article/download/8885/6973/23901) establish sharp spectral extrema for both parities, a comparable example of specialized extremal matrix analysis. The Bellman construction and matching asymptotics justify L2, while limited demonstrated applicability beyond this quotient weakens the L3 case. Both recommended journals are marked saturated. The supplied ladder is truncated and contains no suitable unsaturated pair among its visible entries, so these are explicitly conditional recommendations retaining the frozen tiers and different publishers.",
+  "scope_audit": "The theorem resolves the entire original problem, including the exact positive coefficient and parity independence. It additionally establishes attainment, uniqueness up to initial zeros, and a quantitative geometric tail estimate. The restriction to weighted cyclic shifts is stated correctly. No claim is made about optimal amplification over arbitrary matrices. I found no fatal mathematical gap in the supplied proof.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently verify the two 2026 preprints. At sign-off, check the Zhang citation and the statement of Nicolas’s Theorem 7.5, which supplies the identification of the path quotient with the optimum over all weighted cyclic shifts. The manuscript proves the path asymptotic and half-line characterization directly."
+    }
+  ],
+  "id": "aluthge-weighted-shift-sharp-gap",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/aluthge-weighted-shift-sharp-gap/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,268 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:40:42Z",
+  "project_id": "nonamenable-cayley-saw-ballisticity",
+  "title": "The critical bubble and ballistic self-avoiding walk on Cayley graphs",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "# Scout admission: Exponential ballisticity of uniform self-avoiding walks on every nonamenable Cayley graph\n\nRound: 20261226T205748Z-g8fccd09\n\n## Problem\n\n设 Γ 为无限有限生成群，S 为 Γ 的任意有限对称生成集，单位元不属于 S。令 G 为以 Γ 为顶点集、以 g 与 gs（s∈S）之间的无向边构成的凯莱图，并假设 G 非可和。固定根 o，从所有始于 o、长度为 n、没有重复顶点的自避游走中均匀选取 π_n。Grimmett–Li 的 Question 9.1 问，对于每一个这样的 G，自避游走是否具有正速度？按该综述第9节的定义，这要求存在依赖于 G 的常数 c>0 和 α>0，使所有整数 n≥0 均满足 P(d_G(o,π_n(n))≤cn)≤exp(−αn)，其中 d_G 为图距离。\n\n## Published source\n\nGeoffrey R. Grimmett and Zhongyang Li, Self-Avoiding Walks and Connective Constants, in Sojourns in Probability Theory and Statistical Physics – III, Springer Proceedings in Mathematics & Statistics 300 (2019), 215–241. (2019), Sojourns in Probability Theory and Statistical Physics – III, Springer Proceedings in Mathematics & Statistics 300. https://doi.org/10.1007/978-981-15-0302-3_8. 作者终稿 https://www.statslab.cam.ac.uk/~grg1000/papers/rev-final11.pdf 第18页第5.1节定义凯莱图，第24页第9节定义正速度，第25页 Question 9.1。另见 https://arxiv.org/pdf/1704.05884v2 。原始归属为 Duminil-Copin 与 Hammond，Self-avoiding walk is sub-ballistic，DOI 10.1007/s00220-013-1811-1，第5页 Question 5 的非可和情形。此处登记综述独立提出的完整 Question 9.1。.\n\n## Why it was selected\n\nRank 1. Verified the exponential lower-tail definition and Question 9.1 in the published Grimmett–Li survey, DOI 10.1007/978-981-15-0302-3_8, Section 9. A uniform theorem for every finite symmetric generating set would substantially extend existing geometric and spectral results. The unresolved transfer from nonamenability to self-a",
+    "final_statement": "For every nonamenable Cayley graph, finiteness of the critical SAW bubble is equivalent to the existence of k≥1 with ‖C_k‖₂→₂<μ^k. This condition implies exponential ballisticity. If it fails, then B(1−1/N)≥c_X N^{a/(2a+2b)} for all sufficiently large N, where a=−log ρ and b=log(1+ρ). The manuscript also proves sufficient weighted-quotient and tree-action criteria for exponential ballisticity.",
+    "open_gap": "Nonamenability alone has not been shown to force finite critical bubble or exclude the stated polynomial divergence. The universal Grimmett–Li Question 9.1 remains unresolved.",
+    "scope_diff_summary": "The original [Grimmett–Li Question 9.1](https://www.statslab.cam.ac.uk/~grg1000/papers/rev-final11.pdf) asks for unconditional exponential ballisticity on every nonamenable Cayley graph. Theorem A establishes an equivalent operator criterion for finite critical bubble, a quantitative obstruction when that criterion fails, and conditional ballisticity. Theorems B–C establish additional sufficient hypotheses. Sections 1 and 17 explicitly acknowledge the unresolved universal question and correctly distinguish failure of (K) from failure of ballisticity. This is substantial partial progress with honest scope."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Geometric and Functional Analysis",
+    "backup_level": "L4",
+    "backup_venue": "Journal of the European Mathematical Society",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "The supplied benchmark and prior-work lists were empty. Independent searches found no existing proof of the complete bubble equivalence, polynomial divergence alternative, or tree-quotient theorem. [Hutchcroft](https://arxiv.org/abs/1709.10515) establishes bubble convergence and ballisticity under nonunimodularity. [Panagiotis, JGT 2024](https://doi.org/10.1002/jgt.23087) already supplies the polygon-gap implication for ballisticity. [Lehner–Lindorfer–Panagiotis, Forum Math. Sigma 2025](https://arxiv.org/abs/2403.13121) requires infinitely many ends upstairs. Theorem C reaches one-ended extensions. [Pei 2026](https://hexagonmath.org/pdf/2611.00251v1) provides related percolation machinery, making the SAW-specific weighted reconstruction central to novelty. Five verified candidate-journal benchmarks inform calibration. (1) [Easo, GAFA 2025](https://doi.org/10.1007/s00039-025-00726-w) establishes substantially broader sharpness and locality results. (2) [Dembin–Elboim–Peled, GAFA 2024](https://doi.org/10.1007/s00039-024-00672-z) offers a comparable combination of geometric techniques and quantitative conditional conclusions. (3) [Hutchcroft–Tointon, JEMS 2025](https://doi.org/10.4171/JEMS/1453) derives a major percolation conclusion from geometric hypotheses across broad graph families. (4) [Salez, JEMS 2024](https://ems.press/journals/jems/articles/10525918) demonstrates the editorial value of a powerful conditional criterion with broad applications. (5) [Salehi Golsefidy–Srinivas, JEMS 2026](https://ems.press/journals/jems/articles/14298293) establishes a structurally comparable transfer of expansion through group projections. The manuscript's strongest contribution is the combination of Theorems A and C. Its natural calibration is strong L3, but the supplied ladder excludes the relevant L3 specialist journals through saturation. Both selected unsaturated L4 venues are ambitious, particularly the backup. A complete independent proof audit remains outstanding."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T12:32:18Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:39:33Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:42:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:56:00Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T13:00:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:11:36Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "Theorems A–C pass as stated. The marked join in §8 accounts for both deleted pieces and counts repeated occurrences by position. Its cutoff limit is taken at fixed subcritical weight and connector length. In §9 the strict inequality b_* < b absorbs the logarithmic factors, giving the claimed exponent for every sufficiently large integer N. The tree argument also covers repeated projections, unvisited junctions, and infinite-degree vertices under the finite-edge-stabilizer hypothesis. All four verification entry points passed. The new independent tests in verify/audit_a_check.py checked 36,522 weighted segment bounds and 1,442 infinite-degree junctions across 784 bridges. The previous checks are preserved in verify/audit_a_regressions.py. Grimmett–Li Question 9.1 remains unresolved by this manuscript because nonamenability alone has not been shown to force finite critical bubble or positive speed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed Theorems A–C withstand independent mathematical scrutiny. The weighted joining lemma correctly accounts for both deleted pieces, intersection costs and inverse multiplicities. The quantitative bubble bound follows with the stated exponent and uniform constants. The tree argument handles arbitrary generator jumps, infinite fibers and finite edge stabilizers, with a valid contraction at finite cutoff. The effective searches are sound under their stated hypotheses. The literature search found related results and methodological precedents, but no existing theorem establishing the claimed bubble equivalence, quantitative obstruction or general tree-quotient criterion. These constitute substantial contributions. The original unrestricted Grimmett–Li question remains unresolved, as the manuscript explicitly acknowledges. The supplementary computational checks were not independently executed and are unnecessary for the mathematical conclusions."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Grimmett–Li, §9 and Question 9.1, give the exponential lower-tail definition and the unrestricted question. Duminil-Copin–Hammond pose the nonamenable case in Question 5. https://arxiv.org/pdf/1704.05884v2 and https://arxiv.org/pdf/1205.0401",
+    "Nachmias–Peres prove high-girth ballisticity in Theorem 2 and the high-girth bubble condition in Theorem 4. https://arxiv.org/pdf/1207.1480v2",
+    "Hutchcroft, Lemmas 3.2 and 3.4, supply the susceptibility and coefficient arguments used in §7. https://arxiv.org/pdf/1709.10515v2",
+    "Panagiotis, Theorem 4, gives ballisticity from a polygon growth gap. Grimmett, Theorem 3.3, gives the uniform equivalence. https://arxiv.org/pdf/1908.00127v2 and https://arxiv.org/pdf/2601.01128v1",
+    "Lehner–Lindorfer–Panagiotis, Theorem 1.3, proves ballisticity when the transitive graph itself has infinitely many ends. Its hypothesis does not cover the one-ended examples in §13. https://arxiv.org/pdf/2403.13121",
+    "Pei, Propositions 6.8 and 6.12, concerns site percolation and explicitly identifies the corresponding bond-percolation arguments in reference [15]. The cited results give methodological precedent for §8. https://hexagonmath.org/pdf/2611.00251v1",
+    "[Grimmett–Li, Self-Avoiding Walks and Connective Constants, Question 9.1](https://arxiv.org/pdf/1704.05884v2) establishes the original problem and earlier spectral criteria.",
+    "[Nachmias–Peres, Non-amenable Cayley graphs of high girth have critical probability less than uniqueness probability and mean-field exponents](https://arxiv.org/pdf/1207.1480v2) proves ballisticity and bubble convergence under additional spectral and girth hypotheses.",
+    "[Hutchcroft, Self-avoiding walk on nonunimodular transitive graphs](https://arxiv.org/pdf/1709.10515v2) establishes ballisticity and bubble convergence for nonunimodular actions and supplies the susceptibility estimates used here.",
+    "[Panagiotis, Self-avoiding walks and polygons on hyperbolic graphs, Theorem 4](https://arxiv.org/pdf/1908.00127v2) establishes the polygon-growth-gap implication for ballisticity.",
+    "[Grimmett, On counting polygons in a crystal, Theorem 3.3](https://arxiv.org/pdf/2601.01128v1) establishes the corresponding uniform polygon-growth equivalence.",
+    "[Lehner–Lindorfer–Panagiotis, Self-avoiding walk is ballistic on graphs with more than one end](https://arxiv.org/abs/2403.13121) covers infinitely many ends of the graph itself. The manuscript's tree-quotient criterion also covers one-ended graphs.",
+    "[Pei, Nonuniqueness of site percolation on nonamenable quasi-transitive graphs, Section 6](https://hexagonmath.org/pdf/2611.00251v1) provides a closely related percolation methodology and attributes its bond-percolation antecedent to OpenAI. The weighted SAW reconstruction requires additional arguments."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "audit_a_regressions.py",
+      "check_audit_b.py",
+      "check_joins.py",
+      "check_tree.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Infinite-degree padding: {'bridges': 784, 'infinite-degree tops': 1442, 'order-sensitive lifts': 4545} uniform length bound 7\nExact weighted retained-segment bounds: 36522\nQuotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]\nOperator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9\nRegular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12\nSusceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]\nTree cuts: {'positive_length_zero_diameter': 1094, 'general_cuts': 18827, 'two_bridge_cuts': 148}\nPadded bridges: {'unvisited_top': 6, 'paddings': 72, 'third_leaf_top': 6}",
+        "stderr": ""
+      },
+      {
+        "script": "audit_a_regressions.py",
+        "exit_code": 0,
+        "stdout": "Quotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]\nOperator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9\nRegular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12\nSusceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]\nTree cuts: {'positive_length_zero_diameter': 1094, 'general_cuts': 18827, 'two_bridge_cuts': 148}\nPadded bridges: {'unvisited_top': 6, 'paddings': 72, 'third_leaf_top': 6}",
+        "stderr": ""
+      },
+      {
+        "script": "check_audit_b.py",
+        "exit_code": 0,
+        "stdout": "Infinite stationary subgroup, lift coefficients: [1, 8, 52, 320, 1952, 11892, 72428]\nm=0 L=2 trials=9 kept=6 both_trimmed=0 repeated_interval=0 marks=6 max_preimages=1\nm=3 L=5 trials=54675 kept=30947 both_trimmed=1339 repeated_interval=13244 marks=4889 max_preimages=309\nAll lift, matrix-coefficient and marked inverse checks passed.",
+        "stderr": ""
+      },
+      {
+        "script": "check_joins.py",
+        "exit_code": 0,
+        "stdout": "Vector-weighted visits: 38 inputs, 22 endpoints passed\nweighted=False n<=5 r=1 words=70 connectors=81 trials=396900 survivors=47864 both_trimmed=1842 marked_outputs=42812\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=False n<=3 r=2 words=20 connectors=6561 trials=2624400 survivors=424542 both_trimmed=12582 marked_outputs=46776\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=True n<=5 r=1 words=70 connectors=81 trials=396900 survivors=161924 both_trimmed=3570 marked_outputs=49621\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=True n<=3 r=2 words=20 connectors=6561 trials=2624400 survivors=1668956 both_trimmed=127468 marked_outputs=47653\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "check_tree.py",
+        "exit_code": 0,
+        "stdout": "Schur bounds, run and clique sums, spectral inequalities and collisions passed\n1700 bridges, 207332 ordered joins, maximum multiplicity 1",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 393453,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 3.1 and 3.2. Fix an output word and one marked interval. Its offset and length determine the surviving prefix and suffix. For fixed random path and retained indices, the two deleted words then determine both inputs. Summing over offsets counts identical inserted words at distinct positions.",
+    "Lemmas 2.2 and 2.3 and Theorem A. Check that the operator lower bound uses t = 1−2/N while the bubble upper bounds use t′ = 1−1/N. The strict inequality b_* < b absorbs the powers of log N and gives the claimed exponent without a logarithmic loss.",
+    "Theorem B. At z < s, distinct quotient vertices put the stationary runs in distinct fibres. The resulting lower bound gives sF_Y(s) ≤ 1/μ_{H,w} on taking the limit, which is exactly the estimate needed for the operator-norm series.",
+    "Lemmas 7.1 and 7.2 and Proposition 7.3. Rebase at the actual start of each remaining bridge before counting deviations. For a fixed row x, reversing and translating a bridge retains the endpoint y⁻¹x, which determines y and justifies the row bound.",
+    "Lemma 8.1, Proposition 8.2, and Theorem C. In the infinite-degree case, finite edge stabilizers bound the length needed to reach a missing direction. In the subsequent cut, both new walks share a prefix of at most m steps. Removing that prefix recovers the bridge, and at least one new walk carries half the original tree displacement."
+  ],
+  "minor_referee_comments": [
+    "In Lemma 3.2, specify that Δ⁻ᵈPˡ⁻ᵈ(1,1) is the probability that the selected letters spell γ and the remaining letters have product 1. Retention also constrains the individual gaps. The proof uses the displayed probability only as an upper bound.",
+    "In Proposition 9.1, specify that unimodularity of a transitive subgroup means equality of the paired stabilizer-orbit sizes. This makes the statement precise for subgroups that need not be closed.",
+    "I could not independently verify the two 2026 preprints. Before sign-off, check Theorem 3.3 in Grimmett, Propositions 6.8 and 6.12 in Pei, and the title and authorship of Pei’s reference [15]. These citations concern prior work and attribution. The manuscript supplies its own proofs of the results under review."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Theorems A–C pass as stated. The marked join in §8 accounts for both deleted pieces and counts repeated occurrences by position. Its cutoff limit is taken at fixed subcritical weight and connector length. In §9 the strict inequality b_* < b absorbs the logarithmic factors, giving the claimed exponent for every sufficiently large integer N. The tree argument also covers repeated projections, unvisited junctions, and infinite-degree vertices under the finite-edge-stabilizer hypothesis. All four verification entry points passed. The new independent tests in verify/audit_a_check.py checked 36,522 weighted segment bounds and 1,442 infinite-degree junctions across 784 bridges. The previous checks are preserved in verify/audit_a_regressions.py. Grimmett–Li Question 9.1 remains unresolved by this manuscript because nonamenability alone has not been shown to force finite critical bubble or positive speed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed Theorems A–C withstand independent mathematical scrutiny. The weighted joining lemma correctly accounts for both deleted pieces, intersection costs and inverse multiplicities. The quantitative bubble bound follows with the stated exponent and uniform constants. The tree argument handles arbitrary generator jumps, infinite fibers and finite edge stabilizers, with a valid contraction at finite cutoff. The effective searches are sound under their stated hypotheses. The literature search found related results and methodological precedents, but no existing theorem establishing the claimed bubble equivalence, quantitative obstruction or general tree-quotient criterion. These constitute substantial contributions. The original unrestricted Grimmett–Li question remains unresolved, as the manuscript explicitly acknowledges. The supplementary computational checks were not independently executed and are unnecessary for the mathematical conclusions."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Grimmett–Li, Self-Avoiding Walks and Connective Constants, Question 9.1](https://arxiv.org/pdf/1704.05884v2) establishes the original problem and earlier spectral criteria.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Nachmias–Peres, Non-amenable Cayley graphs of high girth have critical probability less than uniqueness probability and mean-field exponents](https://arxiv.org/pdf/1207.1480v2) proves ballisticity and bubble convergence under additional spectral and girth hypotheses.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hutchcroft, Self-avoiding walk on nonunimodular transitive graphs](https://arxiv.org/pdf/1709.10515v2) establishes ballisticity and bubble convergence for nonunimodular actions and supplies the susceptibility estimates used here.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Panagiotis, Self-avoiding walks and polygons on hyperbolic graphs, Theorem 4](https://arxiv.org/pdf/1908.00127v2) establishes the polygon-growth-gap implication for ballisticity.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Lehner–Lindorfer–Panagiotis, Theorem 1.3, proves ballisticity when the transitive graph itself has infinitely many ends. Its hypothesis does not cover the one-ended examples in §13. https://arxiv.org/pdf/2403.13121",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Pei, Nonuniqueness of site percolation on nonamenable quasi-transitive graphs, Section 6](https://hexagonmath.org/pdf/2611.00251v1) provides a closely related percolation methodology and attributes its bond-percolation antecedent to OpenAI. The weighted SAW reconstruction requires additional arguments.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Grimmett, On counting polygons in a crystal, Theorem 3.3](https://arxiv.org/pdf/2601.01128v1) establishes the corresponding uniform polygon-growth equivalence.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Lehner–Lindorfer–Panagiotis, Self-avoiding walk is ballistic on graphs with more than one end](https://arxiv.org/abs/2403.13121) covers infinitely many ends of the graph itself. The manuscript's tree-quotient criterion also covers one-ended graphs.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Infinite-degree padding: {'bridges': 784, 'infinite-degree tops': 1442, 'order-sensitive lifts': 4545} uniform length bound 7\nExact weighted retained-segment bounds: 36522\nQuotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]\nOperator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9\nRegular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12\nSusceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]\nTree cuts: {'positive_length_zero_diameter': 1094, 'general_cuts': 18827, 'two_bridge_cuts': 148}\nPadded bridges: {'unvisited_top': 6, 'paddings': 72, 'third_leaf_top': 6}"
+    },
+    {
+      "claim": "python3 verify/audit_a_regressions.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Quotient lower series through degree 5: [1, 10, 82, 646, 5068, 39758]\nOperator-norm discard: 2500 ordered pairs at lengths (0, 1, 2, 5, 12, 70, 120), M=56/9\nRegular tree: 88 exact join inequalities; first strict witness k=2, B(1)=17/12\nSusceptibility coefficients through degree 6: 327792 walks; gaps [0, 0, 0, 18, 288, 4080, 47558]\nTree cuts: {'positive_length_zero_diameter': 1094, 'general_cuts': 18827, 'two_bridge_cuts': 148}\nPadded bridges: {'unvisited_top': 6, 'paddings': 72, 'third_leaf_top': 6}"
+    },
+    {
+      "claim": "python3 verify/check_audit_b.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Infinite stationary subgroup, lift coefficients: [1, 8, 52, 320, 1952, 11892, 72428]\nm=0 L=2 trials=9 kept=6 both_trimmed=0 repeated_interval=0 marks=6 max_preimages=1\nm=3 L=5 trials=54675 kept=30947 both_trimmed=1339 repeated_interval=13244 marks=4889 max_preimages=309\nAll lift, matrix-coefficient and marked inverse checks passed."
+    },
+    {
+      "claim": "python3 verify/check_joins.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Vector-weighted visits: 38 inputs, 22 endpoints passed\nweighted=False n<=5 r=1 words=70 connectors=81 trials=396900 survivors=47864 both_trimmed=1842 marked_outputs=42812\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=False n<=3 r=2 words=20 connectors=6561 trials=2624400 survivors=424542 both_trimmed=12582 marked_outputs=46776\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=True n<=5 r=1 words=70 connectors=81 trials=396900 survivors=161924 both_trimmed=3570 marked_outputs=49621\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nweighted=True n<=3 r=2 words=20 connectors=6561 trials=2624400 survivors=1668956 both_trimmed=127468 marked_outputs=47653\nconnector, scored product, exclusions, output, score and mark mass bounds OK\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/check_tree.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Schur bounds, run and clique sums, spectral inequalities and collisions passed\n1700 bridges, 207332 ordered joins, maximum multiplicity 1"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:32:18Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:39:33Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:42:54Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:56:00Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T13:00:06Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:11:36Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proofs support the critical-bubble equivalence, the stated polynomial lower bound, and both quotient criteria. The marked-interval count in Theorem A accounts for repeated occurrences of the same word, and the tree argument in Theorem C allows repeated visits to a projection fibre. The effective searches in the appendices use the stated hypotheses. The abstract and introduction describe the contribution accurately and leave the universal ballisticity question open. I found no mathematical blocker.",
+  "calibration_summary": "The supplied benchmark and prior-work lists were empty. Independent searches found no existing proof of the complete bubble equivalence, polynomial divergence alternative, or tree-quotient theorem. [Hutchcroft](https://arxiv.org/abs/1709.10515) establishes bubble convergence and ballisticity under nonunimodularity. [Panagiotis, JGT 2024](https://doi.org/10.1002/jgt.23087) already supplies the polygon-gap implication for ballisticity. [Lehner–Lindorfer–Panagiotis, Forum Math. Sigma 2025](https://arxiv.org/abs/2403.13121) requires infinitely many ends upstairs. Theorem C reaches one-ended extensions. [Pei 2026](https://hexagonmath.org/pdf/2611.00251v1) provides related percolation machinery, making the SAW-specific weighted reconstruction central to novelty. Five verified candidate-journal benchmarks inform calibration. (1) [Easo, GAFA 2025](https://doi.org/10.1007/s00039-025-00726-w) establishes substantially broader sharpness and locality results. (2) [Dembin–Elboim–Peled, GAFA 2024](https://doi.org/10.1007/s00039-024-00672-z) offers a comparable combination of geometric techniques and quantitative conditional conclusions. (3) [Hutchcroft–Tointon, JEMS 2025](https://doi.org/10.4171/JEMS/1453) derives a major percolation conclusion from geometric hypotheses across broad graph families. (4) [Salez, JEMS 2024](https://ems.press/journals/jems/articles/10525918) demonstrates the editorial value of a powerful conditional criterion with broad applications. (5) [Salehi Golsefidy–Srinivas, JEMS 2026](https://ems.press/journals/jems/articles/14298293) establishes a structurally comparable transfer of expansion through group projections. The manuscript's strongest contribution is the combination of Theorems A and C. Its natural calibration is strong L3, but the supplied ladder excludes the relevant L3 specialist journals through saturation. Both selected unsaturated L4 venues are ambitious, particularly the backup. A complete independent proof audit remains outstanding.",
+  "scope_audit": "The original [Grimmett–Li Question 9.1](https://www.statslab.cam.ac.uk/~grg1000/papers/rev-final11.pdf) asks for unconditional exponential ballisticity on every nonamenable Cayley graph. Theorem A establishes an equivalent operator criterion for finite critical bubble, a quantitative obstruction when that criterion fails, and conditional ballisticity. Theorems B–C establish additional sufficient hypotheses. Sections 1 and 17 explicitly acknowledge the unresolved universal question and correctly distinguish failure of (K) from failure of ballisticity. This is substantial partial progress with honest scope.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In Lemma 3.2, specify that Δ⁻ᵈPˡ⁻ᵈ(1,1) is the probability that the selected letters spell γ and the remaining letters have product 1. Retention also constrains the individual gaps. The proof uses the displayed probability only as an upper bound."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In Proposition 9.1, specify that unimodularity of a transitive subgroup means equality of the paired stabilizer-orbit sizes. This makes the statement precise for subgroups that need not be closed."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "I could not independently verify the two 2026 preprints. Before sign-off, check Theorem 3.3 in Grimmett, Propositions 6.8 and 6.12 in Pei, and the title and authorship of Pei’s reference [15]. These citations concern prior work and attribution. The manuscript supplies its own proofs of the results under review."
+    }
+  ],
+  "id": "nonamenable-cayley-saw-ballisticity",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "audit_a_regressions.py",
+    "check_audit_b.py",
+    "check_joins.py",
+    "check_tree.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/nonamenable-cayley-saw-ballisticity/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Local stability of the second exterior Robin eigenvalue at fixed perimeter — AutoResearch</title>
+  <meta name="description" content="For every Robin parameter $-b$ with $b&gt;1$, we prove that the unit disk is a strict local maximizer of the second exterior Robin eigenvalue among centered Lipschitz radial graphs of perimeter $2\pi$. The eigenvalue deficit is comparable to the sum of the modulus of the second Four">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/exterior-robin-second-local-stability.html">
+  <meta name="citation_title" content="Local stability of the second exterior Robin eigenvalue at fixed perimeter">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/exterior-robin-second-local-stability.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Local stability of the second exterior Robin eigenvalue at fixed perimeter">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Local stability of the second exterior Robin eigenvalue at fixed perimeter",
+  "name": "Local stability of the second exterior Robin eigenvalue at fixed perimeter",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/exterior-robin-second-local-stability.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/exterior-robin-second-local-stability.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Analysis & Special Functions",
+  "abstract": "For every Robin parameter $-b$ with $b>1$, we prove that the unit disk is a strict local maximizer of the second exterior Robin eigenvalue among centered Lipschitz radial graphs of perimeter $2\\pi$. The eigenvalue deficit is comparable to the sum of the modulus of the second Fourier coefficient of the radial displacement and its squared $H^1$ norm. The linear term comes from the splitting of the double disk eigenvalue. To obtain the quadratic bound we correct a disk eigenfunction in finitely many angular modes, with the cutoff depending only on $b$. No convexity is required.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00526-024-02824-3",
+    "https://doi.org/10.1007/s10231-024-01520-5"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L1">L1</span> · <span data-field-en="Analysis &amp; Special Functions">Analysis &amp; Special Functions</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Local stability of the second exterior Robin eigenvalue at fixed perimeter</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/exterior-robin-second-local-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">For every Robin parameter $-b$ with $b&gt;1$, we prove that the unit disk is a strict local maximizer of the second exterior Robin eigenvalue among centered Lipschitz radial graphs of perimeter $2\pi$. The eigenvalue deficit is comparable to the sum of the modulus of the second Fourier coefficient of the radial displacement and its squared $H^1$ norm. The linear term comes from the splitting of the double disk eigenvalue. To obtain the quadratic bound we correct a disk eigenfunction in finitely many angular modes, with the cutoff depending only on $b$. No convexity is required.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L1 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Applied Mathematics Letters</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 2 scripts · 3 refs" data-zh="2 轮独立冷审 · 2 份脚本 · 3 篇文献">2 cold audits · 2 scripts · 3 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 6" data-zh="先例与归约核查：6 项">Prior Work Checked: 6</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 2" data-zh="可运行脚本：2 份">Runnable Scripts: 2</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes both bounds for every fixed b&gt;1. The trace decomposition leaves one scalar constraint, so every two-dimensional trial space contains a vector satisfying the lower estimate. For the upper estimate, inequality (20) includes the factor of two from pairing Fourier modes and remains strictly coercive at n=3. The second-harmonic splitting and the radial coupling estimate then give the claimed deficit, including when its linear and quadratic terms have comparable size. All smallness requirements depend only on b, and the boundary calculations require only Lipschitz regularity. Both verification scripts passed. The new independent tests in verify/audit_a_check.py cover four families of graphs with corners, including one whose slope is supported on just 0.02% of the circle.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed two-sided estimate for every fixed b&gt;1. The radial inequalities, Lipschitz coordinate transformation, trace coercivity, boundary expansions, Fourier corrections, and both min–max arguments check out. All error estimates are uniform over admissible perturbations, with constants allowed to depend on b. The finite-mode correction in (19)–(20) provides a substantive coercivity argument. Independent literature searches found no previous proof or routine implication of this quantitative fixed-perimeter result.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (6)" data-zh="已核查先例与经典归约（6 项）">Prior Work &amp; Classical Reductions Checked (6)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> <a href="https://doi.org/10.1007/s00526-024-02824-3" target="_blank" rel="noopener">Krejčiřík and Lotoreichik, 2024, Conjecture 1.2(b)</a> formulates the fixed-perimeter comparison and proves related results under different geometric constraints. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Krejčiřík and Lotoreichik, arXiv:2610.34320 (2026). Theorem 1.1 proves the fixed-area comparison for smooth convex obstacles. Remark 6.3 explicitly leaves the fixed-perimeter comparison open. <a href="https://arxiv.org/abs/2610.34320" target="_blank" rel="noopener">https://arxiv.org/abs/2610.34320</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2610.34320#page=10" target="_blank" rel="noopener">Krejčiřík and Lotoreichik, 2026, Theorem 1.1 and Remark 6.3</a> establishes the fixed-area comparison for smooth convex obstacles and explicitly identifies fixed perimeter as unresolved. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2511.09490#page=9" target="_blank" rel="noopener">The exterior Steklov problem for Euclidean domains, 2025, §1</a> establishes relevant comparisons for the critical Robin coupling. These do not imply the claimed estimate for fixed b&gt;1. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/abs/2404.10886" target="_blank" rel="noopener">Bundrock, Geometric Optimization of the First Robin Eigenvalue in Exterior Domains</a> treats local optimization of the first exterior eigenvalue under prescribed measure. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2512.04584#page=3" target="_blank" rel="noopener">Chen, Song and Zou, Sharp stability on the second Robin eigenvalue with negative boundary parameters, Theorem 1.1</a> treats bounded interior domains of fixed volume and a different parameter regime. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)" data-zh="独立计算与符号验算（2 份脚本 · 2 项实测）">Independent Computational &amp; Symbolic Verification (2 scripts · 2 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/exterior-robin-second-local-stability/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/exterior-robin-second-local-stability/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">corner graph k=0.12, repeats=2, slope support=0.46, shifted form deficit/Delta=1.016819
+corner graph k=0.6, repeats=3, slope support=0.82, shifted form deficit/Delta=0.2538172
+corner graph k=0.03, repeats=96, slope support=0.004, shifted form deficit/Delta=0.002822453
+corner graph k=16, repeats=192, slope support=0.0002, shifted form deficit/Delta=7.989574
+near-threshold third harmonic: k=0.05, finest Ritz deficit/Delta=0.1037864
+rotated ellipse: k=1.4, finest Ritz deficit/Delta=3.724676
+linear and quadratic effects of the same order: k=1, finest Ritz deficit/Delta=1.687931
+strong coupling, mixed phases: k=16, finest Ritz deficit/Delta=285.0774
+high harmonic: k=0.7, finest Ritz deficit/Delta=0.5417693</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">k=0.01 b=1.00047225 D=0.0008447185 T=0.9996275 passed
+k=0.2 b=1.07339673 D=0.1121805 T=0.9612162 passed
+k=1.5 b=2.15617321 D=1.399083 T=0.7570903 passed
+k=10 b=10.5341725 D=9.96879 T=0.5653821 passed
+k=40 b=40.509148 D=39.99107 T=0.5180761 passed</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 2. Check the two variance identities giving 0 &lt; T &lt; 1 and the direction of the log-convexity inequality giving d_m − b ≤ m − 1. Both enter the finite-mode estimate.</li><li>Lemma 3. Check that the radial energy decomposition gives coercivity when the trace coefficients at 0 and ±1 vanish. Vanishing of the mean trace alone gives the nonnegativity needed to identify the second disk level.</li><li>Lemma 4. Check the exterior-normal sign in the flux formula and the substitution of the perimeter constraint into the diagonal expansion. The resulting coefficient of ⟨u′²⟩ is −D/2, with remainder O(δh²) for Lipschitz data.</li><li>Theorem 1, lower bound on the level. After the two trace coefficients at ±1 determine Z, only one scalar constraint remains on v. The mass estimate on the common annulus then permits absorption of the error in the min–max bound.</li><li>Theorem 1, upper bound on the level. Check the factor of 1/2 when the correction from P_{1−n} is shared between the conjugate Fourier coefficients. In the final trial plane, the O(h²) coupling to G costs O(h⁴), which is absorbed by the negative term of order Δ.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:32:13Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:35:47Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:38:29Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:41:36Z</code> — <code>audit_a_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:08:30Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proof establishes both deficit bounds for the stated centered Lipschitz graphs. The splitting of the double disk eigenvalue controls the second Fourier coefficient, and the finite-mode correction gives uniform quadratic control of the remaining frequencies. Neither argument uses convexity. The abstract and introduction accurately describe the local result and distinguish it from the global conjecture. The scholarly tone is appropriate.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior proof of this theorem. <a href="https://doi.org/10.1007/s00526-024-02824-3" target="_blank" rel="noopener">Krejčiřík–Lotoreichik (2024)</a> establish an isoelastic comparison and formulate the perimeter conjecture. Their <a href="https://arxiv.org/pdf/2610.34320#page=10" target="_blank" rel="noopener">2026 preprint, Remark 6.3</a> explicitly leaves fixed perimeter unresolved. <a href="https://arxiv.org/abs/2404.10886" target="_blank" rel="noopener">Bundrock (2024)</a> studies the first exterior Robin eigenvalue. The present contribution is genuinely nontrivial because it resolves local maximality with sharp two-sided control of a multiple eigenvalue under Lipschitz perturbations. Six published benchmarks were independently located. In Applied Mathematics Letters, <a href="https://doi.org/10.1016/j.aml.2023.108951" target="_blank" rel="noopener">Gissler–Auger–Hansen (2024)</a> derive matrix perturbation estimates, <a href="https://doi.org/10.1016/j.aml.2025.109548" target="_blank" rel="noopener">Chorfi–Papageorgiou–Rădulescu (2025)</a> characterize nonlinear spectral ranges, and <a href="https://doi.org/10.1016/j.aml.2025.109549" target="_blank" rel="noopener">Biswas–Gambera–Guarnotta (2025)</a> establish eigenfunction independence conditions. This manuscript compares favorably in mathematical substance but requires substantial compression to meet the journal&#x27;s <a href="https://www.sciencedirect.com/journal/applied-mathematics-letters" target="_blank" rel="noopener">six-page limit</a>. <a href="https://ems.press/journals/jst/articles/14300078" target="_blank" rel="noopener">Bundrock et al. (2026), Journal of Spectral Theory</a>, establish broader exterior Steklov results including a global planar comparison, making L2 the natural substantive calibration. In CPAM, <a href="https://doi.org/10.1002/cpa.70021" target="_blank" rel="noopener">Bucur et al. (2026)</a> obtain sharp stability across the Dirichlet spectrum, while <a href="https://doi.org/10.1002/cpa.70019" target="_blank" rel="noopener">Frank–Larson</a> extend semiclassical inequalities across convex domains. Both substantially exceed this manuscript&#x27;s breadth. The supplied ladder ends mid-entry and excludes the natural L2 specialist journals through saturation. Consequently CPAM is a nominal different-publisher stretch only. No genuinely realistic second unsaturated venue is identifiable on the visible ladder. The PASS reflects mathematical merit, with an honest underlying L2 assessment.</li><li><strong>Scope Integrity Check:</strong> The proved theorem matches the original problem exactly. The Lipschitz formulation is equivalent to the prescribed W^{1,∞} regularity. All parameter restrictions, centering, perimeter normalization, both quantitative bounds and absence of convexity are preserved. The manuscript explicitly leaves the global conjecture open. No substantive proof gap was identified in the supplied argument.</li><li><strong>Caveat [MINOR]:</strong> The bibliography is internally consistent. I could not independently verify the cited source texts. At sign-off, confirm the pointer to Conjecture 1.2(b) in the 2024 paper and the pointers to Theorem 1.1 and Remark 6.3 in arXiv:2610.34320.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/exterior-robin-second-local-stability/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_exterior_robin_second_local_,
+  author = {Fang, Yiheng},
+  title = {{Local stability of the second exterior Robin eigenvalue at fixed perimeter}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/exterior-robin-second-local-stability.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (2)" data-zh="引用文献 DOI（2 篇）">Cited Literature DOIs (2)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00526-024-02824-3" target="_blank" rel="noopener">10.1007/s00526-024-02824-3</a></li><li><a href="https://doi.org/10.1007/s10231-024-01520-5" target="_blank" rel="noopener">10.1007/s10231-024-01520-5</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

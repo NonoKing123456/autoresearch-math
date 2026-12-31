@@ -1,0 +1,274 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:28:06Z",
+  "project_id": "vizing-critical-spanning-two-factor",
+  "title": "Spanning 2-factors in edge-chromatic-critical graphs of small total deficiency",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": true,
+    "original_problem": "# Scout admission: Vizing’s spanning 2-factor conjecture for every edge-chromatic-critical simple graph\n\nRound: 20261227T045004Z-u8p7grz2\n\n## Problem\n\n设 G 是任意有限简单图，Δ(G) 是其最大度，χ′(G) 是其边色数。若 χ′(G)=Δ(G)+1，且对 G 的每个真子图 H 都有 χ′(H)<χ′(G)，则 G 是否必有一个 2-因子，即一个包含 G 全部顶点、每个顶点的度恰为 2 的子图？\n\n## Published source\n\nTommy R. Jensen and Bjarne Toft, Graph Coloring Problems, Wiley, 1994, Chapter 12, Edge Colorings, Problem 12.6, p. 193. (1994), Wiley, Graph Coloring Problems. https://doi.org/10.1002/9781118032497.ch12. 第 193 页第 12.6 题 Vizing's 2-Factor Conjecture。临界性按照第 1.4 节的真子图极小性展开。原书正文可核于 https://djvu.online/file/sNID8jjCqAw5z 。Bej–Steffen 综述第 38 页 Conjecture 1.5 及其前置定义再次确认题意。原题没有最大度下界、阶数奇偶性、最小度、韧性或密度限制。.\n\n## Why it was selected\n\n优先级第一。已核对 Jensen–Toft《Graph Coloring Problems》第12.6题原文（DOI 10.1002/9781118032497.ch12），明确要求任意边色临界简单图具有生成2-因子。完整肯定解答还将推出 Vizing 独立数猜想。临界边着色与 Tutte 障碍之间存在明确的结构研究方向，完整突破具有可信的 L4 分量。L2 保底目标为将偶数阶临界图的总亏量充分条件从 2Δ−6 推进至 2Δ+2，且不限制 n/Δ。已核对 Bej–Steffen 综述 Theorem 3.4 的既有界。删边着色后的遗漏顶点计数在 2Δ−4 即无法保证两个完美匹配，故保底目标也需要额外论证。\n\n## Open status and collision check\n\n截至 2026 年 11 月未发现一般解答，补查至 2026 年 12 月 27 日仍未发现覆盖全部量词的公开证明或反例。可核的后续研究包括 (1) Grünewald–Steffen, Independent sets and 2-factors in edge-chromatic-critical graphs, J. Graph Theory 45 (2004), 113–118, DOI 10.1002/jgt.10141，处理边数较多的情形，具体亏量界另见 Bej–Steffen 综述 Theorem 3.4。(2) Chen–Shan, Vizing's 2-factor Conjecture Involving Large Maximum Degree, J. Graph Theory 86 (2017), 422–438, DOI 10.1002/jgt.22135，arXiv:1404.6299v2 Theorem 1.2 给出 Δ≥n/",
+    "final_statement": "Let G be a finite simple edge-chromatic-critical graph, n its order, d its maximum degree, δ its minimum degree, D=dn−2|E(G)| its total deficiency, and λ the maximum number of common neighbors of two distinct vertices. Then G has a spanning 2-factor if (1) d=2, (2) n is even and D≤2d−2, or (3) n is odd and either d=3 with D≤3 or d≥4 with D≤d+2. For even n, d≥4 and D≤2d, the conclusion also holds if δ≤d−2 or n<4d²−d−7. For even n, d≥4 and D≤2d, two further sufficient conditions hold independently. The common-neighbor bound requires d≥8 and n<4d²−4d−1+[d(d−1)−12+2F_d/d]/λ, where k₀=⌈2d/3⌉ and F_d=[k₀(d−3)³−(d−1)³]/(k₀−1). The girth bound requires an odd integer s≥3 such that the girth is at least 2s+2 and n<4d²−4d−2+2∑_{i=0}^s(d−3)^i+2(d−2)(d−3)^{s−1}.",
+    "open_gap": "The unrestricted conjecture remains unresolved. At even order with d≥4 and D=2d, the remaining obstruction has exactly 2d independent deficient vertices of degree d−1 and a single exceptional component with six real boundary positions. The proof does not exclude this configuration at arbitrary order or establish the requested uniform bound D≤2d+2. Other uncovered ranges begin at D=6 for even order and d=3, and at D=5 for odd order and d=3 or D=d+4 for odd order and d≥4.",
+    "scope_diff_summary": "The original unrestricted conjecture remains open. The manuscript proves deficiency-dependent sufficient conditions and explicitly acknowledges the unresolved six-position obstruction. The uniform even-order bound improves from 2d−6 to 2d−2, adding two admissible deficiency values, but misses the proposed 2d+2 fallback target. The D=2d results require additional hypotheses. The genuinely additional odd-order range relative to the corrected published bound is d≥4, D=d+2 and σ=2d−1. The title, theorem and remaining-question section accurately disclose these limitations."
+  },
+  "venue_calibration": {
+    "primary_level": "L2",
+    "primary_venue": "Journal of Graph Theory",
+    "backup_level": "L1",
+    "backup_venue": "Graphs and Combinatorics",
+    "desk_reject_risk": "MEDIUM",
+    "benchmark_comparison": "Fresh searches found no publication subsuming the complete theorem. [Bej–Steffen, Theorem 3.4](https://dimie.unibas.it/site/home/info/documento3016672.html#page=6) confirms the earlier deficiency bounds. [Chen–Føl​z–Shan, Corollary 12.1](https://arxiv.org/pdf/2611.32763v3#page=77) requires sufficiently large order and n≤(5−c)d, leaving the unbounded-ratio contribution intact. Six real journal benchmarks support the calibration. [Shan (2026)](https://doi.org/10.1002/jgt.70030) achieves a broader advance on the Overfull Conjecture. [The odd-order overfull paper (2024)](https://doi.org/10.1002/jgt.23077) establishes a substantial dense-graph regime. [Pseudo-Multifan and Lollipop (2025)](https://doi.org/10.1002/jgt.23258) develops more broadly reusable coloring structures. [Shan (2025)](https://doi.org/10.1002/jgt.23209) resolves an exact toughness boundary by counterexample. [Sanka (2023)](https://doi.org/10.1002/jgt.22916) proves a sharp restricted 2-factor theorem. [Steffen–Wolf (2022)](https://doi.org/10.1007/s00373-022-02506-x) obtains the weaker even-factor conclusion under a divalent-vertex bound. The present manuscript has comparable specialist interest, with substantial structural work but modest uniform numerical improvement, considerable proof length and no sharpness result. L2 is defensible, L1 is realistic, and L3–L4 is unsupported. Both recommended journals are saturated exceptions because every suitable L1–L2 graph-theory venue supplied is marked saturated. Their publishers are Wiley and Springer, respectively. This assessment is a novelty and scope screen, not independent certification of the full proof."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "MINOR_REVISION",
+    "revisions_triggered": [
+      "`2026-12-29T12:36:43Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:40:29Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:45:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T12:54:22Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:58:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:11:57Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+      "`2026-12-31T06:23:06Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-31T06:29:50Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes the stated sufficient conditions. The minimum-barrier inequalities support the simultaneous matching choices, the deletion arguments preserve the port constraints they use, and the final counts give the claimed strict order thresholds. The unrestricted conjecture and the uniform even-order target D ≤ 2d+2 remain open here. I added an independent exact test to verify/audit_a_check.py. It verified a simple 22-vertex graph at d=4, D=2d−2: the graph has no four-edge-coloring, all 41 single-edge deletions have one, and a spanning cycle exists. It also verified the Petersen graph minus one vertex at d=D=3. All six verification scripts passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The claimed partial theorem survives independent mathematical audit. The barrier accounting, deletion projections, simultaneous matching exclusions, six-port analysis, deficiency separation and final counting estimates are consistent. The unrestricted conjecture remains open. The unconditional even-order bound D≤2d−2 and the additional results at D=2d constitute substantial advances over the published deficiency criterion. Live literature searches found no result subsuming the complete claimed theorem."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Jensen and Toft, Graph Coloring Problems (1994), Chapter 12, DOI 10.1002/9781118032497.ch12. I verified the chapter record. The cited scan of p. 193 was inaccessible, so I cross-checked the conjecture and criticality definition against Bej and Steffen, Conjecture 1.5, p. 38.",
+    "Grünewald and Steffen, Journal of Graph Theory 45 (2004), 113–118, DOI 10.1002/jgt.10141. Bej and Steffen, Theorem 3.4, p. 42, confirm the even bound 2d−6 and the corrected odd bound 5d−2σ−1. The latter already covers the claimed odd subcubic range.",
+    "Chen and Shan, arXiv:1404.6299v2, Theorem 1.2, prove the conclusion for d ≥ n/2.",
+    "Chen, Folz and Shan, arXiv:2611.32763v3, Corollary 12.1(1)–(2), p. 77, require sufficiently large n and n ≤ (5−c)d in the simple case. That restriction leaves the unbounded n/d deficiency results uncovered.",
+    "[Bej–Steffen, Factors of edge-chromatic critical graphs, Theorem 3.4](https://dimie.unibas.it/site/home/info/documento3016672.html) confirms the earlier even-order bound D≤2d−6 and the corrected odd-order criterion.",
+    "[Grünewald–Steffen, Independent sets and 2-factors in edge-chromatic-critical graphs (2004)](https://doi.org/10.1002/jgt.10141) is the principal deficiency-based predecessor.",
+    "[Chen–Shan, Vizing’s 2-factor Conjecture Involving Large Maximum Degree](https://arxiv.org/abs/1404.6299) establishes a degree-relative-to-order condition.",
+    "[Chen–Folz–Shan, Sharp bounds for the Overfull Conjecture, Corollary 12.1](https://arxiv.org/pdf/2611.32763v3#page=77) requires sufficiently large order and n≤(5−c)d in the simple-graph setting. It does not subsume the claimed unrestricted deficiency ranges.",
+    "[Bej–Steffen, Theorem 2.3 and Lemma 2.9](https://dimie.unibas.it/site/home/info/documento3016672.html) document the classical Meredith extension used in Part A §5."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py",
+      "direct_check.py",
+      "free_position_check.py",
+      "proof_parts.py",
+      "revision_check.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Petersen minus one vertex: n=9, d=3, D=3, all 12 single-edge deletions colorable, verified Hamiltonian cycle\nExpanded G4: n=22, d=4, D=6, all 41 single-edge deletions colorable, verified Hamiltonian cycle\nDegree-four five-contact audit, sixth real=False: 440/700 pass the barrier moves, 4400 prescribed exterior colorings verified\nDegree-four five-contact audit, sixth real=True: 120/255 pass the barrier moves, 1200 prescribed exterior colorings verified\nMarked bipartite instances: 12024, forced equalities: 108\nOrder-seven critical graphs by (d, D): {(2, 0): 1, (3, 1): 4, (4, 2): 9, (5, 3): 6, (6, 4): 2}\nReversed four-port exteriors: 746, pattern families: 8206, uncolorable: 66, critical obstructions: 0",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "labeled graphs, minimum degree >=2: 12332 critical: 53 factor failures checked against barriers: 1685\neven-order budgets agree for d = 4..100\nsix-position types and residual switch family checked\nport counts and first order bound checked for d = 4..100\ngirth bounds checked for d = 4..100, odd s = 3..31\nd = 8 C4-free threshold 5747/20 general threshold 241\nd = 16 C4-free threshold 14469/10 general threshold 1001\nd = 32 C4-free threshold 2168959/336 general threshold 4057\nd = 64 C4-free threshold 4573463/168 general threshold 16313",
+        "stderr": ""
+      },
+      {
+        "script": "direct_check.py",
+        "exit_code": 0,
+        "stdout": "d=3 m=1 |P|=3 networks=93 red sets=93 failed=0\nd=4 m=1 |P|=3 networks=3110 red sets=3110 failed=0\nd=3 m=3 |P|=3 networks=157 red sets=471 failed=0\nd=4 m=3 |P|=3 networks=9082 red sets=27246 failed=0\nd=3 m=5 |P|=2 networks=15 red sets=150 failed=30\nd=3 m=5 |P|=3 networks=300 red sets=3000 failed=510\nTotals 12757 34070 540",
+        "stderr": ""
+      },
+      {
+        "script": "free_position_check.py",
+        "exit_code": 0,
+        "stdout": "d=4, |X|=1, blocks=2, feasible by pattern=[2, 0, 2, 2]\nd=4, |X|=2, blocks=57, feasible by pattern=[47, 0, 54, 54]\nd=5, |X|=1, blocks=3, feasible by pattern=[3, 0, 3, 3]\nd=5, |X|=2, blocks=130, feasible by pattern=[110, 0, 126, 126]",
+        "stderr": ""
+      },
+      {
+        "script": "proof_parts.py",
+        "exit_code": 0,
+        "stdout": "13 parts match 123609 bytes, 551 lines, SHA-256 0df78a571cfc10ca1148780ef2fd78788e103cf16dfca1b96a9b294074c3760b",
+        "stderr": ""
+      },
+      {
+        "script": "revision_check.py",
+        "exit_code": 0,
+        "stdout": "degree 3 lists modulo zero-cost types: 4\ndegree 4 lists modulo zero-cost types: 19\ncommon deletion cases: 56037 multiple splits: 23328\none free position: identity rainbow eliminated in all 3 cases",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 339567,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 3.1 and Proposition 3.2. In the five-contact case, apply the cut inequality to the unions and intersections of the two witness pairs. Their neighborhood surpluses sum to four, while the two inequalities require at least five.",
+    "Lemma 4.6. In the failure on Q with |M| = |Y|+1 and the spared position i ending in Y, check that only its color can appear on the internal edge e. This forces distinct outgoing colors and justifies the replacement used to invoke Lemma 4.5.",
+    "Lemmas 7.2 and 8.4. Trace the balanced block after freezing a cross color present at x. Its residual ports have different colors in the deletion coloring, so the restored edge xq must lie in the block. Residual fullness at q then forces degree d−1.",
+    "Lemma 9.3. Check that the alternating path switched from z avoids both the frozen block and K. This preserves the edges defining J_q when the second block is chosen again, which is essential to the separation conclusion.",
+    "Theorem 1.1(iii)(c)–(d). In the common-neighbor count, check that the link-size contribution covers the loss of walks stopped at their first link. In the girth count without links, check that discarding the branch containing r leaves distinct odd-distance endpoints in P₀."
+  ],
+  "minor_referee_comments": [
+    "In Section 7, qualify the sentence introducing the pattern table with “In every local coloring of K”. The even-multiplicity argument classifies interior patterns. An exterior coloring considered on its own need not satisfy that parity condition.",
+    "Update the Chen–Shan reference to the published Journal of Graph Theory article, 86 (2017), 422–438, DOI 10.1002/jgt.22135. The remaining source check before sign-off is the precise statement attributed to Chen–Folz–Shan, Corollary 12.1, including the range of c and the deficiency conclusion. Workspace policy blocked inspection of local source records, so I could not independently verify that citation. The proof of Theorem 1.1 does not invoke it."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes the stated sufficient conditions. The minimum-barrier inequalities support the simultaneous matching choices, the deletion arguments preserve the port constraints they use, and the final counts give the claimed strict order thresholds. The unrestricted conjecture and the uniform even-order target D ≤ 2d+2 remain open here. I added an independent exact test to verify/audit_a_check.py. It verified a simple 22-vertex graph at d=4, D=2d−2: the graph has no four-edge-coloring, all 41 single-edge deletions have one, and a spanning cycle exists. It also verified the Petersen graph minus one vertex at d=D=3. All six verification scripts passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The claimed partial theorem survives independent mathematical audit. The barrier accounting, deletion projections, simultaneous matching exclusions, six-port analysis, deficiency separation and final counting estimates are consistent. The unrestricted conjecture remains open. The unconditional even-order bound D≤2d−2 and the additional results at D=2d constitute substantial advances over the published deficiency criterion. Live literature searches found no result subsuming the complete claimed theorem."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Bej–Steffen, Factors of edge-chromatic critical graphs, Theorem 3.4](https://dimie.unibas.it/site/home/info/documento3016672.html) confirms the earlier even-order bound D≤2d−6 and the corrected odd-order criterion.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Grünewald–Steffen, Independent sets and 2-factors in edge-chromatic-critical graphs (2004)](https://doi.org/10.1002/jgt.10141) is the principal deficiency-based predecessor.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen–Shan, Vizing’s 2-factor Conjecture Involving Large Maximum Degree](https://arxiv.org/abs/1404.6299) establishes a degree-relative-to-order condition.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Chen–Folz–Shan, Sharp bounds for the Overfull Conjecture, Corollary 12.1](https://arxiv.org/pdf/2611.32763v3#page=77) requires sufficiently large order and n≤(5−c)d in the simple-graph setting. It does not subsume the claimed unrestricted deficiency ranges.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Jensen and Toft, Graph Coloring Problems (1994), Chapter 12, DOI 10.1002/9781118032497.ch12. I verified the chapter record. The cited scan of p. 193 was inaccessible, so I cross-checked the conjecture and criticality definition against Bej and Steffen, Conjecture 1.5, p. 38.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Grünewald and Steffen, Journal of Graph Theory 45 (2004), 113–118, DOI 10.1002/jgt.10141. Bej and Steffen, Theorem 3.4, p. 42, confirm the even bound 2d−6 and the corrected odd bound 5d−2σ−1. The latter already covers the claimed odd subcubic range.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chen and Shan, arXiv:1404.6299v2, Theorem 1.2, prove the conclusion for d ≥ n/2.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Chen, Folz and Shan, arXiv:2611.32763v3, Corollary 12.1(1)–(2), p. 77, require sufficiently large n and n ≤ (5−c)d in the simple case. That restriction leaves the unbounded n/d deficiency results uncovered.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 8,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Petersen minus one vertex: n=9, d=3, D=3, all 12 single-edge deletions colorable, verified Hamiltonian cycle\nExpanded G4: n=22, d=4, D=6, all 41 single-edge deletions colorable, verified Hamiltonian cycle\nDegree-four five-contact audit, sixth real=False: 440/700 pass the barrier moves, 4400 prescribed exterior colorings verified\nDegree-four five-contact audit, sixth real=True: 120/255 pass the barrier moves, 1200 prescribed exterior colorings verified\nMarked bipartite instances: 12024, forced equalities: 108\nOrder-seven critical graphs by (d, D): {(2, 0): 1, (3, 1): 4, (4, 2): 9, (5, 3): 6, (6, 4): 2}\nReversed four-port exteriors: 746, pattern families: 8206, uncolorable: 66, critical obstructions: 0"
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "labeled graphs, minimum degree >=2: 12332 critical: 53 factor failures checked against barriers: 1685\neven-order budgets agree for d = 4..100\nsix-position types and residual switch family checked\nport counts and first order bound checked for d = 4..100\ngirth bounds checked for d = 4..100, odd s = 3..31\nd = 8 C4-free threshold 5747/20 general threshold 241\nd = 16 C4-free threshold 14469/10 general threshold 1001\nd = 32 C4-free threshold 2168959/336 general threshold 4057\nd = 64 C4-free threshold 4573463/168 general threshold 16313"
+    },
+    {
+      "claim": "python3 verify/direct_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d=3 m=1 |P|=3 networks=93 red sets=93 failed=0\nd=4 m=1 |P|=3 networks=3110 red sets=3110 failed=0\nd=3 m=3 |P|=3 networks=157 red sets=471 failed=0\nd=4 m=3 |P|=3 networks=9082 red sets=27246 failed=0\nd=3 m=5 |P|=2 networks=15 red sets=150 failed=30\nd=3 m=5 |P|=3 networks=300 red sets=3000 failed=510\nTotals 12757 34070 540"
+    },
+    {
+      "claim": "python3 verify/free_position_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "d=4, |X|=1, blocks=2, feasible by pattern=[2, 0, 2, 2]\nd=4, |X|=2, blocks=57, feasible by pattern=[47, 0, 54, 54]\nd=5, |X|=1, blocks=3, feasible by pattern=[3, 0, 3, 3]\nd=5, |X|=2, blocks=130, feasible by pattern=[110, 0, 126, 126]"
+    },
+    {
+      "claim": "python3 verify/proof_parts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "13 parts match 123609 bytes, 551 lines, SHA-256 0df78a571cfc10ca1148780ef2fd78788e103cf16dfca1b96a9b294074c3760b"
+    },
+    {
+      "claim": "python3 verify/revision_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "degree 3 lists modulo zero-cost types: 4\ndegree 4 lists modulo zero-cost types: 19\ncommon deletion cases: 56037 multiple splits: 23328\none free position: identity rainbow eliminated in all 3 cases"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:36:43Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:40:29Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:45:46Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T12:54:22Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:58:14Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:11:57Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`",
+    "`2026-12-31T06:23:06Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-31T06:29:50Z` — `prove` R2 returned **`NARROWED_PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "MINOR_REVISION",
+  "referee_summary": "The proof supports Theorem 1.1 at the stated deficiency levels. In particular, the argument at even order distinguishes the unconditional bound D ≤ 2d−2 from the conditional results at D = 2d. The abstract and discussion accurately state that scope and leave the unrestricted conjecture open. I found no blocking mathematical error or internal audit language.",
+  "calibration_summary": "Fresh searches found no publication subsuming the complete theorem. [Bej–Steffen, Theorem 3.4](https://dimie.unibas.it/site/home/info/documento3016672.html#page=6) confirms the earlier deficiency bounds. [Chen–Føl​z–Shan, Corollary 12.1](https://arxiv.org/pdf/2611.32763v3#page=77) requires sufficiently large order and n≤(5−c)d, leaving the unbounded-ratio contribution intact. Six real journal benchmarks support the calibration. [Shan (2026)](https://doi.org/10.1002/jgt.70030) achieves a broader advance on the Overfull Conjecture. [The odd-order overfull paper (2024)](https://doi.org/10.1002/jgt.23077) establishes a substantial dense-graph regime. [Pseudo-Multifan and Lollipop (2025)](https://doi.org/10.1002/jgt.23258) develops more broadly reusable coloring structures. [Shan (2025)](https://doi.org/10.1002/jgt.23209) resolves an exact toughness boundary by counterexample. [Sanka (2023)](https://doi.org/10.1002/jgt.22916) proves a sharp restricted 2-factor theorem. [Steffen–Wolf (2022)](https://doi.org/10.1007/s00373-022-02506-x) obtains the weaker even-factor conclusion under a divalent-vertex bound. The present manuscript has comparable specialist interest, with substantial structural work but modest uniform numerical improvement, considerable proof length and no sharpness result. L2 is defensible, L1 is realistic, and L3–L4 is unsupported. Both recommended journals are saturated exceptions because every suitable L1–L2 graph-theory venue supplied is marked saturated. Their publishers are Wiley and Springer, respectively. This assessment is a novelty and scope screen, not independent certification of the full proof.",
+  "scope_audit": "The original unrestricted conjecture remains open. The manuscript proves deficiency-dependent sufficient conditions and explicitly acknowledges the unresolved six-position obstruction. The uniform even-order bound improves from 2d−6 to 2d−2, adding two admissible deficiency values, but misses the proposed 2d+2 fallback target. The D=2d results require additional hypotheses. The genuinely additional odd-order range relative to the corrected published bound is d≥4, D=d+2 and σ=2d−1. The title, theorem and remaining-question section accurately disclose these limitations.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "In Section 7, qualify the sentence introducing the pattern table with “In every local coloring of K”. The even-multiplicity argument classifies interior patterns. An exterior coloring considered on its own need not satisfy that parity condition."
+    },
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "Update the Chen–Shan reference to the published Journal of Graph Theory article, 86 (2017), 422–438, DOI 10.1002/jgt.22135. The remaining source check before sign-off is the precise statement attributed to Chen–Folz–Shan, Corollary 12.1, including the range of c and the deficiency conclusion. Workspace policy blocked inspection of local source records, so I could not independently verify that citation. The proof of Theorem 1.1 does not invoke it."
+    }
+  ],
+  "id": "vizing-critical-spanning-two-factor",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py",
+    "direct_check.py",
+    "free_position_check.py",
+    "proof_parts.py",
+    "revision_check.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/vizing-critical-spanning-two-factor/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

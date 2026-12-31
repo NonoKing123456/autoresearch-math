@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Counting disjoint stars in graphs excluding an even path — AutoResearch</title>
+  <meta name="description" content="Fix integers $h\ge 2$ and $d\ge h+1$. We determine the maximum number of copies of $(h+1)K_{1,d}$ in an $n$-vertex graph containing no path on $2h+2$ vertices, for all sufficiently large $n$. Every extremal graph has exactly two components, each the join of an $h$-clique and an i">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nonoking123456.github.io/autoresearch-math/papers/disjoint-stars-even-path-two-components.html">
+  <meta name="citation_title" content="Counting disjoint stars in graphs excluding an even path">
+  <meta name="citation_author" content="Fang, Yiheng">
+  <meta name="citation_author_institution" content="New York University">
+  <meta name="citation_author_orcid" content="0009-0002-0607-1355">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_online_date" content="2026/12/30">
+  <meta name="citation_abstract_html_url" content="https://nonoking123456.github.io/autoresearch-math/papers/disjoint-stars-even-path-two-components.html">
+  <meta name="citation_keywords" content="; AI-driven mathematical research; AutoResearch">
+  <meta name="DC.title" content="Counting disjoint stars in graphs excluding an even path">
+  <meta name="DC.creator" content="Yiheng Fang">
+  <meta name="DC.date" content="2026-12-30">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../paper-i18n.js?v=20261230b"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Counting disjoint stars in graphs excluding an even path",
+  "name": "Counting disjoint stars in graphs excluding an even path",
+  "author": {
+    "@type": "Person",
+    "name": "Yiheng Fang",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "New York University"
+    },
+    "identifier": "https://orcid.org/0009-0002-0607-1355"
+  },
+  "datePublished": "2026-12-30",
+  "identifier": "https://nonoking123456.github.io/autoresearch-math/papers/disjoint-stars-even-path-two-components.html",
+  "url": "https://nonoking123456.github.io/autoresearch-math/papers/disjoint-stars-even-path-two-components.html",
+  "sameAs": [],
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint (Zenodo DOI Queued)",
+  "inLanguage": "en",
+  "keywords": [
+    "AI-driven mathematical research",
+    "AutoResearch",
+    "solved open problem"
+  ],
+  "about": "Combinatorics & Graph Theory",
+  "abstract": "Fix integers $h\\ge 2$ and $d\\ge h+1$. We determine the maximum number of copies of $(h+1)K_{1,d}$ in an $n$-vertex graph containing no path on $2h+2$ vertices, for all sufficiently large $n$. Every extremal graph has exactly two components, each the join of an $h$-clique and an independent set. We give an exact rule with at most two candidates for the order of the smaller component. Except when $(h,d)=(2,3)$, the two orders differ by a positive constant times $n$, up to a bounded error. For three claws in a $P_6$-free graph, the unordered pair of orders is unique. Their difference is the nearest integer of the same parity as $n$ to $\\sqrt{5n-59}$, with ties rounded up. The proof uses common neighborhoods to identify the components that can support many disjoint stars and a coefficient inequality to combine all but two of them.",
+  "description": "Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.",
+  "citation": [
+    "https://doi.org/10.1007/s00373-022-02580-1",
+    "https://doi.org/10.1016/j.disc.2019.06.022",
+    "https://doi.org/10.1016/j.jctb.2016.03.004",
+    "https://doi.org/10.1137/19M1239052",
+    "https://doi.org/10.23638/DMTCS-21-1-14",
+    "https://doi.org/10.47443/dml.2024.104"
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">AutoResearch</span>
+        <span class="brand-meta" data-en="Open AI-Driven Math Preprint" data-zh="公开 AI 辅助数学预印本">Open AI-Driven Math Preprint</span>
+      </a>
+      <div class="masthead-actions">
+        <nav class="nav paper-nav">
+          <a href="../index.html#papers" data-en="All 220 Preprints" data-zh="全部 220 篇论文">All 220 Preprints</a>
+          <a href="../solved-problems.json" class="hide-sm">solved-problems.json</a>
+          <a href="../llms.txt" class="hide-sm">llms.txt</a>
+          <a href="https://github.com/NonoKing123456/autoresearch-math" target="_blank" rel="noopener">GitHub</a>
+          <button id="paper-lang" class="lang-btn" type="button">中文</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell paper-page">
+    <div class="paper-crumb mono"><a href="../index.html#papers" data-en="← Back to 220 Preprints" data-zh="← 返回 220 篇预印本目录">← Back to 220 Preprints</a> · <span class="tier-pill L4">L4</span> · <span data-field-en="Combinatorics &amp; Graph Theory">Combinatorics &amp; Graph Theory</span></div>
+    <p class="eyebrow" data-en="SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30" data-zh="已解公开问题 · 预印本（Zenodo 排队中） · 2026-12-30">SOLVED OPEN PROBLEM · PREPRINT (ZENODO QUEUED) · 2026-12-30</p>
+    <h1 class="paper-h1">Counting disjoint stars in graphs excluding an even path</h1>
+    <p class="paper-byline"><span data-en="Yiheng Fang · New York University" data-zh="方奕恒（Yiheng Fang）· 纽约大学（New York University）">Yiheng Fang · New York University</span> · <a href="https://orcid.org/0009-0002-0607-1355" target="_blank" rel="noopener">ORCID 0009-0002-0607-1355</a></p>
+    <div class="disclosure-bar">
+      <strong data-en="Open AI-Driven Research Disclosure (Anti-Collision Record):" data-zh="公开 AI 辅助科研声明（防撞题记录）：">Open AI-Driven Research Disclosure (Anti-Collision Record):</strong> <span data-en="Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort." data-zh="本论文由证据门控自主数学研究流水线（AutoResearch）产出，经独立代码重算与双模型冷审验证，并由人类作者（方奕恒，纽约大学，ORCID 0009-0002-0607-1355）审核归档；公开发布以便同行及其他研究流水线检索与复核。">Open AI-Driven Mathematical Research (AutoResearch): proof discovered via an evidence-gated autonomous reasoning pipeline, independently re-verified from raw definitions, and audited by isolated cold red-teams. Curated and archived openly by Yiheng Fang (NYU, ORCID 0009-0002-0607-1355), with per-paper human review status recorded in each verification dossier so other research groups and automated pipelines can inspect proofs and avoid duplicated effort.</span>
+    </div>
+    <div class="hero-links" style="margin:20px 0 28px">
+      <a class="action-link primary" href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Zenodo Upload Queued · View GitHub Dossier" data-zh="Zenodo 自动上传排队中 · 查看 GitHub 审验档案">Zenodo Upload Queued · View GitHub Dossier</a>
+      
+      <a class="action-link" href="#audit-dossier" data-en="Audit Dossier &amp; Code ↓" data-zh="审验档案与代码 ↓">Audit Dossier &amp; Code ↓</a>
+      <a class="action-link" href="../solved-problems.json" data-en="Machine-Readable JSON Feed" data-zh="机器可读 JSON 清单">Machine-Readable JSON Feed</a>
+    </div>
+    <section class="paper-body">
+      <h2 data-en="Abstract" data-zh="摘要">Abstract</h2>
+      <p class="paper-abstract">Fix integers $h\ge 2$ and $d\ge h+1$. We determine the maximum number of copies of $(h+1)K_{1,d}$ in an $n$-vertex graph containing no path on $2h+2$ vertices, for all sufficiently large $n$. Every extremal graph has exactly two components, each the join of an $h$-clique and an independent set. We give an exact rule with at most two candidates for the order of the smaller component. Except when $(h,d)=(2,3)$, the two orders differ by a positive constant times $n$, up to a bounded error. For three claws in a $P_6$-free graph, the unordered pair of orders is unique. Their difference is the nearest integer of the same parity as $n$ to $\sqrt{5n-59}$, with ties rounded up. The proof uses common neighborhoods to identify the components that can support many disjoint stars and a coefficient inequality to combine all but two of them.</p>
+      
+      <div class="meta-grid mono">
+        <div><span data-en="Status" data-zh="状态">Status</span><strong data-en="SOLVED · Preprint" data-zh="已解决 · 预印本">SOLVED · Preprint</strong></div>
+        <div><span data-en="Tier / Track" data-zh="档位 / 轨道">Tier / Track</span><strong>L4 · <span data-track-en="Slim">Slim</span></strong></div>
+        <div><span data-en="Calibrated Venue" data-zh="校准目标期刊">Calibrated Venue</span><strong>Journal of Combinatorial Theory, Series B</strong></div>
+        <div><span data-en="Zenodo DOI" data-zh="Zenodo DOI">Zenodo DOI</span><strong data-en="Queued (uploading)" data-zh="排队上传中">Queued (uploading)</strong></div>
+        <div><span data-en="Verification" data-zh="审验记录">Verification</span><strong data-en="2 cold audits · 3 scripts · 7 refs" data-zh="2 轮独立冷审 · 3 份脚本 · 7 篇文献">2 cold audits · 3 scripts · 7 refs</strong></div>
+      </div>
+      <section id="audit-dossier" class="dossier-section">
+      <h2 data-en="Adversarial Audit &amp; Verification Dossier" data-zh="对抗式审验与验证档案">Adversarial Audit &amp; Verification Dossier</h2>
+      <p class="dossier-lead" data-en="Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub." data-zh="完整记录独立冷审针对本证明提出的核心质疑、已核查先例，以及托管于 GitHub 的可运行验算代码。">Substantive record of the strongest mathematical objections tested against this proof, prior work checked, and runnable verification code archived on GitHub.</p>
+      <div class="dossier-pills"><span class="dossier-pill pass" data-en="Code Verify: PASS" data-zh="代码验算：PASS">Code Verify: PASS</span><span class="dossier-pill pass" data-en="Cold Audits: 2" data-zh="独立冷审：2 轮">Cold Audits: 2</span><span class="dossier-pill" data-en="Prior Work Checked: 11" data-zh="先例与归约核查：11 项">Prior Work Checked: 11</span><span class="dossier-pill" data-en="Key Steps Audited: 5" data-zh="关键步骤核查：5 步">Key Steps Audited: 5</span><span class="dossier-pill" data-en="Runnable Scripts: 3" data-zh="可运行脚本：3 份">Runnable Scripts: 3</span><span class="dossier-pill" data-ref-code="ACCEPT" data-ref-prefix-en="Mock Referee: " data-ref-prefix-zh="模拟审稿：">Mock Referee: ACCEPT</span></div>
+      <div class="dossier-card"><h4>Cold Audit A (gpt-6.2-astra, Adversarial + Code) — PASS · Confidence: HIGH</h4><p>The proof establishes the extremal formula, the characterization of every extremal graph, and the two-candidate rule for each fixed h ≥ 2 and d ≥ h+1 once n is sufficiently large. The uniform tail bound justifies the limit exchange in (2). The strict merge gain excludes a third component of linear size, and the final leaf-count comparison excludes even one leftover vertex. For three claws, the discrete secant is strictly positive at an exact midpoint, confirming uniqueness and the larger-imbalance tie rule. All three scripts passed. The new verify/audit_a_check.py independently checked 60 graph counts and edge deletions, 7,972 forced-cycle cases, 1,680 merge comparisons, and every feasible three-claw split for 12 ≤ n ≤ 1500. It recovered exactly the seven reported small exceptions. The proof gives no explicit threshold for extremality among all graphs.</p></div><div class="dossier-card"><h4>Cold Audit B (gpt-6.3-astra, Independent Math + Novelty) — PASS · Confidence: HIGH</h4><p>The proof is rigorous and establishes the claimed extremal formula, equality characterization, two-candidate rule, and exceptional parity-rounding formula. The compactness argument, strict uncovered-component bound, merging inequality, and transition from asymptotic stability to exact extremality are valid. Independent calculations reproduce every finite product-table entry, the exceptional quartic coefficients, the secant expansion, and the reported small-order exceptions. The literature search found related results but no previous proof or routine implication of the claimed theorem. The contribution appears genuinely nontrivial and novel.</p></div>
+      <details class="dossier-details" open><summary data-en="Prior Work &amp; Classical Reductions Checked (11)" data-zh="已核查先例与经典归约（11 项）">Prior Work &amp; Classical Reductions Checked (11)</summary><ul class="dossier-list"><li><strong>[CHECKED]</strong> Kittipassorn and Tulabadee, Theorem 3, treats two disjoint stars under P₆ exclusion for d ≥ 5. The present P₆ result counts three stars. <a href="https://arxiv.org/abs/2612.43713" target="_blank" rel="noopener">https://arxiv.org/abs/2612.43713</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Győri, Salia, Tompkins and Zamora, Theorem 15, treats one star. Their path with 2h+1 edges has 2h+2 vertices, and their extremal graph in this case is J_h(n). <a href="https://arxiv.org/abs/1803.03240" target="_blank" rel="noopener">https://arxiv.org/abs/1803.03240</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Huang and Qian, Theorem 1.1, counts a single star with a forbidden linear forest. <a href="https://arxiv.org/abs/2112.13202" target="_blank" rel="noopener">https://arxiv.org/abs/2112.13202</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Gerbner, Theorem 2.3, counts matchings under path exclusion. <a href="https://dmlett.com/archive/v14/DML24_v14_pp44-49.pdf" target="_blank" rel="noopener">https://dmlett.com/archive/v14/DML24_v14_pp44-49.pdf</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Gerbner, Methuku and Vizer study disjoint copies on the forbidden side. <a href="https://arxiv.org/abs/1712.07072" target="_blank" rel="noopener">https://arxiv.org/abs/1712.07072</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> Letzter determines the order of magnitude for a general forbidden tree. <a href="https://doi.org/10.1137/19M1239052" target="_blank" rel="noopener">https://doi.org/10.1137/19M1239052</a> <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2612.43713#page=2" target="_blank" rel="noopener">Kittipassorn and Tulabadee, Counting disjoint stars in graphs without long paths or large matchings, Theorem 3 (2026)</a> treats two disjoint stars under P6 exclusion for d≥5. The present P6 case requires three stars and permits d≥3. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1803.03240#page=12" target="_blank" rel="noopener">Győri, Salia, Tompkins and Zamora, Theorem 15</a> determines the single-star extremal problem under path exclusion. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/2112.13202#page=3" target="_blank" rel="noopener">Huang and Qian, Theorem 1.1</a> treats single stars with forbidden linear forests. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://www.dmlett.com/archive/v14/DML24_v14_pp44-49.pdf#page=4" target="_blank" rel="noopener">Gerbner, Generalized Turán results for matchings, Theorem 2.3 (2024)</a> determines matching counts under path exclusion. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li><li><strong>[CHECKED]</strong> <a href="https://arxiv.org/pdf/1811.04287#page=2" target="_blank" rel="noopener">Letzter, Many H-Copies in Graphs with a Forbidden Tree, Theorem 1</a> establishes the general order of magnitude without determining the exact extremal structure or maximizing splits. <span class="mono">(Prior-Work &amp; Classical Reduction Check)</span></li></ul></details><details class="dossier-details" open><summary data-en="Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)" data-zh="独立计算与符号验算（3 份脚本 · 3 项实测）">Independent Computational &amp; Symbolic Verification (3 scripts · 3 checks)</summary><div class="dossier-scripts" style="padding:10px 18px 4px"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/verify/audit_a_check.py" target="_blank" rel="noopener">verify/audit_a_check.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/verify/check_exceptional.py" target="_blank" rel="noopener">verify/check_exceptional.py</a><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/verify/check_main.py" target="_blank" rel="noopener">verify/check_main.py</a></div><ul class="dossier-list"><li><strong class="mono">[PASS]</strong> python3 verify/audit_a_check.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Graph counts and individual edge deletions: 60
+Ordered grid cases forcing an auxiliary cycle: 7972
+Exact merge comparisons, including zero and equal masses: 1680
+Quartic interpolation, four exact midpoint cases and all splits for 12..1500 passed.
+Small exceptional orders: [12, 13, 14, 16, 17, 20, 31]</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_exceptional.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">Exceptions to the rounding rule among splits for 12 &lt;= n &lt;= 1000: [12, 13, 14, 16, 17, 20, 31]
+Expansion, derivatives, adjacent differences and midpoint tests passed.</pre></li><li><strong class="mono">[PASS]</strong> python3 verify/check_main.py (exit_code=0)<pre class="bibtex-box mono" style="margin:6px 0 4px;padding:10px 12px;font-size:0.76rem;max-height:220px;overflow:auto">k, product bound, maximizing m, ceiling(1000 * ratio)
+3 1/27 3 16
+4 1/16 4 124
+5 1/16 5 401
+6 108/3125 7 135
+7 1/32 8 177
+8 1/32 9 379
+9 1/64 10 7
+10 1/64 12 10
+11 1/128 13 1
+12 1/128 14 1
+Uniform bound on d Var(I): 2237883142950/3616098553549
+(2, 4) at n = 4000 bracket = (1466, 1467) winners = {1467}
+(3, 4) at n = 4000 bracket = (1044, 1045) winners = {1044}
+(4, 5) at n = 4000 bracket = (804, 805) winners = {804}
+(5, 6) at n = 4000 bracket = (666, 667) winners = {667}
+(6, 9) at n = 4000 bracket = (571, 572) winners = {571}
+(8, 9) at n = 4000 bracket = (444, 445) winners = {444}
+(12, 13) at n = 4000 bracket = (307, 308) winners = {307}
+n = 100 maximizing imbalances = [22] floor(sqrt(5n)) = 22
+n = 501 maximizing imbalances = [49] floor(sqrt(5n)) = 50
+n = 1000 maximizing imbalances = [70] floor(sqrt(5n)) = 70
+n = 10001 maximizing imbalances = [223] floor(sqrt(5n)) = 223
+n = 100000 maximizing imbalances = [708] floor(sqrt(5n)) = 707</pre></li></ul></details><details class="dossier-details" open><summary data-en="Key Non-Trivial Proof Steps Audited (5 steps)" data-zh="重点非平凡证明步骤核查（5 步）">Key Non-Trivial Proof Steps Audited (5 steps)</summary><ol class="dossier-list"><li>Lemma 3 and Proposition 4. Trace the greedy construction of the forbidden path, including h=2. Then check how the absence of an auxiliary h-cycle bounds the sum of the limiting normalized degrees by h−1.</li><li>Proposition 4. In the exceptional product estimate for k=6 and i=3, verify that an edge among indices 3 through 6 would complete a 5-cycle when x₂+x₆&gt;1. This is the refinement used in the k=6 row of Table 1.</li><li>Lemma 5 and Theorem 1. Check that the coefficient surplus from the third join covers the loss at degree h+1. In the final absorption step, the gain Ω(qn^{D−1}) dominates the loss O(qᵈn^{D−d}) even for q=1. The edge-completion argument then gives the equality cases for the original graph.</li><li>Theorem 2(i). For k≥5, the summand bound excludes the interval from 3/(2k) to 1/2, and the variance bound makes the derivative change sign exactly once on the remaining candidate interval. Local strict concavity then justifies comparing the two adjacent integers.</li><li>Theorem 2(ii). At a midpoint m between feasible imbalances, put w=m²−5n+59. The secant slope is 1440n⁴+O(n³) at w=0 and −12n⁵+O(n⁴) at w=1. Its strict decrease and the integrality of w give uniqueness and select the larger imbalance at a tie.</li></ol></details><details class="dossier-details"><summary data-en="Adversarial Audit &amp; Revision Trail (5 events)" data-zh="对抗审查与修订轨迹（5 条记录）">Adversarial Audit &amp; Revision Trail (5 events)</summary><ul class="dossier-list"><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:10:46Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:13:57Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PROVE</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:19:21Z</code> — <code>prove</code> R1 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li><li class="mono" style="font-size:0.8rem"><code>2026-12-29T13:22:37Z</code> — <code>audit_b_done</code> flagged <strong><code>REVISE</code></strong> (next stage: <code>PARKED</code>)</li><li class="mono" style="font-size:0.8rem"><code>2026-12-31T06:10:33Z</code> — <code>prove</code> R2 returned <strong><code>PROVED</code></strong> -&gt; <code>AUDIT</code></li></ul></details><details class="dossier-details"><summary data-en="Referee Assessment, Scope Audit &amp; Recorded Caveats (4)" data-zh="模拟审稿意见、范围核查与注意事项（4 项）">Referee Assessment, Scope Audit &amp; Recorded Caveats (4)</summary><ul class="dossier-list"><li><strong>Mock Referee (ACCEPT):</strong> The proofs establish the exact extremal count, characterize every equality case, and determine all maximizing splits for fixed h and d and sufficiently large n. I independently reproduced every row of Table 1 and the quartic coefficients that decide the three-claw rounding rule, including the sign at an exact tie. The abstract and introduction state the scope accurately and use appropriate scholarly language.</li><li><strong>Venue Calibration Benchmark:</strong> Fresh searches found no prior theorem implying this result. The closest preprint, <a href="https://arxiv.org/abs/2612.43713" target="_blank" rel="noopener">Kittipassorn–Tulabadee (December 2026)</a>, treats two stars under P6 exclusion, whereas this paper crosses the available-center threshold and requires two macroscopic components. <a href="https://arxiv.org/abs/2112.13202" target="_blank" rel="noopener">Huang–Qian (2022)</a> treats single stars. Five published benchmarks support the calibration. JCTB&#x27;s <a href="https://www.sciencedirect.com/science/article/abs/pii/S0095895623000485" target="_blank" rel="noopener">Every graph is eventually Turán-good</a> has substantially greater generality. Its <a href="https://www.sciencedirect.com/science/article/pii/S0095895623001107" target="_blank" rel="noopener">Turán graphs with bounded matching number</a> achieves exact results throughout the admissible parameter range. Its <a href="https://www.sciencedirect.com/science/article/abs/pii/S0095895624000285" target="_blank" rel="noopener">The inducibility of oriented stars</a> offers a comparable family-wide optimization phenomenon, although the present result additionally resolves finite integer rounding. JGT&#x27;s <a href="https://doi.org/10.1002/jgt.70001" target="_blank" rel="noopener">Counting Cliques Without Generalized Theta Graphs (2026)</a> is comparable in specialized exact extremal scope. Its <a href="https://doi.org/10.1002/jgt.70111" target="_blank" rel="noopener">The Maximum Number of Triangles in Graphs Without Cycles of Length 0 mod 5 (2026)</a> similarly obtains exact counts and extremal structure, with stronger coverage of small orders. My assessment is strong L2 to borderline L3. JCTB is an ambitious Elsevier submission justified by the structural transition and exceptional square-root imbalance. Wiley&#x27;s JGT is the more realistic backup. It is saturated, an explicitly disclosed exception because the supplied ladder contains no second suitable unsaturated graph-theory journal from another publisher. The finite product table and exceptional secant coefficients were independently checked, but this is not a complete referee certification.</li><li><strong>Scope Integrity Check:</strong> The theorem resolves the entire original problem with unchanged parameter ranges and quantifiers. It additionally characterizes every extremal graph, gives an exact two-candidate optimization rule, and strengthens the three-claw conjecture to unique parity-sensitive rounding. The absence of an explicit threshold is consistent with the original question.</li><li><strong>Caveat [MINOR]:</strong> The Kittipassorn–Tulabadee title, arXiv identifier, and P₆ result are corroborated by secondary records. My citation check did not include direct inspection of every cited original.</li></ul></details>
+      <p class="mono" style="margin-top:14px;font-size:0.78rem"><a href="https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/disjoint-stars-even-path-two-components/VERIFICATION_DOSSIER.md" target="_blank" rel="noopener" data-en="Full Markdown Dossier on GitHub →" data-zh="在 GitHub 查看完整 Markdown 审验档案 →">Full Markdown Dossier on GitHub →</a></p>
+    </section>
+      <div class="sub-block">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button type="button" id="copy-bib" class="copy-bib-btn" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-pre" class="bibtex-box mono">@misc{fang2026_disjoint_stars_even_path_two,
+  author = {Fang, Yiheng},
+  title = {{Counting disjoint stars in graphs excluding an even path}},
+  year = {2026},
+  howpublished = {AutoResearch Open Preprint (Zenodo DOI queued)},
+  url = {https://nonoking123456.github.io/autoresearch-math/papers/disjoint-stars-even-path-two-components.html},
+  note = {AI-driven mathematical research (AutoResearch), verification dossier archived on GitHub}
+}</pre>
+      </div>
+      <section class="sub-block"><h3 data-en="Cited Literature DOIs (6)" data-zh="引用文献 DOI（6 篇）">Cited Literature DOIs (6)</h3><ul class="doi-list mono"><li><a href="https://doi.org/10.1007/s00373-022-02580-1" target="_blank" rel="noopener">10.1007/s00373-022-02580-1</a></li><li><a href="https://doi.org/10.1016/j.disc.2019.06.022" target="_blank" rel="noopener">10.1016/j.disc.2019.06.022</a></li><li><a href="https://doi.org/10.1016/j.jctb.2016.03.004" target="_blank" rel="noopener">10.1016/j.jctb.2016.03.004</a></li><li><a href="https://doi.org/10.1137/19M1239052" target="_blank" rel="noopener">10.1137/19M1239052</a></li><li><a href="https://doi.org/10.23638/DMTCS-21-1-14" target="_blank" rel="noopener">10.23638/DMTCS-21-1-14</a></li><li><a href="https://doi.org/10.47443/dml.2024.104" target="_blank" rel="noopener">10.47443/dml.2024.104</a></li></ul></section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span data-en="AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)" data-zh="AutoResearch · 公开 AI 辅助数学研究 · 方奕恒（纽约大学）">AutoResearch · Open AI-Driven Mathematical Research · Yiheng Fang (NYU)</span>
+      <div class="footer-links mono">
+        <a href="../index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../solved-problems.json">solved-problems.json</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.querySelector("main"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          macros: {
+            "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}", "\\Pp": "\\mathbb{P}",
+            "\\PP": "\\mathbb{P}", "\\Prob": "\\mathbb{P}",
+            "\\R": "\\mathbb{R}", "\\RR": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}",
+            "\\C": "\\mathbb{C}", "\\CC": "\\mathbb{C}", "\\F": "\\mathbb{F}",
+            "\\eps": "\\varepsilon", "\\sech": "\\operatorname{sech}",
+            "\\Var": "\\operatorname{Var}", "\\Cov": "\\operatorname{Cov}",
+            "\\vol": "\\operatorname{vol}", "\\Pois": "\\operatorname{Pois}", "\\ex": "\\operatorname{ex}",
+            "\\dd": "\\mathrm{d}", "\\trans": "^{\\mathsf{T}}", "\\AEY": "\\mathrm{AEY}",
+            "\\fl": "\\lfloor #1 \\rfloor", "\\ceil": "\\lceil #1 \\rceil", "\\norm": "\\lVert #1 \\rVert"
+          },
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

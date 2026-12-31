@@ -1,0 +1,194 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T07:28:06Z",
+  "project_id": "quadratic-numerical-range-three-holes",
+  "title": "A sharp bound on holes in the quadratic numerical range of $3\\times3$ matrices",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "For T = [[A,b],[c*,d]] acting on C² ⊕ C, define Q(T) as the union, over unit vectors x ∈ C², of the spectra of [[x*Ax,x*b],[c*x,d]]. Let h(T) be the number of bounded connected components of C \\ Q(T). Prove or disprove that max_{T ∈ M₃(C)} h(T) = 3. Establish sharpness for the candidate T = [[0,-4,0],[0,0,1],[-1,0,0]] and determine whether equality persists on a nonempty open subset of M₃(C).",
+    "final_statement": "The maximum of h(T) over all complex 3×3 matrices is exactly 3. The proposed matrix T₀ attains this maximum. Moreover, h(T)=3 whenever max_{i,j}|(T−T₀)_{ij}|≤1/256, establishing equality on a nonempty open subset of M₃(C).",
+    "open_gap": "",
+    "scope_diff_summary": "All original objectives are fulfilled. The universal upper bound, sharpness at the prescribed matrix, and persistence under unrestricted complex perturbations are established. The explicit closed perturbation ball of radius 1/256 strengthens the requested openness result. The general discriminant formula and matrix-polynomial corollary provide additional substantive contributions. No material proof gap was identified in this editorial review."
+  },
+  "venue_calibration": {
+    "primary_level": "L3",
+    "primary_venue": "Numerische Mathematik",
+    "backup_level": "L2",
+    "backup_venue": "Numerical Linear Algebra with Applications",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Novelty appears genuine. [Liechti and Tretter (2026), Proposition 2.5](https://arxiv.org/pdf/2612.32526#page=10) establish one-hole examples for the same decomposition. Their growing counts involve additional blocks. [Nakazato and Psarrakos (2001), Theorem 17](https://www.sciencedirect.com/science/article/pii/S0024379501003743/pdf#page=18) establish algebraic degree bounds without the sharp complementary-component count. Fresh searches found no equivalent extremal theorem or general discriminant formula. Six independently retrieved benchmarks support calibration. (1) [Computing the quadratic numerical range (2025)](https://doi.org/10.1016/j.cam.2024.116049) addresses computational approximation of the same object. The present theorem offers substantially deeper topological information. (2) [Taylor approximation of the field of values (2025)](https://doi.org/10.1002/nla.70046) provides scalable boundary computation, whereas this manuscript establishes exact geometry. (3) [Rational-Chebyshev projection for nonlinear eigenvalue problems (2024)](https://doi.org/10.1002/nla.2563) develops a broadly applicable computational method. The manuscript's general quadratic-polynomial corollary offers comparable potential breadth but lacks numerical validation. (4) [Approximation of the pseudospectral abscissa (2026)](https://doi.org/10.1002/nla.70076) develops perturbation approximations and algorithms. The present uniform stability certificate is mathematically attractive but considerably more specialized. (5) [Estimation of spectral gaps for sparse symmetric matrices (2026)](https://doi.org/10.1007/s00211-026-01532-8) combines spectral theory with scalable algorithms and experiments. (6) [Galerkin error reduction and eigenvalue localisation (2026)](https://doi.org/10.1007/s00211-026-01577-9) establishes certified spectral bounds with computational applications. Both L3 benchmarks have substantially stronger numerical-analysis relevance. Overall mathematical merit is strong specialist L2, with possible L3 potential through the general discriminant theorem. The frozen exclusions leave no genuinely well-matched unsaturated specialist journal. Both selections are conditional. The primary would benefit from a certified hole-counting algorithm consistent with its [scope](https://link.springer.com/journal/211/aims-and-scope). The backup explicitly requires substantial large-scale computational applications under its [author guidelines](https://onlinelibrary.wiley.com/page/journal/10991506/homepage/forauthors.html), which the current manuscript lacks. Neither is a safe submission as written."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T14:44:23Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T14:47:54Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T14:47:58Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+      "`2026-12-29T14:54:17Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T15:00:23Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+      "`2026-12-31T06:47:41Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "The maximum is exactly three. The discriminant-component formula holds, including for an empty discriminant, and the algebraic bound counts isolated tangencies as well as intervals. At T₀ the discriminant consists of four disjoint chords. Throughout the closed entrywise ball of radius 1/256, the strict estimates keep a zero inside each of four disjoint cylinders and exclude zeros on their walls. The new verify/audit_a_check.py passed exact tests of boundary perturbations, tangencies, and the homology maps. verify/check_main.py also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof is rigorous and establishes all three claims, including the explicit closed perturbation radius of 1/256. The discriminant formula survives scrutiny of the triangulations, relative chain maps, neighborhood limits, square-root branches, and degenerate cases. The four-component bound is valid in every rank case. The candidate has exactly four discriminant components, and the perturbation estimates preserve their separation and existence. The independent sector argument also confirms the lower bound. Live literature searches found no prior proof or routine corollary establishing the sharp maximum. The discriminant formula and its application constitute a substantive mathematical contribution."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Liechti and Tretter, Proposition 2.5, gives one-hole examples for the same 2+1 decomposition. Their growing hole counts use more blocks. https://arxiv.org/abs/2612.32526",
+    "Nakazato and Psarrakos, Theorem 17, gives the stated algebraic curve degree bounds for 2×2 matrix polynomials. http://www.math.ntua.gr/~ppsarr/nakpsfin.pdf#page=18",
+    "Hatcher, Algebraic Topology, Theorems 2.10 and 2.27, supplies the cited homotopy invariance and simplicial-to-singular homology isomorphism. https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf",
+    "[Liechti and Tretter, Holes in the quadratic numerical range (QNR), Proposition 2.5 (2026)](https://arxiv.org/pdf/2612.32526#page=10). Establishes one-hole examples for the same decomposition. The constructions producing larger counts use additional blocks.",
+    "[Nakazato and Psarrakos, On the shape of numerical range of matrix polynomials, Theorem 17 (2001)](https://www.sciencedirect.com/science/article/pii/S0024379501003743/pdf#page=18). Establishes algebraic degree bounds that do not directly yield the claimed sharp hole count.",
+    "[Hatcher, Algebraic Topology, Theorems 2.10 and 2.27](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf). Supports the standard homological tools used in the proof."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_main.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "Sturm counts give four disjoint discriminant intervals at all four perturbations.\nRank-one tangency has two singleton fibers, with the expected two-sided transition.\nTwisted double-cover quotients have Betti numbers 3, 2, 1, 0. All six maps are onto.\nUniform perturbation, separation, and contraction margins hold as strict rational inequalities.",
+        "stderr": ""
+      },
+      {
+        "script": "check_main.py",
+        "exit_code": 0,
+        "stdout": "Exact conic checks passed for k = 0 and k = +/-1/1000\n1/24 grid, bounded sample sizes, 4-neighbor [12, 10, 10, 2, 2], 8-neighbor [12, 12, 12]\n1/48 grid, bounded sample sizes, 4-neighbor [52, 51, 51, 2, 2, 1, 1], 8-neighbor [54, 53, 53]\n1/80 grid, bounded sample sizes, 4-neighbor [148, 146, 146, 2, 2], 8-neighbor [148, 148, 148]",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 293544,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemmas 5.1 and 5.2. For fixed i, paths joining finitely many complement representatives eventually miss K_m. On the parameter side, nested compact connected sets separate any finite selection of distinct components of D at a sufficiently fine stage. These arguments cover the infinite-count case.",
+    "Lemma 5.3. Fullness of the subdivided subcomplex makes the intersection of each simplex with N a face. In the sum of the two lifts, collapsed faces cancel over F₂. The resulting map on reduced H₀ is surjective because every component of N_j meets D and therefore contains a component of N_ℓ.",
+    "Lemmas 5.4 and 5.5 and Theorem 1.2. Check the order of choices in the lower rank bound. Once j and i are fixed, the factorization through K_m works for every m ≥ i. This justifies taking the infimum over m.",
+    "Proposition 3.1. In the nonsingular hyperbola case, X ranges over both branches. The octic has positive constant term κ⁴, so clearing denominators introduces no feasible point at zero. In the two-axis case, the shared component is counted twice exactly when the origin is feasible.",
+    "Theorem 1.1. At η = 1/256 the perturbation bound is strictly below 1/40, while each cylinder wall has |F₀| ≥ 7/256. The slice contraction has constant 9/20 and supplies a zero inside each wall. Proposition 3.1 then forces exactly four components."
+  ],
+  "minor_referee_comments": [
+    "The bibliography is internally consistent, but I could not independently verify the external sources. The specific attribution to confirm at sign-off is Liechti and Tretter, Proposition 2.5, for the unit-circle example with the stated block sizes."
+  ],
+  "objections": [
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The maximum is exactly three. The discriminant-component formula holds, including for an empty discriminant, and the algebraic bound counts isolated tangencies as well as intervals. At T₀ the discriminant consists of four disjoint chords. Throughout the closed entrywise ball of radius 1/256, the strict estimates keep a zero inside each of four disjoint cylinders and exclude zeros on their walls. The new verify/audit_a_check.py passed exact tests of boundary perturbations, tangencies, and the homology maps. verify/check_main.py also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof is rigorous and establishes all three claims, including the explicit closed perturbation radius of 1/256. The discriminant formula survives scrutiny of the triangulations, relative chain maps, neighborhood limits, square-root branches, and degenerate cases. The four-component bound is valid in every rank case. The candidate has exactly four discriminant components, and the perturbation estimates preserve their separation and existence. The independent sector argument also confirms the lower bound. Live literature searches found no prior proof or routine corollary establishing the sharp maximum. The discriminant formula and its application constitute a substantive mathematical contribution."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Liechti and Tretter, Proposition 2.5, gives one-hole examples for the same 2+1 decomposition. Their growing hole counts use more blocks. https://arxiv.org/abs/2612.32526",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Nakazato and Psarrakos, Theorem 17, gives the stated algebraic curve degree bounds for 2×2 matrix polynomials. http://www.math.ntua.gr/~ppsarr/nakpsfin.pdf#page=18",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Hatcher, Algebraic Topology, Theorems 2.10 and 2.27, supplies the cited homotopy invariance and simplicial-to-singular homology isomorphism. https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Liechti and Tretter, Holes in the quadratic numerical range (QNR), Proposition 2.5 (2026)](https://arxiv.org/pdf/2612.32526#page=10). Establishes one-hole examples for the same decomposition. The constructions producing larger counts use additional blocks.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Nakazato and Psarrakos, On the shape of numerical range of matrix polynomials, Theorem 17 (2001)](https://www.sciencedirect.com/science/article/pii/S0024379501003743/pdf#page=18). Establishes algebraic degree bounds that do not directly yield the claimed sharp hole count.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Hatcher, Algebraic Topology, Theorems 2.10 and 2.27](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf). Supports the standard homological tools used in the proof.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 6,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Sturm counts give four disjoint discriminant intervals at all four perturbations.\nRank-one tangency has two singleton fibers, with the expected two-sided transition.\nTwisted double-cover quotients have Betti numbers 3, 2, 1, 0. All six maps are onto.\nUniform perturbation, separation, and contraction margins hold as strict rational inequalities."
+    },
+    {
+      "claim": "python3 verify/check_main.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Exact conic checks passed for k = 0 and k = +/-1/1000\n1/24 grid, bounded sample sizes, 4-neighbor [12, 10, 10, 2, 2], 8-neighbor [12, 12, 12]\n1/48 grid, bounded sample sizes, 4-neighbor [52, 51, 51, 2, 2, 1, 1], 8-neighbor [54, 53, 53]\n1/80 grid, bounded sample sizes, 4-neighbor [148, 146, 146, 2, 2], 8-neighbor [148, 148, 148]"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T14:44:23Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T14:47:54Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T14:47:58Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PROVE`)",
+    "`2026-12-29T14:54:17Z` — `prove` R1 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T15:00:23Z` — `audit_a_done` flagged **`REVISE`** (next stage: `PARKED`)",
+    "`2026-12-31T06:47:41Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proof establishes all three claims. The discriminant formula converts the hole count into a component count, and Proposition 3.1 bounds that count by four. The four discriminant chords for T₀ attain the bound. The perturbation estimates keep four components separated throughout the stated closed ball of radius 1/256, including its boundary. The eight-simple-root example and the three explicit hole witnesses also check out. The abstract and introduction accurately describe the results and use an appropriate scholarly tone.",
+  "calibration_summary": "Novelty appears genuine. [Liechti and Tretter (2026), Proposition 2.5](https://arxiv.org/pdf/2612.32526#page=10) establish one-hole examples for the same decomposition. Their growing counts involve additional blocks. [Nakazato and Psarrakos (2001), Theorem 17](https://www.sciencedirect.com/science/article/pii/S0024379501003743/pdf#page=18) establish algebraic degree bounds without the sharp complementary-component count. Fresh searches found no equivalent extremal theorem or general discriminant formula. Six independently retrieved benchmarks support calibration. (1) [Computing the quadratic numerical range (2025)](https://doi.org/10.1016/j.cam.2024.116049) addresses computational approximation of the same object. The present theorem offers substantially deeper topological information. (2) [Taylor approximation of the field of values (2025)](https://doi.org/10.1002/nla.70046) provides scalable boundary computation, whereas this manuscript establishes exact geometry. (3) [Rational-Chebyshev projection for nonlinear eigenvalue problems (2024)](https://doi.org/10.1002/nla.2563) develops a broadly applicable computational method. The manuscript's general quadratic-polynomial corollary offers comparable potential breadth but lacks numerical validation. (4) [Approximation of the pseudospectral abscissa (2026)](https://doi.org/10.1002/nla.70076) develops perturbation approximations and algorithms. The present uniform stability certificate is mathematically attractive but considerably more specialized. (5) [Estimation of spectral gaps for sparse symmetric matrices (2026)](https://doi.org/10.1007/s00211-026-01532-8) combines spectral theory with scalable algorithms and experiments. (6) [Galerkin error reduction and eigenvalue localisation (2026)](https://doi.org/10.1007/s00211-026-01577-9) establishes certified spectral bounds with computational applications. Both L3 benchmarks have substantially stronger numerical-analysis relevance. Overall mathematical merit is strong specialist L2, with possible L3 potential through the general discriminant theorem. The frozen exclusions leave no genuinely well-matched unsaturated specialist journal. Both selections are conditional. The primary would benefit from a certified hole-counting algorithm consistent with its [scope](https://link.springer.com/journal/211/aims-and-scope). The backup explicitly requires substantial large-scale computational applications under its [author guidelines](https://onlinelibrary.wiley.com/page/journal/10991506/homepage/forauthors.html), which the current manuscript lacks. Neither is a safe submission as written.",
+  "scope_audit": "All original objectives are fulfilled. The universal upper bound, sharpness at the prescribed matrix, and persistence under unrestricted complex perturbations are established. The explicit closed perturbation ball of radius 1/256 strengthens the requested openness result. The general discriminant formula and matrix-polynomial corollary provide additional substantive contributions. No material proof gap was identified in this editorial review.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent, but I could not independently verify the external sources. The specific attribution to confirm at sign-off is Liechti and Tretter, Proposition 2.5, for the unit-circle example with the stated block sizes."
+    }
+  ],
+  "id": "quadratic-numerical-range-three-holes",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_main.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/quadratic-numerical-range-three-holes/VERIFICATION_DOSSIER.md",
+  "redteam_count": 2
+}

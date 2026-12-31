@@ -1,0 +1,232 @@
+{
+  "schema": "autoresearch-dossier-v1",
+  "generated_at": "2026-12-31T06:26:45Z",
+  "project_id": "paper-richardson-unequal-higher-d-dd644e2e8c8d",
+  "title": "Exterior contact of the faster type in the two-type Richardson model",
+  "human_signoff_status": "PENDING_HUMAN_MATHEMATICIAN_REVIEW",
+  "scope": {
+    "narrowed": false,
+    "original_problem": "# Independent theorem\n\nOn the nearest-neighbor integer lattice Z^d start a weak infection at 0 and a fast one at the first coordinate vector e₁, with all other sites vacant. Each directed edge from a colored vertex to a vacant one transmits its color permanently at rate 1 for weak and λ for fast through independent exponential clocks. Let J(t) be the number of fast vertices adjacent to the infinite connected component of vacant vertices at time t. There is a unique such component since the occupied set is almost surely finite at finite times. For every positive integer R let τ_R be the first time a fast vertex has maximum-coordinate distance R from e₁, with value infinity if none does. In the displays ∧ is minimum, and the second bound is as R tends to infinity with parameters fixed. The same choice a = log(2)/(256dλ) works in both displays.\n\n**Theorem 1.** Fix $d\\ge3$, $\\lambda>1$, $0<\\alpha<(d-1)/(d+1)$ and $\\alpha(d+1)/(d-1)<\\beta<1$. There are constants $a,c,C>0$ depending only on these parameters such that, for $\\eta=\\min\\{1-\\beta,(\\beta-\\alpha)/2\\}$,\n$$\n \\Pr\\left(\\tau_R<\\infty,\\ \\int_0^{aR\\wedge\\tau_R} J(t)\\,dt\\le aR^{1+\\alpha}\\right)\\le C\\exp(-c R^\\eta).\n$$\n\n**Theorem 2.** For the same $d,\\lambda,\\alpha$ and $a$ and any $\\alpha(d+1)/(d-1)<\\gamma<1$,\n$$\n \\Pr\\left(\\tau_R<\\infty,\\ \\int_0^{aR}{\\bf1}_{\\{J(t)\\le R^\\alpha\\}}\\,dt\\ge R^\\gamma\\right)\n = O\\left(R^{-(\\gamma-\\alpha(d+1)/(d-1))/2}\\right).\n$$\n\nRequired claims\n- **Theorem 1.** Fix $d\\ge3$, $\\lambda>1$, $0<\\alpha<(d-1)",
+    "final_statement": "Both original theorems hold with a = log(2)/(256dλ). Writing θ = α(d+1)/(d−1), Theorem 1 holds with the stronger exponent 1−θ, and Theorem 2 admits the stronger bound C exp(−cR^ξ), where ξ = min{(γ−θ)/2, (γ−α)/4}.",
+    "open_gap": "",
+    "scope_diff_summary": "Both original theorems are preserved, including the initial configuration, exterior vertex count, finite-reach event, integration horizons, parameter ranges and prescribed constant a. Theorem 1 improves the exponent to 1−θ, strictly exceeding η. Proposition 7 strengthens Theorem 2 from polynomial to stretched-exponential decay. The manuscript correctly limits its conclusions to finite reach and makes no claim to resolve higher-dimensional noncoexistence. No substantive proof gap was identified in the supplied note."
+  },
+  "venue_calibration": {
+    "primary_level": "L4",
+    "primary_venue": "Communications on Pure and Applied Mathematics",
+    "backup_level": "L1",
+    "backup_venue": "Applied Mathematics Letters",
+    "desk_reject_risk": "HIGH",
+    "benchmark_comparison": "Fresh searches found no existing theorem establishing these joint finite-reach estimates. [Amir–Elboim–Kozma, Proposition 1.2](https://arxiv.org/pdf/2611.30382) establishes a planar diameter estimate under infinite survival. The adaptive perturbation originates there. [Garet–Marchand, Theorem 1.2](https://arxiv.org/pdf/math/0608667) controls large fast shadows jointly with weak survival. [Damron–Hanson–Lam](https://arxiv.org/abs/1709.09613) control the entire one-type exterior boundary. None supplies the present occupation-time estimates. The substantive advances are the higher-dimensional separator argument, exterior-only likelihood and fixed-terminal-time contraction. Seven independently retrieved journal benchmarks inform calibration. [Elboim, ECP 2025](https://doi.org/10.1214/25-ECP699) proves quantitative passage-time anticoncentration, and [Jacquet, ECP 2025](https://doi.org/10.1214/25-ECP729) obtains an exponential comparison yielding strict time-constant inequalities. Both are comparable focused probability contributions. [Dauvergne–Sly, CPAM 2026](https://doi.org/10.1002/cpa.70054) establishes survival and linear propagation, [Dembo–Yang, CPAM 2025](https://doi.org/10.1002/cpa.22241) derives an interface scaling limit, and [the CPAM 2025 resistance paper](https://doi.org/10.1002/cpa.22243) establishes polynomial resistance growth in critical long-range percolation. These have broader structural consequences. Applied Mathematics Letters published [stochastic epidemic analysis](https://www.sciencedirect.com/science/article/abs/pii/S0893965924000612) and [nonlocal lattice dynamics](https://www.sciencedirect.com/science/article/pii/S089396592500059X), although both are closer to applied dynamical systems. Intrinsic calibration is L2, potentially L3 with stronger consequences. The supplied ladder excludes every named L2 probability specialist through saturation. CPAM is consequently an ambitious unsaturated submission with high rejection risk. The Elsevier backup requires substantial compression under its [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). Neither available unsaturated choice is an ideal match."
+  },
+  "stress_tests": {
+    "audit_a_model": "gpt-6.2-astra",
+    "audit_a_verdict": "PASS",
+    "audit_b_model": "gpt-6.3-astra",
+    "audit_b_verdict": "PASS",
+    "referee_model": "gpt-6.2-astra",
+    "referee_recommendation": "ACCEPT",
+    "revisions_triggered": [
+      "`2026-12-29T12:26:48Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:30:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-29T12:39:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+      "`2026-12-29T12:41:38Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+      "`2026-12-31T06:09:21Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+    ],
+    "objections_and_clearances": [
+      {
+        "source": "Prior Cold Audit 1",
+        "kind": "Strongest Objection Tested",
+        "detail": "The cost bound would be invalid on a full infection history because small J need not bound the rate of fast jumps into holes. On the marked exterior record, each remaining exterior vertex was previously exterior, a previously vacant neighbor that becomes colored and borders it was also previously exterior (edge connectivity), and deleted finite components cannot reconnect. Thus the exterior transition intensities close on this record. Its predictable acceleration budget controls the integral of (k-1)^2 times the fast exterior intensity by 2d lambda delta^2 mL; the squared-rate law is nonexplosive by the ancestral estimate. Independently, the cube argument really does give simultaneous disconnection: after deleting tips a connecting path in the weak-free chain would have a last fast site adjoining a vacancy connected to the terminal exterior cube. The entire initial cube fills since an occupied center at t-g reaches every endpoint by t, and none can be weak. Adjacent large cube components meet since their two complements together have size less than 0.2p^d. The comparison-clock lead at the worst admissible L/g=128 is 14.75g, exceeding the needed 3g. The supplied finite spot-check script ran successfully; the uniform conclusions use the written inequalities."
+      },
+      {
+        "source": "Prior Cold Audit 2",
+        "kind": "Strongest Objection Tested",
+        "detail": "In §3, Cost on the exterior, accelerating every active fast edge initially seems to require paying for arbitrarily many edges into holes. I checked closure under one infection. A vacant site adjacent to the infinite vacant component must itself belong to it. Shrinking vacancy therefore precludes a hidden infection from ever becoming an exterior neighbor. After each exterior jump the remaining exterior is a subset of the previous one, and its colored neighbors are previously visible or the new vertex. Thus even after marginalizing interior histories the marked exterior hazards are unchanged. The predictable multiplier is a function of this record. Squaring it on the same record gives a normalized race since (1+δ)^2≤25/16<2 and the simple ancestry bound excludes explosion. The extra exponent in the squared likelihood is at most 2dλδ²mL, of order m^((d+1)/(d−1))/L. I also checked the pathwise forcing independently. In clock A fast durations equal X/λ and weak durations are ≥X, so an earlier opposing capture contradicts induction, without conditioning on A. V_+(t)≥L/2 gives a lead at t−g of at least (15−δ)g relative to t. The ordinary suffix is vacant at t+g, forcing every cube weak-free at t in the modified process. The last fast vertex on any joining walk is a tip because its remaining suffix is vacant to the exterior. A uniform coordinate route hits a deleted vertex with probability ≤d/p^(d−1), so deletion of <p^(d−1)/(10d) vertices leaves intersecting large components, a contradiction. This resolves the objection even with scattered tips. I inspected and reran verify/check_constants.py (81,964 routes, 2,000 ratios and 200 block counts). Its rational spot checks are supplemental to the general inequalities."
+      },
+      {
+        "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+        "kind": "Verdict: PASS",
+        "detail": "Both theorems and their claimed strengthenings follow with a = log(2)/(256dλ). The coupling gives the required fast-clock lead while excluding modified weak sites from the cube chain. Hidden births preserve every exterior edge, so the likelihood charges only exterior fast transmissions. The stopping-time iteration keeps the same terminal event at every restart, which justifies the contraction even when terminal contact is rare. The new verify/audit_a_check.py passed all 378 exact projected-law comparisons, including 264 where the full laws differed, and all 12 vertex-cut checks. The three companion scripts also passed."
+      },
+      {
+        "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+        "kind": "Verdict: PASS",
+        "detail": "The proof establishes both original theorems and the claimed stronger exponents. The adaptive coupling, overlapping-cube separation, exterior-record likelihood, and stopping-time contraction are mathematically sound. The confinement estimates and parameter choices are consistent, including the specified value of a. The higher-dimensional exterior-contact estimates constitute a nontrivial contribution. Live literature searches found no existing proof or routine implication of the claimed bounds."
+      }
+    ]
+  },
+  "prior_work_checked": [
+    "Amir, Elboim and Kozma, Proposition 1.2 and Section 3, use acceleration to bound a planar boundary maximum on strong-species survival. The present estimates concern higher-dimensional time integrals on finite reach. https://arxiv.org/pdf/2611.30382v1#page=6",
+    "Garet and Marchand, Theorem 1.2, bounds a fixed-time shadow event jointly with survival of the weak species. Its hypotheses and event differ from both claims here. https://arxiv.org/pdf/math/0608667#page=5",
+    "[Amir, Elboim and Kozma (2026), Proposition 1.2 and Sections 1.4 and 3](https://arxiv.org/pdf/2611.30382v1) establish a planar boundary-diameter result using adaptive acceleration. They explicitly identify disconnected higher-dimensional boundaries as an obstacle. The submitted proof addresses this obstacle for quantitative exterior-contact estimates.",
+    "[Garet and Marchand (2006), Theorem 1.2](https://arxiv.org/pdf/math/0608667) bounds large fixed-time shadows of the strong infection jointly with weak survival. It does not imply the submitted lower-tail or occupation-time estimates.",
+    "[Häggström and Pemantle (2000)](https://ideas.repec.org/a/eee/spapps/v90y2000i2p207-222.html) establish noncoexistence outside a countable exceptional set of rate ratios. Their qualitative result does not furnish the claimed uniform finite-reach estimates."
+  ],
+  "reproducible_verification": {
+    "bundled_scripts": [
+      "audit_a_check.py",
+      "check_constants.py",
+      "check_exterior.py",
+      "check_restarts.py"
+    ],
+    "runs": [
+      {
+        "script": "audit_a_check.py",
+        "exit_code": 0,
+        "stdout": "378 exact projected laws agree, 264 full laws differ, 98 pocket-closing marks, 504 hidden fast marks\nd=3 r=3 exact vertex cuts (one cube, straight, bent, retraced): [343, 49, 49, 49]\nd=3 r=8 exact vertex cuts (one cube, straight, bent, retraced): [4913, 289, 289, 289]\nd=4 r=2 exact vertex cuts (one cube, straight, bent, retraced): [625, 125, 125, 125]",
+        "stderr": ""
+      },
+      {
+        "script": "check_constants.py",
+        "exit_code": 0,
+        "stdout": "ordered cube paths checked: 81964\nexact budget ratios checked: 2000\nselection tail checked for N=1..200\nALL CHECKS PASSED",
+        "stderr": ""
+      },
+      {
+        "script": "check_exterior.py",
+        "exit_code": 0,
+        "stdout": "Recorded jumps 55112, hidden jumps 59576, cuts 21970\nRational likelihood bounds checked 711",
+        "stderr": ""
+      },
+      {
+        "script": "check_restarts.py",
+        "exit_code": 0,
+        "stdout": "72 exact moment and cutoff checks\n137 stopped histories, including crossings at the horizon",
+        "stderr": ""
+      }
+    ]
+  },
+  "latex_build": {
+    "build_ok": true,
+    "pdf_bytes": 318096,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_severe": 0
+  },
+  "human_reading_map": [
+    "Lemma 2.1 and Theorem 1. On the confinement event D, the vacant suffix of the ancestry to the first radius-R hit certifies a tip at every time through T. This justifies replacing T ∧ τ_R by T on the event used in the block count.",
+    "Lemmas 3.1–3.2 and Proposition 3.3. Physical-time comparison excludes modified weak sites from the cube chain, while comparison in the accelerated clock fills its first cube with fast sites. Every walk to the exterior end then contains a tip, so the separator bound counts distinct tips even if the chain folds back on itself.",
+    "Lemma 4.1 and Proposition 4.2. A birth in a finite vacant component changes no edge entering the exterior. Thus the exterior record determines the intensity λb, and the qth-moment calculation charges at most 2dλm over at most L units of accelerated time.",
+    "Theorem 1. Each failed block on the target event contributes at least 8R^αH to the integral. At least half the blocks must therefore satisfy B_i, and the conditional bound of 1/16 gives the claimed exponent 1−θ without an independence assumption.",
+    "Theorem 2 and Corollary 3. At each level crossing S_j, the contraction retains the same event F_T, giving the factor p_j in the recursion. The balance qL = O(R^γ) supplies at least cq iterations. For the corollary, the multiplier 1/2 gives the stated threshold λa/(4 log 2)."
+  ],
+  "minor_referee_comments": [
+    "The bibliography is internally consistent. I could not independently verify the external records. At sign-off, check in particular that arXiv:2611.30382v1 supports the attribution to Amir, Elboim and Kozma, including the references to Proposition 1.2 and Section 3."
+  ],
+  "objections": [
+    {
+      "source": "Prior Cold Audit 1",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "The cost bound would be invalid on a full infection history because small J need not bound the rate of fast jumps into holes. On the marked exterior record, each remaining exterior vertex was previously exterior, a previously vacant neighbor that becomes colored and borders it was also previously exterior (edge connectivity), and deleted finite components cannot reconnect. Thus the exterior transition intensities close on this record. Its predictable acceleration budget controls the integral of (k-1)^2 times the fast exterior intensity by 2d lambda delta^2 mL; the squared-rate law is nonexplosive by the ancestral estimate. Independently, the cube argument really does give simultaneous disconnection: after deleting tips a connecting path in the weak-free chain would have a last fast site adjoining a vacancy connected to the terminal exterior cube. The entire initial cube fills since an occupied center at t-g reaches every endpoint by t, and none can be weak. Adjacent large cube components meet since their two complements together have size less than 0.2p^d. The comparison-clock lead at the worst admissible L/g=128 is 14.75g, exceeding the needed 3g. The supplied finite spot-check script ran successfully; the uniform conclusions use the written inequalities."
+    },
+    {
+      "source": "Prior Cold Audit 2",
+      "verdict": "Strongest Objection Tested",
+      "confidence": "HIGH",
+      "objection": "In §3, Cost on the exterior, accelerating every active fast edge initially seems to require paying for arbitrarily many edges into holes. I checked closure under one infection. A vacant site adjacent to the infinite vacant component must itself belong to it. Shrinking vacancy therefore precludes a hidden infection from ever becoming an exterior neighbor. After each exterior jump the remaining exterior is a subset of the previous one, and its colored neighbors are previously visible or the new vertex. Thus even after marginalizing interior histories the marked exterior hazards are unchanged. The predictable multiplier is a function of this record. Squaring it on the same record gives a normalized race since (1+δ)^2≤25/16<2 and the simple ancestry bound excludes explosion. The extra exponent in the squared likelihood is at most 2dλδ²mL, of order m^((d+1)/(d−1))/L. I also checked the pathwise forcing independently. In clock A fast durations equal X/λ and weak durations are ≥X, so an earlier opposing capture contradicts induction, without conditioning on A. V_+(t)≥L/2 gives a lead at t−g of at least (15−δ)g relative to t. The ordinary suffix is vacant at t+g, forcing every cube weak-free at t in the modified process. The last fast vertex on any joining walk is a tip because its remaining suffix is vacant to the exterior. A uniform coordinate route hits a deleted vertex with probability ≤d/p^(d−1), so deletion of <p^(d−1)/(10d) vertices leaves intersecting large components, a contradiction. This resolves the objection even with scattered tips. I inspected and reran verify/check_constants.py (81,964 routes, 2,000 ratios and 200 block counts). Its rational spot checks are supplemental to the general inequalities."
+    },
+    {
+      "source": "Cold Audit A (gpt-6.2-astra, Adversarial + Code)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "Both theorems and their claimed strengthenings follow with a = log(2)/(256dλ). The coupling gives the required fast-clock lead while excluding modified weak sites from the cube chain. Hidden births preserve every exterior edge, so the likelihood charges only exterior fast transmissions. The stopping-time iteration keeps the same terminal event at every restart, which justifies the contraction even when terminal contact is rare. The new verify/audit_a_check.py passed all 378 exact projected-law comparisons, including 264 where the full laws differed, and all 12 vertex-cut checks. The three companion scripts also passed."
+    },
+    {
+      "source": "Cold Audit B (gpt-6.3-astra, Independent Math + Novelty)",
+      "verdict": "PASS",
+      "confidence": "HIGH",
+      "objection": "The proof establishes both original theorems and the claimed stronger exponents. The adaptive coupling, overlapping-cube separation, exterior-record likelihood, and stopping-time contraction are mathematically sound. The confinement estimates and parameter choices are consistent, including the specified value of a. The higher-dimensional exterior-contact estimates constitute a nontrivial contribution. Live literature searches found no existing proof or routine implication of the claimed bounds."
+    }
+  ],
+  "classical_reductions": [
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Amir, Elboim and Kozma, Proposition 1.2 and Section 3, use acceleration to bound a planar boundary maximum on strong-species survival. The present estimates concern higher-dimensional time integrals on finite reach. https://arxiv.org/pdf/2611.30382v1#page=6",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "Garet and Marchand, Theorem 1.2, bounds a fixed-time shadow event jointly with survival of the weak species. Its hypotheses and event differ from both claims here. https://arxiv.org/pdf/math/0608667#page=5",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Amir, Elboim and Kozma (2026), Proposition 1.2 and Sections 1.4 and 3](https://arxiv.org/pdf/2611.30382v1) establish a planar boundary-diameter result using adaptive acceleration. They explicitly identify disconnected higher-dimensional boundaries as an obstacle. The submitted proof addresses this obstacle for quantitative exterior-contact estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Garet and Marchand (2006), Theorem 1.2](https://arxiv.org/pdf/math/0608667) bounds large fixed-time shadows of the strong infection jointly with weak survival. It does not imply the submitted lower-tail or occupation-time estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    },
+    {
+      "source": "Prior-Work & Classical Reduction Check",
+      "candidate": "[Häggström and Pemantle (2000)](https://ideas.repec.org/a/eee/spapps/v90y2000i2p207-222.html) establish noncoexistence outside a countable exceptional set of rate ratios. Their qualitative result does not furnish the claimed uniform finite-reach estimates.",
+      "disposition": "CHECKED",
+      "evidence": "",
+      "clearance": ""
+    }
+  ],
+  "reductions_ruled_out": 5,
+  "verify_checks": [
+    {
+      "claim": "python3 verify/audit_a_check.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "378 exact projected laws agree, 264 full laws differ, 98 pocket-closing marks, 504 hidden fast marks\nd=3 r=3 exact vertex cuts (one cube, straight, bent, retraced): [343, 49, 49, 49]\nd=3 r=8 exact vertex cuts (one cube, straight, bent, retraced): [4913, 289, 289, 289]\nd=4 r=2 exact vertex cuts (one cube, straight, bent, retraced): [625, 125, 125, 125]"
+    },
+    {
+      "claim": "python3 verify/check_constants.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "ordered cube paths checked: 81964\nexact budget ratios checked: 2000\nselection tail checked for N=1..200\nALL CHECKS PASSED"
+    },
+    {
+      "claim": "python3 verify/check_exterior.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "Recorded jumps 55112, hidden jumps 59576, cuts 21970\nRational likelihood bounds checked 711"
+    },
+    {
+      "claim": "python3 verify/check_restarts.py (exit_code=0)",
+      "result": "PASS",
+      "detail": "72 exact moment and cutoff checks\n137 stopped histories, including crossings at the horizon"
+    }
+  ],
+  "verify_verdict": "PASS",
+  "revisions_triggered": [
+    "`2026-12-29T12:26:48Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:30:07Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-29T12:39:15Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`",
+    "`2026-12-29T12:41:38Z` — `audit_b_done` flagged **`REVISE`** (next stage: `AUDIT`)",
+    "`2026-12-31T06:09:21Z` — `prove` R2 returned **`PROVED`** -> `AUDIT`"
+  ],
+  "referee_recommendation": "ACCEPT",
+  "referee_summary": "The proofs establish both requested estimates with the stated value of a and the stronger exponents claimed in the manuscript. The confinement argument handles eventual reach without conditioning a restart on a future event. The likelihood estimate charges only edges entering the exterior, and the stopping-time iteration preserves the terminal contact event. Corollary 3 follows from the same likelihood formula. The abstract and introduction accurately describe the results and distinguish them from the higher-dimensional coexistence question.",
+  "calibration_summary": "Fresh searches found no existing theorem establishing these joint finite-reach estimates. [Amir–Elboim–Kozma, Proposition 1.2](https://arxiv.org/pdf/2611.30382) establishes a planar diameter estimate under infinite survival. The adaptive perturbation originates there. [Garet–Marchand, Theorem 1.2](https://arxiv.org/pdf/math/0608667) controls large fast shadows jointly with weak survival. [Damron–Hanson–Lam](https://arxiv.org/abs/1709.09613) control the entire one-type exterior boundary. None supplies the present occupation-time estimates. The substantive advances are the higher-dimensional separator argument, exterior-only likelihood and fixed-terminal-time contraction. Seven independently retrieved journal benchmarks inform calibration. [Elboim, ECP 2025](https://doi.org/10.1214/25-ECP699) proves quantitative passage-time anticoncentration, and [Jacquet, ECP 2025](https://doi.org/10.1214/25-ECP729) obtains an exponential comparison yielding strict time-constant inequalities. Both are comparable focused probability contributions. [Dauvergne–Sly, CPAM 2026](https://doi.org/10.1002/cpa.70054) establishes survival and linear propagation, [Dembo–Yang, CPAM 2025](https://doi.org/10.1002/cpa.22241) derives an interface scaling limit, and [the CPAM 2025 resistance paper](https://doi.org/10.1002/cpa.22243) establishes polynomial resistance growth in critical long-range percolation. These have broader structural consequences. Applied Mathematics Letters published [stochastic epidemic analysis](https://www.sciencedirect.com/science/article/abs/pii/S0893965924000612) and [nonlocal lattice dynamics](https://www.sciencedirect.com/science/article/pii/S089396592500059X), although both are closer to applied dynamical systems. Intrinsic calibration is L2, potentially L3 with stronger consequences. The supplied ladder excludes every named L2 probability specialist through saturation. CPAM is consequently an ambitious unsaturated submission with high rejection risk. The Elsevier backup requires substantial compression under its [six-page limit](https://www.sciencedirect.com/journal/applied-mathematics-letters). Neither available unsaturated choice is an ideal match.",
+  "scope_audit": "Both original theorems are preserved, including the initial configuration, exterior vertex count, finite-reach event, integration horizons, parameter ranges and prescribed constant a. Theorem 1 improves the exponent to 1−θ, strictly exceeding η. Proposition 7 strengthens Theorem 2 from polynomial to stretched-exponential decay. The manuscript correctly limits its conclusions to finite reach and makes no claim to resolve higher-dimensional noncoexistence. No substantive proof gap was identified in the supplied note.",
+  "caveats_noted": [
+    {
+      "source": "Mock Referee",
+      "severity": "MINOR",
+      "location": "",
+      "issue": "The bibliography is internally consistent. I could not independently verify the external records. At sign-off, check in particular that arXiv:2611.30382v1 supports the attribution to Amir, Elboim and Kozma, including the references to Proposition 1.2 and Section 3."
+    }
+  ],
+  "id": "paper-richardson-unequal-higher-d-dd644e2e8c8d",
+  "verify_scripts": [
+    "audit_a_check.py",
+    "check_constants.py",
+    "check_exterior.py",
+    "check_restarts.py"
+  ],
+  "github_dossier_url": "https://github.com/NonoKing123456/autoresearch-math/blob/main/dossiers/paper-richardson-unequal-higher-d-dd644e2e8c8d/VERIFICATION_DOSSIER.md",
+  "redteam_count": 4
+}
