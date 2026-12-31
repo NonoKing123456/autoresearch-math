@@ -150,6 +150,70 @@ def compute_cumulative_telemetry(root: pathlib.Path, zenodo_live: int, n_sub: in
                 per_proj[pid]["runs"] += 1
                 per_proj[pid]["sec"] += dur
 
+    # 2b. Compute exact adversarial bounce / revision / honest-narrowing stats from raw logs
+    bounced_pids: set[str] = set()
+    audit_revise_events = 0
+    narrowed_pids: set[str] = set()
+    referee_major_revisions = 0
+
+    # Wave 1 red-team bounces
+    w1_runs = root / "autoresearch" / "runs"
+    if w1_runs.is_dir():
+        for rp in w1_runs.glob("*/redteam*.json"):
+            try:
+                rd = json.loads(rp.read_text(encoding="utf-8"))
+                rv = str(rd.get("verdict") or rd.get("decision") or "").upper()
+                if any(k in rv for k in ("REVISE", "FAIL", "REJECT", "FIX", "MAJOR", "BLOCK", "KILL")):
+                    bounced_pids.add(rp.parent.name)
+                    audit_revise_events += 1
+            except Exception:
+                pass
+
+    # Wave 2 Slim events
+    slim_ev = slim / "events.jsonl"
+    if slim_ev.is_file():
+        for line in slim_ev.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            ev = rec.get("event")
+            pid = rec.get("project")
+            if ev == "prove_done" and rec.get("status") == "NARROWED_PROVED" and pid:
+                narrowed_pids.add(pid)
+            elif ev in ("audit_a_done", "audit_b_done") and rec.get("verdict") == "REVISE":
+                audit_revise_events += 1
+                if pid:
+                    bounced_pids.add(pid)
+            elif ev == "draft_done" and rec.get("referee") == "MAJOR_REVISION":
+                referee_major_revisions += 1
+
+    # Wave 2 TopTier events
+    for fn in ("events.jsonl", "events_w2.jsonl"):
+        tp_ev = tt / fn
+        if not tp_ev.is_file():
+            continue
+        for line in tp_ev.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            ev = rec.get("event")
+            pid = rec.get("project")
+            if ev == "audit_done":
+                va, vb = rec.get("audit_a"), rec.get("audit_b")
+                revs = int(va == "REVISE") + int(vb == "REVISE")
+                if revs:
+                    audit_revise_events += revs
+                    if pid:
+                        bounced_pids.add(pid)
+            elif ev == "draft_done" and rec.get("referee") == "MAJOR_REVISION":
+                referee_major_revisions += 1
+
     # 3. Merge Wave 1 + Wave 2
     w2_total_runs = sum(v["runs"] for v in role_w2.values())
     w2_ok_runs = sum(v["ok"] for v in role_w2.values())
@@ -194,7 +258,7 @@ def compute_cumulative_telemetry(root: pathlib.Path, zenodo_live: int, n_sub: in
     return {
         "overview_patch": {
             "calendar_start": "2026-11-19",
-            "calendar_end": "2026-12-30",
+            "calendar_end": daily_merged[-1]["date"] if daily_merged else "2026-12-31",
             "calendar_days": len(daily_merged),
             "total_projects": f1["G0 Registered"] + w2_g0,
             "completed_manuscripts": W1_OVERVIEW["completed_manuscripts"] + w2_g4,
@@ -205,6 +269,10 @@ def compute_cumulative_telemetry(root: pathlib.Path, zenodo_live: int, n_sub: in
             "max_parallel_workers": 30,
             "wip_limit": 30,
             "core_role_runs": sum(r["runs"] for r in merged_roles),
+            "audit_bounced_projects": len(bounced_pids),
+            "audit_revise_events": audit_revise_events,
+            "narrowed_projects": len(narrowed_pids),
+            "referee_major_revisions": referee_major_revisions,
         },
         "funnel": funnel,
         "daily_runs": daily_merged,

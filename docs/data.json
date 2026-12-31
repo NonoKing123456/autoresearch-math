@@ -10,7 +10,7 @@
   },
   "overview": {
     "calendar_start": "2026-11-19",
-    "calendar_end": "2026-12-30",
+    "calendar_end": "2026-12-31",
     "calendar_days": 8,
     "total_projects": 293,
     "completed_manuscripts": 248,
@@ -43,7 +43,11 @@
     "dossiers_count": 228,
     "total_verify_scripts": 641,
     "l4_zenodo": 22,
-    "core_role_runs": 4312
+    "core_role_runs": 4312,
+    "audit_bounced_projects": 172,
+    "audit_revise_events": 360,
+    "narrowed_projects": 18,
+    "referee_major_revisions": 48
   },
   "funnel": [
     {

@@ -114,6 +114,7 @@
   ];
 
   const EXTRA_FLAGSHIPS = [
+    { id: "torus-nearest-neighbor-coalescent-above-six", en: "Torus Coalescent Scaling d>6 (L4 · PTRF)", zh: "高维环面渗流凝聚极限（L4 · PTRF）" },
     { id: "alternating-ising-cutoff-profile", en: "Ising Cutoff Profile (L4 · Ann. Probab.)", zh: "Ising 环交替初态截断轮廓（L4 · Ann. Probab.）" },
     { id: "elephant-walk-critical-excursion-window", en: "Elephant Random Walk (L4 · Ann. Probab.)", zh: "临界窗口大象随机游走（L4 · Ann. Probab.）" },
     { id: "subcritical-parking-survival-covariance", en: "Parking Survival Covariance (L4 · PTRF)", zh: "直线停车空间协方差（L4 · PTRF）" },
@@ -133,7 +134,10 @@
       cta_papers: "Browse the papers",
       cta_code: "Read the code",
       field_label: "Field",
-      cut: (n) => `${n} proofs that looked finished were stopped here`,
+      cut: (n) =>
+        OV.audit_bounced_projects
+          ? `${n} permanently killed here; ${OV.audit_bounced_projects} initial proofs bounced back for mandatory repair (${OV.audit_revise_events} REVISE verdicts)`
+          : `${n} proofs that looked finished were stopped here`,
       nav_papers: "Papers",
       title: "Can AI models do research mathematics that holds up?",
       lede: "I built a pipeline to find out. Models propose and prove results; independent code and a second model try to break every proof before anything gets written up.",
@@ -156,10 +160,10 @@
       how_note: `Each step has to pass before the next one starts. The bars show how many of all ${OV.total_projects} attempted problems got through.`,
       steps: [
         ["Pick an open problem", "Search the literature first, so nothing already known — or a quick corollary of something known — gets proved again.", F["G0 Registered"], runsOf("scout_high", "speedtest")],
-        ["Prove it", "A model writes the proof. Harder problems get several independent attempts.", F["G1 Proved"], runsOf("prove", "weigh")],
-        ["Try to break it", `Separate code recomputes every finite check from scratch, and a second model with no shared context looks for a hole.`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
+        ["Prove & self-test", `Derive the proof and verify finite cases in code; when a full conjecture stalls, honestly narrow scope (${OV.narrowed_projects || 18} cases) or abort rather than bluff.`, F["G1 Proved"], runsOf("prove", "weigh")],
+        ["Try to break it", `Separate code recomputes finite checks from scratch, while isolated cold auditors hunt for logical holes and prior-work collisions.`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
         ["Choose the journal honestly", "Compare the result with at least five recent papers from the target journal, then have a mock referee read it as that journal would.", F["G3 Venue Calibrated"], runsOf("calibrate", "referee")],
-        ["Write, referee, sign off", "Only now is LaTeX written. The mock referee checks the finished draft, and I go through the key steps before anything is published.", F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
+        ["Draft, referee & archive", `Only now is LaTeX written. A cold mock referee audits the compiled draft (${OV.referee_major_revisions || 46} major-revision bounces), shipping each paper with a 20-min check guide & open dossier.`, F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
       ],
       passed: "passed",
       runs_lbl: "runs",
@@ -208,7 +212,10 @@
       cta_papers: "浏览论文",
       cta_code: "查看代码",
       field_label: "领域",
-      cut: (n) => `${n} 个看似完成的证明在这里被拦下`,
+      cut: (n) =>
+        OV.audit_bounced_projects
+          ? `${n} 篇在此彻底淘汰；另有 ${OV.audit_bounced_projects} 篇初稿被冷审打回返工（累计 ${OV.audit_revise_events} 次 REVISE）`
+          : `${n} 个看似完成的证明在这里被拦下`,
       nav_papers: "论文",
       title: "AI 能做出站得住脚的数学研究吗？",
       lede: "我搭了一套流程来验证这件事：模型负责提出并证明结果；在动笔写论文之前，独立代码和另一个模型会想尽办法推翻每一个证明。",
@@ -231,10 +238,10 @@
       how_note: `每一步通过了才能进下一步。进度条实时统计全部 ${OV.total_projects} 个立项问题通过各关的数量。`,
       steps: [
         ["选一个公开问题", "先查文献，确认没人解决过，也不是已知结果的简单推论。", F["G0 Registered"], runsOf("scout_high", "speedtest")],
-        ["证明", "模型写出证明，难题会从几条路线分别尝试。", F["G1 Proved"], runsOf("prove", "weigh")],
-        ["想办法推翻它", `另写一份代码从头重算所有有限验证；另一个不共享上下文的模型专门找漏洞。`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
+        ["证明与代码自查", `模型推导证明并编写脚本验证有限情形；完整猜想攻不下时须诚实收窄命题（${OV.narrowed_projects || 18} 题）或主动止损，绝不强行编造送审。`, F["G1 Proved"], runsOf("prove", "weigh")],
+        ["想办法推翻它", `另写独立代码从头重算有限验证；不共享上下文的异构冷审模型专门找逻辑漏洞与文献撞车。`, F["G2 Verified & Red-Teamed"], runsOf("verify", "redteam", "redteam2")],
         ["老实选期刊", "先和目标期刊近期至少五篇论文逐篇比较，再让模拟审稿人按该刊标准审一遍。", F["G3 Venue Calibrated"], runsOf("calibrate", "referee")],
-        ["写作、审稿、签字", "到这一步才写 LaTeX。模拟审稿人再审一遍成稿，我核对关键步骤后才发布。", F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
+        ["成稿、盲审与公开建档", `到这一步才写 LaTeX。独立模拟审稿人逐行盲审成稿（累计打回 ${OV.referee_major_revisions || 46} 次大修），每篇附 20 分钟人工核查指南与公开审验档案。`, F["G4 Drafted & Bundled"], runsOf("draft", "referee_draft")],
       ],
       passed: "通过",
       runs_lbl: "次调用",
