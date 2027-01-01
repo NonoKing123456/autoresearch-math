@@ -14,6 +14,14 @@ from pathlib import Path
 
 from .tools import compile_latex
 
+_PARITY_DIR = Path(__file__).resolve().parent.parent / "autoresearch"
+if _PARITY_DIR.is_dir() and str(_PARITY_DIR) not in sys.path:
+    sys.path.insert(0, str(_PARITY_DIR))
+try:
+    from check_package_parity import verify_package_parity
+except ImportError:
+    verify_package_parity = None
+
 AUTHOR_TEX = r"\author{Yiheng Fang\thanks{New York University. ORCID: 0009-0002-0607-1355.}}"
 
 BASE = Path(os.environ.get("AUTORESEARCH_ROOT", str(Path(__file__).resolve().parent.parent)))
@@ -178,6 +186,12 @@ def restore_and_clean(orig_tex_path: Path, ready_dir: Path) -> tuple[str, list[s
     clean_labels = set(re.findall(r"\\label\{([^}]+)\}", cleaned))
     if orig_labels - clean_labels:
         return f"REFUSED_DROPPED_LABELS:{sorted(orig_labels - clean_labels)}", []
+
+    # Pre-publish proof-body & word-count parity gate (catches any silent proof paragraph truncation)
+    if verify_package_parity is not None:
+        parity = verify_package_parity(orig, cleaned)
+        if not parity["parity_ok"]:
+            return f"REFUSED_PARITY:{parity['errors']}", []
 
     # Build in clean temp staging directory with all sibling manuscript files
     with tempfile.TemporaryDirectory() as tmp:

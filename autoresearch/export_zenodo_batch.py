@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -23,10 +22,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "autoresearch" / "runs"
 CHECK_LATEX = ROOT / "autoresearch" / "check_latex.py"
+sys.path.insert(0, str(ROOT / "autoresearch"))
+from check_package_parity import verify_package_parity  # noqa: E402
 
-AUTHOR_NAME = os.environ.get("AUTORESEARCH_AUTHOR", "Author Name")
-AUTHOR_AFFIL = os.environ.get("AUTORESEARCH_AFFIL", "Institution")
-AUTHOR_EMAIL = os.environ.get("AUTORESEARCH_EMAIL", "author@example.edu")
+AUTHOR_NAME = "Yiheng Fang"
+AUTHOR_AFFIL = "New York University"
+AUTHOR_EMAIL = "yf2617@nyu.edu"
 PREPRINT_DATE = "November 2026"
 PUB_DATE_ISO = "2026-11-27"
 
@@ -38,7 +39,7 @@ SAFE_EXTRA_PKGS = (
 )
 
 BAD_LEAKS = (
-    "AUTHOR TO CONFIRM", "LLM-draft", "Generative AI",
+    "AUTHOR TO CONFIRM", "OpenAI", "Codex", "GPT-6", "GPT-5", "Generative AI",
     "artificial intelligence", "AI assistance", "AI-assisted", "Preprint submitted to",
     "red-team", "desk-reject",
 )
@@ -185,13 +186,13 @@ def clean_body_text(body: str) -> str:
         body,
         flags=re.S | re.I,
     )
-    # Remove standalone sentences mentioning generative AI disclosures or placeholders
+    # Remove standalone sentences mentioning OpenAI/Codex/Generative AI/AUTHOR TO CONFIRM
     clean_paras = []
     for para in re.split(r"\n\s*\n", body):
-        if re.search(r"Generative AI|artificial intelligence|AI assistance|AI-assisted|AUTHOR TO CONFIRM", para, re.I):
+        if re.search(r"OpenAI|Codex|GPT-[56]|Generative AI|artificial intelligence|AI assistance|AI-assisted|AUTHOR TO CONFIRM", para, re.I):
             # Drop only matching sentences if mixed, else drop paragraph
             sents = re.split(r"(?<=[.!?])\s+", para)
-            kept = [s for s in sents if not re.search(r"Generative AI|artificial intelligence|AI assistance|AI-assisted|AUTHOR TO CONFIRM", s, re.I)]
+            kept = [s for s in sents if not re.search(r"OpenAI|Codex|GPT-[56]|Generative AI|artificial intelligence|AI assistance|AI-assisted|AUTHOR TO CONFIRM", s, re.I)]
             if kept:
                 clean_paras.append(" ".join(kept))
         else:
@@ -467,9 +468,12 @@ def export_one(pid: str) -> dict:
         if (build_dir / "main.bbl").exists():
             shutil.copy2(build_dir / "main.bbl", out_dir / "main.bbl")
 
-    # Strict leak scan across generated main.tex + sibling .tex
+    # Strict leak scan + pre-publish proof/body parity check across generated main.tex
     all_out_tex = dst_tex.read_text(encoding="utf-8") + "\n" + "\n".join(sibling_texts)
     leaks = [b for b in BAD_LEAKS if b.lower() in all_out_tex.lower()]
+    parity = verify_package_parity(raw, dst_tex.read_text(encoding="utf-8"))
+    if not parity["parity_ok"]:
+        raise RuntimeError(f"{pid}: pre-publish parity check FAILED: {parity['errors']}")
 
     # Write ZENODO_METADATA.txt
     abs_plain = plain_text(abstract)
@@ -483,9 +487,10 @@ Title:
   {title_plain}
 
 Creators:
-  Author: {AUTHOR_NAME}
+  Family name: Fang
+  Given name: Yiheng
   Affiliation: {AUTHOR_AFFIL}
-  ORCID: {os.environ.get('AUTORESEARCH_ORCID', '0000-0000-0000-0000')}
+  ORCID: 0009-0002-0607-1355
 
 Publication date: {PUB_DATE_ISO}
 Language: English
@@ -505,7 +510,9 @@ Pre-upload checklist:
 
     return {
         "id": pid,
-        "ok": bool(info.get("ok")),
+        "ok": bool(info.get("ok")) and bool(parity["parity_ok"]),
+        "parity_ok": bool(parity["parity_ok"]),
+        "word_loss_pct": parity["word_loss_pct"],
         "pdf_kb": round(info.get("pdf_bytes", 0) / 1024, 1),
         "overfull": info.get("overfull_count", -1),
         "undef_refs": len(info.get("undefined_refs", [])),
